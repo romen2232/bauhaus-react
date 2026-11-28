@@ -7,10 +7,11 @@ export type DonutChartSwissProps = DonutChartProps;
 const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend } = CHART_CLASSES.swiss;
 
 const ACCENT = "fill-bh-accent";
-const PALETTE = ["fill-bh-ink", "fill-bh-charcoal", ACCENT];
-const OTHERS = ["fill-bh-ink", "fill-bh-charcoal"];
+// Neutral steps (ink 3.5:1 muted-text 2.6:1 muted) so neighbouring slices read apart; charcoal sat too close to ink.
+const PALETTE = ["fill-bh-ink", "fill-bh-muted-text", "fill-bh-muted"];
+const OTHERS = ["fill-bh-ink", "fill-bh-muted"];
 
-/** Without a highlight the slices follow the palette; with one, it takes the accent. */
+/** Without a highlight the slices follow the neutral palette; with one, it takes the accent. */
 const fillOf = (index: number, isHighlighted: boolean, highlightIndex: number) => {
   if (highlightIndex < 0) return PALETTE[index % PALETTE.length]!;
   if (isHighlighted) return ACCENT;
@@ -27,7 +28,7 @@ const swatch = (index: number, isHighlighted: boolean, highlightIndex: number) =
   return fill === ACCENT ? "fill-bh-paper-white stroke-bh-ink stroke-1" : fill;
 };
 
-/** Swiss donut chart: at most three slices in ink, charcoal and one accent, split by 1px white gaps. */
+/** Swiss donut chart: at most three slices in neutral steps (one accent when highlighted), split by 1px white gaps. */
 export function DonutChartSwiss(props: DonutChartSwissProps) {
   return (
     <DonutChartBase

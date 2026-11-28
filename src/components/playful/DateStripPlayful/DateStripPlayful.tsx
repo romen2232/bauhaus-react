@@ -1,4 +1,5 @@
 "use client";
+import { RAC_FOCUS } from "../../../lib/styles.js";
 import { DateStripBase, type DateStripBaseProps } from "../../_base/DateStrip/DateStripBase.js";
 
 export type DateStripPlayfulProps = Omit<DateStripBaseProps, "classes">;
@@ -10,7 +11,7 @@ const CLASSES = {
     "data-[selected]:border-bh-ink data-[selected]:bg-bh-yellow",
     "data-[hovered]:border-bh-ink",
     "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
-    "data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
+    RAC_FOCUS,
   ].join(" "),
   weekday: "font-bh-body text-[11px] uppercase tracking-[0.1em]",
   number: "font-bh-display text-2xl font-extrabold leading-none tabular-nums",

@@ -1,4 +1,5 @@
 "use client";
+import { RAC_FOCUS } from "../../../lib/styles.js";
 import { DateStripBase, type DateStripBaseProps } from "../../_base/DateStrip/DateStripBase.js";
 
 export type DateStripSoftProps = Omit<DateStripBaseProps, "classes">;
@@ -13,7 +14,7 @@ const CLASSES = {
     // Tonal step on hover (same mix as SOFT_HOVER_CLASSES.sand), only for unselected days.
     "not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))]",
     "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
-    "data-[focus-visible]:outline-solid data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
+    RAC_FOCUS,
   ].join(" "),
   weekday: "font-bh-body text-xs",
   number: "font-bh-display text-3xl font-light leading-none tabular-nums",

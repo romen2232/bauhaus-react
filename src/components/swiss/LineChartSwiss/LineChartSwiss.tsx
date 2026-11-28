@@ -6,7 +6,7 @@ export type LineChartSwissProps = LineChartProps;
 
 const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.swiss;
 
-/** Series are told apart by tone and dash pattern: solid ink, dashed charcoal, dotted muted. */
+/** Series are told apart by tone and dash pattern: solid ink, dashed charcoal, dotted muted-text (each at least 3:1 on white and paper). */
 const LINES = [
   "stroke-bh-ink stroke-1",
   "stroke-bh-charcoal stroke-1 [stroke-dasharray:6_4]",

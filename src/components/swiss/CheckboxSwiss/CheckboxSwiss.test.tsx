@@ -7,7 +7,7 @@ it("is a named, required checkbox", () => {
   expect(screen.getByRole("checkbox", { name: /Subscribe/ })).toBeRequired();
 });
 
-it("shows an invalid message in non-red text with a marker, and the box does not change", () => {
+it("shows an invalid message in non-red text without a marker (the accent rides on the box via group-data-[invalid])", () => {
   const valid = render(<CheckboxSwiss label="Terms" />);
   const validBox = valid.container.querySelector("[aria-hidden]")!.className;
   valid.unmount();
@@ -16,8 +16,8 @@ it("shows an invalid message in non-red text with a marker, and the box does not
   expect(msg.closest("[class]")!.className).not.toMatch(/text-bh-(red|accent)/);
   const boxes = container.querySelectorAll("[aria-hidden]");
   expect(boxes[0]!.className).toBe(validBox);
-  const marker = boxes[boxes.length - 1]!;
-  expect(marker).toHaveClass("bg-bh-accent");
+  expect(boxes).toHaveLength(1);
+  expect(boxes[0]!.className).toContain("group-data-[invalid]:border-bh-accent");
 });
 
 it("has the look box: 1px ink border, square, ink when checked", () => {

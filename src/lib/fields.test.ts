@@ -77,7 +77,7 @@ it("checkbox classes define every slot and markers follow the look", () => {
   expect(CHECKBOX_CLASSES.playful.errorMarker).toContain("bg-bh-red");
   expect(CHECKBOX_CLASSES.soft.errorMarker).toContain("bg-bh-red");
   expect(CHECKBOX_CLASSES.soft.errorMarker).toContain("rounded-full");
-  expect(CHECKBOX_CLASSES.swiss.errorMarker).toContain("bg-bh-accent");
+  expect(CHECKBOX_CLASSES.swiss.errorMarker).toBe("");
   expect(CHECKBOX_CLASSES.swiss.box).toContain("data-[checked]:bg-bh-ink");
 });
 
@@ -91,7 +91,7 @@ it("switch classes define every slot and markers follow the look", () => {
   }
   expect(SWITCH_CLASSES.playful.errorMarker).toContain("bg-bh-red");
   expect(SWITCH_CLASSES.soft.errorMarker).toContain("rounded-full");
-  expect(SWITCH_CLASSES.swiss.errorMarker).toContain("bg-bh-accent");
+  expect(SWITCH_CLASSES.swiss.errorMarker).toBe("");
 });
 
 it("switch tracks follow the look and only Swiss avoids translate", () => {
@@ -122,7 +122,7 @@ it("radio classes define every slot and markers follow the look", () => {
   expect(RADIO_CLASSES.swiss.circle).toContain("data-[checked]:bg-bh-ink");
   expect(RADIO_CLASSES.playful.errorMarker).toContain("bg-bh-red");
   expect(RADIO_CLASSES.soft.errorMarker).toContain("rounded-full");
-  expect(RADIO_CLASSES.swiss.errorMarker).toContain("bg-bh-accent");
+  expect(RADIO_CLASSES.swiss.errorMarker).toBe("");
 });
 
 it("select classes define every slot and the Playful look follows the spec", () => {

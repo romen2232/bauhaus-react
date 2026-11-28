@@ -57,7 +57,7 @@ export function SwitchBase({
             <span aria-hidden="true" data-checked={isSelected || undefined} className={classes.track}>
               <span data-checked={isSelected || undefined} className={classes.thumb} />
             </span>
-            <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+            <FieldLabel elementType="span" classes={{ label: classes.optionLabel, required: classes.required }} hideLabel={hideLabel} isRequired={rest.isRequired}>
               {label}
             </FieldLabel>
           </>

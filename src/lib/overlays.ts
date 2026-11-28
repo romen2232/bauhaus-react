@@ -100,7 +100,7 @@ export const TOAST_CLASSES: Record<OverlayLook, ToastClassSet> = {
     motion: SOFT_TOAST_MOTION,
   },
   swiss: {
-    toast: "flex items-center gap-3 bg-bh-paper-white text-bh-ink border-t-2 border-bh-ink",
+    toast: "flex items-center gap-3 bg-bh-paper-white text-bh-ink border-x border-b border-t-2 border-bh-rule border-t-bh-ink",
     content: "flex flex-col gap-1 px-5 py-3",
     title: `${SWISS_DISPLAY} text-base`,
     description: "font-bh-grotesk text-sm",

@@ -9,7 +9,7 @@
   --color-bh-ink: #111111;
   --color-bh-charcoal: #464646;
   --color-bh-rule: #e5e5e5;
-  --color-bh-muted: #b5b5b5; /* decoration only: fails text contrast */
+  --color-bh-muted: #b5b5b5; /* decoration, or text on charcoal/ink only: fails contrast on paper */
   --color-bh-muted-text: #6e6a64;
 
   /* Primary triad */

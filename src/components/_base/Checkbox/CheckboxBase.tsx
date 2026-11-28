@@ -62,7 +62,7 @@ export function CheckboxBase({
                   {isIndeterminate ? "—" : isSelected ? "✓" : null}
                 </span>
               </span>
-              <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+              <FieldLabel elementType="span" classes={{ label: classes.optionLabel, required: classes.required }} hideLabel={hideLabel} isRequired={rest.isRequired}>
                 {label}
               </FieldLabel>
             </>

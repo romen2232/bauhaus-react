@@ -1,5 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { CalendarDate } from "@internationalized/date";
+import { DateStripPlayful } from "./DateStripPlayful/DateStripPlayful";
 import { MenuOverlayPlayful } from "./MenuOverlayPlayful/MenuOverlayPlayful";
 import { TabsPlayful } from "./TabsPlayful/TabsPlayful";
 import { TextFieldPlayful } from "./TextFieldPlayful/TextFieldPlayful";
@@ -101,4 +103,22 @@ it("TablePlayful keeps a visible focus ring on columns, rows and cells", () => {
   ];
   for (const part of parts) expect(killsFocusRing(part)).toBe(false);
   expect(screen.getAllByRole("gridcell")[0]!.className).toContain("data-[focus-visible]:outline-bh-ink");
+});
+
+const RING = ["outline-hidden", "data-[focus-visible]:outline-solid", "data-[focus-visible]:outline-2", "data-[focus-visible]:outline-offset-2", "data-[focus-visible]:outline-bh-ink"];
+const hasFullRing = (el: Element) => RING.every((c) => el.classList.contains(c));
+
+it("every shared ring spot carries the full ring including the offset (Tabs, MenuOverlay, DateStrip)", async () => {
+  const tabs = render(<TabsPlayful label="S" items={[{ id: "a", title: "One", content: "P1" }]} />);
+  expect(hasFullRing(screen.getByRole("tab"))).toBe(true);
+  expect(hasFullRing(screen.getByRole("tabpanel"))).toBe(true);
+  tabs.unmount();
+  const menu = render(<MenuOverlayPlayful triggerLabel="Menu" title="Site menu" links={[{ href: "#a", label: "A" }]} />);
+  const trigger = screen.getByRole("button", { name: "Menu" });
+  expect(hasFullRing(trigger)).toBe(true);
+  await userEvent.click(trigger);
+  expect(hasFullRing(screen.getByRole("button", { name: "Close menu" }))).toBe(true);
+  menu.unmount();
+  render(<DateStripPlayful label="Pick" start={new CalendarDate(2026, 11, 16)} />);
+  for (const radio of screen.getAllByRole("radio")) expect(hasFullRing(radio.closest("label")!)).toBe(true);
 });

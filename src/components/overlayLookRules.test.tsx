@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { act, render } from "@testing-library/react";
 import { createToastQueue } from "../lib/toast";
+import { TOAST_CLASSES } from "../lib/overlays";
 import { ModalSwiss } from "./swiss/ModalSwiss/ModalSwiss";
 import { ModalSoft } from "./soft/ModalSoft/ModalSoft";
 import { ModalPlayful } from "./playful/ModalPlayful/ModalPlayful";
@@ -63,12 +64,15 @@ const borderWidthTokens = (tokens: string[]): string[] => tokens.filter((t) => B
 
 /**
  * Swiss allow-list of border widths: the panel's single 2px `border-t-2` top rule, plus the 1px
- * `border-b` (header) and `border-t` (footer) hairlines, which are exactly one 1px side each.
+ * `border-b` (header) and `border-t` (footer) hairlines, which are exactly one 1px side each, and the
+ * Only the Swiss toast may additionally use the 1px `border-x` that frames its sides (see
+ * `SWISS_TOAST_BORDERS`); it is not in the global list.
  * Any other width (border, border-N, border-t-4, border-y-2, border-s-2, ...) is a violation.
  */
 const SWISS_ALLOWED_BORDERS = new Set(["border-t-2", "border-b", "border-t"]);
-const swissBorderViolations = (tokens: string[]): string[] =>
-  borderWidthTokens(tokens).filter((t) => !SWISS_ALLOWED_BORDERS.has(t));
+const SWISS_TOAST_BORDERS = new Set([...SWISS_ALLOWED_BORDERS, "border-x"]);
+const swissBorderViolations = (tokens: string[], allowed: Set<string> = SWISS_ALLOWED_BORDERS): string[] =>
+  borderWidthTokens(tokens).filter((t) => !allowed.has(t));
 
 const FORBIDDEN: Record<Look, RegExp> = {
   playful: /^(rounded(-(?!none$).*)?|font-(medium|semibold|bold)|backdrop-.*|text-bh-yellow)$/,
@@ -79,6 +83,11 @@ const FORBIDDEN: Record<Look, RegExp> = {
 };
 
 describe("Swiss border allow-list matcher", () => {
+  it("rejects border-x outside the toast exemption", () => {
+    expect(swissBorderViolations(["border-t-2", "border-x"])).toEqual(["border-x"]);
+    expect(swissBorderViolations(["border-t-2", "border-x"], SWISS_TOAST_BORDERS)).toEqual([]);
+  });
+
   it("accepts the single allowed border-t-2 rule and colour-only border tokens", () => {
     expect(swissBorderViolations(["border-t-2", "border-b", "border-t", "border-bh-ink", "border-bh-rule"])).toEqual([]);
   });
@@ -89,6 +98,13 @@ describe("Swiss border allow-list matcher", () => {
     "border-r-2", "border-b-2", "border-l-2", "border-s-2", "border-e-2", "border-l", "border-s", "border-e",
   ])("flags %s", (token) => {
     expect(swissBorderViolations(["border-t-2", token])).toEqual([token]);
+  });
+});
+
+describe("Swiss toast frame", () => {
+  it("keeps the 2px ink top rule and frames the other sides with a 1px rule hairline", () => {
+    const toast = TOAST_CLASSES.swiss.toast.split(" ");
+    for (const t of ["border-t-2", "border-t-bh-ink", "border-x", "border-b", "border-bh-rule"]) expect(toast).toContain(t);
   });
 });
 
@@ -129,7 +145,10 @@ for (const look of ["playful", "soft", "swiss"] as const) {
       const tokens = tokensOf(ui, setup);
       expect(tokens.length).toBeGreaterThan(0);
       expect(tokens.filter((t) => FORBIDDEN[look].test(t))).toEqual([]);
-      if (look === "swiss") expect(swissBorderViolations(tokens)).toEqual([]);
+      if (look === "swiss") {
+        const allowed = _name === "ToastRegionSwiss" ? SWISS_TOAST_BORDERS : SWISS_ALLOWED_BORDERS;
+        expect(swissBorderViolations(tokens, allowed)).toEqual([]);
+      }
     });
   });
 }

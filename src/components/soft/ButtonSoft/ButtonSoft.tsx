@@ -24,15 +24,21 @@ type AsLink = BaseProps & Omit<ComponentProps<"a">, keyof BaseProps> & { href: s
 export type ButtonSoftProps = AsButton | AsLink;
 
 const VARIANTS: Record<Exclude<ButtonSoftVariant, "color">, string> = {
-  solid: cn("bg-bh-charcoal text-bh-paper", SOFT_HOVER_CLASSES.neutral),
-  outline: cn("bg-bh-sand text-bh-ink", SOFT_HOVER_CLASSES.sand),
+  solid: "bg-bh-charcoal text-bh-paper",
+  outline: "bg-bh-sand text-bh-ink",
+};
+
+/** Hover tint per variant; only applied while the button is enabled. */
+const HOVERS: Record<Exclude<ButtonSoftVariant, "color">, string> = {
+  solid: SOFT_HOVER_CLASSES.neutral,
+  outline: SOFT_HOVER_CLASSES.sand,
 };
 
 const TONES: Record<SoftTone, string> = {
-  red: cn(SOFT_TONE_CLASSES.red, SOFT_HOVER_CLASSES.red),
-  yellow: cn(SOFT_TONE_CLASSES.yellow, SOFT_HOVER_CLASSES.yellow),
-  blue: cn(SOFT_TONE_CLASSES.blue, SOFT_HOVER_CLASSES.blue),
-  neutral: cn(SOFT_TONE_CLASSES.neutral, SOFT_HOVER_CLASSES.neutral),
+  red: SOFT_TONE_CLASSES.red,
+  yellow: SOFT_TONE_CLASSES.yellow,
+  blue: SOFT_TONE_CLASSES.blue,
+  neutral: SOFT_TONE_CLASSES.neutral,
 };
 
 const SIZES: Record<ButtonSoftSize, string> = {
@@ -51,7 +57,11 @@ export function ButtonSoft(props: ButtonSoftProps) {
     BASE,
     SIZES[size],
     variant === "color" ? TONES[tone] : VARIANTS[variant],
-    rest.disabled && "cursor-not-allowed opacity-50",
+    rest.disabled
+      ? "cursor-not-allowed opacity-50"
+      : variant === "color"
+        ? SOFT_HOVER_CLASSES[tone]
+        : HOVERS[variant],
     FOCUS_RING,
   );
   return <ButtonBase {...(rest as ButtonBaseProps)} classes={{ root }} />;

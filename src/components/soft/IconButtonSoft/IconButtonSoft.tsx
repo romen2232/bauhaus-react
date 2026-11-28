@@ -21,9 +21,12 @@ export type IconButtonSoftProps =
   | (Own & Omit<ComponentProps<"a">, keyof Own> & { href: string; disabled?: boolean });
 
 const VARIANTS = {
-  solid: cn("bg-bh-charcoal text-bh-paper", SOFT_HOVER_CLASSES.neutral),
-  outline: cn("bg-bh-sand text-bh-ink", SOFT_HOVER_CLASSES.sand),
+  solid: "bg-bh-charcoal text-bh-paper",
+  outline: "bg-bh-sand text-bh-ink",
 } as const;
+
+/** Hover tint per variant; only applied while the button is enabled. */
+const HOVERS = { solid: SOFT_HOVER_CLASSES.neutral, outline: SOFT_HOVER_CLASSES.sand } as const;
 
 const SIZES: Record<IconButtonSoftSize, string> = {
   sm: "size-8 text-sm",
@@ -38,7 +41,7 @@ export function IconButtonSoft(props: IconButtonSoftProps) {
     "inline-flex shrink-0 items-center justify-center rounded-full motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-out",
     VARIANTS[variant],
     SIZES[size],
-    rest.disabled && "cursor-not-allowed opacity-50",
+    rest.disabled ? "cursor-not-allowed opacity-50" : HOVERS[variant],
     FOCUS_RING,
   );
   return <IconButtonBase {...(rest as IconButtonBaseProps)} classes={{ root }} />;
