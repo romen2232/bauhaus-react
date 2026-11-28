@@ -1,5 +1,5 @@
-import { copyFileSync, mkdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
@@ -12,8 +12,31 @@ const copyThemeCss = (): Plugin => ({
   },
 });
 
+/**
+ * `src/index.ts` reads VERSION from package.json. In the library build, replace that import with a
+ * module holding only the version, so dist does not ship the scripts and devDependencies.
+ */
+const versionOnly = (): Plugin => {
+  const virtualId = "\0bauhaus-react-version";
+  const pkgPath = resolve(import.meta.dirname, "package.json");
+  return {
+    name: "version-only",
+    apply: "build",
+    enforce: "pre",
+    resolveId(source, importer) {
+      if (importer && resolve(dirname(importer), source) === pkgPath) return virtualId;
+      return null;
+    },
+    load(id) {
+      if (id !== virtualId) return null;
+      const { version } = JSON.parse(readFileSync(pkgPath, "utf8")) as { version: string };
+      return `export default { version: ${JSON.stringify(version)} };`;
+    },
+  };
+};
+
 export default defineConfig({
-  plugins: [react(), copyThemeCss()],
+  plugins: [react(), copyThemeCss(), versionOnly()],
   build: {
     lib: { entry: resolve(import.meta.dirname, "src/index.ts"), formats: ["es"] },
     sourcemap: true,

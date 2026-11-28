@@ -60,3 +60,9 @@ it("forwards className and ref", () => {
   expect(screen.getByRole("figure")).toHaveClass("extra");
   expect(ref.current?.tagName).toBe("FIGURE");
 });
+
+it("draws square legend swatches", () => {
+  const { container } = render(<DonutChartSwiss title="Spend" data={data} />);
+  expect(container.querySelectorAll("li[data-chart-legend] rect")).toHaveLength(3);
+  expect(container.querySelectorAll("li[data-chart-legend] circle")).toHaveLength(0);
+});

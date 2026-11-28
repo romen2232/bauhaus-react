@@ -32,12 +32,12 @@ const HOVER: Record<ButtonSwissVariant, string> = {
 };
 
 const SIZES: Record<ButtonSwissSize, string> = {
-  sm: "h-8 px-4 text-xs rounded-full",
+  sm: "h-8 px-4 text-xs",
   md: "h-11 px-6 text-sm",
   lg: "h-14 px-8 text-base",
 };
 
-/** Swiss button with square geometry, except for the small pill. Renders an `<a>` when `href` is given. */
+/** Swiss button with square geometry at every size. Renders an `<a>` when `href` is given. */
 export function ButtonSwiss(props: ButtonSwissProps) {
   const { variant = "solid", size = "md", ...rest } = props;
   const root = cn(

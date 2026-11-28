@@ -3,27 +3,30 @@ import { LineChartBase, type LineChartProps } from "../../_base/LineChart/LineCh
 import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 import { SVG_FILL_CLASSES, SVG_STROKE_CLASSES, type FillColor } from "../../../lib/palette.js";
 
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
-
-export type LineChartPlayfulProps = DistributiveOmit<LineChartProps, "highlight"> & {
-  /** Series colours, cycled by position. Defaults to red, blue, yellow. */
-  colors?: FillColor[];
+export type LineChartPlayfulProps = LineChartProps & {
+  /** Series tones, cycled by position. Defaults to red, blue, yellow. */
+  tones?: FillColor[];
 };
 
-const DEFAULT_COLORS: FillColor[] = ["red", "blue", "yellow"];
+const DEFAULT_TONES: FillColor[] = ["red", "blue", "yellow"];
 
-const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.playful;
+const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend } = CHART_CLASSES.playful;
+
+/** Series are told apart by dash pattern as well as colour: solid, dashed, dotted. */
+const DASHES = ["", " [stroke-dasharray:6_4]", " [stroke-dasharray:1_4]"];
 
 /**
  * Playful line chart: each series in a palette colour over a 2px ink casing, so light colours
- * (yellow, sky, pink, orange) still reach 3:1 against the paper. Points are outlined in ink.
+ * (yellow, sky, pink, orange) still reach 3:1 against the paper. Series also differ by dash pattern
+ * (solid, dashed, dotted), so colour is never the only cue. Points are outlined in ink; the
+ * highlighted point (first series) is paper-filled and prints its value.
  */
-export function LineChartPlayful({ colors, ...props }: LineChartPlayfulProps) {
-  const cycle = colors && colors.length > 0 ? colors : DEFAULT_COLORS;
-  const colour = (i: number) => cycle[i % cycle.length]!;
+export function LineChartPlayful({ tones, ...props }: LineChartPlayfulProps) {
+  const cycle = tones && tones.length > 0 ? tones : DEFAULT_TONES;
+  const tone = (i: number) => cycle[i % cycle.length]!;
   return (
     <LineChartBase
-      {...(props as LineChartProps)}
+      {...props}
       classes={{
         root,
         caption,
@@ -33,9 +36,11 @@ export function LineChartPlayful({ colors, ...props }: LineChartPlayfulProps) {
         baseline,
         grid,
         valueLabel,
-        line: (i) => `${SVG_STROKE_CLASSES[colour(i)]} stroke-[3px]`,
+        legend,
+        line: (i) => `${SVG_STROKE_CLASSES[tone(i)]} stroke-[3px]${DASHES[i % DASHES.length]!}`,
         casing: "stroke-bh-ink stroke-[7px]",
-        point: (i) => `${SVG_FILL_CLASSES[colour(i)]} stroke-bh-ink stroke-2`,
+        point: (i, isHighlighted) =>
+          `${isHighlighted ? SVG_FILL_CLASSES.paper : SVG_FILL_CLASSES[tone(i)]} stroke-bh-ink stroke-2`,
       }}
       gridlines={false}
     />

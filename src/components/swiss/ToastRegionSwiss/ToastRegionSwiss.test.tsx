@@ -29,10 +29,10 @@ it("the action is underlined text, not a filled button", () => {
   expect(action.className).not.toMatch(/(^|\s)bg-bh-/);
 });
 
-it("ignores color and tone", () => {
+it("ignores tone", () => {
   const q = setup();
   act(() => {
-    q({ title: "x", color: "red", tone: "blue" });
+    q({ title: "x", tone: "blue" });
   });
   expect(document.body.innerHTML).not.toMatch(/bh-(red|blue|yellow)/);
   expect(toastEl().querySelector("span.size-2")).toBeNull();

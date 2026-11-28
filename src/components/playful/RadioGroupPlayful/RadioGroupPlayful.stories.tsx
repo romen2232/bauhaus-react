@@ -35,7 +35,7 @@ export const Colors: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
       {colors.map((c) => (
-        <RadioGroupPlayful key={c} label={c} color={c} options={options} defaultValue="email" />
+        <RadioGroupPlayful key={c} label={c} tone={c} options={options} defaultValue="email" />
       ))}
     </div>
   ),

@@ -20,11 +20,11 @@ it("shows an invalid message in non-red text with a marker, and the box does not
   expect(marker).toHaveClass("bg-bh-red");
 });
 
-it("defaults to an ink fill and honours color", () => {
+it("defaults to an ink fill and honours tone", () => {
   const a = render(<CheckboxPlayful label="A" />);
   expect(a.container.querySelector("[aria-hidden]")!.className).toContain("data-[checked]:bg-bh-ink");
   a.unmount();
-  const b = render(<CheckboxPlayful label="A" color="red" />);
+  const b = render(<CheckboxPlayful label="A" tone="red" />);
   expect(b.container.querySelector("[aria-hidden]")!.className).toContain("data-[checked]:bg-bh-red");
 });
 

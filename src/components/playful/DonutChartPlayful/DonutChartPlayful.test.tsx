@@ -27,7 +27,7 @@ it("cycles colours with ink outlines and allows six slices", () => {
 });
 
 it("takes a custom colour cycle", () => {
-  const { container } = render(<DonutChartPlayful title="Spend" data={items(3)} colors={["navy", "pink"]} />);
+  const { container } = render(<DonutChartPlayful title="Spend" data={items(3)} tones={["navy", "pink"]} />);
   const m = marks(container);
   expect(m[0]).toHaveClass("fill-bh-navy");
   expect(m[1]).toHaveClass("fill-bh-pink");
@@ -44,4 +44,9 @@ it("forwards className and ref", () => {
   render(<DonutChartPlayful title="Spend" data={items(3)} className="extra" ref={ref} />);
   expect(screen.getByRole("figure")).toHaveClass("extra");
   expect(ref.current?.tagName).toBe("FIGURE");
+});
+
+it("draws round legend swatches", () => {
+  const { container } = render(<DonutChartPlayful title="Spend" data={items(3)} />);
+  expect(container.querySelectorAll("li[data-chart-legend] circle")).toHaveLength(3);
 });

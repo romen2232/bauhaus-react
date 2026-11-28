@@ -51,3 +51,18 @@ it("forwards className and ref", () => {
   expect(screen.getByRole("figure")).toHaveClass("extra");
   expect(ref.current?.tagName).toBe("FIGURE");
 });
+
+it("shows a legend for two or more series whose swatches repeat each dash pattern", () => {
+  const { container } = render(<LineChartSoft title="Visits" series={series(["A", "B", "C"])} />);
+  const swatches = [...container.querySelectorAll("li[data-chart-legend] line")];
+  expect(swatches).toHaveLength(3);
+  expect(swatches[0]).not.toHaveClass("[stroke-dasharray:6_4]");
+  expect(swatches[1]).toHaveClass("[stroke-dasharray:6_4]");
+  expect(swatches[2]).toHaveClass("[stroke-dasharray:1_4]");
+  for (const s of swatches) expect(s).toHaveClass("stroke-bh-charcoal");
+});
+
+it("has no legend for a single series", () => {
+  const { container } = render(<LineChartSoft title="Visits" series={series(["A"])} />);
+  expect(container.querySelectorAll("[data-chart-legend]")).toHaveLength(0);
+});

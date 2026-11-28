@@ -4,7 +4,7 @@ import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 
 export type LineChartSwissProps = LineChartProps;
 
-const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.swiss;
+const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend } = CHART_CLASSES.swiss;
 
 /** Series are told apart by tone and dash pattern: solid ink, dashed charcoal, dotted muted-text (each at least 3:1 on white and paper). */
 const LINES = [
@@ -28,6 +28,7 @@ export function LineChartSwiss(props: LineChartSwissProps) {
         baseline,
         grid,
         valueLabel,
+        legend,
         line: (i) => LINES[i % LINES.length]!,
         casing: "",
         point: (i, isHighlighted) => (isHighlighted ? "fill-bh-accent" : POINTS[i % POINTS.length]!),

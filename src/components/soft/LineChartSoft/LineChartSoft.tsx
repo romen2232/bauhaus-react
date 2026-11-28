@@ -8,7 +8,7 @@ export type LineChartSoftProps = LineChartProps & {
   tone?: SoftTone;
 };
 
-const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.soft;
+const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend } = CHART_CLASSES.soft;
 
 /** Series are told apart by dash pattern, not colour: the triad is reserved for meaning. */
 const LINES = [
@@ -31,6 +31,7 @@ export function LineChartSoft({ tone = "blue", ...props }: LineChartSoftProps) {
         baseline,
         grid,
         valueLabel,
+        legend,
         line: (i) => LINES[i % LINES.length]!,
         casing: "",
         point: (_i, isHighlighted) => (isHighlighted ? SOFT_TONE_SVG_FILL[tone] : "fill-bh-charcoal"),

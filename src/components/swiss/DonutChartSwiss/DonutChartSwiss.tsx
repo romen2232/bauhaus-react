@@ -4,7 +4,7 @@ import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 
 export type DonutChartSwissProps = DonutChartProps;
 
-const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend } = CHART_CLASSES.swiss;
+const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, swatchShape } = CHART_CLASSES.swiss;
 
 const ACCENT = "fill-bh-accent";
 // Neutral steps (ink 3.5:1 muted-text 2.6:1 muted) so neighbouring slices read apart; charcoal sat too close to ink.
@@ -42,6 +42,7 @@ export function DonutChartSwiss(props: DonutChartSwissProps) {
         centre,
         centreCaption,
         legend,
+        swatchShape,
         mark,
         swatch,
         track: "fill-bh-rule",

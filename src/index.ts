@@ -1,4 +1,7 @@
-export const VERSION = "0.7.0";
+import pkg from "../package.json" with { type: "json" };
+
+/** The package version, read from package.json at build time. */
+export const VERSION: string = pkg.version;
 
 // Utilities and tokens
 export { cn } from "./lib/cn.js";

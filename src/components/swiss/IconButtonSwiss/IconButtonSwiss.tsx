@@ -34,9 +34,9 @@ const SIZES: Record<IconButtonSwissSize, string> = {
   lg: "size-14 text-xl",
 };
 
-/** Swiss circular icon button, outlined by default. Renders `<a>` when `href` is given. */
+/** Swiss circular icon button, solid by default, like ButtonSwiss. Renders `<a>` when `href` is given. */
 export function IconButtonSwiss(props: IconButtonSwissProps) {
-  const { variant = "outline", size = "md", ...rest } = props;
+  const { variant = "solid", size = "md", ...rest } = props;
   const root = cn(
     "inline-flex shrink-0 items-center justify-center rounded-full font-bh-grotesk font-normal",
     VARIANTS[variant],

@@ -130,7 +130,7 @@ export const ACTIONS: DocEntry[] = [
     looks: skins(
       "Tag",
       { playful: TagPlayful, swiss: TagSwiss, soft: TagSoft },
-      (C, v, look) => <C {...(look === "playful" ? { color: v.color } : look === "soft" ? { tone: v.color } : {})}>{text(v, "label")}</C>,
+      (C, v, look) => <C {...(look === "playful" ? { tone: v.color } : look === "soft" ? { tone: v.color } : {})}>{text(v, "label")}</C>,
       (n) => `${imports(n)}\n\n<${n}>Live</${n}>`,
     ),
     controls: [

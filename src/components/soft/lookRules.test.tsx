@@ -115,6 +115,28 @@ it.each(cases)("%s follows the Soft look rules", (_name, element, options) => {
   expect(offending).toEqual([]);
 });
 
+// Soft corners: pill or the 20px card radius, plus the 6px token for elements under 32px.
+const SOFT_RADII = /^rounded(-(t|b|l|r|s|e|tl|tr|bl|br|ss|se|ee|es))?-(full|bh-soft|bh-soft-sm)$/;
+
+it.each(cases)("%s uses only Soft corner radii", (_name, element) => {
+  const { container } = render(element);
+  const tokens = [...container.ownerDocument.body.querySelectorAll("*")].flatMap((el) =>
+    (el.getAttribute("class") ?? "").split(/\s+/).filter(Boolean),
+  );
+  const offending = tokens.filter((t) => {
+    const bare = t.split(":").pop()!;
+    return bare.startsWith("rounded") && !SOFT_RADII.test(bare);
+  });
+  expect(offending).toEqual([]);
+});
+
+it("CheckboxSoft uses the small Soft radius token, not rounded-md", () => {
+  const { container } = render(<CheckboxSoft label="Terms" />);
+  const classes = [...container.querySelectorAll("*")].flatMap((el) => (el.getAttribute("class") ?? "").split(/\s+/));
+  expect(classes).toContain("rounded-bh-soft-sm");
+  expect(classes).not.toContain("rounded-md");
+});
+
 it("SelectSoft popover follows the Soft look rules when open (no outline exemption)", async () => {
   render(<SelectSoft label="Fruit" items={selectItems} defaultSelectedKey="a" />);
   await userEvent.click(screen.getByRole("button", { name: /Fruit/ }));

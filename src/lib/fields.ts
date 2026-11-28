@@ -138,7 +138,7 @@ export const CHECKBOX_CLASSES: Record<FormLook, CheckboxClassSet> = {
   soft: {
     root: "flex flex-col gap-2",
     button: TOGGLE_BUTTON,
-    box: `${BOX_BASE} rounded-md ${SOFT_OFF.checkbox} ${SOFT_INVALID}`,
+    box: `${BOX_BASE} rounded-bh-soft-sm ${SOFT_OFF.checkbox} ${SOFT_INVALID}`,
     indicator: "font-bh-body text-base font-bold leading-none",
     optionLabel: OPTION_LABEL.soft,
     label: "font-bh-display text-sm font-normal text-bh-charcoal",

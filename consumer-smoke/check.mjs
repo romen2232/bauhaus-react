@@ -25,8 +25,6 @@ const expected = [
   ".md\\:grid-cols-3",
   ".focus-visible\\:outline-bh-ink",
   // Every token is a CSS variable, even if no utility uses it (README promise).
-  "--color-bh-teal:",
-  "--color-bh-khaki:",
   "--color-bh-sand:",
   "--color-bh-accent:",
   "--radius-bh-soft:",

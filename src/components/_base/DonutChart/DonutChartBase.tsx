@@ -17,7 +17,7 @@ export type DonutChartProps = CommonChartProps & {
 
 export type DonutChartClasses = Pick<
   ChartLookClasses,
-  "root" | "caption" | "plot" | "tooltip" | "valueLabel" | "centre" | "centreCaption" | "legend"
+  "root" | "caption" | "plot" | "tooltip" | "valueLabel" | "centre" | "centreCaption" | "legend" | "swatchShape"
 > & {
   /** `highlightIndex` is the highlighted slice (-1 for none), for skins whose colours depend on it. */
   mark: (index: number, isHighlighted: boolean, highlightIndex: number) => string;
@@ -84,7 +84,11 @@ export function DonutChartBase({
       {slices.map((s, i) => (
         <li key={i} data-chart-legend="" className="flex items-center gap-1.5">
           <svg width={10} height={10} viewBox="0 0 10 10" aria-hidden="true" className="shrink-0">
-            <rect x={1} y={1} width={8} height={8} className={swatchClass(i, i === highlightIndex, highlightIndex)} />
+            {classes.swatchShape === "circle" ? (
+              <circle cx={5} cy={5} r={4} className={swatchClass(i, i === highlightIndex, highlightIndex)} />
+            ) : (
+              <rect x={1} y={1} width={8} height={8} className={swatchClass(i, i === highlightIndex, highlightIndex)} />
+            )}
           </svg>
           <span>{s.label}</span>
           {showValues && <span className={classes.valueLabel}>{display(s)}</span>}

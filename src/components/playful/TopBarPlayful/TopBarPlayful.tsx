@@ -10,7 +10,7 @@ export type TopBarPlayfulProps = ComponentProps<"header"> & {
 };
 
 const CLASSES = {
-  root: "flex items-stretch divide-x divide-bh-ink border-b border-bh-ink bg-bh-paper text-bh-ink",
+  root: "flex items-stretch divide-x-2 divide-bh-ink border-b-2 border-bh-ink bg-bh-paper text-bh-ink",
   brand: "flex items-center px-4 py-3 font-bh-display font-bold",
   meta: "hidden px-4 py-3 font-bh-body text-[11px] uppercase tracking-[0.1em] md:block",
   action: "ml-auto flex items-center px-4 py-2",

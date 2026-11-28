@@ -16,3 +16,8 @@ it("adds an offset duplicate behind it with a shadow colour", () => {
   expect(bars[1]).toHaveClass("bg-bh-orange");
   expect(bars[1]).toHaveTextContent("Lorem");
 });
+
+it("defaults to a primary (yellow), not orange", () => {
+  const { container } = render(<SkewBar />);
+  expect(container.querySelector(".-skew-x-12")).toHaveClass("bg-bh-yellow");
+});

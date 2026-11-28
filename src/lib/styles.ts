@@ -43,3 +43,6 @@ export const RAC_FOCUS = SWISS_RAC_FOCUS;
  */
 export const BOX_FOCUS =
   "group-data-[focus-visible]:outline-solid group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-bh-ink";
+
+/** Soft small-corner radius in px, mirroring `--radius-bh-soft-sm` in theme.css (for SVG `rx`, which cannot read a token). */
+export const SOFT_RADIUS_SM = 6;

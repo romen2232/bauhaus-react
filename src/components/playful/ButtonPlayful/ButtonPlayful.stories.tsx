@@ -26,7 +26,7 @@ export const ColorPalette: Story = {
   render: () => (
     <div className="flex flex-wrap gap-4">
       {colors.map((c) => (
-        <ButtonPlayful key={c} variant="color" color={c}>
+        <ButtonPlayful key={c} variant="color" tone={c}>
           {c}
         </ButtonPlayful>
       ))}

@@ -29,10 +29,6 @@
   /* Swiss single accent: fills, rules and text >= 24px only (fails AA for small text) */
   --color-bh-accent: var(--color-bh-red);
 
-  /* Reserved for later looks */
-  --color-bh-teal: #0c3c54;
-  --color-bh-khaki: #b4a890;
-
   /* Typography */
   --font-bh-display: "Outfit", "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-bh-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -41,6 +37,8 @@
 
   /* Radius: Soft look panels */
   --radius-bh-soft: 20px;
+  /* Soft radius for elements under 32px (checkbox, bar ends): 20px would round them into pills */
+  --radius-bh-soft-sm: 6px;
 
   /* Elevation: hard offset, never blurred */
   --shadow-bh-hard: 4px 4px 0 0 var(--color-bh-ink);

@@ -12,6 +12,7 @@ const classes: DonutChartClasses = {
   centre: "centre",
   centreCaption: "ccap",
   legend: "legend",
+  swatchShape: "square",
   mark: () => "mark",
   track: "track",
 };
@@ -153,4 +154,15 @@ it("forwards className and ref", () => {
   renderDonut({ className: "extra", ref });
   expect(screen.getByRole("figure")).toHaveClass("root", "extra");
   expect(ref.current?.tagName).toBe("FIGURE");
+});
+
+it("draws legend swatches as squares or circles per the class map", () => {
+  const square = renderDonut();
+  expect(q(square.container, "li[data-chart-legend] rect")).toHaveLength(3);
+  expect(q(square.container, "li[data-chart-legend] circle")).toHaveLength(0);
+  square.unmount();
+
+  const round = renderDonut({ classes: { ...classes, swatchShape: "circle" } });
+  expect(q(round.container, "li[data-chart-legend] circle")).toHaveLength(3);
+  expect(q(round.container, "li[data-chart-legend] rect")).toHaveLength(0);
 });

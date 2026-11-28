@@ -64,3 +64,17 @@ it("points follow the line tones: ink, charcoal, muted-text", () => {
   expect(m[1 * 3]).toHaveClass("fill-bh-charcoal");
   expect(m[2 * 3]).toHaveClass("fill-bh-muted-text");
 });
+
+it("shows a legend for two or more series whose swatches repeat each stroke and dash pattern", () => {
+  const { container } = render(<LineChartSwiss title="Visits" series={series(["A", "B", "C"])} />);
+  const swatches = [...container.querySelectorAll("li[data-chart-legend] line")];
+  expect(swatches).toHaveLength(3);
+  expect(swatches[0]).toHaveClass("stroke-bh-ink");
+  expect(swatches[1]).toHaveClass("stroke-bh-charcoal", "[stroke-dasharray:6_4]");
+  expect(swatches[2]).toHaveClass("stroke-bh-muted-text", "[stroke-dasharray:1_4]");
+});
+
+it("has no legend for a single series", () => {
+  const { container } = render(<LineChartSwiss title="Visits" series={series(["A"])} />);
+  expect(container.querySelectorAll("[data-chart-legend]")).toHaveLength(0);
+});

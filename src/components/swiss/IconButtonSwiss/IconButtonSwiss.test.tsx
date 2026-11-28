@@ -2,22 +2,20 @@ import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import { IconButtonSwiss } from "./IconButtonSwiss";
 
-it("is named by aria-label and defaults to a circular outline", () => {
+it("is named by aria-label and defaults to a circular solid, like ButtonSwiss", () => {
   render(<IconButtonSwiss aria-label="Add transfer">+</IconButtonSwiss>);
-  expect(screen.getByRole("button", { name: "Add transfer" })).toHaveClass(
-    "border-bh-ink",
-    "bg-transparent",
-    "rounded-full",
-  );
+  const button = screen.getByRole("button", { name: "Add transfer" });
+  expect(button).toHaveClass("bg-bh-ink", "rounded-full");
+  expect(button.className).not.toMatch(/border-bh-ink|bg-transparent/);
 });
 
-it("solid variant has an ink fill", () => {
+it("outline variant has a 1px ink border and no fill", () => {
   render(
-    <IconButtonSwiss aria-label="Next" variant="solid">
+    <IconButtonSwiss aria-label="Next" variant="outline">
       →
     </IconButtonSwiss>,
   );
-  expect(screen.getByRole("button")).toHaveClass("bg-bh-ink");
+  expect(screen.getByRole("button")).toHaveClass("border-bh-ink", "bg-transparent", "rounded-full");
 });
 
 it("lg renders the FAB size", () => {

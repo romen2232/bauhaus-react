@@ -12,6 +12,8 @@ export type ChartLookClasses = {
   centre: string;
   centreCaption: string;
   legend: string;
+  /** Shape of a legend swatch for slice charts: a circle (Playful, Soft) or a square (Swiss). */
+  swatchShape: "circle" | "square";
 };
 
 /** Static class maps per look. Literal strings only: the consumer's Tailwind must see them whole. */
@@ -29,6 +31,7 @@ export const CHART_CLASSES: { playful: ChartLookClasses; soft: ChartLookClasses;
     centre: "fill-bh-ink font-bh-display text-3xl font-black",
     centreCaption: "fill-bh-ink font-bh-body text-xs font-semibold",
     legend: "flex flex-wrap gap-x-4 gap-y-1 font-bh-body text-xs font-semibold",
+    swatchShape: "circle",
   },
   soft: {
     root: "relative m-0 flex flex-col gap-2 text-bh-charcoal",
@@ -43,6 +46,7 @@ export const CHART_CLASSES: { playful: ChartLookClasses; soft: ChartLookClasses;
     centre: "fill-bh-charcoal font-bh-display text-3xl",
     centreCaption: "fill-bh-charcoal font-bh-body text-xs",
     legend: "flex flex-wrap gap-x-4 gap-y-1 font-bh-body text-xs",
+    swatchShape: "circle",
   },
   swiss: {
     root: "relative m-0 flex flex-col gap-2 text-bh-ink",
@@ -57,5 +61,6 @@ export const CHART_CLASSES: { playful: ChartLookClasses; soft: ChartLookClasses;
     centre: `fill-bh-ink ${SWISS_DISPLAY} text-3xl`,
     centreCaption: "fill-bh-muted-text font-bh-grotesk text-[11px] font-normal uppercase tracking-[0.1em]",
     legend: "flex flex-wrap gap-x-4 gap-y-1 font-bh-grotesk text-xs font-normal",
+    swatchShape: "square",
   },
 };

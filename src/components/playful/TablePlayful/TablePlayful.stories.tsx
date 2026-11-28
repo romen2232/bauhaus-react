@@ -33,7 +33,7 @@ const withStatus: TableColumn<Project>[] = [
     allowsSorting: true,
     sortValue: (r) => (r.status === "live" ? 2 : 1),
     render: (r) => (
-      <TagPlayful color={r.status === "live" ? "blue" : "yellow"} className="border-2 border-bh-ink">
+      <TagPlayful tone={r.status === "live" ? "blue" : "yellow"} className="border-2 border-bh-ink">
         {r.status}
       </TagPlayful>
     ),

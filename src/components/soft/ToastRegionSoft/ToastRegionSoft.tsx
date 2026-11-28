@@ -15,12 +15,16 @@ const TONE_DOT: Record<SoftTone, string> = {
   neutral: "bg-bh-paper",
 };
 
+/** Playful-only colours (pink, navy...) have no dot here: fall back to neutral. */
+const toneOf = (tone: string | undefined): SoftTone =>
+  tone !== undefined && Object.hasOwn(TONE_DOT, tone) ? (tone as SoftTone) : "neutral";
+
 const c = TOAST_CLASSES.soft;
 const classes: ToastBaseClasses = {
   region: "",
   list: "",
   toast: () => cn(c.toast, FOCUS_RING, c.motion),
-  marker: (content) => cn("size-2 shrink-0 rounded-full ms-5", TONE_DOT[content.tone ?? "neutral"]),
+  marker: (content) => cn("size-2 shrink-0 rounded-full ms-5", TONE_DOT[toneOf(content.tone)]),
   content: c.content,
   title: c.title,
   description: c.description,

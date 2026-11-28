@@ -9,8 +9,10 @@ export type ButtonPlayfulSize = "sm" | "md" | "lg";
 
 type BaseProps = {
   variant?: ButtonPlayfulVariant;
-  /** Fill color for the `color` variant. Text color is chosen for contrast. */
-  color?: FillColor;
+  /** Fill colour for the `color` variant. Text colour is chosen for contrast. */
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
   size?: ButtonPlayfulSize;
   disabled?: boolean;
   className?: string;
@@ -38,11 +40,11 @@ const BASE =
 
 /** Playful pill button. Renders an `<a>` when `href` is given. */
 export function ButtonPlayful(props: ButtonPlayfulProps) {
-  const { variant = "solid", color = "yellow", size = "md", ...rest } = props;
+  const { variant = "solid", tone = "yellow", size = "md", ...rest } = props;
   const root = cn(
     BASE,
     SIZES[size],
-    variant === "color" ? cn(FILL_CLASSES[color], "border-2 border-bh-ink") : VARIANTS[variant],
+    variant === "color" ? cn(FILL_CLASSES[tone], "border-2 border-bh-ink") : VARIANTS[variant],
     rest.disabled ? "cursor-not-allowed opacity-50" : cn(HOVER_LIFT, PRESS),
     FOCUS_RING,
   );

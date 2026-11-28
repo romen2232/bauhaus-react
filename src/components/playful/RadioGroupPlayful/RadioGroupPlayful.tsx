@@ -6,11 +6,13 @@ import type { FillColor } from "../../../lib/palette.js";
 
 export type RadioGroupPlayfulProps = Omit<RadioGroupBaseProps, "classes"> & {
   /** Fill of the selected circle. Defaults to `ink`. */
-  color?: FillColor;
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
 };
 
 /** Playful radio group. */
-export function RadioGroupPlayful({ color = "ink", ...props }: RadioGroupPlayfulProps) {
+export function RadioGroupPlayful({ tone = "ink", ...props }: RadioGroupPlayfulProps) {
   const classes = RADIO_CLASSES.playful;
-  return <RadioGroupBase {...props} classes={{ ...classes, circle: cn(classes.circle, PLAYFUL_CHECKED[color]) }} />;
+  return <RadioGroupBase {...props} classes={{ ...classes, circle: cn(classes.circle, PLAYFUL_CHECKED[tone]) }} />;
 }
