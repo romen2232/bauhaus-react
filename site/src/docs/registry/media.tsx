@@ -6,6 +6,9 @@ import {
   CardPlayful,
   CardSoft,
   CardSwiss,
+  IconButtonPlayful,
+  IconButtonSoft,
+  IconButtonSwiss,
   MediaBlock,
   ProjectCardPlayful,
   ProjectCardSoft,
@@ -15,10 +18,13 @@ import {
   StackCardSoft,
   StackCardSwiss,
 } from "bauhaus-react";
-import { DEMO_IMAGE, flag, imports, skins, text } from "./helpers";
+import type { SingleLook } from "../../look/LookContext";
+import { DEMO_IMAGE, cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
 import type { DocEntry } from "./types";
 
 const AUDIO = `${import.meta.env.BASE_URL}silence.wav`;
+
+const ICON_BUTTON: Record<SingleLook, AnyComponent> = { playful: IconButtonPlayful, swiss: IconButtonSwiss, soft: IconButtonSoft };
 
 export const MEDIA: DocEntry[] = [
   {
@@ -34,7 +40,7 @@ export const MEDIA: DocEntry[] = [
       (n) => `${imports(n)}\n\n<${n} src="/audio/demo.mp3" title="Demo track" />`,
     ),
     controls: [{ prop: "title", kind: "text", initial: "Demo track" }],
-    dos: ["Always give it a title: it names the play button.", "Pass a captions track as children when the audio has speech."],
+    dos: ["Always give it a title: it names the play button.", "Pass a captions track as children when the audio has speech.", "Soft: pass renderTime to restyle the elapsed and total time; the default is a large numeral."],
     donts: ["Do not autoplay."],
     a11y: ["The seek control is a slider with arrow-key support.", "Play and pause are one button whose name changes with the state."],
   },
@@ -71,18 +77,24 @@ export const MEDIA: DocEntry[] = [
     looks: skins(
       "StackCard",
       { playful: StackCardPlayful, swiss: StackCardSwiss, soft: StackCardSoft },
-      (C, v) => (
-        <C action={flag(v, "action") ? <span aria-hidden="true">+</span> : undefined} className="w-full max-w-sm">
-          {text(v, "text")}
-        </C>
-      ),
-      (n) => `${imports(n)}\n\n<${n} action={<IconButtonPlayful aria-label="Add">+</IconButtonPlayful>}>Double room</${n}>`,
+      (C, v, look) => {
+        const IconButton = ICON_BUTTON[look];
+        return (
+          <C action={flag(v, "action") ? <IconButton aria-label="Add" size="sm">+</IconButton> : undefined} className="w-full max-w-sm">
+            {text(v, "text")}
+          </C>
+        );
+      },
+      (n, look) => {
+        const iconButton = `IconButton${cap(look)}`;
+        return `${imports(n, iconButton)}\n\n<${n} action={<${iconButton} aria-label="Add" size="sm">+</${iconButton}>}>Double room</${n}>`;
+      },
     ),
     controls: [
       { prop: "text", kind: "text", initial: "Double room" },
       { prop: "action", kind: "boolean", initial: true },
     ],
-    dos: ["Stack them in a list to build a booking or order summary."],
+    dos: ["Stack them in a list to build a booking or order summary.", "Swiss: set accent on at most one card per view to draw its spine in the accent colour; the default spine is ink."],
     donts: ["Do not rely on the spine colour alone to carry meaning."],
     a11y: ["The spine is decorative. A trailing action must be a real button with a name."],
   },
@@ -103,16 +115,16 @@ export const MEDIA: DocEntry[] = [
           description="Identity for a modular furniture maker."
           tag={{ label: "Brand" }}
           headingLevel={3}
-          {...(look === "playful" ? { tone: v.color } : {})}
+          {...(look === "playful" ? { tone: v.tone } : {})}
           className="w-full max-w-xs"
         />
       ),
-      (n) =>
-        `${imports(n)}\n\n<${n} href="/work/modulo" initial="M" title="Modulo" description="Identity for a modular furniture maker." tag={{ label: "Brand" }} />`,
+      (n, look) =>
+        `${imports(n)}\n\n<${n} href="/work/modulo" initial="M" title="Modulo" description="Identity for a modular furniture maker." tag={{ label: "Brand" }}${look === "playful" ? ' tone="red"' : ""} />`,
     ),
     controls: [
       { prop: "title", kind: "text", initial: "Modulo" },
-      { prop: "color", kind: "select", options: ["red", "blue", "yellow"], initial: "red" },
+      { prop: "tone", kind: "select", options: ["red", "blue", "yellow"], initial: "red" },
     ],
     dos: ["Set headingLevel so the title fits the page outline."],
     donts: ["Do not use a long title: the card is built for one or two words."],

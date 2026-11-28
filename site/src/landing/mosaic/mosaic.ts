@@ -1,3 +1,4 @@
+import { HEX, SOFT_HEX, SWISS_HEX } from "bauhaus-react";
 import type { SingleLook } from "../../look/LookContext";
 
 export type MosaicShape = "quarter" | "circle" | "half" | "tri" | "bar" | "none";
@@ -29,11 +30,34 @@ export function tileAt(x: number, y: number): Tile {
   return module[(y % 2) * 2 + (x % 2)]!;
 }
 
-/** Hex per hue for each look. Mix uses the Playful palette. */
+const hex = (value: string): string => value.toLowerCase();
+
+/** Hex per hue for each look, built from the library token maps. Mix uses the Playful palette. */
 export const LOOK_PALETTES: Record<SingleLook, Record<Hue, string>> = {
-  playful: { paper: "#f4efe6", white: "#ffffff", ink: "#111111", red: "#ea4535", yellow: "#f5b62a", blue: "#1f5fd8" },
-  swiss: { paper: "#ffffff", white: "#ffffff", ink: "#111111", red: "#ea4535", yellow: "#111111", blue: "#111111" },
-  soft: { paper: "#f4efe6", white: "#f4efe6", ink: "#464646", red: "#ea4535", yellow: "#f5cf8a", blue: "#464646" },
+  playful: {
+    paper: hex(HEX.paper),
+    white: hex(SWISS_HEX.white),
+    ink: hex(HEX.ink),
+    red: hex(HEX.red),
+    yellow: hex(HEX.yellow),
+    blue: hex(HEX.blue),
+  },
+  swiss: {
+    paper: hex(SWISS_HEX.white),
+    white: hex(SWISS_HEX.white),
+    ink: hex(HEX.ink),
+    red: hex(HEX.red),
+    yellow: hex(HEX.ink),
+    blue: hex(HEX.ink),
+  },
+  soft: {
+    paper: hex(HEX.paper),
+    white: hex(HEX.paper),
+    ink: hex(SOFT_HEX.neutral),
+    red: hex(HEX.red),
+    yellow: hex(SOFT_HEX.sand),
+    blue: hex(SOFT_HEX.neutral),
+  },
 };
 
 /**

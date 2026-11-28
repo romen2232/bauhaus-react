@@ -71,7 +71,12 @@ export function Hero() {
     };
   }, [target, reduced]);
 
+  // Announce on any change of the shown look after mount (including back/forward): a visible re-skin is announced.
+  // First paint and deep links are not, so a screen reader does not hear it on every visit.
+  const announced = useRef(shown);
   useEffect(() => {
+    if (announced.current === shown) return;
+    announced.current = shown;
     queue({ title: `${label(shown)} look`, description: "Same components, new skin.", timeout: 2500, tone: "yellow" });
   }, [queue, shown]);
 
@@ -88,9 +93,9 @@ export function Hero() {
   };
 
   return (
-    <section aria-label="Introduction" className="grid items-center gap-10 bg-bh-paper px-4 py-10 md:grid-cols-2 md:px-8 md:py-16">
+    <section aria-label="Introduction" className="grid items-center gap-10 bg-bh-paper px-4 py-10 md:px-8 md:py-16 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col items-start gap-6">
-        <DisplayHeading as="h1" size="2xl" className="break-words">
+        <DisplayHeading as="h1" size="2xl" className="hyphens-none lg:text-5xl xl:text-6xl 2xl:text-7xl">
           <span className="block">One idea.</span> <span className="block text-bh-red">Three looks.</span>
         </DisplayHeading>
         <p className="max-w-md font-bh-body text-lg text-bh-charcoal">

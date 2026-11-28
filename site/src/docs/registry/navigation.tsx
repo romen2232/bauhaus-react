@@ -22,6 +22,15 @@ import type { DocEntry } from "./types";
 
 const SLIDE = "grid min-h-32 place-items-center bg-bh-paper font-bh-display text-2xl font-bold";
 
+const STEPS = ["Brief", "Sketch", "Build", "Ship"];
+
+/** Colour is the step state, never a shape: blue is done, yellow is current, ink is still to come. */
+function stepColor(i: number, current: number) {
+  if (i < current) return { color: "blue" as const };
+  if (i === current) return { color: "yellow" as const };
+  return {};
+}
+
 export const NAVIGATION: DocEntry[] = [
   {
     slug: "top-bar",
@@ -160,20 +169,20 @@ export const NAVIGATION: DocEntry[] = [
     slug: "stepper",
     title: "Stepper",
     group: "Navigation",
-    purpose: "Vertical numbered dots joined by a dashed line. Colours can encode meaning.",
+    purpose: "Vertical numbered dots joined by a dashed line. Colour can encode the state of each step.",
     principles: ["p4", "p5"],
     agnostic: {
       exportNames: ["Stepper"],
       demo: (v) => (
         <Stepper
           current={Number(text(v, "current")) || 0}
-          steps={[{ label: "Brief" }, { label: "Sketch", color: "yellow" }, { label: "Build", color: "red" }, { label: "Ship", color: "blue" }]}
+          steps={STEPS.map((label, i) => ({ label, ...stepColor(i, Number(text(v, "current")) || 0) }))}
         />
       ),
-      snippet: `${imports("Stepper")}\n\n<Stepper current={1} steps={[{ label: "Brief" }, { label: "Sketch", color: "yellow" }]} />`,
+      snippet: `${imports("Stepper")}\n\n<Stepper current={1} steps={[{ label: "Brief", color: "blue" }, { label: "Sketch", color: "yellow" }, { label: "Build" }]} />`,
     },
     controls: [{ prop: "current", kind: "select", options: ["0", "1", "2", "3"], initial: "1" }],
-    dos: ["Use the colour pairing: yellow with triangles, red with squares, blue with circles."],
+    dos: ["Colour encodes step state, not shape: the dots are always circles. Keep one colour per state, for example blue for done and yellow for current."],
     donts: ["Do not use it for more than six steps."],
     a11y: ["An ordered list: the current step is exposed to assistive tech.", "Do not rely on colour to show which step is current."],
   },

@@ -1,3 +1,4 @@
+import { HEX } from "bauhaus-react";
 import type { ComponentType, ReactNode } from "react";
 import type { SingleLook } from "../../look/LookContext";
 import type { LookDemo, PlaygroundValues } from "./types";
@@ -6,7 +7,7 @@ import type { LookDemo, PlaygroundValues } from "./types";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyComponent = ComponentType<any>;
 
-const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+export const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
 /**
  * Builds the three look demos of one component. `base` is the export name without the look suffix
@@ -16,11 +17,11 @@ export function skins(
   base: string,
   components: Record<SingleLook, AnyComponent>,
   render: (C: AnyComponent, values: PlaygroundValues, look: SingleLook) => ReactNode,
-  snippet: (exportName: string) => string,
+  snippet: (exportName: string, look: SingleLook) => string,
 ): Record<SingleLook, LookDemo> {
   const build = (look: SingleLook): LookDemo => {
     const exportName = `${base}${cap(look)}`;
-    return { exportName, demo: (values) => render(components[look], values, look), snippet: snippet(exportName) };
+    return { exportName, demo: (values) => render(components[look], values, look), snippet: snippet(exportName, look) };
   };
   return { playful: build("playful"), swiss: build("swiss"), soft: build("soft") };
 }
@@ -34,5 +35,5 @@ const svg = (inner: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<s
 
 /** A small Bauhaus composition used as demo imagery, so no image files are needed. */
 export const DEMO_IMAGE = svg(
-  '<rect width="120" height="120" fill="#f4efe6"/><circle cx="46" cy="46" r="34" fill="#1f5fd8"/><rect x="62" y="62" width="46" height="46" fill="#ea4535"/><polygon points="14,108 44,64 74,108" fill="#f5b62a"/>',
+  `<rect width="120" height="120" fill="${HEX.paper.toLowerCase()}"/><circle cx="46" cy="46" r="34" fill="${HEX.blue.toLowerCase()}"/><rect x="62" y="62" width="46" height="46" fill="${HEX.red.toLowerCase()}"/><polygon points="14,108 44,64 74,108" fill="${HEX.yellow.toLowerCase()}"/>`,
 );

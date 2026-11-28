@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLook, type SingleLook } from "../../look/LookContext";
+import { surfaceRadius } from "../../look/surfaceRadius";
 import { useReducedMotion } from "../../look/useReducedMotion";
 import { tileAt, tileColors, type MosaicShape } from "./mosaic";
 
@@ -52,22 +53,24 @@ function TileView({ x, y, look, reduced }: TileViewProps) {
   );
 }
 
-/** Full-bleed band of shape tiles. Decorative; the palette follows the selected look. */
+/** Band of shape tiles. Full-bleed, except in Soft where it is a rounded block with side gutters. Decorative; the palette follows the selected look. */
 export function MosaicBand({ rows = 4 }: { rows?: number }) {
   const { look } = useLook();
   const reduced = useReducedMotion();
   const cols = useSyncExternalStore(subscribe, columns, () => 12);
   const paletteLook: SingleLook = look === "mix" ? "playful" : look;
   const cells = Array.from({ length: cols * rows }, (_, i) => ({ x: i % cols, y: Math.floor(i / cols) }));
+  const soft = look === "soft";
   return (
-    <div
-      aria-hidden="true"
-      className="grid w-full overflow-hidden border-y-2 border-bh-ink"
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-    >
-      {cells.map(({ x, y }) => (
-        <TileView key={`${x}-${y}`} x={x} y={y} look={paletteLook} reduced={reduced} />
-      ))}
+    <div data-testid="mosaic-band" aria-hidden="true" className={soft ? `mx-4 my-6 md:mx-8 ${surfaceRadius(look)}` : ""}>
+      <div
+        className={`grid w-full overflow-hidden ${soft ? "" : "border-y-2 border-bh-ink"}`}
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+      >
+        {cells.map(({ x, y }) => (
+          <TileView key={`${x}-${y}`} x={x} y={y} look={paletteLook} reduced={reduced} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -130,12 +130,12 @@ export const ACTIONS: DocEntry[] = [
     looks: skins(
       "Tag",
       { playful: TagPlayful, swiss: TagSwiss, soft: TagSoft },
-      (C, v, look) => <C {...(look === "playful" ? { tone: v.color } : look === "soft" ? { tone: v.color } : {})}>{text(v, "label")}</C>,
-      (n) => `${imports(n)}\n\n<${n}>Live</${n}>`,
+      (C, v, look) => <C {...(look === "swiss" ? {} : { tone: v.tone })}>{text(v, "label")}</C>,
+      (n, look) => `${imports(n)}\n\n<${n}${look === "swiss" ? "" : ' tone="blue"'}>Live</${n}>`,
     ),
     controls: [
       { prop: "label", kind: "text", initial: "Live" },
-      { prop: "color", kind: "select", options: ["yellow", "red", "blue"], initial: "yellow" },
+      { prop: "tone", kind: "select", options: ["yellow", "red", "blue"], initial: "yellow" },
     ],
     dos: ["Pair the colour with a word, never colour alone.", "Reuse one colour per meaning across the product."],
     donts: ["Do not use yellow for text; it is a fill colour.", "Do not stack more than three tags on one item."],

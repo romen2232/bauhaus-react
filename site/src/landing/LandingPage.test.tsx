@@ -22,7 +22,7 @@ test("sections appear in the planned order", () => {
   const { container } = renderLanding();
   const order = [
     screen.getByRole("heading", { level: 1 }),
-    container.querySelector('[aria-hidden="true"].grid'), // mosaic band
+    container.querySelector('[data-testid="mosaic-band"]'), // mosaic band
     screen.getByTestId("look-bands"),
     screen.getByRole("region", { name: "Principles" }),
     screen.getByRole("region", { name: "Install in 3 steps" }),
@@ -94,4 +94,36 @@ test("soft charts sit on paper cards, not charcoal (their marks are drawn for li
     expect(card, title).toHaveClass("bg-bh-paper");
     expect(card, title).not.toHaveClass("bg-bh-charcoal");
   }
+});
+
+describe("soft view follows the soft corner rule", () => {
+  const rounded = (el: Element | null) => expect(el?.className).toContain("rounded-bh-soft");
+  const sharp = (el: Element | null) => expect(el?.className).not.toMatch(/rounded-(?!none)/);
+
+  test("mosaic band sits in a rounded container with side gutters and no full-bleed rules", () => {
+    renderLanding("?look=soft");
+    const band = screen.getByTestId("mosaic-band");
+    rounded(band);
+    expect(band.className).toContain("overflow-hidden");
+    expect(band.className).toMatch(/\bmx-/);
+    expect(band.className).not.toContain("border-y");
+    expect(band.querySelector(".grid")?.className).not.toContain("border-y");
+  });
+
+  test("principles strip, install code blocks and the call to action are rounded", () => {
+    renderLanding("?look=soft");
+    rounded(screen.getByTestId("principles-grid"));
+    for (const pre of screen.getByRole("region", { name: "Install in 3 steps" }).querySelectorAll("pre")) rounded(pre);
+    rounded(screen.getByTestId("cta"));
+  });
+
+  test.each(["", "?look=playful", "?look=swiss"])("stays sharp in %s", (search) => {
+    renderLanding(search);
+    const band = screen.getByTestId("mosaic-band");
+    sharp(band);
+    expect(band.querySelector(".grid")?.className).toContain("border-y-2");
+    sharp(screen.getByTestId("principles-grid"));
+    for (const pre of screen.getByRole("region", { name: "Install in 3 steps" }).querySelectorAll("pre")) sharp(pre);
+    sharp(screen.getByTestId("cta"));
+  });
 });

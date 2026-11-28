@@ -120,7 +120,7 @@ export const FORMS: DocEntry[] = [
       { prop: "disabled", kind: "boolean", initial: false },
       { prop: "indeterminate", kind: "boolean", initial: false },
     ],
-    dos: ["Make the whole label clickable: it already is."],
+    dos: ["Make the whole label clickable: it already is.", "Soft: the box uses the small radius (--radius-bh-soft-sm, 6px), so it never rounds into a pill."],
     donts: ["Do not use a checkbox for an action that applies immediately; use a switch."],
     a11y: ["Space toggles it. Indeterminate is announced as mixed.", "The box has a 3:1 contrast against its ground."],
   },

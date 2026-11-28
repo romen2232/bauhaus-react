@@ -1,4 +1,6 @@
 import { Link } from "react-router";
+import { useLook } from "../look/LookContext";
+import { surfaceRadius } from "../look/surfaceRadius";
 
 /** Titles mirror the `### P<n>.` headings of docs/bauhaus-principles.md. */
 export const PRINCIPLES = [
@@ -16,13 +18,14 @@ export const PRINCIPLES = [
 ] as const;
 
 export function PrinciplesStrip() {
+  const { look } = useLook();
   return (
     <section aria-label="Principles" className="border-t border-bh-ink bg-bh-paper-white px-4 py-12 md:px-8">
       <h2 className="font-bh-grotesk text-4xl tracking-[-0.03em] md:text-6xl">Eleven principles, one system</h2>
       <p className="mt-3 max-w-xl text-bh-charcoal">
         The library is built on what the Bauhaus actually taught. Each card opens the research behind it.
       </p>
-      <ul className="mt-8 grid grid-cols-2 border-l border-t border-bh-ink md:grid-cols-4">
+      <ul data-testid="principles-grid" className={`mt-8 grid grid-cols-2 border-l border-t border-bh-ink md:grid-cols-4 ${surfaceRadius(look)}`}>
         {PRINCIPLES.map((p, i) => (
           <li key={p.id} className="border-b border-r border-bh-ink">
             <Link

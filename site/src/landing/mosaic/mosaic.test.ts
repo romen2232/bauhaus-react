@@ -1,3 +1,4 @@
+import { HEX, SOFT_HEX, SWISS_HEX } from "bauhaus-react";
 import { LOOK_PALETTES, MODULES, tileAt, tileColors, type MosaicShape } from "./mosaic";
 
 const CIRCLE_FAMILY: MosaicShape[] = ["circle", "quarter", "half"];
@@ -63,5 +64,39 @@ describe("mosaic model", () => {
     expect(flipped).toEqual({ ground: "#111111", shape: "#ffffff" });
     const kept = tileColors({ ground: "paper", shape: "circle", color: "blue", rotate: 0 }, "swiss");
     expect(kept).toEqual({ ground: "#ffffff", shape: "#111111" });
+  });
+});
+
+describe("palettes are built from the library token maps", () => {
+  const lower = (s: string) => s.toLowerCase();
+  test("playful", () => {
+    expect(LOOK_PALETTES.playful).toEqual({
+      paper: lower(HEX.paper),
+      white: lower(SWISS_HEX.white),
+      ink: lower(HEX.ink),
+      red: lower(HEX.red),
+      yellow: lower(HEX.yellow),
+      blue: lower(HEX.blue),
+    });
+  });
+  test("swiss", () => {
+    expect(LOOK_PALETTES.swiss).toEqual({
+      paper: lower(SWISS_HEX.white),
+      white: lower(SWISS_HEX.white),
+      ink: lower(HEX.ink),
+      red: lower(HEX.red),
+      yellow: lower(HEX.ink),
+      blue: lower(HEX.ink),
+    });
+  });
+  test("soft", () => {
+    expect(LOOK_PALETTES.soft).toEqual({
+      paper: lower(HEX.paper),
+      white: lower(HEX.paper),
+      ink: lower(SOFT_HEX.neutral),
+      red: lower(HEX.red),
+      yellow: lower(SOFT_HEX.sand),
+      blue: lower(SOFT_HEX.neutral),
+    });
   });
 });
