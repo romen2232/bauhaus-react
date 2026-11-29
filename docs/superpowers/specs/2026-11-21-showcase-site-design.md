@@ -17,7 +17,7 @@ The site itself must embody the Bauhaus principles researched in `docs/bauhaus-p
 
 **Goals**
 - A landing page that impresses within 5 seconds and demonstrates the library's core idea: one system, three looks, mixable.
-- A header select to switch the whole site between four modes: **Mix** (default), **Playful**, **Swiss**, **Soft**.
+- A header select to switch the whole site between four modes: **Mix** (default; a random arrangement of the three looks per page load), **Playful**, **Swiss**, **Soft**.
 - Every exported component appears in the docs with a live demo per look, a code snippet, props, do/don't and accessibility notes.
 - Getting-started docs: install, theme & fonts, mixing looks.
 
@@ -113,7 +113,7 @@ Top to bottom:
      M4: [paper, half, blue, 90]     [ink, circle, blue, 0]   [red, tri, yellow, 180]   [paper, bar, ink, 0]
      ```
      Placement: tile at column `x`, row `y` uses module `M[((x>>1) + (y>>1)*3) % 4]`, quadrant `(y%2)*2 + (x%2)`. Colours are the Playful palette; other looks remap through a per-look palette table (builder's call) that keeps the shape→hue binding where the look has that hue. *(Builder's call, recorded: "red ground with a blue circle" is allowed because the red ground reads as a red square.)*
-4. **Look bands (Mix mode):** three full-width bands, each a believable screen built only from library components: **Playful** (e.g. studio portfolio), **Swiss** (e.g. editorial article), **Soft** (e.g. product dashboard, in its own 20px-radius context). In a single-look mode, the three bands collapse into one larger showcase of that look. Together the bands should exercise most of the catalogue.
+4. **Look screens:** three full-width screens, always in this order and in every mode: **Portfolio** (a studio portfolio), **Article** (an editorial article) and **Dashboard** (a product dashboard). Each is built only from library components and exists in all three looks with the same content, so changing the look visibly re-skins the same screen (components, surfaces, type, composition and decoration, not just classes). A single look shows all three screens in that look. **Mix is random:** the screens take the three looks as a random permutation (each look exactly once, 6 possible mixes), picked once per page load, kept while the page lives (look switching, navigation to the docs and back) and never equal to the previous visit's mix (remembered in `localStorage`, not in the URL). Every screen is a labelled region (`aria-label` Portfolio, Article, Dashboard) exposing its look as `data-look`. A Soft screen is its own 20px-radius container with side gutters; Playful and Swiss screens are sharp full-width bands, so no row mixes corner styles whatever the order. Together the screens should exercise most of the catalogue.
 5. **Principles strip:** 11 compact cards (P1–P11), each linking to the principles page.
 6. **Install in 3 steps:** install, import theme + `@source`, use a component. Copyable code.
 7. **Into the docs:** a CTA to the component docs.

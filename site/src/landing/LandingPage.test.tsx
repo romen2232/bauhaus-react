@@ -1,16 +1,34 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import { LookProvider } from "../look/LookContext";
+import { LOOKS, LookProvider, useLook } from "../look/LookContext";
+import { MixProvider } from "../look/MixContext";
+import { MIXES, type Mix } from "../look/mix";
 import { LandingPage } from "./LandingPage";
 import { PRINCIPLES } from "./PrinciplesStrip";
 
-function renderLanding(search = "") {
+const DEFAULT_MIX: Mix = ["playful", "swiss", "soft"];
+
+function renderLanding(search = "", mix: Mix = DEFAULT_MIX) {
   return render(
     <MemoryRouter initialEntries={[`/${search}`]}>
-      <LookProvider>
-        <LandingPage />
-      </LookProvider>
+      <MixProvider initial={mix}>
+        <LookProvider>
+          <LandingPage />
+        </LookProvider>
+      </MixProvider>
     </MemoryRouter>,
+  );
+}
+
+function LookSwitcher() {
+  const { setLook } = useLook();
+  return (
+    <div>
+      {LOOKS.map((l) => (
+        <button key={l} type="button" onClick={() => setLook(l)}>{`set ${l}`}</button>
+      ))}
+    </div>
   );
 }
 
@@ -23,7 +41,7 @@ test("sections appear in the planned order", () => {
   const order = [
     screen.getByRole("heading", { level: 1 }),
     container.querySelector('[data-testid="mosaic-band"]'), // mosaic band
-    screen.getByTestId("look-bands"),
+    screen.getByTestId("look-screens"),
     screen.getByRole("region", { name: "Principles" }),
     screen.getByRole("region", { name: "Install in 3 steps" }),
     screen.getByRole("link", { name: "Read the docs" }),
@@ -33,30 +51,109 @@ test("sections appear in the planned order", () => {
   }
 });
 
-test("mix shows three bands", () => {
-  renderLanding();
-  const bands = screen.getByTestId("look-bands");
-  for (const name of ["Playful", "Swiss", "Soft"]) {
-    expect(within(bands).getByRole("region", { name })).toBeInTheDocument();
-  }
+const SCREEN_NAMES = ["Portfolio", "Article", "Dashboard"] as const;
+const MODES = [
+  { search: "", looks: DEFAULT_MIX },
+  { search: "?look=playful", looks: ["playful", "playful", "playful"] },
+  { search: "?look=swiss", looks: ["swiss", "swiss", "swiss"] },
+  { search: "?look=soft", looks: ["soft", "soft", "soft"] },
+] as const;
+
+const SIX_MIXES = MIXES.map((mix) => ({ search: "", mix, looks: mix }));
+const ALL_MODES = [...MODES.map((m) => ({ ...m, mix: DEFAULT_MIX })), ...SIX_MIXES.slice(1)];
+
+const screens = () => within(screen.getByTestId("look-screens")).getAllByRole("region");
+
+describe("three screens in every mode", () => {
+  test.each(ALL_MODES)("renders portfolio, article and dashboard in order (%j)", ({ search, mix, looks }) => {
+    renderLanding(search, mix);
+    const regions = screens();
+    expect(regions.map((r) => r.getAttribute("aria-label"))).toEqual([...SCREEN_NAMES]);
+    expect(regions.map((r) => r.getAttribute("data-look"))).toEqual([...looks]);
+    for (const region of regions) expect(region.parentElement).toBe(screen.getByTestId("look-screens"));
+  });
+
+  test("switching the look through the context keeps all three screens and re-skins them", async () => {
+    const user = userEvent.setup();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <MixProvider initial={["soft", "playful", "swiss"]}>
+          <LookProvider>
+            <LookSwitcher />
+            <LandingPage />
+          </LookProvider>
+        </MixProvider>
+      </MemoryRouter>,
+    );
+    const looks = () => screens().map((r) => r.getAttribute("data-look"));
+    expect(looks()).toEqual(["soft", "playful", "swiss"]);
+    for (const [name, expected] of [
+      ["swiss", ["swiss", "swiss", "swiss"]],
+      ["soft", ["soft", "soft", "soft"]],
+      ["playful", ["playful", "playful", "playful"]],
+      ["mix", ["soft", "playful", "swiss"]],
+    ] as const) {
+      await user.click(screen.getByRole("button", { name: `set ${name}` }));
+      expect(screens().map((r) => r.getAttribute("aria-label"))).toEqual([...SCREEN_NAMES]);
+      expect(looks()).toEqual([...expected]);
+    }
+    expect(error.mock.calls.map((c) => String(c[0]).slice(0, 160))).toEqual([]);
+    expect(warn.mock.calls.map((c) => String(c[0]).slice(0, 160))).toEqual([]);
+    error.mockRestore();
+    warn.mockRestore();
+  });
+
+  test.each(ALL_MODES)("each screen shows the same content in every look (%j)", ({ search, mix }) => {
+    renderLanding(search, mix);
+    const [portfolio, article, dashboard] = screens() as [HTMLElement, HTMLElement, HTMLElement];
+    for (const text of ["Shapes that carry a brand", "Modulo", "OffMenu"]) {
+      expect(within(portfolio).getAllByText(text).length, text).toBeGreaterThan(0);
+    }
+    for (const text of ["The grid is a promise to the reader", "Grid systems", "Type as structure", "Colour fields"]) {
+      expect(within(article).getAllByText(text).length, text).toBeGreaterThan(0);
+    }
+    for (const text of ["Sessions this week", "Traffic sources", "Weekly digest"]) {
+      expect(within(dashboard).getAllByText(text).length, text).toBeGreaterThan(0);
+    }
+  });
+
+  test.each(ALL_MODES)("demo links never navigate (%j)", ({ search, mix }) => {
+    renderLanding(search, mix);
+    const links = within(screen.getByTestId("look-screens")).getAllByRole("link");
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(fireEvent.click(link), link.textContent ?? "").toBe(false);
+  });
+
+  test.each(ALL_MODES)("headings and control names are unique and in order (%j)", ({ search, mix }) => {
+    renderLanding(search, mix);
+    const root = screen.getByTestId("look-screens");
+    const levels = within(root).getAllByRole("heading").map((h) => Number(h.tagName[1]));
+    expect(Math.min(...levels)).toBeGreaterThanOrEqual(2);
+    for (let i = 1; i < levels.length; i++) expect(levels[i]! - levels[i - 1]!).toBeLessThanOrEqual(1);
+    const names = [...within(root).queryAllByRole("button"), ...within(root).queryAllByRole("navigation")].map(
+      (el) => el.getAttribute("aria-label") ?? el.textContent,
+    );
+    expect(new Set(names).size).toBe(names.length);
+  });
 });
 
-test("a single look shows one large band", () => {
-  renderLanding("?look=swiss");
-  const bands = screen.getByTestId("look-bands");
-  expect(within(bands).getAllByRole("region")).toHaveLength(1);
-  expect(within(bands).getByRole("region", { name: "Swiss" })).toHaveAttribute("data-size", "large");
-});
-
-test("soft band is isolated in its own rounded container", () => {
-  renderLanding();
-  const bands = screen.getByTestId("look-bands");
-  const soft = within(bands).getByRole("region", { name: "Soft" });
-  expect(soft.parentElement).toBe(bands);
-  expect(soft.className).toContain("rounded-bh-soft");
-  for (const name of ["Playful", "Swiss"]) {
-    expect(within(bands).getByRole("region", { name }).className).not.toMatch(/rounded-(?!none)/);
-  }
+describe("screens follow the corner rule", () => {
+  test.each(ALL_MODES)("soft screens are rounded and isolated, the others have no soft radius (%j)", ({ search, mix, looks }) => {
+    renderLanding(search, mix);
+    screens().forEach((region, i) => {
+      if (looks[i] === "soft") {
+        expect(region.className).toContain("rounded-bh-soft");
+        expect(region.className).toMatch(/\bmx-/);
+        expect(region.querySelector('[class*="rounded-none"], [class*="border-bh-ink"], [class*="shadow-bh-hard"]')).toBeNull();
+      } else {
+        expect(region.className).not.toMatch(/rounded-(?!none)/);
+        expect(region.querySelector('[class*="bh-soft"]')).toBeNull();
+        expect(region.querySelector('[class*="rounded-bh"]')).toBeNull();
+      }
+    });
+  });
 });
 
 test("principles strip links to all eleven principles", () => {
@@ -79,21 +176,134 @@ test("install steps show the three commands", () => {
   expect(within(install).getAllByRole("button", { name: /copy/i })).toHaveLength(3);
 });
 
-test.each(["", "?look=playful", "?look=swiss", "?look=soft"])("renders without React warnings (%s)", (search) => {
+const WARNING_CASES = [
+  ...MIXES.map((mix) => ({ search: "", mix })),
+  ...["?look=playful", "?look=swiss", "?look=soft"].map((search) => ({ search, mix: DEFAULT_MIX })),
+];
+
+test.each(WARNING_CASES)("renders without React warnings (%j)", ({ search, mix }) => {
   const error = vi.spyOn(console, "error").mockImplementation(() => {});
-  renderLanding(search);
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  renderLanding(search, mix);
   expect(error.mock.calls.map((c) => String(c[0]).slice(0, 160))).toEqual([]);
+  expect(warn.mock.calls.map((c) => String(c[0]).slice(0, 160))).toEqual([]);
   error.mockRestore();
+  warn.mockRestore();
 });
 
-test("soft charts sit on paper cards, not charcoal (their marks are drawn for light grounds)", () => {
+describe("separation holds for every order", () => {
+  test.each(ALL_MODES)("one rule between sharp screens, even gutters around soft ones (%j)", ({ search, mix }) => {
+    renderLanding(search, mix);
+    const regions = screens();
+    regions.forEach((region, i) => {
+      const soft = region.getAttribute("data-look") === "soft";
+      if (soft) {
+        // Margins do not collapse in a flex column: a soft screen right after another keeps one gutter.
+        expect(region.className.includes("[[data-look=soft]+&]:mt-0"), `screen ${i}`).toBe(true);
+      } else {
+        expect(region.className).toMatch(/\bborder-b(-2)?\b/);
+        // The principles strip draws the rule under the last sharp screen.
+        expect(region.className.includes("last:border-b-0"), `screen ${i}`).toBe(true);
+      }
+    });
+  });
+});
+
+const tokens = (el: Element | null) => new Set((el?.className ?? "").split(/\s+/));
+const cardOf = (region: HTMLElement, text: string) => within(region).getAllByText(text)[0]!.closest("article");
+
+// Charts are drawn for light grounds: each look names its ground explicitly, as a class token.
+const CHART_GROUND = { playful: "bg-bh-paper", swiss: "bg-bh-paper-white", soft: "bg-bh-paper" } as const;
+
+describe.each(["playful", "swiss", "soft"] as const)("dashboard grounds in %s", (look) => {
+  test("charts sit on the look's explicit light ground, never charcoal or ink", () => {
+    renderLanding(`?look=${look}`);
+    const dashboard = screen.getByRole("region", { name: "Dashboard" });
+    for (const title of ["Sessions this week", "Traffic sources"]) {
+      const card = tokens(cardOf(dashboard, title));
+      expect(card.has(CHART_GROUND[look]), title).toBe(true);
+      expect(card.has("bg-bh-charcoal"), title).toBe(false);
+      expect(card.has("bg-bh-ink"), title).toBe(false);
+    }
+  });
+});
+
+test("soft Schedule and Settings cards are paper with ink text and an ink focus ring", () => {
   renderLanding("?look=soft");
-  const soft = screen.getByRole("region", { name: "Soft" });
-  for (const title of ["Sessions this week", "Traffic sources"]) {
-    const card = within(soft).getAllByText(title)[0]!.closest("article");
-    expect(card, title).toHaveClass("bg-bh-paper");
-    expect(card, title).not.toHaveClass("bg-bh-charcoal");
+  const dashboard = screen.getByRole("region", { name: "Dashboard" });
+  for (const header of ["Schedule", "Settings"]) {
+    const card = tokens(cardOf(dashboard, header));
+    expect(card.has("bg-bh-paper"), header).toBe(true);
+    expect(card.has("text-bh-ink"), header).toBe(true);
+    expect(card.has("[&_:focus-visible]:outline-bh-ink"), header).toBe(true);
   }
+});
+
+describe("portfolio art", () => {
+  test("soft art is exactly five circles in the sand and charcoal family", () => {
+    renderLanding("?look=soft");
+    const art = screen.getByRole("region", { name: "Portfolio" }).querySelector('[data-testid="portfolio-art"]')!;
+    expect(art.children).toHaveLength(5);
+    for (const cell of art.children) {
+      expect(cell.className).toContain("rounded-full");
+      expect(cell.className).toContain("aspect-square");
+      expect(cell.className).not.toMatch(/bh-(red|blue|yellow)/);
+    }
+  });
+
+  test("soft portfolio and article use neutral tones, not the primaries", () => {
+    renderLanding("?look=soft");
+    for (const name of ["Portfolio", "Article"]) {
+      const region = screen.getByRole("region", { name });
+      expect(region.innerHTML, name).not.toMatch(/bg-bh-(red|blue|yellow)/);
+    }
+  });
+});
+
+test("swiss dashboard rows share one column split", () => {
+  renderLanding("?look=swiss");
+  const dashboard = screen.getByRole("region", { name: "Dashboard" });
+  const span = (header: string) => [...tokens(cardOf(dashboard, header))].find((t) => t.startsWith("lg:col-span-"));
+  expect(span("Activity")).toBeDefined();
+  expect(span("Activity")).toBe(span("Schedule"));
+  expect(span("Sources")).toBe(span("Settings"));
+});
+
+test("swiss article text is ink, not charcoal", () => {
+  renderLanding("?look=swiss");
+  expect(screen.getByRole("region", { name: "Article" }).innerHTML).not.toContain("text-bh-charcoal");
+});
+
+describe("edges between the screens and their neighbours", () => {
+  test.each([
+    { search: "", mix: ["playful", "swiss", "soft"] as Mix },
+    { search: "", mix: ["swiss", "soft", "playful"] as Mix },
+    { search: "?look=playful", mix: DEFAULT_MIX },
+    { search: "?look=swiss", mix: DEFAULT_MIX },
+  ])("the mosaic keeps its bottom rule above a sharp first screen (%j)", ({ search, mix }) => {
+    renderLanding(search, mix);
+    expect(screens()[0]!.getAttribute("data-look")).not.toBe("soft");
+    expect(screen.getByTestId("mosaic-band").querySelector(".grid")!.className).toContain("border-y-2");
+  });
+
+  test.each(ALL_MODES)("the principles strip keeps its top rule (%j)", ({ search, mix }) => {
+    renderLanding(search, mix);
+    const strip = tokens(screen.getByRole("region", { name: "Principles" }));
+    expect(strip.has("border-t")).toBe(true);
+    expect(strip.has("border-bh-ink")).toBe(true);
+  });
+
+  test("only single Soft drops the first screen's top gutter (the soft mosaic already has one)", () => {
+    const first = (search: string, mix: Mix) => {
+      const { unmount } = renderLanding(search, mix);
+      const classes = screen.getByTestId("look-screens").className;
+      unmount();
+      return classes;
+    };
+    expect(first("?look=soft", DEFAULT_MIX)).toContain("[&>:first-child]:mt-0");
+    expect(first("", ["soft", "swiss", "playful"])).not.toContain("[&>:first-child]:mt-0");
+    expect(first("?look=playful", DEFAULT_MIX)).not.toContain("[&>:first-child]:mt-0");
+  });
 });
 
 describe("soft view follows the soft corner rule", () => {

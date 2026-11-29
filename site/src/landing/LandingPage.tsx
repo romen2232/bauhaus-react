@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useLook } from "../look/LookContext";
 import { surfaceRadius } from "../look/surfaceRadius";
-import { LookBands } from "./bands/LookBands";
+import { LookScreens } from "./screens/LookScreens";
 import { Hero } from "./hero/Hero";
 import { InstallSteps } from "./InstallSteps";
 import { MosaicBand } from "./mosaic/MosaicBand";
@@ -13,7 +13,7 @@ export function LandingPage() {
     <>
       <Hero />
       <MosaicBand />
-      <LookBands />
+      <LookScreens />
       <PrinciplesStrip />
       <InstallSteps />
       <div
