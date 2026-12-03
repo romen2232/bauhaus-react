@@ -84,12 +84,17 @@ export const RADIUS: Record<NonNullable<BoxStyle["radius"]>, string> = {
 export const INLINE_CENTER = "inline-flex items-center justify-center";
 
 /** Layouts other than `inlineCenter`. Add an entry here before a recipe uses a new one. */
-export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = { row: "flex" };
+export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = {
+  row: "flex",
+  inlineRow: "inline-flex items-center",
+};
 
 export const GAP: Record<number, string> = { 2: "gap-2" };
 export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14" };
+export const SIZE: Record<number, string> = { 3.5: "size-3.5", 8: "size-8", 11: "size-11", 14: "size-14" };
+export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1" };
-export const PADDING_X: Record<number, string> = { 4: "px-4", 6: "px-6", 8: "px-8" };
+export const PADDING_X: Record<number, string> = { 2: "px-2", 3: "px-3", 4: "px-4", 6: "px-6", 8: "px-8" };
 
 export const FONT: Record<FontToken, string> = {
   display: "font-bh-display",
@@ -110,6 +115,7 @@ export const TEXT_SIZE: Record<TextToken, string> = {
   xs: "text-xs",
   sm: "text-sm",
   base: "text-base",
+  xl: "text-xl",
   label11: "text-[11px]",
 };
 

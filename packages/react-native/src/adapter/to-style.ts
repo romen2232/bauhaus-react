@@ -36,6 +36,7 @@ export function toStyle(
 
   if (box.layout === "inlineCenter") Object.assign(container, { flexDirection: "row", alignItems: "center", justifyContent: "center" });
   if (box.layout === "row") container.flexDirection = "row";
+  if (box.layout === "inlineRow") Object.assign(container, { flexDirection: "row", alignItems: "center" });
   if (box.layout === "column") container.flexDirection = "column";
   if (box.align) container.alignItems = ALIGN[box.align];
   if (box.justify) container.justifyContent = JUSTIFY[box.justify];
@@ -95,7 +96,7 @@ export function toStyle(
   if (slot.dim) container.opacity = DIM_OPACITY;
 
   let shadow: ViewStyle | undefined;
-  const lifted = state.pressed && slot.lift === true;
+  const lifted = state.pressed && Boolean(slot.lift);
   if (lifted || slot.shadow === "hard") {
     const dx = lifted && !state.reducedMotion ? -LIFT_PX : 0;
     if (lifted && !state.reducedMotion) container.transform = [{ translateX: -LIFT_PX }, { translateY: -LIFT_PX }];

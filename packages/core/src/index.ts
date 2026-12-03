@@ -15,5 +15,19 @@ export type {
   ButtonSwissOwnProps,
   ButtonSwissVariant,
 } from "./button/types.ts";
+export { TAG_DEFAULTS } from "./tag/defaults.ts";
+export { tagPlayfulRecipe } from "./tag/recipe-playful.ts";
+export { tagSoftRecipe } from "./tag/recipe-soft.ts";
+export { tagSwissRecipe } from "./tag/recipe-swiss.ts";
+export type { TagPlayfulOwnProps, TagSoftOwnProps, TagSwissOwnProps } from "./tag/types.ts";
+export { chipPlayfulRecipe } from "./chip/recipe-playful.ts";
+export { chipSoftRecipe } from "./chip/recipe-soft.ts";
+export { chipSwissRecipe } from "./chip/recipe-swiss.ts";
+export type { ChipOwnProps } from "./chip/types.ts";
+export { ICON_BUTTON_DEFAULTS } from "./icon-button/defaults.ts";
+export { iconButtonPlayfulRecipe } from "./icon-button/recipe-playful.ts";
+export { iconButtonSoftRecipe } from "./icon-button/recipe-soft.ts";
+export { iconButtonSwissRecipe } from "./icon-button/recipe-swiss.ts";
+export type { IconButtonOwnProps, IconButtonSize, IconButtonVariant } from "./icon-button/types.ts";
 export { COMPONENTS, NOT_YET_PORTED, PORTED, WEB_ONLY } from "./manifest.ts";
 export type { BoxStyle, CurrentStyle, HoverStyle, Recipe, SlotRecipe } from "./recipe/types.ts";

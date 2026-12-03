@@ -3,6 +3,17 @@ import { BUTTON_DEFAULTS } from "../button/defaults.ts";
 import { buttonPlayfulRecipe } from "../button/recipe-playful.ts";
 import { buttonSoftRecipe } from "../button/recipe-soft.ts";
 import { buttonSwissRecipe } from "../button/recipe-swiss.ts";
+import { chipPlayfulRecipe } from "../chip/recipe-playful.ts";
+import { chipSoftRecipe } from "../chip/recipe-soft.ts";
+import { chipSwissRecipe } from "../chip/recipe-swiss.ts";
+import { ICON_BUTTON_DEFAULTS } from "../icon-button/defaults.ts";
+import { iconButtonPlayfulRecipe } from "../icon-button/recipe-playful.ts";
+import { iconButtonSoftRecipe } from "../icon-button/recipe-soft.ts";
+import { iconButtonSwissRecipe } from "../icon-button/recipe-swiss.ts";
+import { TAG_DEFAULTS } from "../tag/defaults.ts";
+import { tagPlayfulRecipe } from "../tag/recipe-playful.ts";
+import { tagSoftRecipe } from "../tag/recipe-soft.ts";
+import { tagSwissRecipe } from "../tag/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -14,6 +25,19 @@ const RECIPES: Entry[] = [
       { look: "playful", name: `ButtonPlayful ${variant} disabled=${disabled}`, recipe: buttonPlayfulRecipe({ ...BUTTON_DEFAULTS.playful, variant, disabled }) },
       { look: "soft", name: `ButtonSoft ${variant} disabled=${disabled}`, recipe: buttonSoftRecipe({ ...BUTTON_DEFAULTS.soft, variant, disabled }) },
       { look: "swiss", name: `ButtonSwiss ${variant} disabled=${disabled}`, recipe: buttonSwissRecipe({ ...BUTTON_DEFAULTS.swiss, variant, disabled }) },
+    ]),
+  ),
+  { look: "playful", name: "TagPlayful", recipe: tagPlayfulRecipe(TAG_DEFAULTS.playful) },
+  { look: "soft", name: "TagSoft", recipe: tagSoftRecipe(TAG_DEFAULTS.soft) },
+  { look: "swiss", name: "TagSwiss", recipe: tagSwissRecipe() },
+  { look: "playful", name: "ChipPlayful", recipe: chipPlayfulRecipe() },
+  { look: "soft", name: "ChipSoft", recipe: chipSoftRecipe() },
+  { look: "swiss", name: "ChipSwiss", recipe: chipSwissRecipe() },
+  ...(["solid", "outline"] as const).flatMap((variant): Entry[] =>
+    [false, true].flatMap((disabled) => [
+      { look: "playful", name: `IconButtonPlayful ${variant} disabled=${disabled}`, recipe: iconButtonPlayfulRecipe({ ...ICON_BUTTON_DEFAULTS.playful, variant, disabled }) },
+      { look: "soft", name: `IconButtonSoft ${variant} disabled=${disabled}`, recipe: iconButtonSoftRecipe({ ...ICON_BUTTON_DEFAULTS.soft, variant, disabled }) },
+      { look: "swiss", name: `IconButtonSwiss ${variant} disabled=${disabled}`, recipe: iconButtonSwissRecipe({ ...ICON_BUTTON_DEFAULTS.swiss, variant, disabled }) },
     ]),
   ),
 ];

@@ -119,7 +119,20 @@ export const COMPONENTS: readonly string[] = [
 export const WEB_ONLY: Readonly<Record<string, string>> = {};
 
 /** Components ported to `bauhaus-react-native`. Each family task adds its names here. */
-export const PORTED: readonly string[] = ["ButtonPlayful", "ButtonSoft", "ButtonSwiss"];
+export const PORTED: readonly string[] = [
+  "ButtonPlayful",
+  "ButtonSoft",
+  "ButtonSwiss",
+  "ChipPlayful",
+  "ChipSoft",
+  "ChipSwiss",
+  "IconButtonPlayful",
+  "IconButtonSoft",
+  "IconButtonSwiss",
+  "TagPlayful",
+  "TagSoft",
+  "TagSwiss",
+];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */
 export const NOT_YET_PORTED: readonly string[] = COMPONENTS.filter((name) => !PORTED.includes(name) && !(name in WEB_ONLY));
