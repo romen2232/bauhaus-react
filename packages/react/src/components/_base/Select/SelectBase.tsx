@@ -15,6 +15,7 @@ import {
   usePopover,
   useSelect,
 } from "react-aria";
+// Private path: exact `react-aria` pin required (package.json); a caret range could move or rename it. Enforced by `pnpm lint:pins`.
 import { useEnterAnimation, useExitAnimation } from "react-aria/private/utils/animation";
 import { Item, useSelectState, type Node, type SelectState } from "react-stately";
 import { cn } from "../../../lib/cn.js";

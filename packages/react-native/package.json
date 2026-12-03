@@ -30,7 +30,7 @@
     "react-native-svg": "*"
   },
   "dependencies": {
-    "react-stately": "^3.52.0"
+    "react-stately": "3.52.0"
   },
   "devDependencies": {
     "@bauhaus/core": "workspace:*",

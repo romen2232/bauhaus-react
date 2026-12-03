@@ -16,6 +16,7 @@
     "site:props": "node --experimental-strip-types site/scripts/extract-props.ts",
     "lint:boundaries": "node --experimental-strip-types scripts/check-boundaries.ts",
     "check:parity": "node --experimental-strip-types scripts/check-parity.ts",
+    "lint:pins": "node --experimental-strip-types scripts/check-private-pins.ts",
     "lint:dist": "node --experimental-strip-types scripts/check-dist-imports.ts"
   },
   "devDependencies": {
