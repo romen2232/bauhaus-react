@@ -71,6 +71,9 @@ import { carouselSwissRecipe } from "../carousel/recipe-swiss.ts";
 import { modalPlayfulRecipe } from "../modal/recipe-playful.ts";
 import { modalSoftRecipe } from "../modal/recipe-soft.ts";
 import { modalSwissRecipe } from "../modal/recipe-swiss.ts";
+import { menuOverlayPlayfulRecipe } from "../menu-overlay/recipe-playful.ts";
+import { menuOverlaySoftRecipe } from "../menu-overlay/recipe-soft.ts";
+import { menuOverlaySwissRecipe } from "../menu-overlay/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -163,6 +166,9 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "ModalPlayful", recipe: modalPlayfulRecipe() },
   { look: "soft", name: "ModalSoft", recipe: modalSoftRecipe() },
   { look: "swiss", name: "ModalSwiss", recipe: modalSwissRecipe() },
+  { look: "playful", name: "MenuOverlayPlayful", recipe: menuOverlayPlayfulRecipe() },
+  { look: "soft", name: "MenuOverlaySoft", recipe: menuOverlaySoftRecipe() },
+  { look: "swiss", name: "MenuOverlaySwiss", recipe: menuOverlaySwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];

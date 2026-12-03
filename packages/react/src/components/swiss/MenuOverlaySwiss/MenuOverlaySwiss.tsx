@@ -1,30 +1,24 @@
 "use client";
+import { menuOverlaySwissRecipe } from "@bauhaus/core";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
-import { FOCUS_RING, SWISS_DISPLAY, SWISS_LABEL, SWISS_MOTION, SWISS_RAC_FOCUS } from "../../../lib/styles.js";
+import { SWISS_RAC_FOCUS } from "../../../lib/styles.js";
 import { MenuOverlayBase, type MenuOverlayBaseProps } from "../../_base/MenuOverlay/MenuOverlayBase.js";
 
 export type MenuOverlaySwissProps = Omit<MenuOverlayBaseProps, "classes">;
 
-const CONTROL = cn(
-  "inline-flex h-11 items-center border border-bh-ink bg-transparent px-6 text-sm uppercase tracking-[0.1em] text-bh-ink hover:bg-bh-ink hover:text-bh-paper-white font-bh-grotesk font-normal",
-  SWISS_MOTION,
-  SWISS_RAC_FOCUS,
-);
-
+// Web-only literals: the focus ring on `data-focus-visible`, the portal overlay's positioning and scrolling, the
+// block link, and `aria-current` underline/colours the recipe's `current` does not draw.
+const R = menuOverlaySwissRecipe();
 const CLASSES = {
-  trigger: CONTROL,
-  overlay: "fixed inset-0 z-50 bg-bh-paper-white",
-  panel: "h-full overflow-y-auto p-6 text-bh-ink",
-  close: cn(CONTROL, "ml-auto"),
-  list: "mt-8 border-t border-bh-rule",
-  item: "border-b border-bh-rule",
-  link: cn(
-    "block px-2 py-4 text-5xl leading-none text-bh-muted-text hover:text-bh-ink aria-[current=page]:text-bh-ink aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-8",
-    SWISS_DISPLAY,
-    SWISS_MOTION,
-    FOCUS_RING,
-  ),
-  secondary: cn("mt-8 text-bh-muted-text", SWISS_LABEL),
+  trigger: cn(toClassName(R.trigger), SWISS_RAC_FOCUS),
+  overlay: cn(toClassName(R.overlay), "fixed inset-0 z-50"),
+  panel: cn(toClassName(R.panel), "h-full overflow-y-auto"),
+  close: cn(toClassName(R.close), SWISS_RAC_FOCUS),
+  list: toClassName(R.list),
+  item: toClassName(R.item),
+  link: cn(toClassName(R.link), "block"),
+  secondary: toClassName(R.secondary),
 };
 
 /** Swiss fullscreen paper-white menu with large muted links and hairline divisions. */

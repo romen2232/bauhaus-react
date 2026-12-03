@@ -80,7 +80,7 @@ export type { DarkenTone };
 export type HoverStyle = { bg?: ColorToken; alpha?: 40 | 50 | 60 | 80; fg?: ColorToken; border?: ColorToken; underline?: Underline } | { darken: DarkenTone };
 
 /** What a slot changes while its item is the current one (web: `aria-[current=page]:*`). */
-export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken };
+export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken; /** Underlines the current item (web: a 1px decoration, offset 8). */ underline?: true };
 
 /** A form control state a slot can restyle. Web reads it from a `data-*` attribute, native from component state. */
 export type FieldState = "checked" | "invalid" | "disabled" | "focused" | "placeholder" | "open" | "selected" | "horizontal";

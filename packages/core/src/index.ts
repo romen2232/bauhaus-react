@@ -160,3 +160,8 @@ export { modalPlayfulRecipe } from "./modal/recipe-playful.ts";
 export { modalSoftRecipe } from "./modal/recipe-soft.ts";
 export { modalSwissRecipe } from "./modal/recipe-swiss.ts";
 export type { ModalOwnProps, ModalRecipe, ModalRenderApi, ModalSize, ModalSlot } from "./modal/types.ts";
+export { MENU_CLOSE_LABEL } from "./menu-overlay/constants.ts";
+export { menuOverlayPlayfulRecipe } from "./menu-overlay/recipe-playful.ts";
+export { menuOverlaySoftRecipe } from "./menu-overlay/recipe-soft.ts";
+export { menuOverlaySwissRecipe } from "./menu-overlay/recipe-swiss.ts";
+export type { MenuLink, MenuOverlayOwnProps, MenuOverlayRecipe } from "./menu-overlay/types.ts";
