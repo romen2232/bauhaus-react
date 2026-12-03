@@ -183,3 +183,9 @@ export { arcPath, bandLayout, estimateTextWidth, formatNumber, groupSlices, labe
 export type { ChartDatum, ChartSeries, ChartTable, CommonChartOwnProps } from "./chart/types.ts";
 export type { SvgMark } from "./chart/svg-mark.ts";
 export { formatTime } from "./time.ts";
+export { chartSummary } from "./chart/summary.ts";
+export { chartFramePlayfulRecipe, chartMarksPlayful } from "./chart/frame-recipe-playful.ts";
+export type { ChartFrameSlots, ChartMarks } from "./chart/frame-recipe-playful.ts";
+export { chartFrameSoftRecipe, chartMarksSoft } from "./chart/frame-recipe-soft.ts";
+export { chartFrameSwissRecipe, chartMarksSwiss } from "./chart/frame-recipe-swiss.ts";
+export type ChartTooltip = { x: number; y: number; text: string } | null;
