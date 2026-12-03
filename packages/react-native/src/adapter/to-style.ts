@@ -74,6 +74,9 @@ export function toStyle(
   if (box.leading) label.lineHeight = (label.fontSize ?? text.base.size) * LEADING[box.leading];
   if (box.uppercase) label.textTransform = "uppercase";
   if (box.underline) label.textDecorationLine = "underline";
+  if (box.noUnderline) label.textDecorationLine = "none";
+
+  if (box.gapEm !== undefined) container.gap = (label.fontSize ?? text.base.size) * box.gapEm;
 
   if (state.current && slot.current) {
     const { bg, fg, border } = slot.current;
@@ -90,6 +93,7 @@ export function toStyle(
     } else {
       if (slot.hover.bg) container.backgroundColor = hexOf(slot.hover.bg);
       if (slot.hover.fg) label.color = hexOf(slot.hover.fg);
+      if (slot.hover.underline) label.textDecorationLine = "underline";
     }
   }
 

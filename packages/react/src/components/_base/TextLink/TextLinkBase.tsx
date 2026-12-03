@@ -1,13 +1,8 @@
+import { ARROW_GLYPH, type TextLinkArrow } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type TextLinkArrow = "right" | "up-right" | "down";
-
-const GLYPHS: Record<TextLinkArrow, string> = {
-  right: "→",
-  "up-right": "↗",
-  down: "↓",
-};
+export type { TextLinkArrow };
 
 export type TextLinkBaseProps = ComponentProps<"a"> & {
   href: string;
@@ -23,7 +18,7 @@ export function TextLinkBase({ arrow, classes, className, children, ...props }: 
       {children}
       {arrow && (
         <span aria-hidden="true" className={classes.arrow}>
-          {GLYPHS[arrow]}
+          {ARROW_GLYPH[arrow]}
         </span>
       )}
     </a>

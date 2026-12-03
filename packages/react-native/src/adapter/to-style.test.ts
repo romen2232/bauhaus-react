@@ -142,3 +142,23 @@ describe("toStyle: small controls", () => {
   });
 });
 
+
+describe("toStyle: links", () => {
+  it("underlines, removes the underline, and underlines on hover only while pressed", () => {
+    expect(toStyle({ box: { underline: { thickness: 2, offset: 4 } }, focusRing: false }, rest).label.textDecorationLine).toBe("underline");
+    expect(toStyle({ box: { noUnderline: true }, focusRing: false }, rest).label.textDecorationLine).toBe("none");
+    const hoverUnderline: SlotRecipe = { box: {}, hover: { underline: { thickness: 1, offset: 4 } }, focusRing: false };
+    expect(toStyle(hoverUnderline, rest).label.textDecorationLine).toBeUndefined();
+    expect(toStyle(hoverUnderline, pressed).label.textDecorationLine).toBe("underline");
+  });
+
+  it("has the larger text steps and tight tracking", () => {
+    const { label } = toStyle({ box: { text: "8xl", tracking: "tight" }, focusRing: false }, rest);
+    expect(label.fontSize).toBe(96);
+    expect(label.letterSpacing).toBeCloseTo(-2.4);
+  });
+
+  it("resolves an em gap against the font size", () => {
+    expect(toStyle({ box: { text: "xl", gapEm: 0.25 }, focusRing: false }, rest).container.gap).toBe(5);
+  });
+});

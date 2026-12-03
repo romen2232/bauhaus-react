@@ -1,44 +1,28 @@
+import { arrowLinkRecipe, type ArrowLinkDirection, type ArrowLinkOwnProps, type ArrowLinkSize } from "@bauhaus/core";
 import type { ComponentProps } from "react";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
-import { FOCUS_RING } from "../../../lib/styles.js";
 
-export type ArrowLinkDirection = "right" | "up-right";
-export type ArrowLinkSize = "sm" | "md" | "lg" | "hero";
+export type { ArrowLinkDirection, ArrowLinkSize };
 
-export type ArrowLinkProps = ComponentProps<"a"> & {
-  href: string;
-  direction?: ArrowLinkDirection;
-  size?: ArrowLinkSize;
+export type ArrowLinkProps = ComponentProps<"a"> & Omit<ArrowLinkOwnProps, "children">;
+
+// Web-only: `md:` breakpoint step and the group-hover nudge have no native meaning.
+const HERO_WIDE = "md:text-8xl";
+const NUDGE: Record<ArrowLinkDirection, string> = {
+  right: "motion-safe:group-hover:translate-x-1",
+  "up-right": "motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1",
 };
-
-const SIZES: Record<ArrowLinkSize, string> = {
-  sm: "text-sm",
-  md: "text-lg",
-  lg: "text-3xl",
-  hero: "text-6xl md:text-8xl tracking-tight",
-};
-
-const ARROWS: Record<ArrowLinkDirection, { glyph: string; motion: string }> = {
-  right: { glyph: "→", motion: "motion-safe:group-hover:translate-x-1" },
-  "up-right": { glyph: "↗", motion: "motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" },
-};
+const GLYPH: Record<ArrowLinkDirection, string> = { right: "→", "up-right": "↗" };
 
 /** Text link with a directional arrow. */
 export function ArrowLink({ direction = "right", size = "md", className, children, ...props }: ArrowLinkProps) {
-  const arrow = ARROWS[direction];
+  const { root, arrow } = arrowLinkRecipe({ size, direction });
   return (
-    <a
-      className={cn(
-        "group inline-flex items-baseline gap-[0.25em] font-bh-display font-bold text-bh-ink underline-offset-4 hover:underline",
-        SIZES[size],
-        FOCUS_RING,
-        className,
-      )}
-      {...props}
-    >
+    <a className={cn(toClassName(root), size === "hero" && HERO_WIDE, className)} {...props}>
       {children}
-      <span aria-hidden="true" className={cn("inline-block motion-safe:transition-transform motion-safe:duration-150", arrow.motion)}>
-        {arrow.glyph}
+      <span aria-hidden="true" className={cn(toClassName(arrow), NUDGE[direction])}>
+        {GLYPH[direction]}
       </span>
     </a>
   );

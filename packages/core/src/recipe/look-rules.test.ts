@@ -14,6 +14,10 @@ import { TAG_DEFAULTS } from "../tag/defaults.ts";
 import { tagPlayfulRecipe } from "../tag/recipe-playful.ts";
 import { tagSoftRecipe } from "../tag/recipe-soft.ts";
 import { tagSwissRecipe } from "../tag/recipe-swiss.ts";
+import { arrowLinkRecipe } from "../arrow-link/recipe.ts";
+import { textLinkPlayfulRecipe } from "../text-link/recipe-playful.ts";
+import { textLinkSoftRecipe } from "../text-link/recipe-soft.ts";
+import { textLinkSwissRecipe } from "../text-link/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -40,6 +44,11 @@ const RECIPES: Entry[] = [
       { look: "swiss", name: `IconButtonSwiss ${variant} disabled=${disabled}`, recipe: iconButtonSwissRecipe({ ...ICON_BUTTON_DEFAULTS.swiss, variant, disabled }) },
     ]),
   ),
+  { look: "playful", name: "TextLinkPlayful", recipe: textLinkPlayfulRecipe() },
+  { look: "soft", name: "TextLinkSoft", recipe: textLinkSoftRecipe() },
+  { look: "swiss", name: "TextLinkSwiss", recipe: textLinkSwissRecipe() },
+  // ArrowLink is look-agnostic: every look's rules must hold for it.
+  ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];
 
 const slotsOf = (look: Entry["look"]) =>
