@@ -125,3 +125,20 @@ describe("toStyles", () => {
   });
 });
 
+describe("toStyle: small controls", () => {
+  it("lays an inlineRow out as a centred row without centring along the row", () => {
+    const { container } = toStyle({ box: { layout: "inlineRow", size: 3.5 }, focusRing: false }, rest);
+    expect(container).toEqual({ flexDirection: "row", alignItems: "center", width: 14, height: 14 });
+  });
+
+  it("lifts a hover-only lift while pressed", () => {
+    const { container, shadow } = toStyle({ box: {}, lift: "hover", focusRing: false }, pressed);
+    expect(container.transform).toEqual([{ translateX: -2 }, { translateY: -2 }]);
+    expect(shadow).toBeDefined();
+  });
+
+  it("has an xl text step", () => {
+    expect(toStyle({ box: { text: "xl" }, focusRing: false }, rest).label).toMatchObject({ fontSize: 20, lineHeight: 28 });
+  });
+});
+

@@ -3,7 +3,7 @@ import type { DarkenTone } from "../color/mix.ts";
 
 /** Look rules as token references. An adapter turns these into classes (web) or styles (native). */
 export type BoxStyle = {
-  layout?: "inlineCenter" | "row" | "column" | "inline"; // inlineCenter = inline-flex centred; inline = text flow (web: inline / items-baseline)
+  layout?: "inlineCenter" | "inlineRow" | "row" | "column" | "inline"; // inlineCenter = inline-flex centred; inlineRow = inline-flex, items centred, no main-axis centring; inline = text flow (web: inline / items-baseline)
   align?: "start" | "center" | "end" | "baseline" | "stretch";
   justify?: "start" | "center" | "end" | "between";
   grow?: boolean;
@@ -50,8 +50,8 @@ export type SlotRecipe = {
   box: BoxStyle;
   /** Web: `hover:*`. Native: applied while pressed. */
   hover?: HoverStyle;
-  /** Playful hard-shadow lift and press. */
-  lift?: boolean;
+  /** Playful hard-shadow lift and press. `"hover"` lifts without the press-in (IconButton). */
+  lift?: boolean | "hover";
   /** Web transition string (colour-only). */
   motion?: "colors";
   /** Disabled visuals. */

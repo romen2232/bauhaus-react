@@ -69,3 +69,17 @@ describe("toClassName: multi-slot keys", () => {
   });
 });
 
+describe("toClassName: small controls", () => {
+  it("maps an inline row, a square size, a no-shrink flag and the xl text step", () => {
+    const cls = toClassName({ box: { layout: "inlineRow", size: 3.5, shrink0: true, text: "xl", px: 3 }, focusRing: false }).split(" ");
+    expect(cls).toEqual(expect.arrayContaining(["inline-flex", "items-center", "size-3.5", "shrink-0", "text-xl", "px-3"]));
+    expect(cls).not.toContain("justify-center");
+  });
+
+  it("lifts on hover without the press-in when lift is \"hover\"", () => {
+    const cls = toClassName({ box: {}, lift: "hover", focusRing: false });
+    expect(cls).toContain("hover:shadow-bh-hard");
+    expect(cls).not.toContain("active:shadow-none");
+  });
+});
+

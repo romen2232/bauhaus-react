@@ -6,9 +6,11 @@ describe("manifest", () => {
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !PORTED.includes(n)));
   });
 
-  it("has only Button ported for now", () => {
-    expect([...PORTED].sort()).toEqual(["ButtonPlayful", "ButtonSoft", "ButtonSwiss"]);
-    expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !["ButtonPlayful", "ButtonSoft", "ButtonSwiss"].includes(n)));
+  it("has Button, Chip, IconButton and Tag ported so far", () => {
+    const families = ["Button", "Chip", "IconButton", "Tag"];
+    const expected = families.flatMap((f) => ["Playful", "Soft", "Swiss"].map((l) => f + l)).sort();
+    expect([...PORTED].sort()).toEqual(expected);
+    expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !expected.includes(n)));
   });
 
   it("only lists ported names that exist", () => {

@@ -1,13 +1,15 @@
+import { TAG_DEFAULTS, tagSoftRecipe } from "@bauhaus/core";
+import type { TagSoftOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
-import { SOFT_TONE_CLASSES, type SoftTone } from "../../../lib/palette.js";
 import { TagBase } from "../../_base/Tag/TagBase.js";
 
-export type TagSoftProps = ComponentProps<"span"> & { tone?: SoftTone };
-
-const PILL = "inline-block rounded-full px-3 py-1 font-bh-body text-[11px] font-normal uppercase tracking-[0.1em]";
+export type TagSoftProps = ComponentProps<"span"> & Omit<TagSoftOwnProps, "children">;
 
 /** Soft pill label; `tone` encodes status or category. */
-export function TagSoft({ tone = "neutral", ...props }: TagSoftProps) {
-  return <TagBase {...props} classes={{ root: cn(PILL, SOFT_TONE_CLASSES[tone]) }} />;
+export function TagSoft({ tone = TAG_DEFAULTS.soft.tone, ...props }: TagSoftProps) {
+  // `inline-block` is web text flow; native lays the tag out as a self-start View.
+  const root = cn(toClassName(tagSoftRecipe({ tone }).root), "inline-block");
+  return <TagBase {...props} classes={{ root }} />;
 }
