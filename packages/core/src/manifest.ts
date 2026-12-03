@@ -201,6 +201,9 @@ export const PORTED: readonly string[] = [
   "CarouselPlayful",
   "CarouselSoft",
   "CarouselSwiss",
+  "ModalPlayful",
+  "ModalSoft",
+  "ModalSwiss",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */
