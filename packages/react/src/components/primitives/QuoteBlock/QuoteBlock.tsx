@@ -1,7 +1,8 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { QuoteBlockOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type QuoteBlockProps = ComponentProps<"blockquote"> & { cite?: ReactNode };
+export type QuoteBlockProps = ComponentProps<"blockquote"> & QuoteBlockOwnProps;
 
 /** Quotation with an oversized, faded quote mark. Sans only (the BHause serif is not carried over). */
 export function QuoteBlock({ cite, className, children, ...props }: QuoteBlockProps) {

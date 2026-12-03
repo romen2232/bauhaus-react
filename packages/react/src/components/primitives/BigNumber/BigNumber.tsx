@@ -1,15 +1,10 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { BigNumberOwnProps, NumberColor } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-/** Text colours allowed for giant numerals. Yellow is excluded: it fails contrast as text. */
-export type NumberColor = "ink" | "red" | "blue";
+export type { NumberColor };
 
-export type BigNumberProps = Omit<ComponentProps<"div">, "color"> & {
-  value: ReactNode;
-  label?: ReactNode;
-  caption?: ReactNode;
-  color?: NumberColor;
-};
+export type BigNumberProps = Omit<ComponentProps<"div">, "color"> & BigNumberOwnProps;
 
 const COLORS: Record<NumberColor, string> = {
   ink: "text-bh-ink",

@@ -1,4 +1,4 @@
-export type TextToken = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "6xl" | "8xl" | "9xl" | "label11";
+export type TextToken = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl" | "7xl" | "8xl" | "9xl" | "label11";
 export type TrackingToken = "tight" | "normal" | "wide" | "label" | "display";
 
 export const text: Record<TextToken, { size: number; line: number }> = {
@@ -9,7 +9,10 @@ export const text: Record<TextToken, { size: number; line: number }> = {
   xl: { size: 20, line: 28 },
   "2xl": { size: 24, line: 32 },
   "3xl": { size: 30, line: 36 },
+  "4xl": { size: 36, line: 40 },
+  "5xl": { size: 48, line: 48 },
   "6xl": { size: 60, line: 60 },
+  "7xl": { size: 72, line: 72 },
   "8xl": { size: 96, line: 96 },
   "9xl": { size: 128, line: 128 },
   label11: { size: 11, line: 16 },

@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
+import type { WordmarkOwnProps } from "@bauhaus/core";
 import { cn } from "../../../lib/cn.js";
 
-export type WordmarkProps = ComponentProps<"h1"> & { as?: "h1" | "p" };
+export type WordmarkProps = ComponentProps<"h1"> & WordmarkOwnProps;
 
 // Longhands only: the `animation` shorthand would reset `animation-timeline`.
 // Pinning is gated too: without scroll-timeline support, or under reduced motion, none of these

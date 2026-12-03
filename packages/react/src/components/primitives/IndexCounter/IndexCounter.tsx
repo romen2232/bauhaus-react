@@ -1,13 +1,8 @@
 import type { ComponentProps } from "react";
+import type { IndexCounterOwnProps } from "@bauhaus/core";
 import { cn } from "../../../lib/cn.js";
 
-export type IndexCounterProps = ComponentProps<"span"> & {
-  /** 1-based position. */
-  current: number;
-  total?: number;
-  /** Minimum digits shown (zero-padded). */
-  pad?: number;
-};
+export type IndexCounterProps = ComponentProps<"span"> & IndexCounterOwnProps;
 
 const padded = (n: number, pad: number) => String(n).padStart(pad, "0");
 
