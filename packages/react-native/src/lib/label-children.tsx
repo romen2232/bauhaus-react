@@ -1,7 +1,7 @@
 import { Children, Fragment, isValidElement } from "react";
 import type { ReactNode } from "react";
 import { Text } from "react-native";
-import type { TextStyle } from "react-native";
+import type { StyleProp, TextStyle } from "react-native";
 
 const flatten = (nodes: ReactNode): ReactNode[] =>
   Children.toArray(nodes).flatMap((n) =>
@@ -12,7 +12,7 @@ const flatten = (nodes: ReactNode): ReactNode[] =>
  * React Native only renders strings inside <Text>. Flattens Fragments and wraps each run of adjacent
  * strings and numbers in one label, like the single text item a web flex container makes of them.
  */
-export function labelChildren(children: ReactNode, labelStyle: TextStyle): ReactNode[] {
+export function labelChildren(children: ReactNode, labelStyle: StyleProp<TextStyle>): ReactNode[] {
   const out: ReactNode[] = [];
   let run = "";
   const flush = () => {

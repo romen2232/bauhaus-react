@@ -1,11 +1,11 @@
 import { useButton } from "@bauhaus/core";
 import type { ButtonOwnProps, SlotRecipe } from "@bauhaus/core";
 import { useState } from "react";
-import type { GestureResponderEvent } from "react-native";
-import { Linking, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { toStyle } from "../../../adapter/to-style";
-import { labelChildren } from "./label-children";
+import { labelChildren } from "../../../lib/label-children";
+import { useLinkPress } from "../../../lib/use-link-press";
 import type { NativeButtonExtras } from "./types";
 
 export type ButtonBaseProps = ButtonOwnProps & NativeButtonExtras & { recipe: SlotRecipe };
@@ -16,14 +16,11 @@ export type ButtonBaseProps = ButtonOwnProps & NativeButtonExtras & { recipe: Sl
  * Text children are labelled; a custom <Text> child must set its own colour.
  */
 export function ButtonBase({ recipe, disabled, href, onPress, style, testID, accessibilityLabel, children }: ButtonBaseProps) {
-  const { kind, isDisabled, guard } = useButton({ disabled, href });
+  const { kind, isDisabled } = useButton({ disabled, href });
   const [pressed, setPressed] = useState(false);
   const reducedMotion = useReducedMotion();
   const s = toStyle(recipe, { pressed, reducedMotion });
-  const press = guard((e: GestureResponderEvent) => {
-    onPress?.(e);
-    if (href !== undefined) void Linking.openURL(href);
-  });
+  const press = useLinkPress({ href, onPress, disabled: isDisabled });
   const content = labelChildren(children, s.label);
   return (
     <View style={[{ alignSelf: "flex-start" }, style]}>
