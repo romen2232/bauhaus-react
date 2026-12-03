@@ -18,6 +18,9 @@ export type BoxStyle = {
   pb?: number;
   pl?: number;
   pr?: number;
+  /** Margin in spacing units (web: `ml-*`, `mt-*`). */
+  ml?: number;
+  mt?: number;
   w?: number | "full";
   size?: number;
   minH?: number;
@@ -54,6 +57,7 @@ export type BoxStyle = {
   font?: FontToken;
   weight?: FontWeightToken | "light" | "semibold" | "extrabold";
   text?: TextToken;
+  /** `true` uppercases; `false` resets it (web: `normal-case`), for text nested in an uppercase label. */
   uppercase?: boolean;
   tracking?: TrackingToken;
   /** Percent opacity (web: `opacity-50`). */

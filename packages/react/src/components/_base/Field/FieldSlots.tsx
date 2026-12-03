@@ -62,9 +62,9 @@ export function FieldMessage({
 }) {
   if (!isInvalid) return null;
   return (
-    <div {...errorMessageProps} className={classes.error}>
+    <span {...errorMessageProps} className={classes.error}>
       {classes.errorMarker === "" ? null : <span aria-hidden className={classes.errorMarker} />}
       {children}
-    </div>
+    </span>
   );
 }

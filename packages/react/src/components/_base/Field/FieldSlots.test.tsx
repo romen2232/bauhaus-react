@@ -53,6 +53,6 @@ describe("FieldMessage", () => {
 
   it("omits the marker when the class is empty", () => {
     const { container } = render(<FieldMessage classes={{ ...classes, errorMarker: "" }} isInvalid>Bad</FieldMessage>);
-    expect(container.querySelector("span")).toBeNull();
+    expect(container.querySelector("[aria-hidden]")).toBeNull();
   });
 });

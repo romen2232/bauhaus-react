@@ -304,3 +304,16 @@ describe("toStyle: field states", () => {
     expect(toStyle(s, rest).container).toMatchObject({ opacity: 0.6, transform: [{ translateX: 4 }] });
   });
 });
+
+describe("toStyle: margins and un-uppercase", () => {
+  it("maps ml and mt to margins", () => {
+    const { container } = toStyle({ box: { ml: 1, mt: 1.5 }, focusRing: false }, { pressed: false, reducedMotion: false });
+    expect(container).toMatchObject({ marginLeft: 4, marginTop: 6 });
+  });
+
+  it("resets text transform with uppercase false and sets it with true", () => {
+    const rest = { pressed: false, reducedMotion: false };
+    expect(toStyle({ box: { uppercase: false }, focusRing: false }, rest).label.textTransform).toBe("none");
+    expect(toStyle({ box: { uppercase: true }, focusRing: false }, rest).label.textTransform).toBe("uppercase");
+  });
+});

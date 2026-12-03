@@ -219,3 +219,16 @@ describe("toClassName: field states", () => {
     expect(cls).toContain("data-[disabled]:opacity-50");
   });
 });
+
+describe("toClassName: text field boxes", () => {
+  it("maps full width, margins, start alignment and a reset of uppercase", () => {
+    const cls = toClassName({ box: { w: "full", ml: 1, mt: 1.5, align: "start", uppercase: false }, focusRing: false });
+    expect(cls.split(" ").sort()).toEqual(["items-start", "ml-1", "mt-1.5", "normal-case", "w-full"]);
+  });
+
+  it("maps the sizes and paddings text fields use", () => {
+    const cls = toClassName({ box: { size: 3, px: 5, py: 3, minH: 24 }, focusRing: false });
+    expect(cls.split(" ").sort()).toEqual(["min-h-24", "px-5", "py-3", "size-3"]);
+    expect(toClassName({ box: { px: 0, size: 2 }, focusRing: false }).split(" ").sort()).toEqual(["px-0", "size-2"]);
+  });
+});
