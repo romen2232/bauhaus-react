@@ -7,7 +7,23 @@ import { join } from "node:path";
 const root = join(import.meta.dirname, "..");
 const run = (cmd) => execSync(cmd, { cwd: root, stdio: "inherit" });
 
+const walk = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+
+// An app that installs this package has no @bauhaus/* packages: private code must be bundled in.
+function assertNoPrivateImports() {
+  const leaks = walk(join(root, "dist"))
+    .filter((f) => /\.(js|d\.ts)$/.test(f))
+    .filter((f) => /(?:from|import)\s*\(?\s*["']@bauhaus\//.test(readFileSync(f, "utf8")));
+  for (const f of leaks) console.log(`PRIVATE IMPORT @bauhaus/* in ${f}`);
+  if (leaks.length > 0) process.exit(1);
+}
+
 run("pnpm build");
+assertNoPrivateImports();
 run("pnpm exec tailwindcss -i consumer-smoke/input.css -o consumer-smoke/out.css");
 // Types must resolve for consumers on strict Node ESM resolution, not only bundlers.
 run("pnpm exec tsc -p consumer-smoke/types/tsconfig.json");
@@ -63,11 +79,6 @@ for (const needle of expected) {
   if (!found) failed = true;
 }
 
-const walk = (dir) =>
-  readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    return statSync(p).isDirectory() ? walk(p) : [p];
-  });
 for (const file of walk(join(root, "dist")).filter((f) => f.endsWith(".js"))) {
   if (readFileSync(file, "utf8").includes("bh-${")) {
     console.log(`INTERPOLATED class in ${file}`);
