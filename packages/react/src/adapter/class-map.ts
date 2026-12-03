@@ -120,7 +120,7 @@ export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2", 11: "w-11
 export const GAP: Record<number, string> = { 1: "gap-1", 2: "gap-2", 3: "gap-3", 4: "gap-4", 6: "gap-6" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
 export const HEIGHT: Record<number, string> = { 6: "h-6", 7: "h-7", 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
-export const SIZE: Record<number, string> = { 2: "size-2", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
+export const SIZE: Record<number, string> = { 2: "size-2", 2.5: "size-2.5", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 2: "py-2", 3: "py-3", 4: "py-4" };
 export const PADDING: Record<number, string> = { 4: "p-4", 6: "p-6" }
@@ -887,3 +887,8 @@ export const GROUP_ON_OPACITY: Partial<Record<FieldState, Record<0 | 50 | 60 | 1
   disabled: { 0: "group-data-[disabled]:opacity-0", 50: "group-data-[disabled]:opacity-50", 60: "group-data-[disabled]:opacity-60", 100: "group-data-[disabled]:opacity-100" },
 };
 export const BASE_OPACITY: Record<0 | 50 | 60 | 100, string> = { 0: "opacity-0", 50: "opacity-50", 60: "opacity-60", 100: "opacity-100" };
+
+/** What a `horizontal` group state does to its options. Read from the group root's `data-orientation`, so there is no `data-[horizontal]` form. */
+export const GROUP_ON_ROW: Partial<Record<FieldState, string>> = { horizontal: "group-data-[orientation=horizontal]:flex-row" };
+export const GROUP_ON_WRAP: Partial<Record<FieldState, string>> = { horizontal: "group-data-[orientation=horizontal]:flex-wrap" };
+export const GROUP_ON_GAP_X: Partial<Record<FieldState, Record<number, string>>> = { horizontal: { 6: "group-data-[orientation=horizontal]:gap-x-6" } };

@@ -323,3 +323,17 @@ describe("toStyle: medium radius", () => {
     expect(toStyle({ box: { radius: "md" }, focusRing: false }, { pressed: false, reducedMotion: false }).container.borderRadius).toBe(6);
   });
 });
+
+describe("toStyle: horizontal state", () => {
+  const options: SlotRecipe = { box: { layout: "column", gap: 3 }, on: { horizontal: { layout: "row", wrap: true, gapX: 6 } }, onFrom: "group", focusRing: false };
+  const rest = { pressed: false, reducedMotion: false };
+
+  it("stays a column until horizontal is on", () => {
+    expect(toStyle(options, rest).container).toMatchObject({ flexDirection: "column", gap: 12 });
+    expect(toStyle(options, rest).container.flexWrap).toBeUndefined();
+  });
+
+  it("becomes a wrapping row with a wider column gap when horizontal", () => {
+    expect(toStyle(options, { ...rest, horizontal: true }).container).toMatchObject({ flexDirection: "row", flexWrap: "wrap", gap: 12, columnGap: 24 });
+  });
+});

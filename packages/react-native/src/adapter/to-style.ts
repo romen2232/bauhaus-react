@@ -181,5 +181,8 @@ function applyStateStyle(container: Mutable<ViewStyle>, label: Mutable<TextStyle
   if (on.border) applyBorder(container, on.border, side);
   if (on.opacity !== undefined) container.opacity = on.opacity / 100;
   if (on.translateX !== undefined) container.transform = [{ translateX: on.translateX }];
+  if (on.layout === "row") container.flexDirection = "row";
+  if (on.wrap) container.flexWrap = "wrap";
+  if (on.gapX !== undefined) container.columnGap = space(on.gapX);
   if (on.outline) Object.assign(container, { outlineWidth: on.outline.width, outlineColor: hexOf(on.outline.color) });
 }

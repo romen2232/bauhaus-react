@@ -19,7 +19,7 @@ it.each(looks)("%s fields define every slot", (look) => {
 });
 
 import { FILL_CLASSES, SOFT_TONE_CLASSES, type FillColor, type SoftTone } from "./palette";
-import { PLAYFUL_CHECKED, SOFT_CHECKED, SOFT_OFF, RADIO_CLASSES } from "./fields";
+import { PLAYFUL_CHECKED, SOFT_CHECKED } from "./fields";
 
 const prefix = (s: string) => s.split(" ").map((t) => `data-[checked]:${t}`).join(" ");
 
@@ -36,31 +36,6 @@ it.each(Object.keys(SOFT_TONE_CLASSES) as SoftTone[])(
     expect(SOFT_CHECKED[t]).toBe(prefix(SOFT_TONE_CLASSES[t]));
   },
 );
-
-it("Soft unchecked radios carry a 1px charcoal outline", () => {
-  expect(SOFT_OFF.radio).toContain("border border-bh-charcoal");
-});
-
-it("radio classes define every slot and markers follow the look", () => {
-  for (const look of looks) {
-    for (const slot of ["root", "options", "radio", "circle", "dot", "optionLabel", "label", "error"] as const) {
-      expect(RADIO_CLASSES[look][slot]).toBeTypeOf("string");
-    }
-    expect(RADIO_CLASSES[look].circle).toContain("group-data-[focus-visible]:outline-bh-ink");
-    expect(RADIO_CLASSES[look].circle).toContain("rounded-full");
-    expect(RADIO_CLASSES[look].dot.split(" ")).toEqual(expect.arrayContaining(["hidden", "data-[checked]:block"]));
-    expect(RADIO_CLASSES[look].dot).toContain("bg-current");
-    expect(RADIO_CLASSES[look].error).not.toMatch(/text-bh-(red|accent)/);
-    expect(RADIO_CLASSES[look].options).toContain("group-data-[orientation=horizontal]:flex-row");
-  }
-  expect(RADIO_CLASSES.playful.circle).toContain("border-2 border-bh-ink");
-  expect(RADIO_CLASSES.soft.circle).toContain(SOFT_OFF.radio);
-  expect(RADIO_CLASSES.swiss.circle).toContain("border border-bh-ink");
-  expect(RADIO_CLASSES.swiss.circle).toContain("data-[checked]:bg-bh-ink");
-  expect(RADIO_CLASSES.playful.errorMarker).toContain("bg-bh-red");
-  expect(RADIO_CLASSES.soft.errorMarker).toContain("rounded-full");
-  expect(RADIO_CLASSES.swiss.errorMarker).toContain("bg-bh-accent");
-});
 
 it("select classes define every slot and the Playful look follows the spec", () => {
   for (const look of looks) {

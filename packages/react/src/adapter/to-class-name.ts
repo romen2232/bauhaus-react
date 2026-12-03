@@ -16,6 +16,9 @@ import {
   GROUP_ON_BG,
   GROUP_ON_BORDER,
   GROUP_ON_FG,
+  GROUP_ON_GAP_X,
+  GROUP_ON_ROW,
+  GROUP_ON_WRAP,
   GROUP_ON_OPACITY,
   ON_BG,
   ON_BORDER,
@@ -125,6 +128,9 @@ const stateClasses = (state: FieldState, s: StateStyle, group: boolean) => {
     s.border && s.border.color !== "transparent" && border[state]?.[s.border.color],
     s.opacity !== undefined && opacity[state]?.[s.opacity],
     !group && s.translateX !== undefined && ON_TRANSLATE_X[state]?.[s.translateX],
+    group && s.layout === "row" && GROUP_ON_ROW[state],
+    group && s.wrap && GROUP_ON_WRAP[state],
+    group && s.gapX !== undefined && GROUP_ON_GAP_X[state]?.[s.gapX],
   );
 };
 

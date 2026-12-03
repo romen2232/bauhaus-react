@@ -1,7 +1,7 @@
 "use client";
+import { radioGroupPlayfulRecipe } from "@bauhaus/core";
+import { radioGroupClasses } from "../../_base/Field/radio-classes.js";
 import { RadioGroupBase, type RadioGroupBaseProps } from "../../_base/RadioGroup/RadioGroupBase.js";
-import { RADIO_CLASSES, PLAYFUL_CHECKED } from "../../../lib/fields.js";
-import { cn } from "../../../lib/cn.js";
 import type { FillColor } from "../../../lib/palette.js";
 
 export type RadioGroupPlayfulProps = Omit<RadioGroupBaseProps, "classes"> & {
@@ -11,6 +11,5 @@ export type RadioGroupPlayfulProps = Omit<RadioGroupBaseProps, "classes"> & {
 
 /** Playful radio group. */
 export function RadioGroupPlayful({ color = "ink", ...props }: RadioGroupPlayfulProps) {
-  const classes = RADIO_CLASSES.playful;
-  return <RadioGroupBase {...props} classes={{ ...classes, circle: cn(classes.circle, PLAYFUL_CHECKED[color]) }} />;
+  return <RadioGroupBase {...props} classes={radioGroupClasses(radioGroupPlayfulRecipe({ color }))} />;
 }

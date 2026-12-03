@@ -46,6 +46,10 @@ import { SWITCH_DEFAULTS } from "../switch/defaults.ts";
 import { switchPlayfulRecipe } from "../switch/recipe-playful.ts";
 import { switchSoftRecipe } from "../switch/recipe-soft.ts";
 import { switchSwissRecipe } from "../switch/recipe-swiss.ts";
+import { RADIO_GROUP_DEFAULTS } from "../radio-group/defaults.ts";
+import { radioGroupPlayfulRecipe } from "../radio-group/recipe-playful.ts";
+import { radioGroupSoftRecipe } from "../radio-group/recipe-soft.ts";
+import { radioGroupSwissRecipe } from "../radio-group/recipe-swiss.ts";
 import { textAreaPlayfulRecipe } from "../text-area/recipe-playful.ts";
 import { textAreaSoftRecipe } from "../text-area/recipe-soft.ts";
 import { textAreaSwissRecipe } from "../text-area/recipe-swiss.ts";
@@ -65,6 +69,7 @@ const SOFT_OUTLINE_SLOTS: Record<string, string[]> = {
   "TextAreaSoft": ["textarea"],
   "CheckboxSoft": ["box"],
   "SwitchSoft": ["track", "thumb"],
+  "RadioGroupSoft": ["circle"],
 };
 
 /** Every family task appends its recipes here. */
@@ -124,6 +129,9 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "SwitchPlayful", recipe: switchPlayfulRecipe(SWITCH_DEFAULTS.playful) },
   { look: "soft", name: "SwitchSoft", recipe: switchSoftRecipe(SWITCH_DEFAULTS.soft) },
   { look: "swiss", name: "SwitchSwiss", recipe: switchSwissRecipe() },
+  { look: "playful", name: "RadioGroupPlayful", recipe: radioGroupPlayfulRecipe(RADIO_GROUP_DEFAULTS.playful) },
+  { look: "soft", name: "RadioGroupSoft", recipe: radioGroupSoftRecipe(RADIO_GROUP_DEFAULTS.soft) },
+  { look: "swiss", name: "RadioGroupSwiss", recipe: radioGroupSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];
