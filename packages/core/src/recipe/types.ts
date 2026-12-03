@@ -79,6 +79,12 @@ export type FieldState = "checked" | "invalid" | "disabled" | "focused" | "place
 /** Token overrides applied while a `FieldState` is on. */
 export type StateStyle = Partial<Pick<BoxStyle, "bg" | "fg" | "border" | "opacity" | "translateX">> & {
   outline?: { width: 1 | 2; color: ColorToken };
+  /** Switches the slot to a row (`horizontal` state: a radio group's options). */
+  layout?: "row";
+  /** Lets a row wrap onto the next line. */
+  wrap?: boolean;
+  /** Horizontal gap between items, in spacing units (web: `gap-x-*`). */
+  gapX?: number;
 };
 
 export type SlotRecipe = {

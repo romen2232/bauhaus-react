@@ -253,3 +253,21 @@ describe("toClassName: toggle boxes", () => {
     expect(toClassName({ box: {}, on: { checked: { bg: "ink", fg: "paperWhite" } }, focusRing: false })).toBe("data-[checked]:bg-bh-ink data-[checked]:text-bh-paper-white");
   });
 });
+
+describe("toClassName: radio group boxes", () => {
+  it("maps the 2.5 dot size", () => {
+    expect(toClassName({ box: { size: 2.5, radius: "full" }, focusRing: false }).split(" ").sort()).toEqual(["rounded-full", "size-2.5"]);
+  });
+
+  it("maps the horizontal state read from the group root to its flex literals", () => {
+    const cls = toClassName({ box: { layout: "column", gap: 3 }, on: { horizontal: { layout: "row", wrap: true, gapX: 6 } }, onFrom: "group", focusRing: false });
+    expect(cls.split(" ").sort()).toEqual([
+      "flex",
+      "flex-col",
+      "gap-3",
+      "group-data-[orientation=horizontal]:flex-row",
+      "group-data-[orientation=horizontal]:flex-wrap",
+      "group-data-[orientation=horizontal]:gap-x-6",
+    ]);
+  });
+});

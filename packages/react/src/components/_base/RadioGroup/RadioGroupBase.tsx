@@ -1,41 +1,58 @@
 "use client";
-import type { ReactNode, Ref } from "react";
-import { Radio, RadioGroup } from "react-aria-components";
+import type { RadioGroupOwnProps, RadioOption } from "@bauhaus/core";
+import { useRef, type Ref } from "react";
+import { mergeProps, useFocusRing, useRadio, useRadioGroup, VisuallyHidden } from "react-aria";
+import { useRadioGroupState, type RadioGroupState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import type { RadioClassSet } from "../../../lib/fields.js";
-import {
-  FieldDescription,
-  FieldLabel,
-  FieldMessage,
-  type FieldCommonProps,
-} from "../Field/FieldParts.js";
+import type { FieldClassSet } from "../../../lib/fields.js";
+import { FieldDescription, FieldLabel, FieldMessage } from "../Field/FieldSlots.js";
 
-export type RadioGroupBaseClasses = RadioClassSet;
+export type RadioGroupBaseClasses = FieldClassSet & {
+  options: string;
+  radio: string;
+  circle: string;
+  dot: string;
+  optionLabel: string;
+};
 
-export type RadioOption = { value: string; label: ReactNode; isDisabled?: boolean };
+export type { RadioOption };
 
-export type RadioGroupBaseProps = FieldCommonProps & {
-  options: RadioOption[];
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  orientation?: "vertical" | "horizontal";
-  /** Posts the chosen value in native `FormData`. */
-  name?: string;
-  isRequired?: boolean;
-  isInvalid?: boolean;
-  isDisabled?: boolean;
-  isReadOnly?: boolean;
-  validate?: (value: string | null) => string | string[] | true | null | undefined;
-  /** `"aria"` (default) validates live; `"native"` defers to the browser on submit. */
-  validationBehavior?: "aria" | "native";
+export type RadioGroupBaseProps = RadioGroupOwnProps & {
   className?: string;
   /** The root element (the radio group). */
   ref?: Ref<HTMLDivElement>;
   classes: RadioGroupBaseClasses;
 };
 
-/** Internal: radio group on React Aria's `RadioGroup` (label, description and error are linked). */
+/** Internal: one option. One `<label>` wraps the hidden input, the circle and the option text. */
+function RadioItem({ option, state, classes }: { option: RadioOption; state: RadioGroupState; classes: RadioGroupBaseClasses }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { inputProps, labelProps, isSelected, isDisabled } = useRadio({ value: option.value, isDisabled: option.isDisabled, children: option.label }, state, inputRef);
+  const { isFocused, isFocusVisible, focusProps } = useFocusRing();
+  // The data attributes below are what the class literals (`data-[checked]:`, `data-[disabled]:`, `group-data-[focus-visible]:`) read.
+  return (
+    <label
+      {...labelProps}
+      className={classes.radio}
+      data-selected={isSelected || undefined}
+      data-disabled={isDisabled || undefined}
+      data-invalid={state.isInvalid || undefined}
+      data-readonly={state.isReadOnly || undefined}
+      data-focused={isFocused || undefined}
+      data-focus-visible={isFocusVisible || undefined}
+    >
+      <VisuallyHidden elementType="span">
+        <input {...mergeProps(inputProps, focusProps)} ref={inputRef} />
+      </VisuallyHidden>
+      <span aria-hidden="true" data-checked={isSelected || undefined} className={classes.circle}>
+        <span data-checked={isSelected || undefined} className={classes.dot} />
+      </span>
+      <span className={classes.optionLabel}>{option.label}</span>
+    </label>
+  );
+}
+
+/** Internal: radio group on react-aria hooks (label, description and error are linked to the group). */
 export function RadioGroupBase({
   label,
   hideLabel,
@@ -49,38 +66,37 @@ export function RadioGroupBase({
   classes,
   ...rest
 }: RadioGroupBaseProps) {
+  const props = { ...rest, label, description, errorMessage, orientation, validationBehavior };
+  const state = useRadioGroupState(props);
+  const group = useRadioGroup(props, state);
+  const { isInvalid, validationErrors, validationDetails } = group;
+  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  // The data attributes below are what the class literals (`group-data-[orientation=horizontal]:`) read.
   return (
-    <RadioGroup
-      {...rest}
+    <div
+      {...group.radioGroupProps}
       ref={ref}
-      orientation={orientation}
-      validationBehavior={validationBehavior}
       className={cn(classes.root, className)}
+      data-orientation={orientation}
+      data-disabled={state.isDisabled || undefined}
+      data-invalid={isInvalid || undefined}
+      data-readonly={state.isReadOnly || undefined}
+      data-required={state.isRequired || undefined}
     >
-      <FieldLabel classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+      <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired} labelProps={group.labelProps}>
         {label}
       </FieldLabel>
       <div className={classes.options}>
         {options.map((option) => (
-          <Radio
-            key={option.value}
-            value={option.value}
-            isDisabled={option.isDisabled}
-            className={classes.radio}
-          >
-            {({ isSelected }) => (
-              <>
-                <span aria-hidden="true" data-checked={isSelected || undefined} className={classes.circle}>
-                  <span data-checked={isSelected || undefined} className={classes.dot} />
-                </span>
-                <span className={classes.optionLabel}>{option.label}</span>
-              </>
-            )}
-          </Radio>
+          <RadioItem key={option.value} option={option} state={state} classes={classes} />
         ))}
       </div>
-      <FieldDescription classes={classes}>{description}</FieldDescription>
-      <FieldMessage classes={classes} errorMessage={errorMessage} />
-    </RadioGroup>
+      <FieldDescription classes={classes} descriptionProps={group.descriptionProps}>
+        {description}
+      </FieldDescription>
+      <FieldMessage classes={classes} errorMessageProps={group.errorMessageProps} isInvalid={isInvalid}>
+        {message}
+      </FieldMessage>
+    </div>
   );
 }

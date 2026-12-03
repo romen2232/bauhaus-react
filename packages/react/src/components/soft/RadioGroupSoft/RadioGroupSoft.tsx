@@ -1,7 +1,7 @@
 "use client";
+import { radioGroupSoftRecipe } from "@bauhaus/core";
+import { radioGroupClasses } from "../../_base/Field/radio-classes.js";
 import { RadioGroupBase, type RadioGroupBaseProps } from "../../_base/RadioGroup/RadioGroupBase.js";
-import { RADIO_CLASSES, SOFT_CHECKED } from "../../../lib/fields.js";
-import { cn } from "../../../lib/cn.js";
 import type { SoftTone } from "../../../lib/palette.js";
 
 export type RadioGroupSoftProps = Omit<RadioGroupBaseProps, "classes"> & {
@@ -11,6 +11,5 @@ export type RadioGroupSoftProps = Omit<RadioGroupBaseProps, "classes"> & {
 
 /** Soft radio group. */
 export function RadioGroupSoft({ tone = "neutral", ...props }: RadioGroupSoftProps) {
-  const classes = RADIO_CLASSES.soft;
-  return <RadioGroupBase {...props} classes={{ ...classes, circle: cn(classes.circle, SOFT_CHECKED[tone]) }} />;
+  return <RadioGroupBase {...props} classes={radioGroupClasses(radioGroupSoftRecipe({ tone }))} />;
 }
