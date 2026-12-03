@@ -11,12 +11,13 @@ export type BoxStyle = {
   justify?: "start" | "center" | "end" | "between";
   grow?: boolean;
   shrink0?: boolean;
-  self?: "start";
+  self?: "start" | "center";
   py?: number;
   p?: number;
   pt?: number;
   pb?: number;
   pl?: number;
+  pr?: number;
   w?: number | "full";
   size?: number;
   minH?: number;
@@ -48,7 +49,7 @@ export type BoxStyle = {
 
 export type { DarkenTone };
 
-export type HoverStyle = { bg?: ColorToken; fg?: ColorToken; underline?: Underline } | { darken: DarkenTone };
+export type HoverStyle = { bg?: ColorToken; fg?: ColorToken; border?: ColorToken; underline?: Underline } | { darken: DarkenTone };
 
 /** What a slot changes while its item is the current one (web: `aria-[current=page]:*`). */
 export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken };

@@ -18,6 +18,13 @@ import { arrowLinkRecipe } from "../arrow-link/recipe.ts";
 import { textLinkPlayfulRecipe } from "../text-link/recipe-playful.ts";
 import { textLinkSoftRecipe } from "../text-link/recipe-soft.ts";
 import { textLinkSwissRecipe } from "../text-link/recipe-swiss.ts";
+import { cardPlayfulRecipe } from "../card/recipe-playful.ts";
+import { cardSoftRecipe } from "../card/recipe-soft.ts";
+import { cardSwissRecipe } from "../card/recipe-swiss.ts";
+import { STACK_CARD_DEFAULTS } from "../stack-card/defaults.ts";
+import { stackCardPlayfulRecipe } from "../stack-card/recipe-playful.ts";
+import { stackCardSoftRecipe } from "../stack-card/recipe-soft.ts";
+import { stackCardSwissRecipe } from "../stack-card/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -47,6 +54,14 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "TextLinkPlayful", recipe: textLinkPlayfulRecipe() },
   { look: "soft", name: "TextLinkSoft", recipe: textLinkSoftRecipe() },
   { look: "swiss", name: "TextLinkSwiss", recipe: textLinkSwissRecipe() },
+  ...[false, true].flatMap((linked): Entry[] => [
+    { look: "playful", name: `CardPlayful linked=${linked}`, recipe: cardPlayfulRecipe({ linked }) },
+    { look: "soft", name: `CardSoft linked=${linked}`, recipe: cardSoftRecipe({ linked }) },
+    { look: "swiss", name: `CardSwiss linked=${linked}`, recipe: cardSwissRecipe({ linked }) },
+  ]),
+  { look: "playful", name: "StackCardPlayful", recipe: stackCardPlayfulRecipe(STACK_CARD_DEFAULTS.playful) },
+  { look: "soft", name: "StackCardSoft", recipe: stackCardSoftRecipe(STACK_CARD_DEFAULTS.soft) },
+  { look: "swiss", name: "StackCardSwiss", recipe: stackCardSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];

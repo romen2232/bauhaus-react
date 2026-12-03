@@ -111,3 +111,39 @@ describe("toClassName: links", () => {
     expect(toClassName({ box: { tracking: "tight" }, focusRing: false })).toBe("tracking-tight");
   });
 });
+
+describe("toClassName: cards", () => {
+  const split = (c: string) => c.split(" ").sort();
+
+  it("maps a column layout, a static hard shadow and a lifted hard shadow without press-in", () => {
+    expect(toClassName({ box: { layout: "column" }, shadow: "hard", focusRing: false })).toBe("flex flex-col shadow-bh-hard");
+    expect(split(toClassName({ box: {}, shadow: "hard", lift: true, focusRing: false }))).toEqual(
+      split(
+        "shadow-bh-hard hover:shadow-bh-hard-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5",
+      ),
+    );
+  });
+
+  it("maps bottom and top borders, and a hover border", () => {
+    expect(toClassName({ box: { borderSide: "bottom", border: { width: 2, color: "ink" } }, focusRing: false })).toBe("border-b-2 border-bh-ink");
+    expect(toClassName({ box: { borderSide: "top", border: { width: 1, color: "rule" } }, focusRing: false })).toBe("border-t border-bh-rule");
+    expect(toClassName({ box: {}, hover: { border: "ink" }, focusRing: false })).toBe("hover:border-bh-ink");
+  });
+
+  it("maps padding, alignment, grow and absolute positioning to literals", () => {
+    expect(split(toClassName({ box: { p: 4, pt: 6, pb: 6, pl: 6, pr: 4 }, focusRing: false }))).toEqual(
+      ["p-4", "pt-6", "pb-6", "pl-6", "pr-4"].sort(),
+    );
+    expect(split(toClassName({ box: { layout: "row", align: "center", self: "center", grow: true, overflowHidden: true, position: "relative" }, focusRing: false }))).toEqual(
+      ["flex", "items-center", "self-center", "flex-1", "overflow-hidden", "relative"].sort(),
+    );
+    expect(split(toClassName({ box: { position: { absolute: { top: 0, bottom: 0, left: 0 } }, w: 2 }, focusRing: false }))).toEqual(
+      ["absolute", "inset-y-0", "left-0", "w-2"].sort(),
+    );
+    expect(toClassName({ box: { w: 0.5 }, focusRing: false })).toBe("w-0.5");
+  });
+
+  it("maps the display tracking", () => {
+    expect(toClassName({ box: { tracking: "display" }, focusRing: false })).toBe("tracking-[-0.03em]");
+  });
+});

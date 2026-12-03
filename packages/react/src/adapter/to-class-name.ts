@@ -3,6 +3,13 @@ import { cn } from "../lib/cn.js";
 import { SOFT_HOVER_CLASSES } from "../lib/palette.js";
 import { FOCUS_RING, HOVER_LIFT, PRESS, SWISS_MOTION } from "../lib/styles.js";
 import {
+  ABSOLUTE,
+  ABSOLUTE_BOTTOM,
+  ABSOLUTE_LEFT,
+  ABSOLUTE_RIGHT,
+  ABSOLUTE_TOP,
+  ABSOLUTE_Y_0,
+  ALIGN,
   BG,
   BG_TRANSPARENT,
   BORDER_COLOR,
@@ -35,15 +42,37 @@ import {
   UNDERLINE,
   UNDERLINE_OFFSET,
   WEIGHT,
+  WIDTH,
+  GROW,
+  HOVER_BORDER,
+  OVERFLOW_HIDDEN,
+  PADDING,
+  PADDING_BOTTOM,
+  PADDING_LEFT,
+  PADDING_RIGHT,
+  PADDING_TOP,
+  RELATIVE,
+  SELF,
+  SHADOW_HARD,
+  SHADOW_HARD_LIFT,
 } from "./class-map.js";
 
 const underlineClasses = (u: Underline) => cn(u.thickness && DECORATION_THICKNESS[u.thickness], UNDERLINE_OFFSET[u.offset]);
+
+const absoluteClasses = (p: { top?: number; right?: number; bottom?: number; left?: number }) =>
+  cn(
+    ABSOLUTE,
+    p.top === 0 && p.bottom === 0 ? ABSOLUTE_Y_0 : cn(p.top !== undefined && ABSOLUTE_TOP[p.top], p.bottom !== undefined && ABSOLUTE_BOTTOM[p.bottom]),
+    p.left !== undefined && ABSOLUTE_LEFT[p.left],
+    p.right !== undefined && ABSOLUTE_RIGHT[p.right],
+  );
 
 const hoverClasses = (hover: NonNullable<SlotRecipe["hover"]>, fromGroup: boolean) =>
   "darken" in hover
     ? SOFT_HOVER_CLASSES[hover.darken]
     : cn(
         hover.underline && cn(HOVER_UNDERLINE, underlineClasses(hover.underline)),
+        hover.border && HOVER_BORDER[hover.border],
         hover.bg && !fromGroup && HOVER_BG[hover.bg],
         hover.fg && (fromGroup ? GROUP_HOVER_TEXT[hover.fg] : HOVER_TEXT[hover.fg]),
       );
@@ -58,13 +87,25 @@ export function toClassName(slot: SlotRecipe): string {
   return cn(
     slot.group && GROUP,
     box.layout === "inlineCenter" ? INLINE_CENTER : box.layout && LAYOUT[box.layout],
+    box.align && ALIGN[box.align],
+    box.self && SELF[box.self],
+    box.grow && GROW,
+    box.overflowHidden && OVERFLOW_HIDDEN,
+    box.position === "relative" && RELATIVE,
+    box.position && box.position !== "relative" && absoluteClasses(box.position.absolute),
     box.shrink0 && SHRINK0,
+    box.w !== undefined && box.w !== "full" && WIDTH[box.w],
     box.size !== undefined && SIZE[box.size],
     box.gap !== undefined && GAP[box.gap],
     box.gapEm !== undefined && GAP_EM[box.gapEm],
     box.h !== undefined && HEIGHT[box.h],
     box.px !== undefined && PADDING_X[box.px],
     box.py !== undefined && PADDING_Y[box.py],
+    box.p !== undefined && PADDING[box.p],
+    box.pt !== undefined && PADDING_TOP[box.pt],
+    box.pb !== undefined && PADDING_BOTTOM[box.pb],
+    box.pl !== undefined && PADDING_LEFT[box.pl],
+    box.pr !== undefined && PADDING_RIGHT[box.pr],
     box.bg && (box.bg === "transparent" ? BG_TRANSPARENT : BG[box.bg]),
     box.fg && TEXT_COLOR[box.fg],
     borderClasses(box),
@@ -78,7 +119,9 @@ export function toClassName(slot: SlotRecipe): string {
     box.tracking && TRACKING[box.tracking],
     slot.hover && hoverClasses(slot.hover, slot.hoverFrom === "group"),
     slot.current?.bg && CURRENT_BG[slot.current.bg],
-    slot.lift === "hover" ? HOVER_LIFT : slot.lift && cn(HOVER_LIFT, PRESS),
+    slot.shadow === "hard" && SHADOW_HARD,
+    slot.shadow === "hard" && slot.lift ? SHADOW_HARD_LIFT : null,
+    slot.shadow === "hard" ? null : slot.lift === "hover" ? HOVER_LIFT : slot.lift && cn(HOVER_LIFT, PRESS),
     slot.motion === "colors" && SWISS_MOTION,
     slot.motion === "transform" && TRANSFORM_MOTION,
     slot.dim && DIM,
