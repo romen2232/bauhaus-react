@@ -83,6 +83,9 @@ importers:
 
   apps/expo-smoke:
     dependencies:
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       bauhaus-react-native:
         specifier: workspace:*
         version: link:../../packages/react-native
