@@ -2,13 +2,14 @@
 import { useId, useRef, type ReactNode, type Ref } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { ChartLookClasses } from "../../../lib/chartClasses.js";
+import type { ChartTable, ChartTooltip } from "@bauhaus/core";
 import { useMeasuredWidth } from "./useMeasuredWidth.js";
 
 /** The first cell of each row is its row header. */
-export type ChartTable = { headers: string[]; rows: string[][]; footer?: string[] };
+export type { ChartTable };
 
 /** x and y are px inside the plot box. */
-export type ChartTooltipState = { x: number; y: number; text: string } | null;
+export type ChartTooltipState = ChartTooltip;
 
 /** Public props every chart shares; each base narrows the `height` default. */
 export type CommonChartProps = {
