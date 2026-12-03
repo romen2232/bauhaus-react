@@ -17,6 +17,7 @@
     "lint:boundaries": "node --experimental-strip-types scripts/check-boundaries.ts",
     "check:parity": "node --experimental-strip-types scripts/check-parity.ts",
     "lint:pins": "node --experimental-strip-types scripts/check-private-pins.ts",
+    "lint:versions": "node --experimental-strip-types scripts/check-versions.ts",
     "lint:dist": "node --experimental-strip-types scripts/check-dist-imports.ts"
   },
   "devDependencies": {

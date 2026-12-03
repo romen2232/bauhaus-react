@@ -1,7 +1,7 @@
 import * as lib from "./index";
 
 it("exposes the package version", () => {
-  expect(lib.VERSION).toBe("0.7.0");
+  expect(lib.VERSION).toBe("0.8.0");
 });
 
 it.each(["BarChart", "LineChart", "DonutChart", "Sparkline"])("exports the three %s skins", (name) => {
