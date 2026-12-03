@@ -1,7 +1,7 @@
 import type { MediaBlockOwnProps } from "@bauhaus/core";
 import { HEX } from "@bauhaus/tokens";
 import { Image, StyleSheet, View } from "react-native";
-import { HIDDEN } from "../../../lib/a11y";
+import { HIDDEN, imageA11y } from "../../../lib/a11y";
 import type { NativeViewExtras } from "../../../lib/native-extras";
 
 export type MediaBlockProps = MediaBlockOwnProps & NativeViewExtras;
@@ -14,7 +14,7 @@ export function MediaBlock({ src, alt, color = "blue", style, testID }: MediaBlo
   return (
     <View testID={testID} style={[styles.root, style]}>
       <View testID={testID && `${testID}-block`} {...HIDDEN} style={[styles.block, { backgroundColor: HEX[color] }]} />
-      <Image source={{ uri: src }} accessibilityLabel={alt} resizeMode="cover" style={styles.image} />
+      <Image source={{ uri: src }} {...imageA11y(alt)} resizeMode="cover" style={styles.image} />
     </View>
   );
 }

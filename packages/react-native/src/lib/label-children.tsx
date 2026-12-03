@@ -2,6 +2,7 @@ import { Children, Fragment, isValidElement } from "react";
 import type { ReactNode } from "react";
 import { Text } from "react-native";
 import type { StyleProp, TextStyle } from "react-native";
+import { isInlineText } from "./inline-text";
 
 const flatten = (nodes: ReactNode): ReactNode[] =>
   Children.toArray(nodes).flatMap((n) =>
@@ -10,17 +11,18 @@ const flatten = (nodes: ReactNode): ReactNode[] =>
 
 /**
  * React Native only renders strings inside <Text>. Flattens Fragments and wraps each run of adjacent
- * strings and numbers in one label, like the single text item a web flex container makes of them.
+ * strings, numbers and inline-text elements (links, marks) in one label, like the single inline flow web
+ * gives them. Any other element ends the run.
  */
 export function labelChildren(children: ReactNode, labelStyle: StyleProp<TextStyle>): ReactNode[] {
   const out: ReactNode[] = [];
-  let run = "";
+  let run: ReactNode[] = [];
   const flush = () => {
-    if (run !== "") out.push(<Text key={`label-${out.length}`} style={labelStyle}>{run}</Text>);
-    run = "";
+    if (run.length > 0) out.push(<Text key={`label-${out.length}`} style={labelStyle}>{run}</Text>);
+    run = [];
   };
   for (const n of flatten(children)) {
-    if (typeof n === "string" || typeof n === "number") run += n;
+    if (typeof n === "string" || typeof n === "number" || (isValidElement(n) && isInlineText(n))) run.push(n);
     else {
       flush();
       out.push(n);

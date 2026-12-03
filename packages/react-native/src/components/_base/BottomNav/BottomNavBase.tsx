@@ -1,7 +1,8 @@
-import type { BottomNavItem, Recipe } from "@bauhaus/core";
+import type { BottomNavItem, BottomNavOwnProps, Recipe } from "@bauhaus/core";
 import { space } from "@bauhaus/tokens";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
+import type { GestureResponderEvent } from "react-native";
 import type { TextStyle } from "react-native";
 import { hexOf } from "../../../adapter/style-map";
 import { toStyles } from "../../../adapter/to-style";
@@ -10,22 +11,28 @@ import { labelChildren } from "../../../lib/label-children";
 import type { NativeViewExtras } from "../../../lib/native-extras";
 import { useLinkPress } from "../../../lib/use-link-press";
 
+/** Native-only: `onPress` runs first, then `href` is opened, as with every pressable (use it for in-app navigation). */
+export type NativeBottomNavItem = BottomNavItem & { onPress?: (e: GestureResponderEvent) => void };
+
+/** Skin props: core's own props with native items. */
+export type NativeBottomNavProps = Omit<BottomNavOwnProps, "items"> & { items: NativeBottomNavItem[] };
+
 type Slots = "root" | "list" | "item" | "link" | "icon" | "label";
 
 export type BottomNavBaseProps = NativeViewExtras & {
   recipe: Recipe<Slots>;
   label: string;
-  items: BottomNavItem[];
+  items: NativeBottomNavItem[];
   showLabels?: boolean;
 };
 
-type NavItemProps = { recipe: Recipe<Slots>; item: BottomNavItem; showLabels: boolean; inherit: TextStyle["color"]; testID?: string; index: number };
+type NavItemProps = { recipe: Recipe<Slots>; item: NativeBottomNavItem; showLabels: boolean; inherit: TextStyle["color"]; testID?: string; index: number };
 
 function NavItem({ recipe, item, showLabels, inherit, testID, index }: NavItemProps) {
   const [pressed, setPressed] = useState(false);
   const current = item.current === true;
   const s = toStyles(recipe, { pressed, reducedMotion: false, current });
-  const press = useLinkPress({ href: item.href });
+  const press = useLinkPress({ href: item.href, onPress: item.onPress });
   const text = { color: s.link.label.color ?? inherit };
   const id = (name: string) => testID && `${testID}-${name}-${index}`;
   const dot = current ? recipe.link.current?.dot : undefined;

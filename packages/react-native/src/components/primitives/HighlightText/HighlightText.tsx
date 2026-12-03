@@ -2,6 +2,7 @@ import { color, font, text } from "@bauhaus/tokens";
 import type { ReactNode } from "react";
 import { Text } from "react-native";
 import type { NativeTextExtras } from "../../../lib/native-extras";
+import { inlineText } from "../../../lib/inline-text";
 
 export type HighlightTextProps = NativeTextExtras & { children?: ReactNode };
 export type HighlightMarkProps = NativeTextExtras & { children?: ReactNode };
@@ -26,4 +27,4 @@ export function HighlightText({ style, testID, children }: HighlightTextProps) {
   );
 }
 
-HighlightText.Mark = Mark;
+HighlightText.Mark = inlineText(Mark);

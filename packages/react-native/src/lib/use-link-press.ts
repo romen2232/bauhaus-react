@@ -8,6 +8,7 @@ export function useLinkPress({ href, onPress, disabled }: Options): ((e: Gesture
   if (disabled || (href === undefined && onPress === undefined)) return undefined;
   return (e) => {
     onPress?.(e);
-    if (href !== undefined) void Linking.openURL(href);
+    // A relative or otherwise unopenable href rejects; there is nothing to recover, so swallow it.
+    if (href !== undefined) Linking.openURL(href).catch(() => {});
   };
 }
