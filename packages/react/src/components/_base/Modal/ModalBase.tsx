@@ -3,7 +3,7 @@ import { MODAL_MAX_W, renderSlot, scrimCloses, useOverlay } from "@bauhaus/core"
 import type { ModalOwnProps, ModalRenderApi, ModalSize, ModalSlot } from "@bauhaus/core";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { cloneElement, useRef, type ReactElement, type Ref, type RefObject } from "react";
-import { DismissButton, mergeProps, Overlay, useDialog, useModalOverlay, useOverlayTrigger, usePress } from "react-aria";
+import { DismissButton, mergeProps, mergeRefs, Overlay, useDialog, useModalOverlay, useOverlayTrigger, usePress } from "react-aria";
 // Private path: exact `react-aria` pin required (package.json); a caret range could move or rename it. Enforced by `pnpm lint:pins`.
 import { useEnterAnimation, useExitAnimation } from "react-aria/private/utils/animation";
 import { cn } from "../../../lib/cn.js";
@@ -46,7 +46,7 @@ function Trigger({ trigger, state }: { trigger: ReactElement; state: ReturnType<
   const { triggerProps } = useOverlayTrigger({ type: "dialog" }, state as unknown as AriaOverlayState, ref);
   const { onPress, ...aria } = triggerProps;
   const { pressProps } = usePress({ onPress, isDisabled: isTriggerDisabled(trigger), ref });
-  return cloneElement(trigger as ReactElement<Record<string, unknown>>, { ...mergeProps(trigger.props as Record<string, unknown>, aria, pressProps), ref });
+  return cloneElement(trigger as ReactElement<Record<string, unknown>>, { ...mergeProps(trigger.props as Record<string, unknown>, aria, pressProps), ref: mergeRefs((trigger.props as { ref?: React.Ref<HTMLElement> }).ref, ref) });
 }
 
 type PanelProps = Pick<ModalBaseProps, "title" | "children" | "footer" | "role" | "aria-describedby" | "size" | "className" | "ref" | "classes"> & {

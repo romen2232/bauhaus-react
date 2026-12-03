@@ -113,6 +113,18 @@ describe("ToastRegionPlayful", () => {
     expect(screen.queryByText("Saved")).toBeNull();
   });
 
+  it("a tap on Close (pressIn, then press unmounts the toast) does not leave timers paused for later toasts", async () => {
+    const { q } = await setup();
+    await show(q, { title: "First" });
+    const close = screen.getByRole("button", { name: "Close" });
+    await fireEvent(close, "pressIn");
+    await fireEvent.press(close);
+    expect(screen.queryByText("First")).toBeNull();
+    await show(q, { title: "Second" });
+    await advance(5000);
+    expect(screen.queryByText("Second")).toBeNull();
+  });
+
   it("a toast fired before any region mounts appears on mount and closes 5 s later (Review Focus 2)", async () => {
     const early = createToastQueue();
     early({ title: "Early" });

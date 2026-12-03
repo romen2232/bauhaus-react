@@ -314,3 +314,13 @@ describe("focus management", () => {
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
   });
 });
+
+it("keeps a ref the consumer puts on the trigger", async () => {
+  const ref = createRef<HTMLButtonElement>();
+  render(
+    <ModalBase title="T" trigger={<button ref={ref}>Open</button>} classes={c}>
+      Body
+    </ModalBase>,
+  );
+  expect(ref.current).toBe(screen.getByRole("button", { name: "Open" }));
+});

@@ -85,6 +85,8 @@ describe("TablePlayful", () => {
     await fireEvent.press(screen.getByTestId("t-row-1"));
     expect(onRowAction).toHaveBeenCalledWith(rows[1]);
     expect(screen.getByTestId("t-row-1").props.accessibilityRole).toBe("button");
+    // RN gives `role` precedence over accessibilityRole, so a row must not also carry role="row".
+    expect(screen.getByTestId("t-row-1").props.role).not.toBe("row");
   });
 
   it("a getRowHref row is a link that opens its URL", async () => {
