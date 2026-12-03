@@ -260,3 +260,47 @@ describe("toStyle: bars", () => {
     expect(toStyle(slot, pressed).label.color).toBe(color.ink);
   });
 });
+
+describe("toStyle: field states", () => {
+  const slot: SlotRecipe = {
+    box: { bg: "paper" },
+    on: { checked: { bg: "ink" }, disabled: { opacity: 50 }, focused: { border: { width: 2, color: "blue" } }, invalid: { border: { width: 2, color: "red" }, fg: "red" } },
+    focusRing: false,
+  };
+
+  it("applies a state style only while that state is on", () => {
+    expect(toStyle(slot, rest).container.backgroundColor).toBe(color.paper);
+    expect(toStyle(slot, { ...rest, checked: true }).container.backgroundColor).toBe(color.ink);
+  });
+
+  it("maps opacity percentages to fractions", () => {
+    expect(toStyle(slot, { ...rest, disabled: true }).container.opacity).toBe(0.5);
+  });
+
+  it("applies focused only with focused", () => {
+    expect(toStyle(slot, rest).container.borderColor).toBeUndefined();
+    expect(toStyle(slot, { ...rest, focused: true }).container.borderColor).toBe(color.blue);
+  });
+
+  it("lets a later state win: checked < focused < invalid < disabled", () => {
+    const s: SlotRecipe = {
+      box: {},
+      on: { checked: { bg: "ink" }, focused: { bg: "blue" }, invalid: { bg: "red" }, disabled: { bg: "muted" } },
+      focusRing: false,
+    };
+    expect(toStyle(s, { ...rest, checked: true, focused: true }).container.backgroundColor).toBe(color.blue);
+    expect(toStyle(s, { ...rest, checked: true, focused: true, invalid: true }).container.backgroundColor).toBe(color.red);
+    expect(toStyle(s, { ...rest, invalid: true, disabled: true }).container.backgroundColor).toBe(color.muted);
+  });
+
+  it("maps translateX and state text colour", () => {
+    const s: SlotRecipe = { box: {}, on: { checked: { translateX: 24 } }, focusRing: false };
+    expect(toStyle(s, { ...rest, checked: true }).container.transform).toEqual([{ translateX: 24 }]);
+    expect(toStyle(slot, { ...rest, invalid: true }).label.color).toBe(color.red);
+  });
+
+  it("maps base opacity and translateX in the box", () => {
+    const s: SlotRecipe = { box: { opacity: 60, translateX: 4 }, focusRing: false };
+    expect(toStyle(s, rest).container).toMatchObject({ opacity: 0.6, transform: [{ translateX: 4 }] });
+  });
+});

@@ -1,4 +1,4 @@
-import type { SlotRecipe, Underline } from "@bauhaus/core";
+import type { FieldState, SlotRecipe, StateStyle, Underline } from "@bauhaus/core";
 import { cn } from "../lib/cn.js";
 import { SOFT_HOVER_CLASSES } from "../lib/palette.js";
 import { FOCUS_RING, HOVER_LIFT, PRESS, SWISS_MOTION } from "../lib/styles.js";
@@ -11,7 +11,16 @@ import {
   ABSOLUTE_Y_0,
   ALIGN,
   BG,
+  BASE_OPACITY,
   BG_TRANSPARENT,
+  GROUP_ON_BG,
+  GROUP_ON_BORDER,
+  GROUP_ON_FG,
+  GROUP_ON_OPACITY,
+  ON_BG,
+  ON_BORDER,
+  ON_FG,
+  ON_OPACITY,
   BORDER_COLOR,
   BORDER_SIDE_WIDTH,
   BORDER_TRANSPARENT,
@@ -98,6 +107,21 @@ const borderClasses = (box: SlotRecipe["box"]) =>
     box.border.color === "transparent" ? BORDER_TRANSPARENT : BORDER_COLOR[box.border.color],
   );
 
+const FIELD_STATES: FieldState[] = ["horizontal", "placeholder", "open", "selected", "checked", "focused", "invalid", "disabled"];
+
+const stateClasses = (state: FieldState, s: StateStyle, group: boolean) => {
+  const bg = group ? GROUP_ON_BG : ON_BG;
+  const fg = group ? GROUP_ON_FG : ON_FG;
+  const border = group ? GROUP_ON_BORDER : ON_BORDER;
+  const opacity = group ? GROUP_ON_OPACITY : ON_OPACITY;
+  return cn(
+    s.bg && s.bg !== "transparent" && bg[state]?.[s.bg],
+    s.fg && fg[state]?.[s.fg],
+    s.border && s.border.color !== "transparent" && border[state]?.[s.border.color],
+    s.opacity !== undefined && opacity[state]?.[s.opacity],
+  );
+};
+
 /** Turns a look recipe into the literal Tailwind classes of 0.7. */
 export function toClassName(slot: SlotRecipe): string {
   const { box } = slot;
@@ -146,6 +170,8 @@ export function toClassName(slot: SlotRecipe): string {
     slot.current?.bg && CURRENT_BG[slot.current.bg],
     slot.current?.fg && CURRENT_TEXT[slot.current.fg],
     slot.current?.border && CURRENT_BORDER[slot.current.border.color],
+    box.opacity !== undefined && BASE_OPACITY[box.opacity],
+    FIELD_STATES.map((st) => (slot.on?.[st] ? stateClasses(st, slot.on[st], slot.onFrom === "group") : null)),
     slot.shadow === "hard" && SHADOW_HARD,
     slot.shadow === "hard" && slot.lift ? SHADOW_HARD_LIFT : null,
     slot.shadow === "hard" ? null : slot.lift === "large" ? LIFT_LARGE : slot.lift === "hover" ? HOVER_LIFT : slot.lift && cn(HOVER_LIFT, PRESS),

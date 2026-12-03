@@ -197,3 +197,25 @@ describe("toClassName: cards", () => {
     expect(toClassName({ box: {}, current: { bg: "yellow", fg: "ink" }, focusRing: false })).toContain("aria-[current=page]:text-bh-ink");
   });
 });
+
+describe("toClassName: field states", () => {
+  it("maps a state background to a data attribute variant", () => {
+    expect(toClassName({ box: {}, on: { checked: { bg: "ink" } }, focusRing: false })).toContain("data-[checked]:bg-bh-ink");
+  });
+
+  it("uses the group variant with onFrom group", () => {
+    const cls = toClassName({ box: {}, on: { checked: { bg: "ink" } }, onFrom: "group", focusRing: false });
+    expect(cls).toContain("group-data-[checked]:bg-bh-ink");
+    expect(cls).not.toMatch(/(^| )data-\[checked\]/);
+  });
+
+  it("maps a state border colour without a width", () => {
+    expect(toClassName({ box: {}, on: { invalid: { border: { width: 2, color: "red" } } }, focusRing: false })).toContain("data-[invalid]:border-bh-red");
+  });
+
+  it("maps a state text colour and opacity", () => {
+    const cls = toClassName({ box: {}, on: { placeholder: { fg: "mutedText" }, disabled: { opacity: 50 } }, focusRing: false });
+    expect(cls).toContain("data-[placeholder]:text-bh-muted-text");
+    expect(cls).toContain("data-[disabled]:opacity-50");
+  });
+});

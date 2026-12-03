@@ -56,6 +56,10 @@ export type BoxStyle = {
   text?: TextToken;
   uppercase?: boolean;
   tracking?: TrackingToken;
+  /** Percent opacity (web: `opacity-50`). */
+  opacity?: 0 | 50 | 60 | 100;
+  /** Horizontal shift in px, such as a switch thumb's travel (native: `transform`). */
+  translateX?: number;
 };
 
 export type { DarkenTone };
@@ -64,6 +68,14 @@ export type HoverStyle = { bg?: ColorToken; fg?: ColorToken; border?: ColorToken
 
 /** What a slot changes while its item is the current one (web: `aria-[current=page]:*`). */
 export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken };
+
+/** A form control state a slot can restyle. Web reads it from a `data-*` attribute, native from component state. */
+export type FieldState = "checked" | "invalid" | "disabled" | "focused" | "placeholder" | "open" | "selected" | "horizontal";
+
+/** Token overrides applied while a `FieldState` is on. */
+export type StateStyle = Partial<Pick<BoxStyle, "bg" | "fg" | "border" | "opacity" | "translateX">> & {
+  outline?: { width: 1 | 2; color: ColorToken };
+};
 
 export type SlotRecipe = {
   box: BoxStyle;
@@ -81,6 +93,10 @@ export type SlotRecipe = {
   /** Web: `group-hover:*`. Native: `hover` applies while the group is pressed. */
   hoverFrom?: "group";
   current?: CurrentStyle;
+  /** Field-state overrides. Web: `data-[state]:*`. Native: applied while the state is on, in a fixed order. */
+  on?: Partial<Record<FieldState, StateStyle>>;
+  /** Where `on` reads its state. Web: `data-[x]:` (`"self"`, default) or `group-data-[x]:`. Native: the same state source either way. */
+  onFrom?: "self" | "group";
   /** Static hard shadow (Playful card), distinct from `lift`. */
   shadow?: "hard";
 };

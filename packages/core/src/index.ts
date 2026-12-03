@@ -47,7 +47,7 @@ export { stackCardSoftRecipe } from "./stack-card/recipe-soft.ts";
 export { stackCardSwissRecipe } from "./stack-card/recipe-swiss.ts";
 export type { StackCardPlayfulOwnProps, StackCardSoftOwnProps, StackCardSwissOwnProps } from "./stack-card/types.ts";
 export { COMPONENTS, NOT_YET_PORTED, PORTED, WEB_ONLY } from "./manifest.ts";
-export type { BoxStyle, CurrentStyle, HoverStyle, Recipe, SlotRecipe, Underline } from "./recipe/types.ts";
+export type { BoxStyle, CurrentStyle, FieldState, HoverStyle, Recipe, SlotRecipe, StateStyle, Underline } from "./recipe/types.ts";
 export { PROJECT_CARD_DEFAULTS } from "./project-card/defaults.ts";
 export { projectCardPlayfulRecipe } from "./project-card/recipe-playful.ts";
 export { projectCardSoftRecipe } from "./project-card/recipe-soft.ts";
@@ -96,3 +96,6 @@ export type {
   WordmarkOwnProps,
 } from "./primitives/types.ts";
 export { clampProgress } from "./primitives/clamp-progress.ts";
+export { fieldHint } from "./field/a11y-text.ts";
+export { useFieldValidation } from "./field/use-field-validation.ts";
+export type { FieldCommonProps, FieldSlotRecipes, ValidationError, ValidationResult } from "./field/types.ts";
