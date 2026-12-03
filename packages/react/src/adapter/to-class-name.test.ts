@@ -1,0 +1,44 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { FOCUS_RING } from "../lib/styles.js";
+import { toClassName } from "./to-class-name.js";
+
+describe("class-map.ts", () => {
+  it("builds no class from a template string (Tailwind must read literals)", () => {
+    const source = readFileSync(join(import.meta.dirname, "class-map.ts"), "utf8");
+    expect(source).not.toContain("${");
+  });
+});
+
+describe("toClassName", () => {
+  it("maps a token background and the focus ring", () => {
+    const cls = toClassName({ box: { bg: "ink" }, focusRing: true });
+    expect(cls).toContain("bg-bh-ink");
+    for (const c of FOCUS_RING.split(" ")) expect(cls).toContain(c);
+  });
+
+  it("omits the focus ring when the recipe does not ask for it", () => {
+    expect(toClassName({ box: { bg: "ink" }, focusRing: false })).not.toContain("focus-visible");
+  });
+
+  it("maps size, radius, type and border tokens", () => {
+    const cls = toClassName({
+      box: { h: 11, px: 6, radius: "full", text: "sm", uppercase: true, tracking: "wide", border: { width: 2, color: "ink" } },
+      focusRing: false,
+    }).split(" ");
+    expect(cls).toEqual(expect.arrayContaining(["h-11", "px-6", "rounded-full", "text-sm", "uppercase", "tracking-wide", "border-2", "border-bh-ink"]));
+  });
+
+  it("maps hover, lift, motion and dim", () => {
+    const cls = toClassName({ box: {}, hover: { bg: "charcoal" }, lift: true, motion: "colors", dim: true, focusRing: false });
+    expect(cls).toContain("hover:bg-bh-charcoal");
+    expect(cls).toContain("motion-safe:hover:-translate-x-0.5");
+    expect(cls).toContain("motion-safe:transition-colors");
+    expect(cls).toContain("cursor-not-allowed opacity-50");
+  });
+
+  it("maps a darken hover to the Soft colour-mix class", () => {
+    expect(toClassName({ box: {}, hover: { darken: "red" }, focusRing: false })).toContain("color-mix(in_srgb,var(--color-bh-red)_90%,var(--color-bh-paper))");
+  });
+});

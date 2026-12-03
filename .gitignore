@@ -1,7 +1,7 @@
 *.log
 .DS_Store
 .superpowers/
-consumer-smoke/out.css
+**/consumer-smoke/out.css
 coverage/
 dist/
 node_modules/
