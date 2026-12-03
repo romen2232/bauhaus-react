@@ -20,7 +20,7 @@ type Styles = { container: ViewStyle; label: TextStyle; shadow?: ViewStyle };
 const ALIGN = { start: "flex-start", center: "center", end: "flex-end", baseline: "baseline", stretch: "stretch" } as const;
 const JUSTIFY = { start: "flex-start", center: "center", end: "flex-end", between: "space-between" } as const;
 const LEADING = { none: 1, tight: 1.25, normal: 1.5 } as const;
-const FONT_FACE = { light: "normal", semibold: "bold" } as const;
+const FONT_FACE = { light: "normal", semibold: "bold", extrabold: "black" } as const;
 
 /**
  * Turns a look recipe into React Native styles. Native has no hover: while pressed, the recipe's
@@ -56,8 +56,17 @@ export function toStyle(
   if (box.w !== undefined) container.width = box.w === "full" ? "100%" : space(box.w);
   if (box.size !== undefined) Object.assign(container, { width: space(box.size), height: space(box.size) });
   if (box.minH !== undefined) container.minHeight = space(box.minH);
+  if (box.mtAuto) container.marginTop = "auto";
+  if (box.grayscale) container.filter = [{ grayscale: 1 }];
   if (box.position === "relative") container.position = "relative";
-  else if (box.position) Object.assign(container, { position: "absolute", ...box.position.absolute });
+  else if (box.position) {
+    const { top, right, bottom, left } = box.position.absolute;
+    Object.assign(container, { position: "absolute" });
+    if (top !== undefined) container.top = space(top);
+    if (right !== undefined) container.right = space(right);
+    if (bottom !== undefined) container.bottom = space(bottom);
+    if (left !== undefined) container.left = space(left);
+  }
   if (box.overflowHidden) container.overflow = "hidden";
   if (box.radius) container.borderRadius = RADIUS_PX[box.radius];
   if (box.bg) container.backgroundColor = box.bg === "transparent" ? "transparent" : hexOf(box.bg);
@@ -104,11 +113,12 @@ export function toStyle(
 
   let shadow: ViewStyle | undefined;
   const lifted = state.pressed && Boolean(slot.lift);
+  const liftPx = slot.lift === "large" ? LIFT_PX * 2 : LIFT_PX;
   if (lifted || slot.shadow === "hard") {
-    const dx = lifted && !state.reducedMotion ? -LIFT_PX : 0;
-    if (lifted && !state.reducedMotion) container.transform = [{ translateX: -LIFT_PX }, { translateY: -LIFT_PX }];
+    const dx = lifted && !state.reducedMotion ? -liftPx : 0;
+    if (lifted && !state.reducedMotion) container.transform = [{ translateX: -liftPx }, { translateY: -liftPx }];
     // A static hard shadow that is lifted grows to the large one, like the web hover.
-    const offset = lifted && slot.shadow === "hard" ? shadowToken.hardLg : shadowToken.hard;
+    const offset = lifted && (slot.shadow === "hard" || slot.lift === "large") ? shadowToken.hardLg : shadowToken.hard;
     shadow = {
       position: "absolute",
       left: offset.x + dx,

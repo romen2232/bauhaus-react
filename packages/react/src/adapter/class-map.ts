@@ -93,27 +93,31 @@ export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = 
   column: "flex flex-col",
 };
 
-export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { center: "items-center", stretch: "items-stretch" };
+export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { center: "items-center", stretch: "items-stretch", end: "items-end" };
 export const SELF: Partial<Record<NonNullable<BoxStyle["self"]>, string>> = { center: "self-center" };
+export const JUSTIFY: Partial<Record<NonNullable<BoxStyle["justify"]>, string>> = { center: "justify-center" };
 export const GROW = "flex-1";
 export const OVERFLOW_HIDDEN = "overflow-hidden";
 export const RELATIVE = "relative";
 export const ABSOLUTE = "absolute";
 export const ABSOLUTE_Y_0 = "inset-y-0";
-export const ABSOLUTE_TOP: Record<number, string> = { 0: "top-0" };
+export const ABSOLUTE_TOP: Record<number, string> = { 0: "top-0", 4: "top-4" };
 export const ABSOLUTE_BOTTOM: Record<number, string> = { 0: "bottom-0" };
-export const ABSOLUTE_LEFT: Record<number, string> = { 0: "left-0" };
+export const ABSOLUTE_LEFT: Record<number, string> = { 0: "left-0", 4: "left-4" };
 export const ABSOLUTE_RIGHT: Record<number, string> = { 0: "right-0" };
 export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2" };
 
-export const GAP: Record<number, string> = { 2: "gap-2", 4: "gap-4" };
+export const GAP: Record<number, string> = { 2: "gap-2", 3: "gap-3", 4: "gap-4" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
-export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14" };
+export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
 export const SIZE: Record<number, string> = { 3.5: "size-3.5", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 4: "py-4" };
-export const PADDING: Record<number, string> = { 4: "p-4" };
-export const PADDING_TOP: Record<number, string> = { 6: "pt-6" };
+export const PADDING: Record<number, string> = { 4: "p-4", 6: "p-6" }
+export const MIN_HEIGHT: Record<number, string> = { 96: "min-h-96" }
+export const MT_AUTO = "mt-auto";
+export const GRAYSCALE = "grayscale";
+export const PADDING_TOP: Record<number, string> = { 4: "pt-4", 6: "pt-6" };
 export const PADDING_BOTTOM: Record<number, string> = { 6: "pb-6" };
 export const PADDING_LEFT: Record<number, string> = { 6: "pl-6" };
 export const PADDING_RIGHT: Record<number, string> = { 4: "pr-4" };
@@ -130,6 +134,7 @@ export const WEIGHT: Record<NonNullable<BoxStyle["weight"]>, string> = {
   light: "font-light",
   normal: "font-normal",
   semibold: "font-semibold",
+  extrabold: "font-extrabold",
   bold: "font-bold",
   black: "font-black",
 };
@@ -140,10 +145,18 @@ export const TEXT_SIZE: Record<TextToken, string> = {
   base: "text-base",
   lg: "text-lg",
   xl: "text-xl",
+  "2xl": "text-2xl",
   "3xl": "text-3xl",
   "6xl": "text-6xl",
   "8xl": "text-8xl",
+  "9xl": "text-9xl",
   label11: "text-[11px]",
+};
+
+export const LEADING: Record<NonNullable<BoxStyle["leading"]>, string> = {
+  none: "leading-none",
+  tight: "leading-tight",
+  normal: "leading-normal",
 };
 
 export const TRACKING: Record<TrackingToken, string> = {
@@ -174,6 +187,10 @@ export const SHADOW_HARD = "shadow-bh-hard";
 export const SHADOW_HARD_LIFT =
   "hover:shadow-bh-hard-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5";
 
+/** Large hover lift: the card moves 4px up-left onto the large hard shadow (ProjectCard). */
+export const LIFT_LARGE =
+  "hover:shadow-bh-hard-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1";
+
 export const TRANSFORM_MOTION = "motion-safe:transition-transform motion-safe:duration-150";
 
 export const DIM = "cursor-not-allowed opacity-50";
@@ -183,6 +200,7 @@ export const GROUP = "group";
 /** `group-hover:` text colours. Add an entry here before a recipe uses a new one. */
 export const GROUP_HOVER_TEXT: Partial<Record<ColorToken, string>> = {
   red: "group-hover:text-bh-red",
+  ink: "group-hover:text-bh-ink",
 };
 
 /** `aria-current` background fills. Add an entry here before a recipe uses a new one. */
@@ -193,5 +211,6 @@ export const CURRENT_BG: Partial<Record<ColorToken, string>> = {
 export const UNDERLINE = "underline";
 export const NO_UNDERLINE = "no-underline";
 export const HOVER_UNDERLINE = "hover:underline";
+export const GROUP_HOVER_UNDERLINE = "group-hover:underline";
 export const DECORATION_THICKNESS: Record<1 | 2 | 4, string> = { 1: "decoration-1", 2: "decoration-2", 4: "decoration-4" };
 export const UNDERLINE_OFFSET: Record<2 | 4, string> = { 2: "underline-offset-2", 4: "underline-offset-4" };

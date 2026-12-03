@@ -48,3 +48,8 @@ export { stackCardSwissRecipe } from "./stack-card/recipe-swiss.ts";
 export type { StackCardPlayfulOwnProps, StackCardSoftOwnProps, StackCardSwissOwnProps } from "./stack-card/types.ts";
 export { COMPONENTS, NOT_YET_PORTED, PORTED, WEB_ONLY } from "./manifest.ts";
 export type { BoxStyle, CurrentStyle, HoverStyle, Recipe, SlotRecipe, Underline } from "./recipe/types.ts";
+export { PROJECT_CARD_DEFAULTS } from "./project-card/defaults.ts";
+export { projectCardPlayfulRecipe } from "./project-card/recipe-playful.ts";
+export { projectCardSoftRecipe } from "./project-card/recipe-soft.ts";
+export { projectCardSwissRecipe } from "./project-card/recipe-swiss.ts";
+export type { ProjectCardPlayfulOwnProps, ProjectCardSoftOwnProps, ProjectCardSwissOwnProps } from "./project-card/types.ts";

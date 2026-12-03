@@ -21,6 +21,10 @@ export type BoxStyle = {
   w?: number | "full";
   size?: number;
   minH?: number;
+  /** Pushes the element to the end of its column (web: `mt-auto`). */
+  mtAuto?: boolean;
+  /** Black-and-white filter (web: `grayscale`; native: `filter: grayscale`). */
+  grayscale?: boolean;
   position?: "relative" | { absolute: { top?: number; right?: number; bottom?: number; left?: number } };
   overflowHidden?: boolean;
   /** With `border`, draws only that side. */
@@ -41,7 +45,7 @@ export type BoxStyle = {
   border?: { width: 1 | 2; color: ColorToken };
   radius?: "none" | "full" | "soft";
   font?: FontToken;
-  weight?: FontWeightToken | "light" | "semibold";
+  weight?: FontWeightToken | "light" | "semibold" | "extrabold";
   text?: TextToken;
   uppercase?: boolean;
   tracking?: TrackingToken;
@@ -58,8 +62,8 @@ export type SlotRecipe = {
   box: BoxStyle;
   /** Web: `hover:*`. Native: applied while pressed. */
   hover?: HoverStyle;
-  /** Playful hard-shadow lift and press. `"hover"` lifts without the press-in (IconButton). */
-  lift?: boolean | "hover";
+  /** Playful hard-shadow lift and press. `"hover"` lifts without the press-in (IconButton); `"large"` lifts 4px onto the large hard shadow (ProjectCard). */
+  lift?: boolean | "hover" | "large";
   /** Web transition string: colour-only, or transform for a nudging arrow. */
   motion?: "colors" | "transform";
   /** Disabled visuals. */

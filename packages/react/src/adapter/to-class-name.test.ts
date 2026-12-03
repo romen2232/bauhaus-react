@@ -146,4 +146,24 @@ describe("toClassName: cards", () => {
   it("maps the display tracking", () => {
     expect(toClassName({ box: { tracking: "display" }, focusRing: false })).toBe("tracking-[-0.03em]");
   });
+
+  it("maps a large hover lift without a static shadow", () => {
+    expect(split(toClassName({ box: {}, lift: "large", focusRing: false }))).toEqual(
+      split(
+        "hover:shadow-bh-hard-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1",
+      ),
+    );
+  });
+
+  it("maps group-hover underline and ink text, and card layout literals", () => {
+    expect(
+      split(toClassName({ box: {}, hoverFrom: "group", hover: { fg: "ink", underline: { thickness: 1, offset: 4 } }, focusRing: false })),
+    ).toEqual(split("group-hover:text-bh-ink group-hover:underline decoration-1 underline-offset-4"));
+    expect(
+      split(toClassName({ box: { layout: "row", align: "end", justify: "center", h: 40, p: 6, gap: 3, minH: 96, mtAuto: true, grayscale: true, text: "2xl", weight: "extrabold", leading: "none" }, focusRing: false })),
+    ).toEqual(
+      split("flex items-end justify-center h-40 p-6 gap-3 min-h-96 mt-auto grayscale text-2xl font-extrabold leading-none"),
+    );
+    expect(split(toClassName({ box: { position: { absolute: { top: 4, left: 4 } } }, focusRing: false }))).toEqual(["absolute", "left-4", "top-4"]);
+  });
 });
