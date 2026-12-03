@@ -1,8 +1,9 @@
+import type { KineticRuleOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { BG_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { BG_CLASSES } from "../../../lib/palette.js";
 
-export type KineticRuleProps = Omit<ComponentProps<"div">, "color"> & { color?: FillColor };
+export type KineticRuleProps = Omit<ComponentProps<"div">, "color"> & KineticRuleOwnProps;
 
 /**
  * A rule that grows and shrinks while a dot slides along it (BHause.mp4 kinetic geometry).

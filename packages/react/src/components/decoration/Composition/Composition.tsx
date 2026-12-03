@@ -1,22 +1,11 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { CompositionCell, CompositionOwnProps, CompositionSize } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
 type Track = 1 | 2 | 3 | 4 | 5 | 6;
-export type CompositionSize = 2 | 3 | 4 | 5 | 6;
+export type { CompositionCell, CompositionSize };
 
-export type CompositionCell = {
-  col: Track;
-  row: Track;
-  colSpan?: Track;
-  rowSpan?: Track;
-  node: ReactNode;
-};
-
-export type CompositionProps = ComponentProps<"div"> & {
-  cols: CompositionSize;
-  rows: CompositionSize;
-  cells: CompositionCell[];
-};
+export type CompositionProps = ComponentProps<"div"> & CompositionOwnProps;
 
 // Static class maps: the consumer's Tailwind must see each class whole.
 const COLS: Record<CompositionSize, string> = {

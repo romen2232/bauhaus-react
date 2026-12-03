@@ -1,14 +1,9 @@
+import type { SkewBarOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { BG_CLASSES, FILL_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { BG_CLASSES, FILL_CLASSES } from "../../../lib/palette.js";
 
-export type SkewBarProps = Omit<ComponentProps<"div">, "color"> & {
-  color?: FillColor;
-  /** Colour of the flat offset duplicate behind the bar (the "Bauhaus shadow"). None when omitted. */
-  shadowColor?: FillColor;
-  /** Optional text on the bar (decorative). */
-  label?: string;
-};
+export type SkewBarProps = Omit<ComponentProps<"div">, "color"> & SkewBarOwnProps;
 
 const BAR = "-skew-x-12 px-6 py-2";
 

@@ -88,6 +88,11 @@ export * from "./components/swiss/AudioPlayerSwiss/index";
 export * from "./components/decoration/Shape/index";
 export * from "./components/decoration/Pattern/index";
 export * from "./components/decoration/ShapeMosaic/index";
+export * from "./components/decoration/Ribbon/index";
+export * from "./components/decoration/Stamp/index";
+export * from "./components/decoration/SkewBar/index";
+export * from "./components/decoration/KineticRule/index";
+export * from "./components/decoration/Composition/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
 export * from "./components/primitives/DisplayHeading/index";
