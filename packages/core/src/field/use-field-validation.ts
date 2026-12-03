@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+// Private path: exact `react-stately` pin required (package.json); a caret range could move or rename it. Enforced by `pnpm lint:pins`.
 import { useFormValidationState } from "react-stately/private/form/useFormValidationState";
 import type { FieldCommonProps, ValidationError, ValidationResult } from "./types.ts";
 

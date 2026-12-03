@@ -124,7 +124,7 @@ importers:
         specifier: workspace:*
         version: link:../tokens
       react-stately:
-        specifier: ^3.52.0
+        specifier: 3.52.0
         version: 3.52.0(@types/react@19.3.0)(react@19.3.1)
     devDependencies:
       '@testing-library/react':
@@ -161,13 +161,13 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       react-aria:
-        specifier: ^3.53.0
+        specifier: 3.53.1
         version: 3.53.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-aria-components:
         specifier: ^1.22.1
         version: 1.22.1(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-stately:
-        specifier: ^3.52.0
+        specifier: 3.52.0
         version: 3.52.0(@types/react@19.3.0)(react@19.3.1)
       tailwind-merge:
         specifier: ^3.7.0
@@ -258,7 +258,7 @@ importers:
   packages/react-native:
     dependencies:
       react-stately:
-        specifier: ^3.52.0
+        specifier: 3.52.0
         version: 3.52.0(@types/react@19.3.0)(react@19.3.0)
     devDependencies:
       '@bauhaus/core':

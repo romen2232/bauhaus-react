@@ -28,6 +28,7 @@ jobs:
       - run: pnpm vitest run
       - run: pnpm lint:boundaries
       - run: pnpm check:parity
+      - run: pnpm lint:pins
       - run: pnpm --filter bauhaus-react smoke
       - run: pnpm --filter bauhaus-react-native build
       - run: pnpm lint:dist packages/react/dist packages/react-native/dist
