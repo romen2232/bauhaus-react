@@ -7,7 +7,7 @@ const siteDir = import.meta.dirname;
 export default defineConfig({
   root: siteDir,
   plugins: [react()],
-  resolve: { alias: { "bauhaus-react": resolve(siteDir, "../src/index.ts") } },
+  resolve: { alias: { "bauhaus-react": resolve(siteDir, "../packages/react/src/index.ts") } },
   test: {
     environment: "jsdom",
     globals: true,
