@@ -83,3 +83,31 @@ describe("toClassName: small controls", () => {
   });
 });
 
+
+describe("toClassName: links", () => {
+  it("maps underline, no-underline and a hover underline to literal classes", () => {
+    expect(toClassName({ box: { underline: { thickness: 2, offset: 4 } }, focusRing: false }).split(" ")).toEqual(
+      expect.arrayContaining(["underline", "decoration-2", "underline-offset-4"]),
+    );
+    expect(toClassName({ box: { noUnderline: true }, focusRing: false })).toBe("no-underline");
+    expect(toClassName({ box: {}, hover: { underline: { thickness: 1, offset: 4 } }, focusRing: false }).split(" ")).toEqual(
+      expect.arrayContaining(["hover:underline", "decoration-1", "underline-offset-4"]),
+    );
+    expect(toClassName({ box: { underline: undefined }, hover: { underline: { offset: 4 } }, focusRing: false })).not.toContain("decoration");
+  });
+
+  it("maps the text-flow layout, inline-block, the em gap, charcoal hover text and the transform motion", () => {
+    expect(toClassName({ box: { layout: "inline", gap: 2 }, focusRing: false })).toBe("inline-flex items-baseline gap-2");
+    expect(toClassName({ box: { layout: "inlineBlock" }, motion: "transform", focusRing: false })).toBe(
+      "inline-block motion-safe:transition-transform motion-safe:duration-150",
+    );
+    expect(toClassName({ box: { gapEm: 0.25 }, focusRing: false })).toBe("gap-[0.25em]");
+    expect(toClassName({ box: {}, hover: { fg: "charcoal" }, focusRing: false })).toBe("hover:text-bh-charcoal");
+  });
+
+  it("maps the larger text steps and tight tracking", () => {
+    const cls = (text: "lg" | "3xl" | "6xl" | "8xl") => toClassName({ box: { text }, focusRing: false });
+    expect([cls("lg"), cls("3xl"), cls("6xl"), cls("8xl")]).toEqual(["text-lg", "text-3xl", "text-6xl", "text-8xl"]);
+    expect(toClassName({ box: { tracking: "tight" }, focusRing: false })).toBe("tracking-tight");
+  });
+});

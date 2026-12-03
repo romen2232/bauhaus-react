@@ -1,9 +1,12 @@
 import type { ColorToken, FontToken, FontWeightToken, TextToken, TrackingToken } from "@bauhaus/tokens";
 import type { DarkenTone } from "../color/mix.ts";
 
+/** Underline decoration. Thickness and offset are web-only; native draws a plain underline. */
+export type Underline = { thickness?: 1 | 2 | 4; offset: 2 | 4 };
+
 /** Look rules as token references. An adapter turns these into classes (web) or styles (native). */
 export type BoxStyle = {
-  layout?: "inlineCenter" | "inlineRow" | "row" | "column" | "inline"; // inlineCenter = inline-flex centred; inlineRow = inline-flex, items centred, no main-axis centring; inline = text flow (web: inline / items-baseline)
+  layout?: "inlineCenter" | "inlineRow" | "row" | "column" | "inline" | "inlineBlock"; // inlineBlock = web inline-block, no-op on native; inlineCenter = inline-flex centred; inlineRow = inline-flex, items centred, no main-axis centring; inline = text flow (web: inline / items-baseline)
   align?: "start" | "center" | "end" | "baseline" | "stretch";
   justify?: "start" | "center" | "end" | "between";
   grow?: boolean;
@@ -21,11 +24,15 @@ export type BoxStyle = {
   overflowHidden?: boolean;
   /** With `border`, draws only that side. */
   borderSide?: "top" | "bottom" | "left";
-  underline?: { thickness: 1 | 2 | 4; offset: 2 | 4 };
+  underline?: Underline;
+  /** Explicitly no underline (web: `no-underline`). */
+  noUnderline?: boolean;
   leading?: "none" | "tight" | "normal";
   /** aria-hidden and not focusable. */
   hidden?: boolean;
   gap?: number; // spacing units
+  /** Gap as a fraction of the font size (web: `gap-[0.25em]`). */
+  gapEm?: 0.25;
   h?: number;
   px?: number;
   bg?: ColorToken | "transparent";
@@ -41,7 +48,7 @@ export type BoxStyle = {
 
 export type { DarkenTone };
 
-export type HoverStyle = { bg?: ColorToken; fg?: ColorToken } | { darken: DarkenTone };
+export type HoverStyle = { bg?: ColorToken; fg?: ColorToken; underline?: Underline } | { darken: DarkenTone };
 
 /** What a slot changes while its item is the current one (web: `aria-[current=page]:*`). */
 export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken };
@@ -52,8 +59,8 @@ export type SlotRecipe = {
   hover?: HoverStyle;
   /** Playful hard-shadow lift and press. `"hover"` lifts without the press-in (IconButton). */
   lift?: boolean | "hover";
-  /** Web transition string (colour-only). */
-  motion?: "colors";
+  /** Web transition string: colour-only, or transform for a nudging arrow. */
+  motion?: "colors" | "transform";
   /** Disabled visuals. */
   dim?: boolean;
   focusRing: boolean;
