@@ -104,7 +104,7 @@ export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = 
   column: "flex flex-col",
 };
 
-export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { start: "items-start", center: "items-center", stretch: "items-stretch", end: "items-end" };
+export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { start: "items-start", center: "items-center", stretch: "items-stretch", end: "items-end", baseline: "items-baseline" };
 export const SELF: Partial<Record<NonNullable<BoxStyle["self"]>, string>> = { center: "self-center" };
 export const JUSTIFY: Partial<Record<NonNullable<BoxStyle["justify"]>, string>> = { end: "justify-end", center: "justify-center", between: "justify-between", around: "justify-around" };
 export const GROW = "flex-1";
