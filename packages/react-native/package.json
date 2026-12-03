@@ -24,10 +24,9 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-native": "*",
-    "react-native-gesture-handler": "*",
-    "react-native-reanimated": "*",
-    "react-native-svg": "*"
+    "react-native": ">=0.88.0",
+    "react-native-reanimated": "^4.7.0",
+    "react-native-svg": "^15.16.0"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
