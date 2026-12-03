@@ -302,7 +302,7 @@ Shared behaviour:
 
 ## React Native (0.8, in progress)
 
-`bauhaus-react-native` is being built in plans; only some families are ported so far (`pnpm check:parity` lists the rest). Platform divergences from the web package:
+`bauhaus-react-native` is being built in plans; every component is ported now (`pnpm check:parity` lists none left). Platform divergences from the web package:
 
 - **Soft ProjectCard media (and MediaBlock) is greyscale on Android 12+ only.** On iOS it renders in colour unless the app enables the RN feature flag `enableSwiftUIBasedFilters` (verified from RN 0.88.1 sources, not on a simulator).
 - **Wordmark is static.** Font size is 0.18 x window width, with no scroll shrink and no sticky behaviour.
@@ -326,8 +326,12 @@ Shared behaviour:
 - **Tabs and DateStrip have no arrow-key navigation**; they are touch-first. DateStrip weekday names depend on the JS engine's `Intl` (check them on Android Hermes).
 - **Carousel swipes** (a paged scroll) on native; web has buttons only. Reduce motion jumps instead of scrolling, and a button press announces "Slide n of m".
 - **Table scrolls horizontally with 120 px minimum columns.** Rows are mapped, not virtualised, so keep tables small. A sortable header is a button whose accessibility value reads "sorted ascending", "sorted descending" or "not sorted", and each row reads out as "Column: value".
+- **Charts are one image for screen readers.** React Native has no table semantics, so a chart reads as a single element whose label is the title followed by every row of its data and the total (`"Sales. Label Jan: Value 3; Label Feb: Value 5. Total 8."`). `hideTitle` hides only the caption: the title stays in that label. Tooltips appear on tap (there is no hover), and tapping the same bar or slice again hides them. A chart draws at 320 px until it is laid out, then at its real width.
+- **AudioPlayer is UI only.** Native has no audio engine, so `src` and `children` have no effect. Drive the player from your audio library with `playing`, `currentTime`, `duration`, `onPlayingChange` and `onSeek` (for example from `expo-audio`'s player status; the library does not depend on it). Without a usable `duration` the total reads `--:--` and the scrubber does not seek. The scrubber is one adjustable element: swiping up or down seeks by 5 seconds. The same five props exist on web, where the `<audio>` element stays the source of truth and the callbacks fire.
+- **Decorations size from `style` and fill their parent.** Give each a sized box. `Stamp` is 128 px by default. Shape `spin`, Stamp `spin` and KineticRule loop with the library's animation clock and stay still with the OS reduce-motion setting.
+- **Pattern `grain` is a fixed dot field**, not SVG turbulence, which `react-native-svg` does not implement. It is the same every time.
 
-The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives, forms, overlays, collections) and is bundled by CI with `expo export`.
+The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives, forms, overlays, collections, charts, decorations) and is bundled by CI with `expo export`.
 
 ## Development
 

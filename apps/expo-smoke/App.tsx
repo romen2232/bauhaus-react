@@ -3,9 +3,11 @@ import { useState } from "react";
 import type { ComponentType } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { CardsScreen } from "./screens/CardsScreen";
+import { ChartsScreen } from "./screens/ChartsScreen";
 import { ChromeScreen } from "./screens/ChromeScreen";
 import { CollectionsScreen } from "./screens/CollectionsScreen";
 import { ControlsScreen } from "./screens/ControlsScreen";
+import { DecorationsScreen } from "./screens/DecorationsScreen";
 import { FormsScreen } from "./screens/FormsScreen";
 import { OverlaysScreen } from "./screens/OverlaysScreen";
 import { PrimitivesScreen } from "./screens/PrimitivesScreen";
@@ -18,6 +20,8 @@ const SCREENS: { name: string; Screen: ComponentType }[] = [
   { name: "Forms", Screen: FormsScreen },
   { name: "Overlays", Screen: OverlaysScreen },
   { name: "Collections", Screen: CollectionsScreen },
+  { name: "Charts", Screen: ChartsScreen },
+  { name: "Decorations", Screen: DecorationsScreen },
 ];
 
 /** Metro smoke fixture: one screen per component group, picked from a tab row. */
