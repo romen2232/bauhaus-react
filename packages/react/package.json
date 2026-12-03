@@ -22,7 +22,7 @@
   "scripts": {
     "test": "pnpm theme:write && vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "pnpm theme:write && vite build && tsc -p tsconfig.build.json",
+    "build": "pnpm theme:write && tsdown && node --experimental-strip-types scripts/write-theme-css.ts dist/theme.css",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "smoke": "node consumer-smoke/check.mjs",
@@ -38,9 +38,11 @@
     "@internationalized/date": "^3.12.4",
     "clsx": "^2.1.1",
     "react-aria-components": "^1.22.1",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.0",
+    "react-stately": "^3.52.0"
   },
   "devDependencies": {
+    "@bauhaus/core": "workspace:*",
     "@bauhaus/tokens": "workspace:*",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/inter-tight": "^5.3.0",
@@ -62,6 +64,7 @@
     "react-dom": "^19.3.1",
     "storybook": "^10.6.7",
     "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.8",
     "typescript": "^7.0.2",
     "typescript5": "npm:typescript@5.9.3",
     "vite": "^8.3.8",
