@@ -1,4 +1,4 @@
-import type { BoxStyle, Recipe, SlotRecipe } from "@bauhaus/core";
+import type { BoxStyle, FieldState, Recipe, SlotRecipe, StateStyle } from "@bauhaus/core";
 import { DARKEN, mixHex } from "@bauhaus/core";
 import type { ColorToken } from "@bauhaus/tokens";
 import { shadow as shadowToken, space, text, tracking } from "@bauhaus/tokens";
@@ -8,7 +8,13 @@ import { DIM_OPACITY, LIFT_PX, RADIUS_PX, familyOf, hexOf } from "./style-map";
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
 export type PressState = { pressed: boolean; reducedMotion: boolean };
-export type SlotState = PressState & {
+/** The field states a slot's `on` map can read. */
+export type FieldFlags = Partial<Record<FieldState, boolean>>;
+
+/** Later states win on the same key. */
+const FIELD_STATE_ORDER: FieldState[] = ["horizontal", "placeholder", "open", "selected", "checked", "focused", "invalid", "disabled"];
+
+export type SlotState = PressState & FieldFlags & {
   /** The slot's `group` ancestor is pressed. Drives `hoverFrom: "group"`. */
   groupPressed?: boolean;
   /** The item this slot belongs to is the current one. Drives `current`. */
@@ -60,6 +66,8 @@ export function toStyle(
   if (box.mtAuto) container.marginTop = "auto";
   if (box.mlAuto) container.marginLeft = "auto";
   if (box.mtNegPx) container.marginTop = -1;
+  if (box.opacity !== undefined) container.opacity = box.opacity / 100;
+  if (box.translateX !== undefined) container.transform = [{ translateX: box.translateX }];
   if (box.grayscale) container.filter = [{ grayscale: 1 }];
   if (box.position === "relative") container.position = "relative";
   else if (box.position) {
@@ -116,6 +124,11 @@ export function toStyle(
     }
   }
 
+  for (const st of FIELD_STATE_ORDER) {
+    const on = slot.on?.[st];
+    if (on && state[st]) applyStateStyle(container, label, on, box.borderSide);
+  }
+
   if (slot.dim) container.opacity = DIM_OPACITY;
 
   let shadow: ViewStyle | undefined;
@@ -158,4 +171,13 @@ function applyBorder(
   else if (side === "left") container.borderLeftWidth = border.width;
   else if (side === "notTop") Object.assign(container, { borderLeftWidth: border.width, borderRightWidth: border.width, borderBottomWidth: border.width });
   else container.borderWidth = border.width;
+}
+
+function applyStateStyle(container: Mutable<ViewStyle>, label: Mutable<TextStyle>, on: StateStyle, side: BoxStyle["borderSide"]) {
+  if (on.bg) container.backgroundColor = on.bg === "transparent" ? "transparent" : hexOf(on.bg);
+  if (on.fg) label.color = hexOf(on.fg);
+  if (on.border) applyBorder(container, on.border, side);
+  if (on.opacity !== undefined) container.opacity = on.opacity / 100;
+  if (on.translateX !== undefined) container.transform = [{ translateX: on.translateX }];
+  if (on.outline) Object.assign(container, { outlineWidth: on.outline.width, outlineColor: hexOf(on.outline.color) });
 }
