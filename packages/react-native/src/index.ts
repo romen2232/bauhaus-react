@@ -28,6 +28,7 @@ export * from "./components/playful/TabsPlayful/index";
 export * from "./components/playful/BarChartPlayful/index";
 export * from "./components/playful/LineChartPlayful/index";
 export * from "./components/playful/DonutChartPlayful/index";
+export * from "./components/playful/SparklinePlayful/index";
 // Soft look
 export * from "./components/soft/ButtonSoft/index";
 export * from "./components/soft/CardSoft/index";
@@ -53,6 +54,7 @@ export * from "./components/soft/TabsSoft/index";
 export * from "./components/soft/BarChartSoft/index";
 export * from "./components/soft/LineChartSoft/index";
 export * from "./components/soft/DonutChartSoft/index";
+export * from "./components/soft/SparklineSoft/index";
 // Swiss look
 export * from "./components/swiss/ButtonSwiss/index";
 export * from "./components/swiss/CardSwiss/index";
@@ -78,6 +80,7 @@ export * from "./components/swiss/TabsSwiss/index";
 export * from "./components/swiss/BarChartSwiss/index";
 export * from "./components/swiss/LineChartSwiss/index";
 export * from "./components/swiss/DonutChartSwiss/index";
+export * from "./components/swiss/SparklineSwiss/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
 export * from "./components/primitives/DisplayHeading/index";
