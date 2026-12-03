@@ -1,58 +1,73 @@
 "use client";
-import type { ReactNode, Ref } from "react";
-import { Tab, TabList, TabPanel, Tabs } from "react-aria-components";
+import { useTabs } from "@bauhaus/core";
+import type { TabListState } from "react-stately/useTabListState";
+import type { TabItem, TabsOwnProps } from "@bauhaus/core";
+import { useRef, type Ref } from "react";
+import { mergeProps, useFocusRing, useHover, useTab, useTabList, useTabPanel } from "react-aria";
 import { cn } from "../../../lib/cn.js";
 
-export type TabItem = { id: string; title: ReactNode; content: ReactNode; disabled?: boolean };
+export type { TabItem };
 
 export type TabsBaseClasses = { root: string; list: string; tab: string; panel: string };
 
-export type TabsBaseProps = {
-  /** Accessible name of the tab list. */
-  label: string;
-  items: TabItem[];
-  selectedKey?: string;
-  defaultSelectedKey?: string;
-  onSelectionChange?: (key: string) => void;
+export type TabsBaseProps = TabsOwnProps & {
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;
-  /** Style selection with React Aria's `data-[selected]:` attribute in `tab`. */
+  /** Style selection with the `data-[selected]:` attribute in `tab`. */
   classes: TabsBaseClasses;
 };
 
-/** Internal: tabs on React Aria (arrow-key navigation, disabled tabs skipped). */
-export function TabsBase({
-  label,
-  items,
-  selectedKey,
-  defaultSelectedKey,
-  onSelectionChange,
-  className,
-  ref,
-  classes,
-}: TabsBaseProps) {
+// react-aria bundles its own react-stately, so its state types are a separate declaration of the same shape.
+type AriaTabState = Parameters<typeof useTab>[1];
+
+const flag = (on: boolean) => (on ? "" : undefined);
+
+function TabButton({ item, state, className }: { item: TabItem; state: TabListState<TabItem>; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { tabProps, isSelected, isDisabled, isPressed } = useTab({ key: item.id }, state as unknown as AriaTabState, ref);
+  const { hoverProps, isHovered } = useHover({ isDisabled });
+  const { focusProps, isFocusVisible } = useFocusRing();
   return (
-    <Tabs
+    <div
+      {...mergeProps(tabProps, hoverProps, focusProps)}
       ref={ref}
-      className={cn(classes.root, className)}
-      selectedKey={selectedKey}
-      defaultSelectedKey={defaultSelectedKey}
-      onSelectionChange={onSelectionChange ? (key) => onSelectionChange(String(key)) : undefined}
-      disabledKeys={items.filter((i) => i.disabled).map((i) => i.id)}
+      className={className}
+      data-selected={flag(isSelected)}
+      data-disabled={flag(isDisabled)}
+      data-hovered={flag(isHovered)}
+      data-pressed={flag(isPressed)}
+      data-focus-visible={flag(isFocusVisible)}
     >
-      <TabList aria-label={label} className={classes.list}>
+      {item.title}
+    </div>
+  );
+}
+
+function Panel({ item, state, className }: { item: TabItem; state: TabListState<TabItem>; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { tabPanelProps } = useTabPanel({}, state as unknown as AriaTabState, ref);
+  const { focusProps, isFocusVisible } = useFocusRing();
+  return (
+    <div {...mergeProps(tabPanelProps, focusProps)} ref={ref} className={className} data-focus-visible={flag(isFocusVisible)}>
+      {item.content}
+    </div>
+  );
+}
+
+/** Internal: tabs on React Aria hooks (arrow-key navigation, disabled tabs skipped). */
+export function TabsBase({ label, items, selectedKey, defaultSelectedKey, onSelectionChange, className, ref, classes }: TabsBaseProps) {
+  const { state, selectedItem } = useTabs({ items, selectedKey, defaultSelectedKey, onSelectionChange });
+  const listRef = useRef<HTMLDivElement>(null);
+  const { tabListProps } = useTabList({ "aria-label": label }, state as unknown as AriaTabState, listRef);
+  return (
+    <div ref={ref} className={cn(classes.root, className)}>
+      <div {...tabListProps} ref={listRef} className={classes.list}>
         {items.map((item) => (
-          <Tab key={item.id} id={item.id} className={classes.tab}>
-            {item.title}
-          </Tab>
+          <TabButton key={item.id} item={item} state={state} className={classes.tab} />
         ))}
-      </TabList>
-      {items.map((item) => (
-        <TabPanel key={item.id} id={item.id} className={classes.panel}>
-          {item.content}
-        </TabPanel>
-      ))}
-    </Tabs>
+      </div>
+      {selectedItem ? <Panel key={selectedItem.id} item={selectedItem} state={state} className={classes.panel} /> : null}
+    </div>
   );
 }

@@ -6,7 +6,7 @@ export type Underline = { thickness?: 1 | 2 | 4; offset: 2 | 4 };
 
 /** Look rules as token references. An adapter turns these into classes (web) or styles (native). */
 export type BoxStyle = {
-  layout?: "inlineCenter" | "inlineRow" | "row" | "column" | "inline" | "inlineBlock"; // inlineBlock = web inline-block, no-op on native; inlineCenter = inline-flex centred; inlineRow = inline-flex, items centred, no main-axis centring; inline = text flow (web: inline / items-baseline)
+  layout?: "inlineCenter" | "inlineRow" | "inlineFlex" | "row" | "column" | "inline" | "inlineBlock"; // inlineBlock = web inline-block, no-op on native; inlineCenter = inline-flex centred; inlineRow = inline-flex, items centred, no main-axis centring; inlineFlex = plain inline-flex (native: a row); inline = text flow (web: inline / items-baseline)
   align?: "start" | "center" | "end" | "baseline" | "stretch";
   justify?: "start" | "center" | "end" | "between" | "around";
   grow?: boolean;

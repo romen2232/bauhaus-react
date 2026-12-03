@@ -138,3 +138,8 @@ export type { SelectItem, SelectOwnProps, SelectRecipe } from "./select/types.ts
 export { useOverlay } from "./overlay/use-overlay.ts";
 export { OVERLAY_MOTION } from "./overlay/motion.ts";
 export type { OverlayMotion, OverlayStateProps } from "./overlay/types.ts";
+export { tabsPlayfulRecipe } from "./tabs/recipe-playful.ts";
+export { tabsSoftRecipe } from "./tabs/recipe-soft.ts";
+export { tabsSwissRecipe } from "./tabs/recipe-swiss.ts";
+export { useTabs } from "./tabs/use-tabs.ts";
+export type { TabItem, TabsOwnProps, TabsRecipe } from "./tabs/types.ts";
