@@ -232,3 +232,24 @@ describe("toClassName: text field boxes", () => {
     expect(toClassName({ box: { px: 0, size: 2 }, focusRing: false }).split(" ").sort()).toEqual(["px-0", "size-2"]);
   });
 });
+
+describe("toClassName: toggle boxes", () => {
+  it("maps the half-step margins, the sizes and the fixed track dimensions toggles use", () => {
+    expect(toClassName({ box: { mt: 0.5, ml: 0.5, size: 6 }, focusRing: false }).split(" ").sort()).toEqual(["ml-0.5", "mt-0.5", "size-6"]);
+    expect(toClassName({ box: { h: 7, w: 12 }, focusRing: false }).split(" ").sort()).toEqual(["h-7", "w-12"]);
+    expect(toClassName({ box: { h: 6, w: 11 }, focusRing: false }).split(" ").sort()).toEqual(["h-6", "w-11"]);
+    expect(toClassName({ box: { size: 4 }, focusRing: false })).toBe("size-4");
+  });
+
+  it("maps the medium radius", () => {
+    expect(toClassName({ box: { radius: "md" }, focusRing: false })).toBe("rounded-md");
+  });
+
+  it("maps a checked horizontal shift to a translate literal", () => {
+    expect(toClassName({ box: {}, on: { checked: { translateX: 24 } }, focusRing: false })).toBe("data-[checked]:translate-x-6");
+  });
+
+  it("maps a checked text colour with the paper white token", () => {
+    expect(toClassName({ box: {}, on: { checked: { bg: "ink", fg: "paperWhite" } }, focusRing: false })).toBe("data-[checked]:bg-bh-ink data-[checked]:text-bh-paper-white");
+  });
+});

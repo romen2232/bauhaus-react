@@ -317,3 +317,9 @@ describe("toStyle: margins and un-uppercase", () => {
     expect(toStyle({ box: { uppercase: true }, focusRing: false }, rest).label.textTransform).toBe("uppercase");
   });
 });
+
+describe("toStyle: medium radius", () => {
+  it("maps radius md to 6px", () => {
+    expect(toStyle({ box: { radius: "md" }, focusRing: false }, { pressed: false, reducedMotion: false }).container.borderRadius).toBe(6);
+  });
+});

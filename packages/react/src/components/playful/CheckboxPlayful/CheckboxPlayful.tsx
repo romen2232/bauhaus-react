@@ -1,7 +1,7 @@
 "use client";
+import { checkboxPlayfulRecipe } from "@bauhaus/core";
 import { CheckboxBase, type CheckboxBaseProps } from "../../_base/Checkbox/CheckboxBase.js";
-import { CHECKBOX_CLASSES, PLAYFUL_CHECKED } from "../../../lib/fields.js";
-import { cn } from "../../../lib/cn.js";
+import { checkboxClasses } from "../../_base/Field/toggle-classes.js";
 import type { FillColor } from "../../../lib/palette.js";
 
 export type CheckboxPlayfulProps = Omit<CheckboxBaseProps, "classes"> & {
@@ -11,6 +11,5 @@ export type CheckboxPlayfulProps = Omit<CheckboxBaseProps, "classes"> & {
 
 /** Playful checkbox. */
 export function CheckboxPlayful({ color = "ink", ...props }: CheckboxPlayfulProps) {
-  const classes = CHECKBOX_CLASSES.playful;
-  return <CheckboxBase {...props} classes={{ ...classes, box: cn(classes.box, PLAYFUL_CHECKED[color]) }} />;
+  return <CheckboxBase {...props} classes={checkboxClasses(checkboxPlayfulRecipe({ color }))} />;
 }

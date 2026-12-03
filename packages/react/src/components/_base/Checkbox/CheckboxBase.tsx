@@ -1,39 +1,23 @@
 "use client";
-import type { Ref } from "react";
-import { CheckboxButton, CheckboxField } from "react-aria-components";
+import { CHECKBOX_GLYPH } from "@bauhaus/core";
+import type { CheckboxOwnProps } from "@bauhaus/core";
+import { useRef, type Ref } from "react";
+import { mergeProps, useCheckbox, useFocusRing, useId, VisuallyHidden } from "react-aria";
+import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import type { CheckboxClassSet } from "../../../lib/fields.js";
-import {
-  FieldDescription,
-  FieldLabel,
-  FieldMessage,
-  type FieldCommonProps,
-} from "../Field/FieldParts.js";
+import type { FieldClassSet } from "../../../lib/fields.js";
+import { FieldDescription, FieldLabel, FieldMessage, isEmpty } from "../Field/FieldSlots.js";
 
-export type CheckboxBaseClasses = CheckboxClassSet;
+export type CheckboxBaseClasses = FieldClassSet & { button: string; box: string; indicator: string };
 
-export type CheckboxBaseProps = FieldCommonProps & {
-  isSelected?: boolean;
-  defaultSelected?: boolean;
-  onChange?: (isSelected: boolean) => void;
-  isIndeterminate?: boolean;
-  /** With `value`, participates in native `FormData` while checked. */
-  name?: string;
-  value?: string;
-  isRequired?: boolean;
-  isInvalid?: boolean;
-  isDisabled?: boolean;
-  isReadOnly?: boolean;
-  validate?: (isSelected: boolean) => string | string[] | true | null | undefined;
-  /** `"aria"` (default) validates live; `"native"` defers to the browser on submit. */
-  validationBehavior?: "aria" | "native";
+export type CheckboxBaseProps = CheckboxOwnProps & {
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;
   classes: CheckboxBaseClasses;
 };
 
-/** Internal: checkbox on React Aria's `CheckboxField` (label, description and error are linked). */
+/** Internal: checkbox on react-aria hooks. One `<label>` wraps the hidden input, the box and the label text. */
 export function CheckboxBase({
   label,
   hideLabel,
@@ -45,32 +29,52 @@ export function CheckboxBase({
   classes,
   ...rest
 }: CheckboxBaseProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const descriptionId = useId();
+  const errorId = useId();
+  const state = useToggleState({ isSelected: rest.isSelected, defaultSelected: rest.defaultSelected, onChange: rest.onChange, isReadOnly: rest.isReadOnly });
+  const field = useCheckbox({ ...rest, children: label, validationBehavior }, state, inputRef);
+  const { isFocused, isFocusVisible, focusProps } = useFocusRing();
+  const { isInvalid, isDisabled, isSelected, validationErrors, validationDetails } = field;
+  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  const describedBy = [!isEmpty(description) && descriptionId, isInvalid && errorId].filter(Boolean).join(" ") || undefined;
+  const isIndeterminate = rest.isIndeterminate === true;
+  const on = isSelected || isIndeterminate;
+  // The data attributes below are what the class literals (`data-[checked]:`, `group-data-[focus-visible]:`) read.
   return (
-    <CheckboxField
-      {...rest}
+    <div
       ref={ref}
-      validationBehavior={validationBehavior}
       className={cn(classes.root, className)}
+      data-disabled={isDisabled || undefined}
+      data-invalid={isInvalid || undefined}
+      data-readonly={rest.isReadOnly || undefined}
+      data-required={rest.isRequired || undefined}
     >
-      <CheckboxButton className={classes.button}>
-        {({ isSelected, isIndeterminate }) => {
-          const on = isSelected || isIndeterminate;
-          return (
-            <>
-              <span aria-hidden="true" data-checked={on || undefined} className={classes.box}>
-                <span className={classes.indicator}>
-                  {isIndeterminate ? "—" : isSelected ? "✓" : null}
-                </span>
-              </span>
-              <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
-                {label}
-              </FieldLabel>
-            </>
-          );
-        }}
-      </CheckboxButton>
-      <FieldDescription classes={classes}>{description}</FieldDescription>
-      <FieldMessage classes={classes} errorMessage={errorMessage} />
-    </CheckboxField>
+      <label
+        {...field.labelProps}
+        className={classes.button}
+        data-selected={isSelected || undefined}
+        data-disabled={isDisabled || undefined}
+        data-invalid={isInvalid || undefined}
+        data-focused={isFocused || undefined}
+        data-focus-visible={isFocusVisible || undefined}
+      >
+        <VisuallyHidden elementType="span">
+          <input {...mergeProps(field.inputProps, focusProps)} ref={inputRef} aria-describedby={describedBy} />
+        </VisuallyHidden>
+        <span aria-hidden="true" data-checked={on || undefined} className={classes.box}>
+          <span className={classes.indicator}>{isIndeterminate ? CHECKBOX_GLYPH.indeterminate : isSelected ? CHECKBOX_GLYPH.selected : null}</span>
+        </span>
+        <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+          {label}
+        </FieldLabel>
+      </label>
+      <FieldDescription classes={classes} descriptionProps={{ id: descriptionId }}>
+        {description}
+      </FieldDescription>
+      <FieldMessage classes={classes} errorMessageProps={{ id: errorId }} isInvalid={isInvalid}>
+        {message}
+      </FieldMessage>
+    </div>
   );
 }

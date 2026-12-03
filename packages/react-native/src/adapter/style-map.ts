@@ -8,6 +8,8 @@ export const RADIUS_PX: Record<NonNullable<BoxStyle["radius"]>, number> = {
   none: 0,
   full: 9999,
   soft: radius.soft,
+  /** Tailwind `rounded-md` (0.375rem). */
+  md: 6,
 };
 
 /** Registered family name for a font and weight; falls back to the regular face. */

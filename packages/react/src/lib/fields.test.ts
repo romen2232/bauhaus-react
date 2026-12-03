@@ -19,7 +19,7 @@ it.each(looks)("%s fields define every slot", (look) => {
 });
 
 import { FILL_CLASSES, SOFT_TONE_CLASSES, type FillColor, type SoftTone } from "./palette";
-import { CHECKBOX_CLASSES, PLAYFUL_CHECKED, SOFT_CHECKED, SOFT_OFF, SWITCH_CLASSES, RADIO_CLASSES } from "./fields";
+import { PLAYFUL_CHECKED, SOFT_CHECKED, SOFT_OFF, RADIO_CLASSES } from "./fields";
 
 const prefix = (s: string) => s.split(" ").map((t) => `data-[checked]:${t}`).join(" ");
 
@@ -37,49 +37,8 @@ it.each(Object.keys(SOFT_TONE_CLASSES) as SoftTone[])(
   },
 );
 
-it("Soft unchecked controls carry a 1px charcoal outline", () => {
-  for (const k of ["checkbox", "radio", "track"] as const) {
-    expect(SOFT_OFF[k]).toContain("border border-bh-charcoal");
-  }
-  expect(SOFT_OFF.thumb).toBe("bg-bh-charcoal");
-});
-
-it("checkbox classes define every slot and markers follow the look", () => {
-  for (const look of looks) {
-    for (const slot of ["root", "button", "box", "indicator", "label", "error"] as const) {
-      expect(CHECKBOX_CLASSES[look][slot]).toBeTypeOf("string");
-    }
-    expect(CHECKBOX_CLASSES[look].box).toContain("group-data-[focus-visible]:outline-bh-ink");
-    expect(CHECKBOX_CLASSES[look].error).not.toMatch(/text-bh-(red|accent)/);
-  }
-  expect(CHECKBOX_CLASSES.playful.errorMarker).toContain("bg-bh-red");
-  expect(CHECKBOX_CLASSES.soft.errorMarker).toContain("bg-bh-red");
-  expect(CHECKBOX_CLASSES.soft.errorMarker).toContain("rounded-full");
-  expect(CHECKBOX_CLASSES.swiss.errorMarker).toContain("bg-bh-accent");
-  expect(CHECKBOX_CLASSES.swiss.box).toContain("data-[checked]:bg-bh-ink");
-});
-
-it("switch classes define every slot and markers follow the look", () => {
-  for (const look of looks) {
-    for (const slot of ["root", "button", "track", "thumb", "label", "error"] as const) {
-      expect(SWITCH_CLASSES[look][slot]).toBeTypeOf("string");
-    }
-    expect(SWITCH_CLASSES[look].track).toContain("group-data-[focus-visible]:outline-bh-ink");
-    expect(SWITCH_CLASSES[look].error).not.toMatch(/text-bh-(red|accent)/);
-  }
-  expect(SWITCH_CLASSES.playful.errorMarker).toContain("bg-bh-red");
-  expect(SWITCH_CLASSES.soft.errorMarker).toContain("rounded-full");
-  expect(SWITCH_CLASSES.swiss.errorMarker).toContain("bg-bh-accent");
-});
-
-it("switch tracks follow the look and only Swiss avoids translate", () => {
-  expect(SWITCH_CLASSES.playful.track).toContain("border-2 border-bh-ink");
-  expect(SWITCH_CLASSES.soft.track).toContain(SOFT_OFF.track);
-  expect(SWITCH_CLASSES.soft.thumb).toContain(SOFT_OFF.thumb);
-  expect(SWITCH_CLASSES.soft.thumb).toContain("border border-bh-charcoal");
-  expect(SWITCH_CLASSES.swiss.track).toContain("data-[checked]:bg-bh-ink");
-  expect(SWITCH_CLASSES.swiss.thumb).not.toMatch(/translate|rounded/);
-  expect(SWITCH_CLASSES.soft.thumb).not.toContain("translate");
+it("Soft unchecked radios carry a 1px charcoal outline", () => {
+  expect(SOFT_OFF.radio).toContain("border border-bh-charcoal");
 });
 
 it("radio classes define every slot and markers follow the look", () => {

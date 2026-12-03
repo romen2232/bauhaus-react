@@ -38,6 +38,14 @@ import { footerSwissRecipe } from "../footer/recipe-swiss.ts";
 import { bottomNavPlayfulRecipe } from "../bottom-nav/recipe-playful.ts";
 import { bottomNavSoftRecipe } from "../bottom-nav/recipe-soft.ts";
 import { bottomNavSwissRecipe } from "../bottom-nav/recipe-swiss.ts";
+import { CHECKBOX_DEFAULTS } from "../checkbox/defaults.ts";
+import { checkboxPlayfulRecipe } from "../checkbox/recipe-playful.ts";
+import { checkboxSoftRecipe } from "../checkbox/recipe-soft.ts";
+import { checkboxSwissRecipe } from "../checkbox/recipe-swiss.ts";
+import { SWITCH_DEFAULTS } from "../switch/defaults.ts";
+import { switchPlayfulRecipe } from "../switch/recipe-playful.ts";
+import { switchSoftRecipe } from "../switch/recipe-soft.ts";
+import { switchSwissRecipe } from "../switch/recipe-swiss.ts";
 import { textAreaPlayfulRecipe } from "../text-area/recipe-playful.ts";
 import { textAreaSoftRecipe } from "../text-area/recipe-soft.ts";
 import { textAreaSwissRecipe } from "../text-area/recipe-swiss.ts";
@@ -55,6 +63,8 @@ type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<
 const SOFT_OUTLINE_SLOTS: Record<string, string[]> = {
   "TextFieldSoft": ["input"],
   "TextAreaSoft": ["textarea"],
+  "CheckboxSoft": ["box"],
+  "SwitchSoft": ["track", "thumb"],
 };
 
 /** Every family task appends its recipes here. */
@@ -108,6 +118,12 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "TextAreaPlayful", recipe: textAreaPlayfulRecipe() },
   { look: "soft", name: "TextAreaSoft", recipe: textAreaSoftRecipe() },
   { look: "swiss", name: "TextAreaSwiss", recipe: textAreaSwissRecipe() },
+  { look: "playful", name: "CheckboxPlayful", recipe: checkboxPlayfulRecipe(CHECKBOX_DEFAULTS.playful) },
+  { look: "soft", name: "CheckboxSoft", recipe: checkboxSoftRecipe(CHECKBOX_DEFAULTS.soft) },
+  { look: "swiss", name: "CheckboxSwiss", recipe: checkboxSwissRecipe() },
+  { look: "playful", name: "SwitchPlayful", recipe: switchPlayfulRecipe(SWITCH_DEFAULTS.playful) },
+  { look: "soft", name: "SwitchSoft", recipe: switchSoftRecipe(SWITCH_DEFAULTS.soft) },
+  { look: "swiss", name: "SwitchSwiss", recipe: switchSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];

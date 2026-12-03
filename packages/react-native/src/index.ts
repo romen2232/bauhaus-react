@@ -14,6 +14,8 @@ export * from "./components/playful/TagPlayful/index";
 export * from "./components/playful/TextLinkPlayful/index";
 export * from "./components/playful/TextAreaPlayful/index";
 export * from "./components/playful/TextFieldPlayful/index";
+export * from "./components/playful/CheckboxPlayful/index";
+export * from "./components/playful/SwitchPlayful/index";
 // Soft look
 export * from "./components/soft/ButtonSoft/index";
 export * from "./components/soft/CardSoft/index";
@@ -25,6 +27,8 @@ export * from "./components/soft/TagSoft/index";
 export * from "./components/soft/TextLinkSoft/index";
 export * from "./components/soft/TextAreaSoft/index";
 export * from "./components/soft/TextFieldSoft/index";
+export * from "./components/soft/CheckboxSoft/index";
+export * from "./components/soft/SwitchSoft/index";
 // Swiss look
 export * from "./components/swiss/ButtonSwiss/index";
 export * from "./components/swiss/CardSwiss/index";
@@ -36,6 +40,8 @@ export * from "./components/swiss/TagSwiss/index";
 export * from "./components/swiss/TextLinkSwiss/index";
 export * from "./components/swiss/TextAreaSwiss/index";
 export * from "./components/swiss/TextFieldSwiss/index";
+export * from "./components/swiss/CheckboxSwiss/index";
+export * from "./components/swiss/SwitchSwiss/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
 export * from "./components/primitives/DisplayHeading/index";

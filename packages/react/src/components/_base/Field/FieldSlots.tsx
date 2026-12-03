@@ -2,7 +2,8 @@ import type { HTMLAttributes, LabelHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { FieldClassSet } from "../../../lib/fields.js";
 
-const isEmpty = (children: ReactNode) => children === undefined || children === null || children === false || children === "";
+/** True for content that renders nothing (also decides whether a description is linked). */
+export const isEmpty = (children: ReactNode) => children === undefined || children === null || children === false || children === "";
 
 /** Internal: label with an optional "(required)" marker. `labelProps` come from a `react-aria` hook. */
 export function FieldLabel({

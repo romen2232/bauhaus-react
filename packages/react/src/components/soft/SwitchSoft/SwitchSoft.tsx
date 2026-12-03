@@ -1,7 +1,7 @@
 "use client";
+import { switchSoftRecipe } from "@bauhaus/core";
+import { switchClasses } from "../../_base/Field/toggle-classes.js";
 import { SwitchBase, type SwitchBaseProps } from "../../_base/Switch/SwitchBase.js";
-import { SWITCH_CLASSES, SOFT_CHECKED } from "../../../lib/fields.js";
-import { cn } from "../../../lib/cn.js";
 import type { SoftTone } from "../../../lib/palette.js";
 
 export type SwitchSoftProps = Omit<SwitchBaseProps, "classes"> & {
@@ -11,6 +11,5 @@ export type SwitchSoftProps = Omit<SwitchBaseProps, "classes"> & {
 
 /** Soft switch. */
 export function SwitchSoft({ tone = "neutral", ...props }: SwitchSoftProps) {
-  const classes = SWITCH_CLASSES.soft;
-  return <SwitchBase {...props} classes={{ ...classes, track: cn(classes.track, SOFT_CHECKED[tone]) }} />;
+  return <SwitchBase {...props} classes={switchClasses("soft", switchSoftRecipe({ tone }))} />;
 }
