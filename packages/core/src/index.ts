@@ -68,12 +68,27 @@ export { bottomNavSwissRecipe } from "./bottom-nav/recipe-swiss.ts";
 export type { BottomNavItem, BottomNavOwnProps } from "./bottom-nav/types.ts";
 export type {
   BigNumberOwnProps,
+  ContainerOwnProps,
   DisplayHeadingOwnProps,
+  GridCols,
+  GridGap,
+  GridOwnProps,
   DisplayHeadingSize,
   IndexCounterOwnProps,
   NumberColor,
   NumberStepperOwnProps,
+  ProgressRuleOwnProps,
   QuoteBlockOwnProps,
+  RuledListItem,
+  RuledListOffset,
+  RuledListOwnProps,
   SectionLabelOwnProps,
+  StatColumnItem,
+  StatColumnsOwnProps,
+  StepperOwnProps,
+  StepperStep,
+  TimelineItem,
+  TimelineOwnProps,
   WordmarkOwnProps,
 } from "./primitives/types.ts";
+export { clampProgress } from "./primitives/clamp-progress.ts";

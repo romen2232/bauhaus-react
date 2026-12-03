@@ -1,9 +1,9 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { RuledListItem, RuledListOffset, RuledListOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type RuledListOffset = 0 | 1 | 2 | 3;
-export type RuledListItem = { content: ReactNode; offset?: RuledListOffset };
-export type RuledListProps = ComponentProps<"ul"> & { items: RuledListItem[] };
+export type { RuledListItem, RuledListOffset };
+export type RuledListProps = ComponentProps<"ul"> & RuledListOwnProps;
 
 // Offsets step in eighths of the row, for asymmetric "staff" layouts (BauhausConcept).
 const OFFSETS: Record<RuledListOffset, string> = {
