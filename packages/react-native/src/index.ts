@@ -18,6 +18,7 @@ export * from "./components/playful/CheckboxPlayful/index";
 export * from "./components/playful/SwitchPlayful/index";
 export * from "./components/playful/RadioGroupPlayful/index";
 export * from "./components/playful/SelectPlayful/index";
+export * from "./components/playful/CarouselPlayful/index";
 export * from "./components/playful/DateStripPlayful/index";
 export * from "./components/playful/TabsPlayful/index";
 // Soft look
@@ -35,6 +36,7 @@ export * from "./components/soft/CheckboxSoft/index";
 export * from "./components/soft/SwitchSoft/index";
 export * from "./components/soft/RadioGroupSoft/index";
 export * from "./components/soft/SelectSoft/index";
+export * from "./components/soft/CarouselSoft/index";
 export * from "./components/soft/DateStripSoft/index";
 export * from "./components/soft/TabsSoft/index";
 // Swiss look
@@ -52,6 +54,7 @@ export * from "./components/swiss/CheckboxSwiss/index";
 export * from "./components/swiss/SwitchSwiss/index";
 export * from "./components/swiss/RadioGroupSwiss/index";
 export * from "./components/swiss/SelectSwiss/index";
+export * from "./components/swiss/CarouselSwiss/index";
 export * from "./components/swiss/DateStripSwiss/index";
 export * from "./components/swiss/TabsSwiss/index";
 // Primitives

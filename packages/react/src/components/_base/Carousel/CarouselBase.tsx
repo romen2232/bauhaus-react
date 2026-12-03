@@ -1,5 +1,7 @@
 "use client";
-import { Children, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { CAROUSEL_LABELS, carouselStatus, useCarousel } from "@bauhaus/core";
+import type { CarouselOwnProps } from "@bauhaus/core";
+import { Children, useEffect, useRef, type ReactNode, type Ref } from "react";
 import { cn } from "../../../lib/cn.js";
 import { IndexCounter } from "../../primitives/IndexCounter/IndexCounter.js";
 import { ProgressRule } from "../../primitives/ProgressRule/ProgressRule.js";
@@ -20,14 +22,7 @@ export type CarouselBaseClasses = {
   pager: string;
 };
 
-export type CarouselBaseProps = {
-  /** Accessible name of the carousel region. */
-  label: string;
-  /** One child per slide. */
-  children: ReactNode;
-  index?: number;
-  defaultIndex?: number;
-  onIndexChange?: (index: number) => void;
+export type CarouselBaseProps = CarouselOwnProps & {
   /** Renders the previous/next control with the look's icon button. */
   renderButton: (props: CarouselButtonProps) => ReactNode;
   className?: string;
@@ -44,7 +39,7 @@ export function CarouselBase({
   label,
   children,
   index,
-  defaultIndex = 0,
+  defaultIndex,
   onIndexChange,
   renderButton,
   className,
@@ -53,8 +48,8 @@ export function CarouselBase({
 }: CarouselBaseProps) {
   const slides = Children.toArray(children);
   const count = slides.length;
-  const [inner, setInner] = useState(defaultIndex);
-  const current = Math.min(Math.max(index ?? inner, 0), Math.max(count - 1, 0));
+  const carousel = useCarousel({ count, index, defaultIndex, onIndexChange });
+  const current = carousel.index;
 
   const controls = useRef<HTMLDivElement>(null);
   const keepFocus = useRef(false);
@@ -62,8 +57,7 @@ export function CarouselBase({
   const go = (next: number) => {
     // Only a move started from the controls may move focus afterwards.
     keepFocus.current = controls.current?.contains(document.activeElement) ?? false;
-    if (index === undefined) setInner(next);
-    onIndexChange?.(next);
+    carousel.go(next);
   };
 
   // Reaching an end disables the button the user just pressed; hand focus to an enabled control
@@ -100,20 +94,20 @@ export function CarouselBase({
         </div>
       </div>
       <div ref={controls} className={classes.controls}>
-        {renderButton({ direction: "prev", label: "Previous slide", disabled: current <= 0, onClick: () => go(current - 1) })}
+        {renderButton({ direction: "prev", label: CAROUSEL_LABELS.prev, disabled: !carousel.canPrev, onClick: () => go(current - 1) })}
         <div className={classes.pager}>
           <IndexCounter current={count === 0 ? 0 : current + 1} total={count} />
           <ProgressRule value={count === 0 ? 0 : (current + 1) / count} color="ink" className="flex-1" />
         </div>
         {renderButton({
           direction: "next",
-          label: "Next slide",
-          disabled: current >= count - 1,
+          label: CAROUSEL_LABELS.next,
+          disabled: !carousel.canNext,
           onClick: () => go(current + 1),
         })}
       </div>
       <p aria-live="polite" aria-atomic="true" className="sr-only">
-        {`Slide ${count === 0 ? 0 : current + 1} of ${count}`}
+        {carouselStatus(current, count)}
       </p>
     </section>
   );

@@ -1,16 +1,20 @@
 "use client";
+import { carouselSwissRecipe, CAROUSEL_GLYPH } from "@bauhaus/core";
+import { toClassName } from "../../../adapter/to-class-name.js";
+import { cn } from "../../../lib/cn.js";
 import { CarouselBase, type CarouselBaseProps } from "../../_base/Carousel/CarouselBase.js";
 import { IconButtonSwiss } from "../IconButtonSwiss/IconButtonSwiss.js";
 
 export type CarouselSwissProps = Omit<CarouselBaseProps, "classes" | "renderButton">;
 
+const R = carouselSwissRecipe();
 const CLASSES = {
-  root: "flex flex-col gap-4",
-  viewport: "overflow-hidden",
-  track: "",
-  slide: "",
-  controls: "flex items-center gap-4",
-  pager: "flex flex-1 items-center gap-4 [&>span]:font-bh-grotesk [&>div]:h-px",
+  root: toClassName(R.root),
+  viewport: toClassName(R.viewport),
+  track: toClassName(R.track),
+  slide: toClassName(R.slide),
+  controls: toClassName(R.controls),
+  pager: cn(toClassName(R.pager), "[&>span]:font-bh-grotesk [&>div]:h-px"), // web-only: style the counter and rule children
 };
 
 /** Swiss carousel with outlined round arrows and a grotesk index plus hairline progress rule. */
@@ -27,7 +31,7 @@ export function CarouselSwiss(props: CarouselSwissProps) {
           disabled={disabled}
           onClick={onClick}
         >
-          {direction === "prev" ? "←" : "→"}
+          {CAROUSEL_GLYPH[direction]}
         </IconButtonSwiss>
       )}
     />
