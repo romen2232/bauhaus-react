@@ -1,14 +1,11 @@
+import { ribbonText, type RibbonAngle, type RibbonOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { FILL_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { FILL_CLASSES } from "../../../lib/palette.js";
 
-export type RibbonAngle = -12 | -6 | 6 | 12;
+export type { RibbonAngle };
 
-export type RibbonProps = Omit<ComponentProps<"div">, "color"> & {
-  text: string;
-  angle?: RibbonAngle;
-  color?: FillColor;
-};
+export type RibbonProps = Omit<ComponentProps<"div">, "color"> & RibbonOwnProps;
 
 const ANGLES: Record<RibbonAngle, string> = {
   [-12]: "-rotate-12",
@@ -16,8 +13,6 @@ const ANGLES: Record<RibbonAngle, string> = {
   6: "rotate-6",
   12: "rotate-12",
 };
-
-const REPEAT = 8;
 
 /** Diagonal band of repeated text across its container (Courageously, constructivist gesture). */
 export function Ribbon({ text, angle = -12, color = "red", className, ...props }: RibbonProps) {
@@ -30,7 +25,7 @@ export function Ribbon({ text, angle = -12, color = "red", className, ...props }
           FILL_CLASSES[color],
         )}
       >
-        {Array.from({ length: REPEAT }, () => text).join(" — ")}
+        {ribbonText(text)}
       </div>
     </div>
   );

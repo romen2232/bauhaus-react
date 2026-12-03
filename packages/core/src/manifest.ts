@@ -228,6 +228,11 @@ export const PORTED: readonly string[] = [
   "Shape",
   "Pattern",
   "ShapeMosaic",
+  "Ribbon",
+  "Stamp",
+  "SkewBar",
+  "KineticRule",
+  "Composition",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */

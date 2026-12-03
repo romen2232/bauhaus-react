@@ -1,15 +1,9 @@
+import { STAMP_PATH, stampText, type StampOwnProps } from "@bauhaus/core";
 import { useId, type ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { FILL_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { FILL_CLASSES } from "../../../lib/palette.js";
 
-export type StampProps = Omit<ComponentProps<"div">, "color"> & {
-  text: string;
-  color?: FillColor;
-  /** Slow continuous rotation; disabled for users who prefer reduced motion. */
-  spin?: boolean;
-};
-
-const CIRCLE_PATH = "M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0";
+export type StampProps = Omit<ComponentProps<"div">, "color"> & StampOwnProps;
 
 /** Circular rotating text badge. Size it with className. */
 export function Stamp({ text, color = "yellow", spin = false, className, ...props }: StampProps) {
@@ -28,9 +22,9 @@ export function Stamp({ text, color = "yellow", spin = false, className, ...prop
         aria-hidden="true"
         className={cn("size-full", spin && "motion-safe:animate-bh-spin")}
       >
-        <path id={pathId} d={CIRCLE_PATH} fill="none" />
+        <path id={pathId} d={STAMP_PATH} fill="none" />
         <text className="fill-current font-bh-display text-[10px] font-bold uppercase tracking-[0.2em]">
-          <textPath href={`#${pathId}`}>{`${text} · `}</textPath>
+          <textPath href={`#${pathId}`}>{stampText(text)}</textPath>
         </text>
       </svg>
     </div>

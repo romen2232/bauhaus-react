@@ -249,3 +249,5 @@ export type {
   SkewBarOwnProps,
   StampOwnProps,
 } from "./decoration/types.ts";
+export { compositionRect } from "./decoration/composition.ts";
+export { RIBBON_DEG, RIBBON_REPEAT, SKEW_DEG, SKEW_SHADOW_OFFSET, STAMP_PATH, STAMP_SIZE, ribbonText, stampText } from "./decoration/text.ts";
