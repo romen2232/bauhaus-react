@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { COMPONENTS, NOT_YET_PORTED, PORTED } from "./manifest.ts";
 
 describe("manifest", () => {
+  it("lists each component once", () => {
+    expect(new Set(COMPONENTS).size).toBe(COMPONENTS.length);
+  });
+
   it("leaves unported everything but the ported list", () => {
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !PORTED.includes(n)));
   });
