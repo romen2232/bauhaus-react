@@ -1,30 +1,8 @@
-export type FillColor = "red" | "yellow" | "blue" | "navy" | "sky" | "pink" | "orange" | "ink" | "paper";
+import { HEX, SOFT_HEX, SOFT_TONE_TEXT_ON, SWISS_HEX, TEXT_ON } from "@bauhaus/tokens";
+import type { FillColor, SoftTone } from "@bauhaus/tokens";
 
-/** Hex values mirrored from theme.css; used for contrast tests and SVG fills. */
-export const HEX: Record<FillColor, string> = {
-  red: "#EA4535",
-  yellow: "#F5B62A",
-  blue: "#1F5FD8",
-  navy: "#1A2340",
-  sky: "#00A8FC",
-  pink: "#FF77A8",
-  orange: "#F06030",
-  ink: "#111111",
-  paper: "#F4EFE6",
-};
-
-/** Text color that passes WCAG AA on each fill. */
-export const TEXT_ON: Record<FillColor, "ink" | "paper"> = {
-  red: "ink",
-  yellow: "ink",
-  blue: "paper",
-  navy: "paper",
-  sky: "ink",
-  pink: "ink",
-  orange: "ink",
-  ink: "paper",
-  paper: "ink",
-};
+export { HEX, SOFT_HEX, SOFT_TONE_TEXT_ON, SWISS_HEX, TEXT_ON };
+export type { FillColor, SoftTone };
 
 // Literal class strings: the consumer's Tailwind must be able to read them whole.
 export const BG_CLASSES: Record<FillColor, string> = {
@@ -77,26 +55,6 @@ export const SVG_STROKE_CLASSES: Record<FillColor, string> = {
   paper: "stroke-bh-paper",
 };
 
-/** Soft look: the triad encodes meaning only (status, category, step). */
-export type SoftTone = "red" | "yellow" | "blue" | "neutral";
-
-/** Hex values mirrored from theme.css for the Soft look; used for contrast tests. */
-export const SOFT_HEX: Record<SoftTone | "sand", string> = {
-  red: HEX.red,
-  yellow: HEX.yellow,
-  blue: HEX.blue,
-  neutral: "#464646",
-  sand: "#F5CF8A",
-};
-
-/** Text color that passes WCAG AA on each Soft tone. */
-export const SOFT_TONE_TEXT_ON: Record<SoftTone, "ink" | "paper"> = {
-  red: "ink",
-  yellow: "ink",
-  blue: "paper",
-  neutral: "paper",
-};
-
 export const SOFT_TONE_CLASSES: Record<SoftTone, string> = {
   red: "bg-bh-red text-bh-ink",
   yellow: "bg-bh-yellow text-bh-ink",
@@ -114,16 +72,6 @@ export const SOFT_TONE_SVG_FILL: Record<SoftTone, string> = {
 
 /** Soft donut slices cycle three charcoal tints (8.24, 4.86 and about 3.4 against paper). */
 export const SOFT_DONUT_TINTS = ["fill-bh-charcoal", "fill-bh-charcoal/80", "fill-bh-charcoal/65"] as const;
-
-/** Hex values mirrored from theme.css for the Swiss look; used for contrast tests. */
-export const SWISS_HEX = {
-  white: "#FFFFFF",
-  ink: HEX.ink,
-  mutedText: "#6E6A64",
-  rule: "#E5E5E5",
-  accent: HEX.red,
-  charcoal: SOFT_HEX.neutral,
-} as const;
 
 /** Sets currentColor for decoration (patterns, strokes). Never use for readable text. */
 export const CURRENT_COLOR_CLASSES: Record<FillColor, string> = {
