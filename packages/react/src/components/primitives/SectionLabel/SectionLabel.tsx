@@ -1,10 +1,8 @@
 import type { ComponentProps } from "react";
+import type { SectionLabelOwnProps } from "@bauhaus/core";
 import { cn } from "../../../lib/cn.js";
 
-export type SectionLabelProps = ComponentProps<"span"> & {
-  /** Short marker shown in parentheses, e.g. "P" → "(P)". */
-  marker: string;
-};
+export type SectionLabelProps = ComponentProps<"span"> & SectionLabelOwnProps;
 
 /** Uppercase micro label with a parenthesised section marker. */
 export function SectionLabel({ marker, className, children, ...props }: SectionLabelProps) {

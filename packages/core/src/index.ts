@@ -66,3 +66,14 @@ export { bottomNavPlayfulRecipe } from "./bottom-nav/recipe-playful.ts";
 export { bottomNavSoftRecipe } from "./bottom-nav/recipe-soft.ts";
 export { bottomNavSwissRecipe } from "./bottom-nav/recipe-swiss.ts";
 export type { BottomNavItem, BottomNavOwnProps } from "./bottom-nav/types.ts";
+export type {
+  BigNumberOwnProps,
+  DisplayHeadingOwnProps,
+  DisplayHeadingSize,
+  IndexCounterOwnProps,
+  NumberColor,
+  NumberStepperOwnProps,
+  QuoteBlockOwnProps,
+  SectionLabelOwnProps,
+  WordmarkOwnProps,
+} from "./primitives/types.ts";

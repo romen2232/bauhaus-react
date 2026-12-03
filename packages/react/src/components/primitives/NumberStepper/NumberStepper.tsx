@@ -1,13 +1,8 @@
 import type { ComponentProps } from "react";
+import type { NumberStepperOwnProps } from "@bauhaus/core";
 import { cn } from "../../../lib/cn.js";
 
-export type NumberStepperProps = ComponentProps<"div"> & {
-  value: number;
-  /** How many upcoming numbers are ghosted after the current one. */
-  ahead?: 1 | 2;
-  /** Minimum digits shown (zero-padded). */
-  pad?: number;
-};
+export type NumberStepperProps = ComponentProps<"div"> & NumberStepperOwnProps;
 
 /** Current number large, with the next numbers ghosted behind it (decorative). */
 export function NumberStepper({ value, ahead = 2, pad = 1, className, ...props }: NumberStepperProps) {

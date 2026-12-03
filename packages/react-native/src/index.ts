@@ -32,6 +32,14 @@ export * from "./components/swiss/TagSwiss/index";
 export * from "./components/swiss/TextLinkSwiss/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
+export * from "./components/primitives/DisplayHeading/index";
+export * from "./components/primitives/HighlightText/index";
+export * from "./components/primitives/SectionLabel/index";
+export * from "./components/primitives/QuoteBlock/index";
+export * from "./components/primitives/BigNumber/index";
+export * from "./components/primitives/IndexCounter/index";
+export * from "./components/primitives/NumberStepper/index";
+export * from "./components/primitives/Wordmark/index";
 export * from "./components/playful/TopBarPlayful/index";
 export * from "./components/soft/TopBarSoft/index";
 export * from "./components/swiss/TopBarSwiss/index";

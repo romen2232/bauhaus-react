@@ -6,9 +6,10 @@ describe("manifest", () => {
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !PORTED.includes(n)));
   });
 
-  it("has Button, BottomNav, Card, Chip, Footer, IconButton, ProjectCard, StackCard, Tag, TextLink, TopBar and ArrowLink ported so far", () => {
+  it("has the skinned families, ArrowLink and the text primitives ported so far", () => {
+    const TEXT_PRIMITIVES = ["DisplayHeading", "HighlightText", "SectionLabel", "QuoteBlock", "BigNumber", "IndexCounter", "NumberStepper", "Wordmark"];
     const families = ["BottomNav", "Button", "Card", "Chip", "Footer", "IconButton", "ProjectCard", "StackCard", "Tag", "TextLink", "TopBar"];
-    const expected = [...families.flatMap((f) => ["Playful", "Soft", "Swiss"].map((l) => f + l)), "ArrowLink"].sort();
+    const expected = [...families.flatMap((f) => ["Playful", "Soft", "Swiss"].map((l) => f + l)), "ArrowLink", ...TEXT_PRIMITIVES].sort();
     expect([...PORTED].sort()).toEqual(expected);
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !expected.includes(n)));
   });

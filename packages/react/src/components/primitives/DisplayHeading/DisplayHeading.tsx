@@ -1,14 +1,10 @@
 import type { ComponentProps } from "react";
+import type { DisplayHeadingOwnProps, DisplayHeadingSize } from "@bauhaus/core";
 import { cn } from "../../../lib/cn.js";
 
-export type DisplayHeadingSize = "xl" | "2xl" | "3xl" | "4xl";
+export type { DisplayHeadingSize };
 
-export type DisplayHeadingProps = ComponentProps<"h1"> & {
-  as?: "h1" | "h2" | "h3";
-  size?: DisplayHeadingSize;
-  /** Draw an offset copy behind the text. Decorative only. */
-  echo?: boolean;
-};
+export type DisplayHeadingProps = ComponentProps<"h1"> & DisplayHeadingOwnProps;
 
 const SIZES: Record<DisplayHeadingSize, string> = {
   xl: "text-4xl md:text-5xl",
