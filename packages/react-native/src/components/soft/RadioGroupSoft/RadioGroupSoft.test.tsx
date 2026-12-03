@@ -128,6 +128,21 @@ describe("RadioGroupSoft", () => {
     expect(screen.getByText("Billed monthly")).toBeTruthy();
   });
 
+  const hinted = { label: "Plan", options, isInvalid: true, errorMessage: "Bad", description: "Help", testID: "rg" } as const;
+
+  it("on iOS the hint is on every radio, because the group is not accessible there", async () => {
+    jest.replaceProperty(Platform, "OS", "ios");
+    await render(<RadioGroupSoft {...hinted} />);
+    for (const name of ["Free", "Team", "Pro"]) expect(radio(name).props.accessibilityHint).toBe("Bad. Help");
+    expect(screen.getByTestId("rg-root").props.accessibilityHint).toBeUndefined();
+  });
+
+  it("on Android only the group carries the hint, not the radios", async () => {
+    await render(<RadioGroupSoft {...hinted} />);
+    for (const name of ["Free", "Team", "Pro"]) expect(radio(name).props.accessibilityHint).toBeUndefined();
+    expect(screen.getByRole("radiogroup", { name: "Plan" }).props.accessibilityHint).toBe("Bad. Help");
+  });
+
   it("shows no error while valid and runs validate on a chosen value", async () => {
     await render(<RadioGroupSoft label="Plan" options={options} validate={(v) => (v === "c" ? "Not Pro" : true)} testID="rg" />);
     expect(screen.queryByText("Not Pro")).toBeNull();

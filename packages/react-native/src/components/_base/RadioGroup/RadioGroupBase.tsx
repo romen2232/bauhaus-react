@@ -10,7 +10,7 @@ export type RadioGroupBaseProps = RadioGroupOwnProps & NativeViewExtras & { reci
 
 /**
  * Internal: a radio group. The root carries the `radiogroup` role and, because RN has no `aria-describedby`,
- * the description and error go into its `accessibilityHint`. Each option is a `Pressable` with the `radio` role;
+ * the description and error go into its `accessibilityHint` on Android; on iOS, where the group is not an accessibility element, every option carries the hint instead. Each option is a `Pressable` with the `radio` role;
  * its circle and dot are hidden from screen readers. `name` and `validationBehavior` are accepted and ignored.
  */
 export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGroupBaseProps) {
@@ -19,6 +19,8 @@ export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGrou
   const style = (slot: RadioGroupRecipe[keyof RadioGroupRecipe], more: { horizontal?: boolean; checked?: boolean; disabled?: boolean } = {}) => toStyle(slot, { ...base, ...more });
   const error = g.isInvalid ? g.errorText(p.errorMessage) : undefined;
   const name = typeof p.label === "string" || typeof p.label === "number" ? `${p.label}${p.isRequired ? " (required)" : ""}` : undefined;
+  const hint = fieldHint({ description: p.description, error, isInvalid: g.isInvalid });
+  const ios = Platform.OS === "ios";
   const id = (part: string, v?: string) => (testID ? `${testID}-${part}${v === undefined ? "" : `-${v}`}` : undefined);
   const option = (o: RadioOption) => {
     const checked = g.value === o.value;
@@ -30,6 +32,8 @@ export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGrou
         testID={id("option", o.value)}
         accessibilityRole="radio"
         accessibilityState={{ checked, disabled }}
+        // iOS does not group, so VoiceOver never reaches the group hint: each radio carries it instead.
+        accessibilityHint={ios ? hint : undefined}
         disabled={disabled}
         onPress={() => {
           if (!disabled) g.select(o.value);
@@ -51,7 +55,7 @@ export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGrou
       accessible={Platform.OS === "android"}
       accessibilityRole="radiogroup"
       accessibilityLabel={name}
-      accessibilityHint={fieldHint({ description: p.description, error, isInvalid: g.isInvalid })}
+      accessibilityHint={ios ? undefined : hint}
       style={[style(recipe.root).container, extra]}
     >
       <FieldLabel styles={{ label: style(recipe.label), required: style(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>

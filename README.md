@@ -317,7 +317,7 @@ Shared behaviour:
 - **Switch animates its thumb** over 150 ms. With the OS reduce-motion setting on, the thumb jumps to its position instead.
 - **TextArea height** is `rows` x line height plus vertical padding, used as a minimum height.
 - **Required fields** show the "(required)" marker next to the label, and it is part of the accessible name.
-- **iOS RadioGroup:** the group is not an accessible element on iOS (it would hide the radios from VoiceOver) and iOS has no radiogroup trait, so the group label and hint are not announced there. Android (TalkBack) reads "radio group" and the hint.
+- **iOS RadioGroup:** the group is not an accessible element on iOS (it would hide the radios from VoiceOver) and iOS has no radiogroup trait, so the group label is not announced there; each radio carries the description and error as its hint instead. Android (TalkBack) reads "radio group" and the hint on the group.
 
 The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives, forms) and is bundled by CI with `expo export`.
 
