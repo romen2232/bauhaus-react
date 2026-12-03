@@ -155,3 +155,8 @@ export { carouselSoftRecipe } from "./carousel/recipe-soft.ts";
 export { carouselSwissRecipe } from "./carousel/recipe-swiss.ts";
 export { useCarousel } from "./carousel/use-carousel.ts";
 export type { CarouselOwnProps, CarouselRecipe } from "./carousel/types.ts";
+export { MODAL_MAX_W, renderSlot, scrimCloses } from "./modal/constants.ts";
+export { modalPlayfulRecipe } from "./modal/recipe-playful.ts";
+export { modalSoftRecipe } from "./modal/recipe-soft.ts";
+export { modalSwissRecipe } from "./modal/recipe-swiss.ts";
+export type { ModalOwnProps, ModalRecipe, ModalRenderApi, ModalSize, ModalSlot } from "./modal/types.ts";

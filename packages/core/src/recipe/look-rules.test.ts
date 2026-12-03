@@ -59,6 +59,18 @@ import { textAreaSwissRecipe } from "../text-area/recipe-swiss.ts";
 import { textFieldPlayfulRecipe } from "../text-field/recipe-playful.ts";
 import { textFieldSoftRecipe } from "../text-field/recipe-soft.ts";
 import { textFieldSwissRecipe } from "../text-field/recipe-swiss.ts";
+import { tabsPlayfulRecipe } from "../tabs/recipe-playful.ts";
+import { tabsSoftRecipe } from "../tabs/recipe-soft.ts";
+import { tabsSwissRecipe } from "../tabs/recipe-swiss.ts";
+import { dateStripPlayfulRecipe } from "../date-strip/recipe-playful.ts";
+import { dateStripSoftRecipe } from "../date-strip/recipe-soft.ts";
+import { dateStripSwissRecipe } from "../date-strip/recipe-swiss.ts";
+import { carouselPlayfulRecipe } from "../carousel/recipe-playful.ts";
+import { carouselSoftRecipe } from "../carousel/recipe-soft.ts";
+import { carouselSwissRecipe } from "../carousel/recipe-swiss.ts";
+import { modalPlayfulRecipe } from "../modal/recipe-playful.ts";
+import { modalSoftRecipe } from "../modal/recipe-soft.ts";
+import { modalSwissRecipe } from "../modal/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -139,6 +151,18 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "SelectPlayful", recipe: selectPlayfulRecipe() },
   { look: "soft", name: "SelectSoft", recipe: selectSoftRecipe() },
   { look: "swiss", name: "SelectSwiss", recipe: selectSwissRecipe() },
+  { look: "playful", name: "TabsPlayful", recipe: tabsPlayfulRecipe() },
+  { look: "soft", name: "TabsSoft", recipe: tabsSoftRecipe() },
+  { look: "swiss", name: "TabsSwiss", recipe: tabsSwissRecipe() },
+  { look: "playful", name: "DateStripPlayful", recipe: dateStripPlayfulRecipe() },
+  { look: "soft", name: "DateStripSoft", recipe: dateStripSoftRecipe() },
+  { look: "swiss", name: "DateStripSwiss", recipe: dateStripSwissRecipe() },
+  { look: "playful", name: "CarouselPlayful", recipe: carouselPlayfulRecipe() },
+  { look: "soft", name: "CarouselSoft", recipe: carouselSoftRecipe() },
+  { look: "swiss", name: "CarouselSwiss", recipe: carouselSwissRecipe() },
+  { look: "playful", name: "ModalPlayful", recipe: modalPlayfulRecipe() },
+  { look: "soft", name: "ModalSoft", recipe: modalSoftRecipe() },
+  { look: "swiss", name: "ModalSwiss", recipe: modalSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];
