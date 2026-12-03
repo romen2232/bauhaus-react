@@ -18,6 +18,7 @@ export * from "./components/playful/CheckboxPlayful/index";
 export * from "./components/playful/SwitchPlayful/index";
 export * from "./components/playful/RadioGroupPlayful/index";
 export * from "./components/playful/SelectPlayful/index";
+export * from "./components/playful/TabsPlayful/index";
 // Soft look
 export * from "./components/soft/ButtonSoft/index";
 export * from "./components/soft/CardSoft/index";
@@ -33,6 +34,7 @@ export * from "./components/soft/CheckboxSoft/index";
 export * from "./components/soft/SwitchSoft/index";
 export * from "./components/soft/RadioGroupSoft/index";
 export * from "./components/soft/SelectSoft/index";
+export * from "./components/soft/TabsSoft/index";
 // Swiss look
 export * from "./components/swiss/ButtonSwiss/index";
 export * from "./components/swiss/CardSwiss/index";
@@ -48,6 +50,7 @@ export * from "./components/swiss/CheckboxSwiss/index";
 export * from "./components/swiss/SwitchSwiss/index";
 export * from "./components/swiss/RadioGroupSwiss/index";
 export * from "./components/swiss/SelectSwiss/index";
+export * from "./components/swiss/TabsSwiss/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
 export * from "./components/primitives/DisplayHeading/index";

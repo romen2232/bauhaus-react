@@ -1,4 +1,8 @@
-import type { StyleProp, TextStyle, ViewStyle } from "react-native";
+import type { ComponentRef, Ref } from "react";
+import type { StyleProp, TextStyle, View, ViewStyle } from "react-native";
+
+/** A ref to a native `View`. */
+export type ViewRef = Ref<ComponentRef<typeof View>>;
 
 /** What every native component adds on top of the shared props: a layout hook and a test id. */
 export type NativeViewExtras = {

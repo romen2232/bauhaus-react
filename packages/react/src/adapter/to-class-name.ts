@@ -218,3 +218,9 @@ export function toClassName(slot: SlotRecipe): string {
     slot.focusRing && FOCUS_RING,
   );
 }
+
+/**
+ * The recipe without its `hover`. Overlay and collection skins on React Aria hooks style hover from the
+ * `data-[hovered]` attribute (keyboard-safe `useHover`), so they append that literal instead of `hover:*`.
+ */
+export const withoutHover = (slot: SlotRecipe): SlotRecipe => ({ ...slot, hover: undefined });

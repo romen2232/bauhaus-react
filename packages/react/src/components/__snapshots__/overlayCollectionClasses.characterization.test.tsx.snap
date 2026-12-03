@@ -1198,7 +1198,6 @@ exports[`web Tabs class output (characterization) > Playful default 1`] = `
 [
   "body",
   "div",
-  "template",
   "div flex flex-col gap-4",
   "div flex flex-wrap gap-2",
   "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
@@ -1212,7 +1211,6 @@ exports[`web Tabs class output (characterization) > Playful third selected 1`] =
 [
   "body",
   "div",
-  "template",
   "div flex flex-col gap-4",
   "div flex flex-wrap gap-2",
   "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
@@ -1226,7 +1224,6 @@ exports[`web Tabs class output (characterization) > Soft default 1`] = `
 [
   "body",
   "div",
-  "template",
   "div flex flex-col gap-4",
   "div bg-bh-sand inline-flex p-1 rounded-full self-start",
   "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
@@ -1240,7 +1237,6 @@ exports[`web Tabs class output (characterization) > Soft third selected 1`] = `
 [
   "body",
   "div",
-  "template",
   "div flex flex-col gap-4",
   "div bg-bh-sand inline-flex p-1 rounded-full self-start",
   "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
@@ -1254,7 +1250,6 @@ exports[`web Tabs class output (characterization) > Swiss default 1`] = `
 [
   "body",
   "div",
-  "template",
   "div flex flex-col gap-4",
   "div border-b border-bh-rule flex gap-6",
   "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
@@ -1268,7 +1263,6 @@ exports[`web Tabs class output (characterization) > Swiss third selected 1`] = `
 [
   "body",
   "div",
-  "template",
   "div flex flex-col gap-4",
   "div border-b border-bh-rule flex gap-6",
   "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",

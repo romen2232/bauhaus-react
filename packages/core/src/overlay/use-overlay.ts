@@ -1,4 +1,4 @@
-import { useOverlayTriggerState } from "react-stately";
+import { useOverlayTriggerState } from "react-stately/useOverlayTriggerState";
 import type { OverlayStateProps } from "./types.ts";
 
 /** Open/close state for an overlay, controlled or not. Wraps `useOverlayTriggerState`. */
