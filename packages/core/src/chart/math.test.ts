@@ -11,7 +11,7 @@ import {
   niceTicks,
   pieAngles,
   polarPoint,
-} from "./chart";
+} from "./math.ts";
 
 describe("linearScale", () => {
   it("maps the domain onto the range", () => {
