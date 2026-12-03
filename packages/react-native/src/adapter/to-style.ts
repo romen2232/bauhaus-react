@@ -43,6 +43,7 @@ export function toStyle(
   if (box.grow) container.flexGrow = 1;
   if (box.shrink0) container.flexShrink = 0;
   if (box.self === "start") container.alignSelf = "flex-start";
+  if (box.self === "center") container.alignSelf = "center";
   if (box.gap !== undefined) container.gap = space(box.gap);
   if (box.h !== undefined) container.height = space(box.h);
   if (box.px !== undefined) container.paddingHorizontal = space(box.px);
@@ -51,6 +52,7 @@ export function toStyle(
   if (box.pt !== undefined) container.paddingTop = space(box.pt);
   if (box.pb !== undefined) container.paddingBottom = space(box.pb);
   if (box.pl !== undefined) container.paddingLeft = space(box.pl);
+  if (box.pr !== undefined) container.paddingRight = space(box.pr);
   if (box.w !== undefined) container.width = box.w === "full" ? "100%" : space(box.w);
   if (box.size !== undefined) Object.assign(container, { width: space(box.size), height: space(box.size) });
   if (box.minH !== undefined) container.minHeight = space(box.minH);
@@ -91,6 +93,7 @@ export function toStyle(
       const { base, mixWith } = DARKEN[slot.hover.darken];
       container.backgroundColor = mixHex(base, mixWith, 0.9);
     } else {
+      if (slot.hover.border) container.borderColor = hexOf(slot.hover.border);
       if (slot.hover.bg) container.backgroundColor = hexOf(slot.hover.bg);
       if (slot.hover.fg) label.color = hexOf(slot.hover.fg);
       if (slot.hover.underline) label.textDecorationLine = "underline";
@@ -104,10 +107,12 @@ export function toStyle(
   if (lifted || slot.shadow === "hard") {
     const dx = lifted && !state.reducedMotion ? -LIFT_PX : 0;
     if (lifted && !state.reducedMotion) container.transform = [{ translateX: -LIFT_PX }, { translateY: -LIFT_PX }];
+    // A static hard shadow that is lifted grows to the large one, like the web hover.
+    const offset = lifted && slot.shadow === "hard" ? shadowToken.hardLg : shadowToken.hard;
     shadow = {
       position: "absolute",
-      left: shadowToken.hard.x + dx,
-      top: shadowToken.hard.y + dx,
+      left: offset.x + dx,
+      top: offset.y + dx,
       width: "100%",
       height: "100%",
       backgroundColor: hexOf(shadowToken.hard.color),

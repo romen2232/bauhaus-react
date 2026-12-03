@@ -71,6 +71,7 @@ export const BG_TRANSPARENT = "bg-transparent";
 /** Single-side borders. Add an entry here before a recipe uses a new side or width. */
 export const BORDER_SIDE_WIDTH: Partial<Record<NonNullable<BoxStyle["borderSide"]>, Record<1 | 2, string>>> = {
   top: { 1: "border-t", 2: "border-t-2" },
+  bottom: { 1: "border-b", 2: "border-b-2" },
 };
 
 export const BORDER_WIDTH: Record<1 | 2, string> = { 1: "border", 2: "border-2" };
@@ -89,14 +90,33 @@ export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = 
   inlineRow: "inline-flex items-center",
   inline: "inline-flex items-baseline",
   inlineBlock: "inline-block",
+  column: "flex flex-col",
 };
 
-export const GAP: Record<number, string> = { 2: "gap-2" };
+export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { center: "items-center", stretch: "items-stretch" };
+export const SELF: Partial<Record<NonNullable<BoxStyle["self"]>, string>> = { center: "self-center" };
+export const GROW = "flex-1";
+export const OVERFLOW_HIDDEN = "overflow-hidden";
+export const RELATIVE = "relative";
+export const ABSOLUTE = "absolute";
+export const ABSOLUTE_Y_0 = "inset-y-0";
+export const ABSOLUTE_TOP: Record<number, string> = { 0: "top-0" };
+export const ABSOLUTE_BOTTOM: Record<number, string> = { 0: "bottom-0" };
+export const ABSOLUTE_LEFT: Record<number, string> = { 0: "left-0" };
+export const ABSOLUTE_RIGHT: Record<number, string> = { 0: "right-0" };
+export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2" };
+
+export const GAP: Record<number, string> = { 2: "gap-2", 4: "gap-4" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
 export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14" };
 export const SIZE: Record<number, string> = { 3.5: "size-3.5", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
-export const PADDING_Y: Record<number, string> = { 1: "py-1" };
+export const PADDING_Y: Record<number, string> = { 1: "py-1", 4: "py-4" };
+export const PADDING: Record<number, string> = { 4: "p-4" };
+export const PADDING_TOP: Record<number, string> = { 6: "pt-6" };
+export const PADDING_BOTTOM: Record<number, string> = { 6: "pb-6" };
+export const PADDING_LEFT: Record<number, string> = { 6: "pl-6" };
+export const PADDING_RIGHT: Record<number, string> = { 4: "pr-4" };
 export const PADDING_X: Record<number, string> = { 2: "px-2", 3: "px-3", 4: "px-4", 6: "px-6", 8: "px-8" };
 
 export const FONT: Record<FontToken, string> = {
@@ -131,6 +151,7 @@ export const TRACKING: Record<TrackingToken, string> = {
   normal: "tracking-normal",
   wide: "tracking-wide",
   label: "tracking-[0.1em]",
+  display: "tracking-[-0.03em]",
 };
 
 /** Hover colours the shipped looks use. Add an entry here before a recipe uses a new one. */
@@ -142,6 +163,16 @@ export const HOVER_TEXT: Partial<Record<ColorToken, string>> = {
   paperWhite: "hover:text-bh-paper-white",
   charcoal: "hover:text-bh-charcoal",
 };
+
+/** `hover:` border colours. Add an entry here before a recipe uses a new one. */
+export const HOVER_BORDER: Partial<Record<ColorToken, string>> = {
+  ink: "hover:border-bh-ink",
+};
+
+export const SHADOW_HARD = "shadow-bh-hard";
+/** A lifted static shadow: it grows to the large hard shadow and the card moves up-left (no press-in). */
+export const SHADOW_HARD_LIFT =
+  "hover:shadow-bh-hard-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5";
 
 export const TRANSFORM_MOTION = "motion-safe:transition-transform motion-safe:duration-150";
 

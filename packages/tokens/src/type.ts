@@ -1,5 +1,5 @@
 export type TextToken = "xs" | "sm" | "base" | "lg" | "xl" | "3xl" | "6xl" | "8xl" | "label11";
-export type TrackingToken = "tight" | "normal" | "wide" | "label";
+export type TrackingToken = "tight" | "normal" | "wide" | "label" | "display";
 
 export const text: Record<TextToken, { size: number; line: number }> = {
   xs: { size: 12, line: 16 },
@@ -14,4 +14,4 @@ export const text: Record<TextToken, { size: number; line: number }> = {
 };
 
 /** Letter spacing in em. */
-export const tracking: Record<TrackingToken, number> = { tight: -0.025, normal: 0, wide: 0.025, label: 0.1 };
+export const tracking: Record<TrackingToken, number> = { tight: -0.025, normal: 0, wide: 0.025, label: 0.1, display: -0.03 };

@@ -1,4 +1,5 @@
 import type { SlotRecipe } from "@bauhaus/core";
+import { color } from "@bauhaus/tokens";
 import { toStyle, toStyles } from "./to-style";
 
 const rest = { pressed: false, reducedMotion: false };
@@ -160,5 +161,32 @@ describe("toStyle: links", () => {
 
   it("resolves an em gap against the font size", () => {
     expect(toStyle({ box: { text: "xl", gapEm: 0.25 }, focusRing: false }, rest).container.gap).toBe(5);
+  });
+});
+
+describe("toStyle: cards", () => {
+  it("grows a static hard shadow to hardLg while a lifted slot is pressed", () => {
+    const card: SlotRecipe = { box: { layout: "column" }, shadow: "hard", lift: true, focusRing: true };
+    expect(toStyle(card, rest).shadow).toMatchObject({ left: 4, top: 4 });
+    expect(toStyle(card, pressed).shadow).toMatchObject({ left: 6, top: 6 });
+    expect(toStyle(card, pressed).container.transform).toEqual([{ translateX: -2 }, { translateY: -2 }]);
+  });
+
+  it("does not move a pressed lifted card under reduced motion, but still grows its shadow", () => {
+    const card: SlotRecipe = { box: {}, shadow: "hard", lift: true, focusRing: true };
+    const s = toStyle(card, { pressed: true, reducedMotion: true });
+    expect(s.container.transform).toBeUndefined();
+    expect(s.shadow).toMatchObject({ left: 8, top: 8 });
+  });
+
+  it("changes the border colour on hover only while pressed", () => {
+    const swiss: SlotRecipe = { box: { border: { width: 1, color: "rule" } }, hover: { border: "ink" }, focusRing: true };
+    expect(toStyle(swiss, rest).container.borderColor).toBe(color.rule);
+    expect(toStyle(swiss, pressed).container.borderColor).toBe(color.ink);
+  });
+
+  it("has right padding and a centred self alignment", () => {
+    const { container } = toStyle({ box: { pr: 4, self: "center" }, focusRing: false }, rest);
+    expect(container).toEqual({ paddingRight: 16, alignSelf: "center" });
   });
 });

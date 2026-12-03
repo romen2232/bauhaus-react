@@ -5,20 +5,26 @@ export { HEX, SOFT_HEX, SOFT_TONE_TEXT_ON, SWISS_HEX, TEXT_ON } from "@bauhaus/t
 
 // Playful look
 export * from "./components/playful/ButtonPlayful/index";
+export * from "./components/playful/CardPlayful/index";
 export * from "./components/playful/ChipPlayful/index";
 export * from "./components/playful/IconButtonPlayful/index";
+export * from "./components/playful/StackCardPlayful/index";
 export * from "./components/playful/TagPlayful/index";
 export * from "./components/playful/TextLinkPlayful/index";
 // Soft look
 export * from "./components/soft/ButtonSoft/index";
+export * from "./components/soft/CardSoft/index";
 export * from "./components/soft/ChipSoft/index";
 export * from "./components/soft/IconButtonSoft/index";
+export * from "./components/soft/StackCardSoft/index";
 export * from "./components/soft/TagSoft/index";
 export * from "./components/soft/TextLinkSoft/index";
 // Swiss look
 export * from "./components/swiss/ButtonSwiss/index";
+export * from "./components/swiss/CardSwiss/index";
 export * from "./components/swiss/ChipSwiss/index";
 export * from "./components/swiss/IconButtonSwiss/index";
+export * from "./components/swiss/StackCardSwiss/index";
 export * from "./components/swiss/TagSwiss/index";
 export * from "./components/swiss/TextLinkSwiss/index";
 // Primitives
