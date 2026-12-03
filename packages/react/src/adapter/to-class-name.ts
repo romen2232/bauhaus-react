@@ -1,4 +1,4 @@
-import type { FieldState, SlotRecipe, StateStyle, Underline } from "@bauhaus/core";
+import type { FieldState, PositionState, PositionStyle, SlotRecipe, StateStyle, Underline } from "@bauhaus/core";
 import { cn } from "../lib/cn.js";
 import { SOFT_HOVER_CLASSES } from "../lib/palette.js";
 import { FOCUS_RING, HOVER_LIFT, PRESS, SWISS_MOTION } from "../lib/styles.js";
@@ -86,6 +86,14 @@ import {
   SELF,
   SHADOW_HARD,
   SHADOW_HARD_LIFT,
+  AT_BG,
+  AT_NO_BORDER_BOTTOM,
+  BG_ALPHA,
+  MAX_W,
+  SHADOW_HARD_LG,
+  TABULAR,
+  TEXT_ALIGN,
+  WRAP,
 } from "./class-map.js";
 
 const underlineClasses = (u: Underline) => cn(u.thickness && DECORATION_THICKNESS[u.thickness], UNDERLINE_OFFSET[u.offset]);
@@ -134,6 +142,13 @@ const stateClasses = (state: FieldState, s: StateStyle, group: boolean) => {
   );
 };
 
+const positionClasses = (pos: PositionState, s: PositionStyle | undefined) =>
+  s &&
+  cn(
+    s.bg && s.alpha !== undefined && AT_BG[pos][s.bg]?.[s.alpha],
+    s.border?.width === 0 && AT_NO_BORDER_BOTTOM[pos],
+  );
+
 /** Turns a look recipe into the literal Tailwind classes of 0.7. */
 export function toClassName(slot: SlotRecipe): string {
   const { box } = slot;
@@ -159,6 +174,10 @@ export function toClassName(slot: SlotRecipe): string {
     box.mlAuto && ML_AUTO,
     box.mtNegPx && MT_NEG_PX,
     box.grayscale && GRAYSCALE,
+    box.maxW && MAX_W[box.maxW],
+    box.wrap && WRAP,
+    box.textAlign && TEXT_ALIGN[box.textAlign],
+    box.tabular && TABULAR,
     box.gap !== undefined && GAP[box.gap],
     box.gapEm !== undefined && GAP_EM[box.gapEm],
     box.h !== undefined && HEIGHT[box.h],
@@ -169,7 +188,7 @@ export function toClassName(slot: SlotRecipe): string {
     box.pb !== undefined && PADDING_BOTTOM[box.pb],
     box.pl !== undefined && PADDING_LEFT[box.pl],
     box.pr !== undefined && PADDING_RIGHT[box.pr],
-    box.bg && (box.bg === "transparent" ? BG_TRANSPARENT : BG[box.bg]),
+    box.bg && (box.bg === "transparent" ? BG_TRANSPARENT : box.alpha !== undefined ? BG_ALPHA[box.bg]?.[box.alpha] : BG[box.bg]),
     box.fg && TEXT_COLOR[box.fg],
     borderClasses(box),
     box.radius && (box.radius === "soft" && box.radiusSide ? RADIUS_SOFT_SIDE[box.radiusSide] : RADIUS[box.radius]),
@@ -189,8 +208,10 @@ export function toClassName(slot: SlotRecipe): string {
     box.opacity !== undefined && BASE_OPACITY[box.opacity],
     FIELD_STATES.map((st) => (slot.on?.[st] ? stateClasses(st, slot.on[st], slot.onFrom === "group") : null)),
     slot.shadow === "hard" && SHADOW_HARD,
+    slot.shadow === "hardLg" && SHADOW_HARD_LG,
     slot.shadow === "hard" && slot.lift ? SHADOW_HARD_LIFT : null,
-    slot.shadow === "hard" ? null : slot.lift === "large" ? LIFT_LARGE : slot.lift === "hover" ? HOVER_LIFT : slot.lift && cn(HOVER_LIFT, PRESS),
+    slot.shadow ? null : slot.lift === "large" ? LIFT_LARGE : slot.lift === "hover" ? HOVER_LIFT : slot.lift && cn(HOVER_LIFT, PRESS),
+    (Object.keys(slot.at ?? {}) as PositionState[]).map((pos) => positionClasses(pos, slot.at?.[pos])),
     slot.motion === "colors" && SWISS_MOTION,
     slot.motion === "transform" && TRANSFORM_MOTION,
     slot.dim && DIM,

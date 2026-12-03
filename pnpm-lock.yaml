@@ -123,6 +123,9 @@ importers:
       '@bauhaus/tokens':
         specifier: workspace:*
         version: link:../tokens
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       react-stately:
         specifier: 3.52.0
         version: 3.52.0(@types/react@19.3.0)(react@19.3.1)
@@ -257,6 +260,9 @@ importers:
 
   packages/react-native:
     dependencies:
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       react-stately:
         specifier: 3.52.0
         version: 3.52.0(@types/react@19.3.0)(react@19.3.0)

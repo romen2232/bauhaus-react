@@ -30,6 +30,7 @@
     "react-native-svg": "*"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "react-stately": "3.52.0"
   },
   "devDependencies": {
