@@ -71,6 +71,23 @@ describe("ButtonBase", () => {
     expect(screen.getByText("Save")).toBeOnTheScreen();
   });
 
+  it("renders a Fragment with text and an element without crashing", async () => {
+    await render(
+      <ButtonBase recipe={swiss}>
+        <>
+          Save <View testID="icon" />
+        </>
+      </ButtonBase>,
+    );
+    expect(screen.getByText("Save")).toBeOnTheScreen();
+    expect(screen.getByTestId("icon")).toBeOnTheScreen();
+  });
+
+  it("keeps adjacent text and numbers in one label", async () => {
+    await render(<ButtonBase recipe={swiss}>{3} items</ButtonBase>);
+    expect(screen.getByText("3 items")).toBeOnTheScreen();
+  });
+
   it("shows no shadow at rest and the lift shadow while pressed", async () => {
     await render(<ButtonBase recipe={playful} testID="b">Go</ButtonBase>);
     expect(screen.queryByTestId("b-shadow")).toBeNull();
