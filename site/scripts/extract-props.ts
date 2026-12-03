@@ -10,7 +10,8 @@ export type PropDoc =
   | { inherited: true; from: "dom"; count: number };
 
 const REPO = resolve(import.meta.dirname, "../..");
-const SRC = `${resolve(REPO, "packages/react/src")}/`;
+/** Props declared in the library or in the private packages it bundles are the library's own. */
+const OWN_ROOTS = ["react", "core", "tokens"].map((p) => `${resolve(REPO, "packages", p, "src")}/`);
 
 const programs = new Map<string, ts.Program>();
 
@@ -64,7 +65,7 @@ function defaultsOf(decl: ts.Declaration | undefined): Map<string, string> {
 /** `InTypeAlias` expands ReactNode into its full union; show the alias instead. */
 const readable = (type: string) => (type.includes("ReactPortal") && type.includes("Iterable<ReactNode>") ? "ReactNode" : type);
 
-const isOwn = (s: ts.Symbol) => (s.declarations ?? []).some((d) => d.getSourceFile().fileName.startsWith(SRC));
+const isOwn = (s: ts.Symbol) => (s.declarations ?? []).some((d) => OWN_ROOTS.some((root) => d.getSourceFile().fileName.startsWith(root)));
 
 export function extractProps(entry: string, names: string[]): Record<string, PropDoc[]> {
   const { checker, symbols } = moduleExports(entry);
