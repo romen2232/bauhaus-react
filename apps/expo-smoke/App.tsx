@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { CardsScreen } from "./screens/CardsScreen";
 import { ChromeScreen } from "./screens/ChromeScreen";
 import { ControlsScreen } from "./screens/ControlsScreen";
+import { FormsScreen } from "./screens/FormsScreen";
 import { PrimitivesScreen } from "./screens/PrimitivesScreen";
 
 const SCREENS: { name: string; Screen: ComponentType }[] = [
@@ -12,6 +13,7 @@ const SCREENS: { name: string; Screen: ComponentType }[] = [
   { name: "Cards", Screen: CardsScreen },
   { name: "Chrome", Screen: ChromeScreen },
   { name: "Primitives", Screen: PrimitivesScreen },
+  { name: "Forms", Screen: FormsScreen },
 ];
 
 /** Metro smoke fixture: one screen per component group, picked from a tab row. */
