@@ -105,7 +105,7 @@ export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = 
 
 export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { start: "items-start", center: "items-center", stretch: "items-stretch", end: "items-end" };
 export const SELF: Partial<Record<NonNullable<BoxStyle["self"]>, string>> = { center: "self-center" };
-export const JUSTIFY: Partial<Record<NonNullable<BoxStyle["justify"]>, string>> = { center: "justify-center", around: "justify-around" };
+export const JUSTIFY: Partial<Record<NonNullable<BoxStyle["justify"]>, string>> = { center: "justify-center", between: "justify-between", around: "justify-around" };
 export const GROW = "flex-1";
 export const OVERFLOW_HIDDEN = "overflow-hidden";
 export const RELATIVE = "relative";
@@ -123,12 +123,12 @@ export const HEIGHT: Record<number, string> = { 6: "h-6", 7: "h-7", 8: "h-8", 11
 export const SIZE: Record<number, string> = { 2: "size-2", 2.5: "size-2.5", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 2: "py-2", 3: "py-3", 4: "py-4" };
-export const PADDING: Record<number, string> = { 4: "p-4", 6: "p-6" }
+export const PADDING: Record<number, string> = { 1: "p-1", 4: "p-4", 6: "p-6" }
 export const MIN_HEIGHT: Record<number, string> = { 24: "min-h-24", 96: "min-h-96" }
 export const MIN_WIDTH: Record<number, string> = { 11: "min-w-11" };
 export const WIDTH_FULL = "w-full";
 export const NORMAL_CASE = "normal-case";
-export const MARGIN_LEFT: Record<number, string> = { 0.5: "ml-0.5", 1: "ml-1" };
+export const MARGIN_LEFT: Record<number, string> = { 0.5: "ml-0.5", 1: "ml-1", 2: "ml-2" };
 export const MARGIN_TOP: Record<number, string> = { 0.5: "mt-0.5", 1: "mt-1", 1.5: "mt-1.5" };
 /** Placeholder text colour for native `<input>`s, which expose no state attribute for it. */
 export const PLACEHOLDER_FG: Partial<Record<ColorToken, string>> = {

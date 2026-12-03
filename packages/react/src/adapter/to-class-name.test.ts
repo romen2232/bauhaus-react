@@ -271,3 +271,26 @@ describe("toClassName: radio group boxes", () => {
     ]);
   });
 });
+
+describe("toClassName: select boxes", () => {
+  it("maps a trigger row that spreads its children to the two ends", () => {
+    const cls = toClassName({ box: { layout: "row", align: "center", justify: "between" }, focusRing: false });
+    expect(cls.split(" ").sort()).toEqual(["flex", "items-center", "justify-between"]);
+  });
+
+  it("maps the 1 unit padding and the 2 unit left margin", () => {
+    expect(toClassName({ box: { p: 1, ml: 2 }, focusRing: false }).split(" ").sort()).toEqual(["ml-2", "p-1"]);
+  });
+
+  it("maps the focused and selected option states and a focused text colour", () => {
+    expect(toClassName({ box: {}, on: { focused: { bg: "charcoal", fg: "paper" }, selected: { fg: "ink" } }, focusRing: false }).split(" ").sort()).toEqual([
+      "data-[focused]:bg-bh-charcoal",
+      "data-[focused]:text-bh-paper",
+      "data-[selected]:text-bh-ink",
+    ]);
+  });
+
+  it("maps a placeholder colour to the data attribute the value sets", () => {
+    expect(toClassName({ box: {}, on: { placeholder: { fg: "charcoal" } }, focusRing: false })).toBe("data-[placeholder]:text-bh-charcoal");
+  });
+});

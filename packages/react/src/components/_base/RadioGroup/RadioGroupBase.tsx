@@ -4,8 +4,7 @@ import { useRef, type Ref } from "react";
 import { mergeProps, useFocusRing, useRadio, useRadioGroup, VisuallyHidden } from "react-aria";
 import { useRadioGroupState, type RadioGroupState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import type { FieldClassSet } from "../../../lib/fields.js";
-import { FieldDescription, FieldLabel, FieldMessage } from "../Field/FieldSlots.js";
+import { FieldDescription, FieldLabel, FieldMessage, type FieldClassSet } from "../Field/FieldSlots.js";
 
 export type RadioGroupBaseClasses = FieldClassSet & {
   options: string;

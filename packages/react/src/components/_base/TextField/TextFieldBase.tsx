@@ -3,8 +3,7 @@ import type { TextFieldOwnProps } from "@bauhaus/core";
 import { useRef, type Ref } from "react";
 import { mergeProps, useFocusRing, useTextField } from "react-aria";
 import { cn } from "../../../lib/cn.js";
-import type { FieldClassSet } from "../../../lib/fields.js";
-import { FieldDescription, FieldLabel, FieldMessage } from "../Field/FieldSlots.js";
+import { FieldDescription, FieldLabel, FieldMessage, type FieldClassSet } from "../Field/FieldSlots.js";
 
 export type TextFieldBaseClasses = FieldClassSet & { control: string; input: string };
 

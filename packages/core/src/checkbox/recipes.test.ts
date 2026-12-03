@@ -1,5 +1,6 @@
 import { SOFT_TONE_TEXT_ON, TEXT_ON } from "@bauhaus/tokens";
 import { describe, expect, it } from "vitest";
+import { SOFT_TONE_FILL } from "../toggle/tone.ts";
 import { CHECKBOX_DEFAULTS } from "./defaults.ts";
 import { CHECKBOX_GLYPH } from "./glyph.ts";
 import { checkboxPlayfulRecipe } from "./recipe-playful.ts";
@@ -56,6 +57,14 @@ describe("checkbox recipes", () => {
   it("Playful checked box fills with the colour and the text colour that passes on it", () => {
     expect(checkboxPlayfulRecipe({ color: "yellow" }).box.on?.checked).toEqual({ bg: "yellow", fg: TEXT_ON.yellow });
     expect(checkboxPlayfulRecipe({ color: "blue" }).box.on?.checked).toEqual({ bg: "blue", fg: TEXT_ON.blue });
+  });
+
+  it.each(["red", "yellow", "blue", "navy", "sky", "pink", "orange", "ink", "paper"] as const)("Playful %s checked box fills with the colour and its readable text (was PLAYFUL_CHECKED)", (color) => {
+    expect(checkboxPlayfulRecipe({ color }).box.on?.checked).toEqual({ bg: color, fg: TEXT_ON[color] });
+  });
+
+  it.each(["red", "yellow", "blue", "neutral"] as const)("Soft %s checked box fills with the tone and its readable text (was SOFT_CHECKED)", (tone) => {
+    expect(checkboxSoftRecipe({ tone }).box.on?.checked).toEqual({ bg: SOFT_TONE_FILL[tone], fg: SOFT_TONE_TEXT_ON[tone] });
   });
 
   it("Soft checked box fills with the tone, neutral being charcoal", () => {

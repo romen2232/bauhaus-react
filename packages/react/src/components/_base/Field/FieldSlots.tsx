@@ -1,6 +1,15 @@
 import type { HTMLAttributes, LabelHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
-import type { FieldClassSet } from "../../../lib/fields.js";
+
+/** The class strings of a field's shared parts: label, required marker, help text and error. */
+export type FieldClassSet = {
+  root: string;
+  label: string;
+  required: string;
+  description: string;
+  error: string;
+  errorMarker: string;
+};
 
 /** True for content that renders nothing (also decides whether a description is linked). */
 export const isEmpty = (children: ReactNode) => children === undefined || children === null || children === false || children === "";

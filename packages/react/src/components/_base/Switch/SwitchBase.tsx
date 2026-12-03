@@ -4,8 +4,7 @@ import { useRef, type Ref } from "react";
 import { mergeProps, useFocusRing, useId, useSwitch, VisuallyHidden } from "react-aria";
 import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import type { FieldClassSet } from "../../../lib/fields.js";
-import { FieldDescription, FieldLabel, FieldMessage, isEmpty } from "../Field/FieldSlots.js";
+import { FieldDescription, FieldLabel, FieldMessage, isEmpty, type FieldClassSet } from "../Field/FieldSlots.js";
 
 export type SwitchBaseClasses = FieldClassSet & { button: string; track: string; thumb: string };
 
