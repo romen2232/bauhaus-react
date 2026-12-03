@@ -22,3 +22,13 @@ export function familyOf(token: FontToken, weight: FontWeightToken = "normal"): 
 export const LIFT_PX = 2;
 
 export const DIM_OPACITY = 0.5;
+
+/** `maxW` in px: Tailwind `max-w-sm`, `-lg`, `-2xl`. */
+export const MAX_W_PX = { sm: 384, lg: 512, "2xl": 672 } as const;
+
+/** `#rrggbb` plus a percent alpha as `rgba(r,g,b,a)`. */
+export function withAlpha(hex: string, percent: number): string {
+  const h = hex.replace("#", "");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  return `rgba(${r},${g},${b},${percent / 100})`;
+}

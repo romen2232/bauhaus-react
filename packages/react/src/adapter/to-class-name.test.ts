@@ -294,3 +294,23 @@ describe("toClassName: select boxes", () => {
     expect(toClassName({ box: {}, on: { placeholder: { fg: "charcoal" } }, focusRing: false })).toBe("data-[placeholder]:text-bh-charcoal");
   });
 });
+
+describe("toClassName: overlay and table vocabulary", () => {
+  it("maps bg with alpha", () => {
+    expect(toClassName({ box: { bg: "ink", alpha: 60 }, focusRing: false })).toContain("bg-bh-ink/60");
+  });
+  it("maps maxW, wrap, textAlign and tabular", () => {
+    expect(toClassName({ box: { maxW: "2xl" }, focusRing: false })).toContain("max-w-2xl");
+    expect(toClassName({ box: { wrap: true }, focusRing: false })).toContain("flex-wrap");
+    const cls = toClassName({ box: { textAlign: "end", tabular: true }, focusRing: false });
+    expect(cls).toContain("text-end");
+    expect(cls).toContain("tabular-nums");
+  });
+  it("maps the large hard shadow", () => {
+    expect(toClassName({ box: {}, shadow: "hardLg", focusRing: false })).toContain("shadow-bh-hard-lg");
+  });
+  it("maps positional states", () => {
+    expect(toClassName({ box: {}, at: { odd: { bg: "paper", alpha: 50 } }, focusRing: false })).toContain("odd:bg-bh-paper/50");
+    expect(toClassName({ box: {}, at: { last: { border: { width: 0 } } }, focusRing: false })).toContain("last:border-b-0");
+  });
+});

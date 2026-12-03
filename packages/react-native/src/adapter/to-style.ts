@@ -3,7 +3,7 @@ import { DARKEN, mixHex } from "@bauhaus/core";
 import type { ColorToken } from "@bauhaus/tokens";
 import { shadow as shadowToken, space, text, tracking } from "@bauhaus/tokens";
 import type { TextStyle, ViewStyle } from "react-native";
-import { DIM_OPACITY, LIFT_PX, RADIUS_PX, familyOf, hexOf } from "./style-map";
+import { DIM_OPACITY, LIFT_PX, MAX_W_PX, RADIUS_PX, familyOf, hexOf, withAlpha } from "./style-map";
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
@@ -19,6 +19,9 @@ export type SlotState = PressState & FieldFlags & {
   groupPressed?: boolean;
   /** The item this slot belongs to is the current one. Drives `current`. */
   current?: boolean;
+  /** The slot is an odd or last item of its list. Drives `at`. */
+  odd?: boolean;
+  last?: boolean;
 };
 
 type Styles = { container: ViewStyle; label: TextStyle; shadow?: ViewStyle };
@@ -70,6 +73,10 @@ export function toStyle(
   if (box.mtNegPx) container.marginTop = -1;
   if (box.opacity !== undefined) container.opacity = box.opacity / 100;
   if (box.translateX !== undefined) container.transform = [{ translateX: box.translateX }];
+  if (box.maxW) container.maxWidth = MAX_W_PX[box.maxW];
+  if (box.wrap) container.flexWrap = "wrap";
+  if (box.textAlign) label.textAlign = box.textAlign === "end" ? "right" : box.textAlign === "start" ? "left" : "center";
+  if (box.tabular) label.fontVariant = ["tabular-nums"];
   if (box.grayscale) container.filter = [{ grayscale: 1 }];
   if (box.position === "relative") container.position = "relative";
   else if (box.position) {
@@ -86,7 +93,7 @@ export function toStyle(
     if (box.radiusSide === "top") Object.assign(container, { borderTopLeftRadius: r, borderTopRightRadius: r });
     else Object.assign(container, { borderBottomLeftRadius: r, borderBottomRightRadius: r });
   } else if (box.radius) container.borderRadius = RADIUS_PX[box.radius];
-  if (box.bg) container.backgroundColor = box.bg === "transparent" ? "transparent" : hexOf(box.bg);
+  if (box.bg) container.backgroundColor = box.bg === "transparent" ? "transparent" : box.alpha !== undefined ? withAlpha(hexOf(box.bg), box.alpha) : hexOf(box.bg);
   if (box.border) applyBorder(container, box.border, box.borderSide);
   if (box.fg) label.color = hexOf(box.fg);
 
@@ -120,7 +127,7 @@ export function toStyle(
       container.backgroundColor = mixHex(base, mixWith, 0.9);
     } else {
       if (slot.hover.border) container.borderColor = hexOf(slot.hover.border);
-      if (slot.hover.bg) container.backgroundColor = hexOf(slot.hover.bg);
+      if (slot.hover.bg) container.backgroundColor = slot.hover.alpha !== undefined ? withAlpha(hexOf(slot.hover.bg), slot.hover.alpha) : hexOf(slot.hover.bg);
       if (slot.hover.fg) label.color = hexOf(slot.hover.fg);
       if (slot.hover.underline) label.textDecorationLine = "underline";
     }
@@ -131,16 +138,24 @@ export function toStyle(
     if (on && state[st]) applyStateStyle(container, label, on, box.borderSide);
   }
 
+  for (const pos of ["odd", "last"] as const) {
+    const at = slot.at?.[pos];
+    if (!at || !state[pos]) continue;
+    if (at.bg) container.backgroundColor = at.alpha !== undefined ? withAlpha(hexOf(at.bg), at.alpha) : hexOf(at.bg);
+    if (at.fg) label.color = hexOf(at.fg);
+    if (at.border?.width === 0) container.borderBottomWidth = 0;
+  }
+
   if (slot.dim) container.opacity = DIM_OPACITY;
 
   let shadow: ViewStyle | undefined;
   const lifted = state.pressed && Boolean(slot.lift);
   const liftPx = slot.lift === "large" ? LIFT_PX * 2 : LIFT_PX;
-  if (lifted || slot.shadow === "hard") {
+  if (lifted || slot.shadow) {
     const dx = lifted && !state.reducedMotion ? -liftPx : 0;
     if (lifted && !state.reducedMotion) container.transform = [{ translateX: -liftPx }, { translateY: -liftPx }];
     // A static hard shadow that is lifted grows to the large one, like the web hover.
-    const offset = lifted && (slot.shadow === "hard" || slot.lift === "large") ? shadowToken.hardLg : shadowToken.hard;
+    const offset = slot.shadow === "hardLg" || (lifted && (slot.shadow === "hard" || slot.lift === "large")) ? shadowToken.hardLg : shadowToken.hard;
     shadow = {
       position: "absolute",
       left: offset.x + dx,

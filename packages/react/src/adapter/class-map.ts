@@ -892,3 +892,22 @@ export const BASE_OPACITY: Record<0 | 50 | 60 | 100, string> = { 0: "opacity-0",
 export const GROUP_ON_ROW: Partial<Record<FieldState, string>> = { horizontal: "group-data-[orientation=horizontal]:flex-row" };
 export const GROUP_ON_WRAP: Partial<Record<FieldState, string>> = { horizontal: "group-data-[orientation=horizontal]:flex-wrap" };
 export const GROUP_ON_GAP_X: Partial<Record<FieldState, Record<number, string>>> = { horizontal: { 6: "group-data-[orientation=horizontal]:gap-x-6" } };
+
+/** Background with alpha. Only the combinations the looks use. */
+export const BG_ALPHA: Partial<Record<ColorToken, Partial<Record<40 | 50 | 60 | 80, string>>>> = {
+  ink: { 40: "bg-bh-ink/40", 60: "bg-bh-ink/60" },
+  charcoal: { 60: "bg-bh-charcoal/60" },
+  paper: { 50: "bg-bh-paper/50", 80: "bg-bh-paper/80" },
+  rule: { 50: "bg-bh-rule/50" },
+};
+export const MAX_W: Record<"sm" | "lg" | "2xl", string> = { sm: "max-w-sm", lg: "max-w-lg", "2xl": "max-w-2xl" };
+export const WRAP = "flex-wrap";
+export const TEXT_ALIGN: Record<"start" | "center" | "end", string> = { start: "text-start", center: "text-center", end: "text-end" };
+export const TABULAR = "tabular-nums";
+export const SHADOW_HARD_LG = "shadow-bh-hard-lg";
+/** Positional background (alpha) overrides. */
+export const AT_BG: Record<"odd" | "last", Partial<Record<ColorToken, Partial<Record<40 | 50 | 60 | 80, string>>>>> = {
+  odd: { paper: { 50: "odd:bg-bh-paper/50" } },
+  last: {},
+};
+export const AT_NO_BORDER_BOTTOM: Record<"odd" | "last", string> = { odd: "odd:border-b-0", last: "last:border-b-0" };

@@ -337,3 +337,35 @@ describe("toStyle: horizontal state", () => {
     expect(toStyle(options, { ...rest, horizontal: true }).container).toMatchObject({ flexDirection: "row", flexWrap: "wrap", gap: 12, columnGap: 24 });
   });
 });
+
+describe("toStyle: overlay and table vocabulary", () => {
+  it("applies alpha to the background", () => {
+    const { container } = toStyle({ box: { bg: "ink", alpha: 60 }, focusRing: false }, rest);
+    const hex = color.ink.replace("#", "");
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    expect(container.backgroundColor).toBe(`rgba(${r},${g},${b},0.6)`);
+  });
+  it("maps maxW to pixels", () => {
+    expect(toStyle({ box: { maxW: "sm" }, focusRing: false }, rest).container.maxWidth).toBe(384);
+    expect(toStyle({ box: { maxW: "lg" }, focusRing: false }, rest).container.maxWidth).toBe(512);
+    expect(toStyle({ box: { maxW: "2xl" }, focusRing: false }, rest).container.maxWidth).toBe(672);
+  });
+  it("maps wrap, textAlign and tabular", () => {
+    const { container, label } = toStyle({ box: { wrap: true, textAlign: "end", tabular: true }, focusRing: false }, rest);
+    expect(container.flexWrap).toBe("wrap");
+    expect(label.textAlign).toBe("right");
+    expect(label.fontVariant).toEqual(["tabular-nums"]);
+  });
+  it("applies positional states only when the flag is on", () => {
+    const slot: SlotRecipe = { box: {}, at: { odd: { bg: "paper", alpha: 50 } }, focusRing: false };
+    expect(toStyle(slot, rest).container.backgroundColor).toBeUndefined();
+    expect(toStyle(slot, { ...rest, odd: true }).container.backgroundColor).toMatch(/^rgba\(.*,0\.5\)$/);
+    const last: SlotRecipe = { box: { border: { width: 2, color: "ink" }, borderSide: "bottom" }, at: { last: { border: { width: 0 } } }, focusRing: false };
+    expect(toStyle(last, rest).container.borderBottomWidth).toBe(2);
+    expect(toStyle(last, { ...rest, last: true }).container.borderBottomWidth).toBe(0);
+  });
+  it("uses a doubled lift offset for the large hard shadow", () => {
+    const { shadow } = toStyle({ box: {}, shadow: "hardLg", focusRing: false }, rest);
+    expect(shadow).toMatchObject({ left: 8, top: 8 });
+  });
+});

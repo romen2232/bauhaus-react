@@ -64,11 +64,20 @@ export type BoxStyle = {
   opacity?: 0 | 50 | 60 | 100;
   /** Horizontal shift in px, such as a switch thumb's travel (native: `transform`). */
   translateX?: number;
+  /** Max width (web: `max-w-*`; native: 384 / 512 / 672 px). */
+  maxW?: "sm" | "lg" | "2xl";
+  /** Lets a row wrap onto the next line (web: `flex-wrap`). */
+  wrap?: true;
+  textAlign?: "start" | "center" | "end";
+  /** Tabular numerals (web: `tabular-nums`; native: `fontVariant`). */
+  tabular?: true;
+  /** Percent alpha applied to `bg` (web: `bg-bh-ink/60`; native: `rgba`). */
+  alpha?: 40 | 50 | 60 | 80;
 };
 
 export type { DarkenTone };
 
-export type HoverStyle = { bg?: ColorToken; fg?: ColorToken; border?: ColorToken; underline?: Underline } | { darken: DarkenTone };
+export type HoverStyle = { bg?: ColorToken; alpha?: 40 | 50 | 60 | 80; fg?: ColorToken; border?: ColorToken; underline?: Underline } | { darken: DarkenTone };
 
 /** What a slot changes while its item is the current one (web: `aria-[current=page]:*`). */
 export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken };
@@ -86,6 +95,12 @@ export type StateStyle = Partial<Pick<BoxStyle, "bg" | "fg" | "border" | "opacit
   /** Horizontal gap between items, in spacing units (web: `gap-x-*`). */
   gapX?: number;
 };
+
+/** A position in a list a slot can restyle (web: `odd:*`, `last:*`). Native reads it from `SlotState`. */
+export type PositionState = "odd" | "last";
+
+/** Overrides applied at a position. `border: { width: 0 }` drops the slot's bottom border. */
+export type PositionStyle = { bg?: ColorToken; fg?: ColorToken; alpha?: 40 | 50 | 60 | 80; border?: { width: 0 } };
 
 export type SlotRecipe = {
   box: BoxStyle;
@@ -108,7 +123,9 @@ export type SlotRecipe = {
   /** Where `on` reads its state. Web: `data-[x]:` (`"self"`, default) or `group-data-[x]:`. Native: the same state source either way. */
   onFrom?: "self" | "group";
   /** Static hard shadow (Playful card), distinct from `lift`. */
-  shadow?: "hard";
+  shadow?: "hard" | "hardLg";
+  /** Positional overrides (web: `odd:*` / `last:*`). Native: applied while `SlotState.odd` / `.last` is on. */
+  at?: Partial<Record<PositionState, PositionStyle>>;
 };
 
 /** One recipe per named slot. A single-slot component such as Button is `Recipe<"root">`. */
