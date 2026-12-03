@@ -1,7 +1,6 @@
 "use client";
 import { ToastBase, type ToastBaseClasses, type ToastBaseProps } from "../../_base/Toast/ToastBase.js";
 import { TOAST_CLASSES } from "../../../lib/overlays.js";
-import { FOCUS_RING } from "../../../lib/styles.js";
 import { cn } from "../../../lib/cn.js";
 
 export type ToastRegionSwissProps = Omit<ToastBaseProps, "classes">;
@@ -10,7 +9,7 @@ const c = TOAST_CLASSES.swiss;
 const classes: ToastBaseClasses = {
   region: "",
   list: "",
-  toast: () => cn(c.toast, FOCUS_RING, c.motion),
+  toast: () => cn(c.toast, c.motion),
   content: c.content,
   title: c.title,
   description: c.description,

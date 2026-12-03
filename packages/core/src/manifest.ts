@@ -207,6 +207,9 @@ export const PORTED: readonly string[] = [
   "MenuOverlayPlayful",
   "MenuOverlaySoft",
   "MenuOverlaySwiss",
+  "ToastRegionPlayful",
+  "ToastRegionSoft",
+  "ToastRegionSwiss",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */

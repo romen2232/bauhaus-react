@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { createToastQueue, getRacQueue, toast, type ToastQueueHandle } from "./toast";
+import { createToastQueue, getQueue, toast, type ToastQueueHandle } from "./queue.ts";
 
-// React Aria starts a toast's timer when its <Toast> mounts, and a region pauses/resumes it.
+// The queue starts a toast's timer when its <Toast> mounts, and a region pauses/resumes it.
 // There is no region here, so `resumeAll()` stands in for "a region is mounted".
 // Real mounted-timer behaviour is covered in ToastBase.test.tsx.
-const visible = (h: ToastQueueHandle) => getRacQueue(h).visibleToasts;
-const mount = (h: ToastQueueHandle) => getRacQueue(h).resumeAll();
+const visible = (h: ToastQueueHandle) => getQueue(h).visibleToasts;
+const mount = (h: ToastQueueHandle) => getQueue(h).resumeAll();
 
 let h: ToastQueueHandle;
 beforeEach(() => {
@@ -90,6 +90,25 @@ it("stores color, tone, description and action as content but not the timeout", 
   expect(visible(h)[0]?.content).toEqual({ title: "T", description: "D", action, color: "red", tone: "blue" });
 });
 
-it("getRacQueue rejects a foreign function", () => {
-  expect(() => getRacQueue((() => "x") as unknown as ToastQueueHandle)).toThrow();
+it("getQueue rejects a foreign function", () => {
+  expect(() => getQueue((() => "x") as unknown as ToastQueueHandle)).toThrow();
+});
+
+it("a toast added at module load, before any subscriber, is visible once one attaches and still times out (Review Focus 2)", () => {
+  const early = createToastQueue();
+  early({ title: "Early" });
+  const queue = getQueue(early);
+  let seen: string[] = [];
+  const unsubscribe = queue.subscribe(() => {
+    seen = queue.visibleToasts.map((t) => (t.content as { title: string }).title);
+  });
+  expect(queue.visibleToasts.map((t) => t.content.title)).toEqual(["Early"]);
+  // A region mounting starts the timer (what useToast does on mount).
+  queue.visibleToasts[0]?.timer?.reset(queue.visibleToasts[0].timeout ?? 0);
+  vi.advanceTimersByTime(4999);
+  expect(queue.visibleToasts).toHaveLength(1);
+  vi.advanceTimersByTime(1);
+  expect(queue.visibleToasts).toHaveLength(0);
+  expect(seen).toEqual([]);
+  unsubscribe();
 });
