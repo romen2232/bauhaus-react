@@ -1,6 +1,6 @@
 # bauhaus-react
 
-Bauhaus-style React components for **Tailwind CSS v4**: flat colour blocks, primitive shapes, hard shadows, giant geometric type.
+Bauhaus-style components for **Tailwind CSS v4** on the web (`bauhaus-react`) and for **React Native** (`bauhaus-react-native`): flat colour blocks, primitive shapes, hard shadows, giant geometric type.
 
 The library mixes several Bauhaus-derived looks. Each look has its own components, and you mix looks by choosing which component to import:
 
@@ -19,7 +19,7 @@ Look-agnostic pieces (layout, type, decoration) have no suffix.
 - React 19
 - Tailwind CSS 4 in the consuming app
 
-Interactive widgets (`Tabs*`, `MenuOverlay*`, `DateStrip*`, `AudioPlayer*`) are built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/) and use `@internationalized/date` for dates. Both install automatically as dependencies. These components are marked `"use client"`; everything else is server-component safe.
+Interactive widgets (`Tabs*`, `MenuOverlay*`, `DateStrip*`, `AudioPlayer*`) are built on the [`react-aria`](https://react-spectrum.adobe.com/react-aria/) hooks and `react-stately`, and use `@internationalized/date` for dates. All of them install automatically as dependencies. These components are marked `"use client"`; everything else is server-component safe.
 
 ## Install
 
@@ -300,9 +300,60 @@ Shared behaviour:
 - The types `ChartDatum` (`{ label, value }`) and `ChartSeries` (`{ id, label, data }`) are exported.
 - Consumers must let Tailwind scan the package (the `@source` line in Setup) so the `fill-bh-*` and `stroke-bh-*` classes exist.
 
-## React Native (0.8, in progress)
+## React Native
 
-`bauhaus-react-native` is being built in plans; every component is ported now (`pnpm check:parity` lists none left). Platform divergences from the web package:
+`bauhaus-react-native` has every component of the web package, in the same three looks. The sections below cover install, fonts and requirements. After them, the platform divergences from the web package.
+
+### Install
+
+Neither package is on npm before 1.0. Build the native package, then depend on it by local path:
+
+```sh
+pnpm --filter bauhaus-react-native build
+```
+
+```json
+{ "dependencies": { "bauhaus-react-native": "file:../bauhaus-react/packages/react-native" } }
+```
+
+Rebuild and reinstall after each change to the library. Then install the peers with Expo:
+
+```sh
+npx expo install react-native-svg react-native-reanimated react-native-worklets expo-font
+```
+
+`react-native-worklets` is the Reanimated 4 runtime. The library does not need `react-native-gesture-handler`.
+
+### Fonts
+
+The library loads no fonts. A family that is not registered falls back silently to the system font. Register the seven names the tokens use, for example with `expo-font`:
+
+```tsx
+import { useFonts } from "expo-font";
+import { Outfit_400Regular, Outfit_700Bold, Outfit_800ExtraBold } from "@expo-google-fonts/outfit";
+import { Inter_400Regular, Inter_700Bold } from "@expo-google-fonts/inter";
+import { InterTight_400Regular, InterTight_700Bold } from "@expo-google-fonts/inter-tight";
+
+const [loaded] = useFonts({
+  "Outfit-Regular": Outfit_400Regular,
+  "Outfit-Bold": Outfit_700Bold,
+  "Outfit-Black": Outfit_800ExtraBold, // web loads 800 as Outfit's heaviest face
+  "Inter-Regular": Inter_400Regular,
+  "Inter-Bold": Inter_700Bold,
+  "InterTight-Regular": InterTight_400Regular,
+  "InterTight-Bold": InterTight_700Bold,
+});
+```
+
+Keep the splash screen up (`expo-splash-screen`) until `loaded` is true.
+
+### Requirements
+
+Expo SDK 58+ (React Native 0.88+) with the New Architecture. Bare React Native works if you install the peers.
+
+### Platform differences
+
+Divergences from the web package:
 
 - **Soft ProjectCard media (and MediaBlock) is greyscale on Android 12+ only.** On iOS it renders in colour unless the app enables the RN feature flag `enableSwiftUIBasedFilters` (verified from RN 0.88.1 sources, not on a simulator).
 - **Wordmark is static.** Font size is 0.18 x window width, with no scroll shrink and no sticky behaviour.
@@ -336,11 +387,16 @@ The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards,
 ## Development
 
 ```sh
-pnpm test          # unit tests
-pnpm typecheck     # TypeScript
-pnpm build         # library build to dist/
-pnpm smoke         # builds, then checks a consumer Tailwind build sees every class
-pnpm storybook     # component catalogue
+pnpm -r test                                # every package's tests
+pnpm -r typecheck                           # TypeScript
+pnpm vitest run                             # repo checks (scripts/)
+pnpm --filter bauhaus-react build           # web library build to dist/
+pnpm --filter bauhaus-react smoke           # builds, then checks a consumer Tailwind build sees every class
+pnpm --filter bauhaus-react storybook       # component catalogue
+pnpm --filter bauhaus-react-native build    # native library build to dist/
+pnpm check:parity                           # web components not yet ported to native
+pnpm lint:versions                          # both packages share one version
+pnpm site:dev                               # showcase site
 ```
 
 ## License
