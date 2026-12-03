@@ -14,6 +14,8 @@ export type ChartFrameStyles = {
   tooltipBox: ViewStyle;
   tooltipText: TextStyle;
   tooltipShadow?: ViewStyle;
+  legendBox: ViewStyle;
+  legendText: TextStyle;
 };
 
 const REST = { pressed: false, reducedMotion: false };
@@ -21,7 +23,10 @@ const REST = { pressed: false, reducedMotion: false };
 /** Native styles for a frame recipe. */
 export function chartFrameStyles(recipe: Recipe<ChartFrameSlots>): ChartFrameStyles {
   const tooltip = toStyle(recipe.tooltip, REST);
+  const legend = toStyle(recipe.legend, REST);
   return {
+    legendBox: legend.container,
+    legendText: legend.label,
     root: toStyle(recipe.root, REST).container,
     caption: toStyle(recipe.caption, REST).label,
     tooltipBox: tooltip.container,
