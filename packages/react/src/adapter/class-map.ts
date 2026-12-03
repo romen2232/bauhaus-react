@@ -921,3 +921,44 @@ export const CURRENT_UNDERLINE = "aria-[current=page]:underline aria-[current=pa
 
 /** Inline-start margin. */
 export const MARGIN_START: Record<number, string> = { 2: "ms-2", 5: "ms-5" };
+
+// SVG marks (charts). Literal rows only for the paints the looks use.
+export const SVG_FILL: Partial<Record<ColorToken, string>> = {
+  red: "fill-bh-red",
+  yellow: "fill-bh-yellow",
+  blue: "fill-bh-blue",
+  navy: "fill-bh-navy",
+  sky: "fill-bh-sky",
+  pink: "fill-bh-pink",
+  orange: "fill-bh-orange",
+  ink: "fill-bh-ink",
+  paper: "fill-bh-paper",
+  paperWhite: "fill-bh-paper-white",
+  charcoal: "fill-bh-charcoal",
+  rule: "fill-bh-rule",
+  mutedText: "fill-bh-muted-text",
+  accent: "fill-bh-accent",
+};
+export const SVG_FILL_ALPHA: Partial<Record<ColorToken, Partial<Record<10 | 65 | 80, string>>>> = {
+  charcoal: { 10: "fill-bh-charcoal/10", 65: "fill-bh-charcoal/65", 80: "fill-bh-charcoal/80" },
+};
+export const SVG_STROKE: Partial<Record<ColorToken, string>> = {
+  red: "stroke-bh-red",
+  yellow: "stroke-bh-yellow",
+  blue: "stroke-bh-blue",
+  navy: "stroke-bh-navy",
+  sky: "stroke-bh-sky",
+  pink: "stroke-bh-pink",
+  orange: "stroke-bh-orange",
+  ink: "stroke-bh-ink",
+  paper: "stroke-bh-paper",
+  paperWhite: "stroke-bh-paper-white",
+  charcoal: "stroke-bh-charcoal",
+  rule: "stroke-bh-rule",
+  mutedText: "stroke-bh-muted-text",
+  accent: "stroke-bh-accent",
+};
+export const SVG_STROKE_WIDTH: Record<1 | 2 | 3 | 7, string> = { 1: "stroke-1", 2: "stroke-2", 3: "stroke-[3px]", 7: "stroke-[7px]" };
+export const SVG_DASH: Record<"6 4" | "1 4", string> = { "6 4": "[stroke-dasharray:6_4]", "1 4": "[stroke-dasharray:1_4]" };
+export const SVG_FONT_SIZE: Record<10 | 11 | 12 | 30, string> = { 10: "text-[10px]", 11: "text-[11px]", 12: "text-xs", 30: "text-3xl" };
+export const SVG_FONT_WEIGHT: Record<"normal" | "semibold" | "black", string> = { normal: "font-normal", semibold: "font-semibold", black: "font-black" };

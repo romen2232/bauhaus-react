@@ -179,3 +179,7 @@ export { tableSoftRecipe } from "./table/recipe-soft.ts";
 export { tableSwissRecipe } from "./table/recipe-swiss.ts";
 export { useTableSort } from "./table/use-table-sort.ts";
 export type { SortValue, TableColumn, TableLabelProps, TableOwnProps, TableProps, TableRecipe, TableRowActions, TableSortDescriptor } from "./table/types.ts";
+export { arcPath, bandLayout, estimateTextWidth, formatNumber, groupSlices, labelStride, linePath, linearScale, niceTicks, pieAngles, polarPoint } from "./chart/math.ts";
+export type { ChartDatum, ChartSeries, ChartTable, CommonChartOwnProps } from "./chart/types.ts";
+export type { SvgMark } from "./chart/svg-mark.ts";
+export { formatTime } from "./time.ts";

@@ -1,4 +1,4 @@
-import { formatTime } from "./time";
+import { formatTime } from "./time.ts";
 
 it.each([
   [0, "0:00"],
