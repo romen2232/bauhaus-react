@@ -51,7 +51,7 @@ export type BoxStyle = {
   bg?: ColorToken | "transparent";
   fg?: ColorToken;
   border?: { width: 1 | 2; color: ColorToken | "transparent" };
-  radius?: "none" | "full" | "soft";
+  radius?: "none" | "full" | "soft" | "md";
   /** With `radius: "soft"`, rounds only the top or bottom corners. */
   radiusSide?: "top" | "bottom";
   font?: FontToken;

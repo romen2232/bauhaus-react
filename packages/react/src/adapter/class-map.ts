@@ -83,6 +83,7 @@ export const RADIUS: Record<NonNullable<BoxStyle["radius"]>, string> = {
   none: "rounded-none",
   full: "rounded-full",
   soft: "rounded-bh-soft",
+  md: "rounded-md",
 };
 
 /** Soft radius on one side only. Add an entry here before a recipe uses a new side. */
@@ -114,12 +115,12 @@ export const ABSOLUTE_TOP: Record<number, string> = { 0: "top-0", 4: "top-4" };
 export const ABSOLUTE_BOTTOM: Record<number, string> = { 0: "bottom-0" };
 export const ABSOLUTE_LEFT: Record<number, string> = { 0: "left-0", 4: "left-4" };
 export const ABSOLUTE_RIGHT: Record<number, string> = { 0: "right-0" };
-export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2" };
+export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2", 11: "w-11", 12: "w-12" };
 
 export const GAP: Record<number, string> = { 1: "gap-1", 2: "gap-2", 3: "gap-3", 4: "gap-4", 6: "gap-6" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
-export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
-export const SIZE: Record<number, string> = { 2: "size-2", 3: "size-3", 3.5: "size-3.5", 8: "size-8", 11: "size-11", 14: "size-14" };
+export const HEIGHT: Record<number, string> = { 6: "h-6", 7: "h-7", 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
+export const SIZE: Record<number, string> = { 2: "size-2", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 2: "py-2", 3: "py-3", 4: "py-4" };
 export const PADDING: Record<number, string> = { 4: "p-4", 6: "p-6" }
@@ -127,8 +128,8 @@ export const MIN_HEIGHT: Record<number, string> = { 24: "min-h-24", 96: "min-h-9
 export const MIN_WIDTH: Record<number, string> = { 11: "min-w-11" };
 export const WIDTH_FULL = "w-full";
 export const NORMAL_CASE = "normal-case";
-export const MARGIN_LEFT: Record<number, string> = { 1: "ml-1" };
-export const MARGIN_TOP: Record<number, string> = { 1: "mt-1", 1.5: "mt-1.5" };
+export const MARGIN_LEFT: Record<number, string> = { 0.5: "ml-0.5", 1: "ml-1" };
+export const MARGIN_TOP: Record<number, string> = { 0.5: "mt-0.5", 1: "mt-1", 1.5: "mt-1.5" };
 /** Placeholder text colour for native `<input>`s, which expose no state attribute for it. */
 export const PLACEHOLDER_FG: Partial<Record<ColorToken, string>> = {
   mutedText: "placeholder:text-bh-muted-text",
@@ -566,6 +567,11 @@ export const ON_BORDER: Partial<Record<FieldState, Record<ColorToken, string>>> 
 
 export const ON_OPACITY: Partial<Record<FieldState, Record<0 | 50 | 60 | 100, string>>> = {
   disabled: { 0: "data-[disabled]:opacity-0", 50: "data-[disabled]:opacity-50", 60: "data-[disabled]:opacity-60", 100: "data-[disabled]:opacity-100" },
+};
+
+/** Horizontal shift while a state is on (a switch thumb's travel). Add a row before a recipe uses a new distance. */
+export const ON_TRANSLATE_X: Partial<Record<FieldState, Record<number, string>>> = {
+  checked: { 24: "data-[checked]:translate-x-6" },
 };
 
 export const GROUP_ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>> = {

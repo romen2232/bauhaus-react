@@ -1,38 +1,22 @@
 "use client";
-import type { Ref } from "react";
-import { SwitchButton, SwitchField } from "react-aria-components";
+import type { SwitchOwnProps } from "@bauhaus/core";
+import { useRef, type Ref } from "react";
+import { mergeProps, useFocusRing, useId, useSwitch, VisuallyHidden } from "react-aria";
+import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import type { SwitchClassSet } from "../../../lib/fields.js";
-import {
-  FieldDescription,
-  FieldLabel,
-  FieldMessage,
-  type FieldCommonProps,
-} from "../Field/FieldParts.js";
+import type { FieldClassSet } from "../../../lib/fields.js";
+import { FieldDescription, FieldLabel, FieldMessage, isEmpty } from "../Field/FieldSlots.js";
 
-export type SwitchBaseClasses = SwitchClassSet;
+export type SwitchBaseClasses = FieldClassSet & { button: string; track: string; thumb: string };
 
-export type SwitchBaseProps = FieldCommonProps & {
-  isSelected?: boolean;
-  defaultSelected?: boolean;
-  onChange?: (isSelected: boolean) => void;
-  /** With `value`, participates in native `FormData` while on. */
-  name?: string;
-  value?: string;
-  isRequired?: boolean;
-  isInvalid?: boolean;
-  isDisabled?: boolean;
-  isReadOnly?: boolean;
-  validate?: (isSelected: boolean) => string | string[] | true | null | undefined;
-  /** `"aria"` (default) validates live; `"native"` defers to the browser on submit. */
-  validationBehavior?: "aria" | "native";
+export type SwitchBaseProps = SwitchOwnProps & {
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;
   classes: SwitchBaseClasses;
 };
 
-/** Internal: switch on React Aria's `SwitchField` (label, description and error are linked). */
+/** Internal: switch on react-aria hooks. One `<label>` wraps the hidden input, the track and the label text. */
 export function SwitchBase({
   label,
   hideLabel,
@@ -44,27 +28,50 @@ export function SwitchBase({
   classes,
   ...rest
 }: SwitchBaseProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const descriptionId = useId();
+  const errorId = useId();
+  const state = useToggleState({ isSelected: rest.isSelected, defaultSelected: rest.defaultSelected, onChange: rest.onChange, isReadOnly: rest.isReadOnly });
+  const field = useSwitch({ ...rest, children: label, validationBehavior }, state, inputRef);
+  const { isFocused, isFocusVisible, focusProps } = useFocusRing();
+  const { isInvalid, isDisabled, isSelected, validationErrors, validationDetails } = field;
+  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  const describedBy = [!isEmpty(description) && descriptionId, isInvalid && errorId].filter(Boolean).join(" ") || undefined;
+  // The data attributes below are what the class literals (`data-[checked]:`, `group-data-[focus-visible]:`) read.
   return (
-    <SwitchField
-      {...rest}
+    <div
       ref={ref}
-      validationBehavior={validationBehavior}
       className={cn(classes.root, className)}
+      data-disabled={isDisabled || undefined}
+      data-invalid={isInvalid || undefined}
+      data-readonly={rest.isReadOnly || undefined}
+      data-required={rest.isRequired || undefined}
     >
-      <SwitchButton className={classes.button}>
-        {({ isSelected }) => (
-          <>
-            <span aria-hidden="true" data-checked={isSelected || undefined} className={classes.track}>
-              <span data-checked={isSelected || undefined} className={classes.thumb} />
-            </span>
-            <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
-              {label}
-            </FieldLabel>
-          </>
-        )}
-      </SwitchButton>
-      <FieldDescription classes={classes}>{description}</FieldDescription>
-      <FieldMessage classes={classes} errorMessage={errorMessage} />
-    </SwitchField>
+      <label
+        {...field.labelProps}
+        className={classes.button}
+        data-selected={isSelected || undefined}
+        data-disabled={isDisabled || undefined}
+        data-invalid={isInvalid || undefined}
+        data-focused={isFocused || undefined}
+        data-focus-visible={isFocusVisible || undefined}
+      >
+        <VisuallyHidden elementType="span">
+          <input {...mergeProps(field.inputProps, focusProps)} ref={inputRef} aria-describedby={describedBy} />
+        </VisuallyHidden>
+        <span aria-hidden="true" data-checked={isSelected || undefined} className={classes.track}>
+          <span data-checked={isSelected || undefined} className={classes.thumb} />
+        </span>
+        <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+          {label}
+        </FieldLabel>
+      </label>
+      <FieldDescription classes={classes} descriptionProps={{ id: descriptionId }}>
+        {description}
+      </FieldDescription>
+      <FieldMessage classes={classes} errorMessageProps={{ id: errorId }} isInvalid={isInvalid}>
+        {message}
+      </FieldMessage>
+    </div>
   );
 }

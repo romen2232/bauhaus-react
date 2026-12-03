@@ -36,3 +36,19 @@ export function textFieldPartsRecipe(look: Look): FieldSlotRecipes {
     errorMarker: slot(playful ? { mt: 1, size: 3, shrink0: true, bg: "red" } : { mt: 1.5, size: 2, shrink0: true, radius: "full", bg: "red" }),
   };
 }
+
+/**
+ * The field parts of a toggle control (Checkbox, Switch). Its root is not a `group` (the button row is),
+ * and Swiss lays its error out as a row with an accent square, unlike the plain Swiss text field error.
+ */
+export function toggleFieldPartsRecipe(look: Look): FieldSlotRecipes {
+  const parts = textFieldPartsRecipe(look);
+  const root = { box: { layout: "column" as const, gap: 2 }, focusRing: false };
+  if (look !== "swiss") return { ...parts, root };
+  return {
+    ...parts,
+    root,
+    error: slot({ layout: "row", align: "start", gap: 2, font: "grotesk", text: "sm", fg: "ink" }),
+    errorMarker: slot({ mt: 1.5, size: 2, shrink0: true, bg: "accent" }),
+  };
+}

@@ -180,6 +180,12 @@ export const PORTED: readonly string[] = [
   "TextAreaPlayful",
   "TextAreaSoft",
   "TextAreaSwiss",
+  "CheckboxPlayful",
+  "CheckboxSoft",
+  "CheckboxSwiss",
+  "SwitchPlayful",
+  "SwitchSoft",
+  "SwitchSwiss",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */

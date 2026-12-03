@@ -21,6 +21,7 @@ import {
   ON_BORDER,
   ON_FG,
   ON_OPACITY,
+  ON_TRANSLATE_X,
   BORDER_COLOR,
   BORDER_SIDE_WIDTH,
   BORDER_TRANSPARENT,
@@ -123,6 +124,7 @@ const stateClasses = (state: FieldState, s: StateStyle, group: boolean) => {
     s.fg && fg[state]?.[s.fg],
     s.border && s.border.color !== "transparent" && border[state]?.[s.border.color],
     s.opacity !== undefined && opacity[state]?.[s.opacity],
+    !group && s.translateX !== undefined && ON_TRANSLATE_X[state]?.[s.translateX],
   );
 };
 

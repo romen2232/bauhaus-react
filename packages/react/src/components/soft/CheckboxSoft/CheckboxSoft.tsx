@@ -1,7 +1,7 @@
 "use client";
+import { checkboxSoftRecipe } from "@bauhaus/core";
 import { CheckboxBase, type CheckboxBaseProps } from "../../_base/Checkbox/CheckboxBase.js";
-import { CHECKBOX_CLASSES, SOFT_CHECKED } from "../../../lib/fields.js";
-import { cn } from "../../../lib/cn.js";
+import { checkboxClasses } from "../../_base/Field/toggle-classes.js";
 import type { SoftTone } from "../../../lib/palette.js";
 
 export type CheckboxSoftProps = Omit<CheckboxBaseProps, "classes"> & {
@@ -11,6 +11,5 @@ export type CheckboxSoftProps = Omit<CheckboxBaseProps, "classes"> & {
 
 /** Soft checkbox. */
 export function CheckboxSoft({ tone = "neutral", ...props }: CheckboxSoftProps) {
-  const classes = CHECKBOX_CLASSES.soft;
-  return <CheckboxBase {...props} classes={{ ...classes, box: cn(classes.box, SOFT_CHECKED[tone]) }} />;
+  return <CheckboxBase {...props} classes={checkboxClasses(checkboxSoftRecipe({ tone }))} />;
 }
