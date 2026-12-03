@@ -14,6 +14,13 @@ import {
   BG_TRANSPARENT,
   BORDER_COLOR,
   BORDER_SIDE_WIDTH,
+  BORDER_TRANSPARENT,
+  CURRENT_BORDER,
+  CURRENT_TEXT,
+  ML_AUTO,
+  MIN_WIDTH,
+  MT_NEG_PX,
+  RADIUS_SOFT_SIDE,
   BORDER_WIDTH,
   CURRENT_BG,
   DECORATION_THICKNESS,
@@ -86,7 +93,10 @@ const hoverClasses = (hover: NonNullable<SlotRecipe["hover"]>, fromGroup: boolea
 
 const borderClasses = (box: SlotRecipe["box"]) =>
   box.border &&
-  cn(box.borderSide ? BORDER_SIDE_WIDTH[box.borderSide]?.[box.border.width] : BORDER_WIDTH[box.border.width], BORDER_COLOR[box.border.color]);
+  cn(
+    box.borderSide ? BORDER_SIDE_WIDTH[box.borderSide]?.[box.border.width] : BORDER_WIDTH[box.border.width],
+    box.border.color === "transparent" ? BORDER_TRANSPARENT : BORDER_COLOR[box.border.color],
+  );
 
 /** Turns a look recipe into the literal Tailwind classes of 0.7. */
 export function toClassName(slot: SlotRecipe): string {
@@ -105,7 +115,10 @@ export function toClassName(slot: SlotRecipe): string {
     box.w !== undefined && box.w !== "full" && WIDTH[box.w],
     box.size !== undefined && SIZE[box.size],
     box.minH !== undefined && MIN_HEIGHT[box.minH],
+    box.minW !== undefined && MIN_WIDTH[box.minW],
     box.mtAuto && MT_AUTO,
+    box.mlAuto && ML_AUTO,
+    box.mtNegPx && MT_NEG_PX,
     box.grayscale && GRAYSCALE,
     box.gap !== undefined && GAP[box.gap],
     box.gapEm !== undefined && GAP_EM[box.gapEm],
@@ -120,7 +133,7 @@ export function toClassName(slot: SlotRecipe): string {
     box.bg && (box.bg === "transparent" ? BG_TRANSPARENT : BG[box.bg]),
     box.fg && TEXT_COLOR[box.fg],
     borderClasses(box),
-    box.radius && RADIUS[box.radius],
+    box.radius && (box.radius === "soft" && box.radiusSide ? RADIUS_SOFT_SIDE[box.radiusSide] : RADIUS[box.radius]),
     box.font && FONT[box.font],
     box.weight && WEIGHT[box.weight],
     box.text && TEXT_SIZE[box.text],
@@ -131,6 +144,8 @@ export function toClassName(slot: SlotRecipe): string {
     box.tracking && TRACKING[box.tracking],
     slot.hover && hoverClasses(slot.hover, slot.hoverFrom === "group"),
     slot.current?.bg && CURRENT_BG[slot.current.bg],
+    slot.current?.fg && CURRENT_TEXT[slot.current.fg],
+    slot.current?.border && CURRENT_BORDER[slot.current.border.color],
     slot.shadow === "hard" && SHADOW_HARD,
     slot.shadow === "hard" && slot.lift ? SHADOW_HARD_LIFT : null,
     slot.shadow === "hard" ? null : slot.lift === "large" ? LIFT_LARGE : slot.lift === "hover" ? HOVER_LIFT : slot.lift && cn(HOVER_LIFT, PRESS),

@@ -29,6 +29,15 @@ import { STACK_CARD_DEFAULTS } from "../stack-card/defaults.ts";
 import { stackCardPlayfulRecipe } from "../stack-card/recipe-playful.ts";
 import { stackCardSoftRecipe } from "../stack-card/recipe-soft.ts";
 import { stackCardSwissRecipe } from "../stack-card/recipe-swiss.ts";
+import { topBarPlayfulRecipe } from "../top-bar/recipe-playful.ts";
+import { topBarSoftRecipe } from "../top-bar/recipe-soft.ts";
+import { topBarSwissRecipe } from "../top-bar/recipe-swiss.ts";
+import { footerPlayfulRecipe } from "../footer/recipe-playful.ts";
+import { footerSoftRecipe } from "../footer/recipe-soft.ts";
+import { footerSwissRecipe } from "../footer/recipe-swiss.ts";
+import { bottomNavPlayfulRecipe } from "../bottom-nav/recipe-playful.ts";
+import { bottomNavSoftRecipe } from "../bottom-nav/recipe-soft.ts";
+import { bottomNavSwissRecipe } from "../bottom-nav/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -69,6 +78,15 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "ProjectCardPlayful", recipe: projectCardPlayfulRecipe(PROJECT_CARD_DEFAULTS.playful) },
   { look: "soft", name: "ProjectCardSoft", recipe: projectCardSoftRecipe(PROJECT_CARD_DEFAULTS.soft) },
   { look: "swiss", name: "ProjectCardSwiss", recipe: projectCardSwissRecipe() },
+  { look: "playful", name: "TopBarPlayful", recipe: topBarPlayfulRecipe() },
+  { look: "soft", name: "TopBarSoft", recipe: topBarSoftRecipe() },
+  { look: "swiss", name: "TopBarSwiss", recipe: topBarSwissRecipe() },
+  { look: "playful", name: "FooterPlayful", recipe: footerPlayfulRecipe() },
+  { look: "soft", name: "FooterSoft", recipe: footerSoftRecipe() },
+  { look: "swiss", name: "FooterSwiss", recipe: footerSwissRecipe() },
+  { look: "playful", name: "BottomNavPlayful", recipe: bottomNavPlayfulRecipe() },
+  { look: "soft", name: "BottomNavSoft", recipe: bottomNavSoftRecipe() },
+  { look: "swiss", name: "BottomNavSwiss", recipe: bottomNavSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];

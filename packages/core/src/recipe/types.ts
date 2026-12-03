@@ -8,7 +8,7 @@ export type Underline = { thickness?: 1 | 2 | 4; offset: 2 | 4 };
 export type BoxStyle = {
   layout?: "inlineCenter" | "inlineRow" | "row" | "column" | "inline" | "inlineBlock"; // inlineBlock = web inline-block, no-op on native; inlineCenter = inline-flex centred; inlineRow = inline-flex, items centred, no main-axis centring; inline = text flow (web: inline / items-baseline)
   align?: "start" | "center" | "end" | "baseline" | "stretch";
-  justify?: "start" | "center" | "end" | "between";
+  justify?: "start" | "center" | "end" | "between" | "around";
   grow?: boolean;
   shrink0?: boolean;
   self?: "start" | "center";
@@ -21,14 +21,19 @@ export type BoxStyle = {
   w?: number | "full";
   size?: number;
   minH?: number;
+  minW?: number;
   /** Pushes the element to the end of its column (web: `mt-auto`). */
   mtAuto?: boolean;
+  /** Pushes the element to the end of its row (web: `ml-auto`). */
+  mlAuto?: boolean;
+  /** Pulls the element up 1px over the bar rule above it (web: `-mt-px`). */
+  mtNegPx?: boolean;
   /** Black-and-white filter (web: `grayscale`; native: `filter: grayscale`). */
   grayscale?: boolean;
   position?: "relative" | { absolute: { top?: number; right?: number; bottom?: number; left?: number } };
   overflowHidden?: boolean;
-  /** With `border`, draws only that side. */
-  borderSide?: "top" | "bottom" | "left";
+  /** With `border`, draws only that side. `notTop` is left, right and bottom (web: `border-x border-b`). */
+  borderSide?: "top" | "bottom" | "left" | "notTop";
   underline?: Underline;
   /** Explicitly no underline (web: `no-underline`). */
   noUnderline?: boolean;
@@ -42,8 +47,10 @@ export type BoxStyle = {
   px?: number;
   bg?: ColorToken | "transparent";
   fg?: ColorToken;
-  border?: { width: 1 | 2; color: ColorToken };
+  border?: { width: 1 | 2; color: ColorToken | "transparent" };
   radius?: "none" | "full" | "soft";
+  /** With `radius: "soft"`, rounds only the top or bottom corners. */
+  radiusSide?: "top" | "bottom";
   font?: FontToken;
   weight?: FontWeightToken | "light" | "semibold" | "extrabold";
   text?: TextToken;

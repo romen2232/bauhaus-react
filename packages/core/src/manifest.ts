@@ -123,6 +123,15 @@ export const WEB_ONLY: Readonly<Record<string, string>> = {};
 
 /** Components ported to `bauhaus-react-native`. Each family task adds its names here. */
 export const PORTED: readonly string[] = [
+  "TopBarPlayful",
+  "TopBarSoft",
+  "TopBarSwiss",
+  "FooterPlayful",
+  "FooterSoft",
+  "FooterSwiss",
+  "BottomNavPlayful",
+  "BottomNavSoft",
+  "BottomNavSwiss",
   "ArrowLink",
   "ButtonPlayful",
   "ButtonSoft",

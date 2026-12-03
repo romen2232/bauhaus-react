@@ -1,22 +1,23 @@
-import type { ComponentProps, ReactNode } from "react";
+import { topBarSoftRecipe } from "@bauhaus/core";
+import type { TopBarOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
+import { toClassName } from "../../../adapter/to-class-name.js";
+import { cn } from "../../../lib/cn.js";
 import { TopBarBase } from "../../_base/TopBar/TopBarBase.js";
 
-export type TopBarSoftProps = ComponentProps<"header"> & {
-  brand: ReactNode;
-  /** Small info cells, shown from the md breakpoint up. */
-  meta?: ReactNode[];
-  /** Right-aligned cell (menu button, CTA). */
-  action?: ReactNode;
-};
+export type TopBarSoftProps = ComponentProps<"header"> & TopBarOwnProps;
 
-const CLASSES = {
-  root: "flex items-center gap-6 rounded-b-bh-soft bg-bh-sand px-6 py-3 text-bh-ink",
-  brand: "font-bh-display text-lg font-normal",
-  meta: "hidden font-bh-body text-xs md:block",
-  action: "ml-auto flex items-center",
-};
+// Web-only literal: meta shown from the md breakpoint.
+const META_FROM_MD = "hidden md:block";
 
 /** Soft site header: a tonal sand bar with a rounded bottom and no rules. */
 export function TopBarSoft(props: TopBarSoftProps) {
-  return <TopBarBase {...props} classes={CLASSES} />;
+  const r = topBarSoftRecipe();
+  const classes = {
+    root: toClassName(r.root),
+    brand: toClassName(r.brand),
+    meta: cn(toClassName(r.meta), META_FROM_MD),
+    action: toClassName(r.action),
+  };
+  return <TopBarBase {...props} classes={classes} />;
 }
