@@ -86,3 +86,19 @@ export type ProgressRuleOwnProps = {
   label?: string;
   color?: FillColor;
 };
+
+export type AvatarRings = 0 | 1 | 2 | 3;
+export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarOwnProps = {
+  /** Required: describe the person, or pass "" if the image is purely decorative. */
+  alt: string;
+  /** Concentric outline circles drawn behind the portrait (BauhausConcept). */
+  rings?: AvatarRings;
+  size?: AvatarSize;
+};
+
+export type MediaBlockOwnProps = {
+  src: string;
+  alt: string;
+  color?: FillColor;
+};

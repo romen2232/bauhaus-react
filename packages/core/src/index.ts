@@ -67,6 +67,10 @@ export { bottomNavSoftRecipe } from "./bottom-nav/recipe-soft.ts";
 export { bottomNavSwissRecipe } from "./bottom-nav/recipe-swiss.ts";
 export type { BottomNavItem, BottomNavOwnProps } from "./bottom-nav/types.ts";
 export type {
+  AvatarOwnProps,
+  AvatarRings,
+  AvatarSize,
+  MediaBlockOwnProps,
   BigNumberOwnProps,
   ContainerOwnProps,
   DisplayHeadingOwnProps,
