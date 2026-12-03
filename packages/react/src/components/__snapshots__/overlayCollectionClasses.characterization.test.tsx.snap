@@ -1,0 +1,1737 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`web Carousel class output (characterization) > Playful index 0 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border-2 border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 inline-flex items-center justify-center opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Playful index 1 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Playful index 2 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border-2 border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 inline-flex items-center justify-center opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Playful one slide 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border-2 border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 inline-flex items-center justify-center opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border-2 border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 inline-flex items-center justify-center opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Soft index 0 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden rounded-bh-soft",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-bh-charcoal cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "div flex flex-1 font-bh-display font-light gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Soft index 1 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden rounded-bh-soft",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "div flex flex-1 font-bh-display font-light gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Soft index 2 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden rounded-bh-soft",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "div flex flex-1 font-bh-display font-light gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-bh-charcoal cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Soft one slide 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden rounded-bh-soft",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div overflow-hidden rounded-bh-soft shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-bh-charcoal cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "div flex flex-1 font-bh-display font-light gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-bh-charcoal cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-paper",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Swiss index 0 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div [&>div]:h-px [&>span]:font-bh-grotesk flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Swiss index 1 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div [&>div]:h-px [&>span]:font-bh-grotesk flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Swiss index 2 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div [&>div]:h-px [&>span]:font-bh-grotesk flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web Carousel class output (characterization) > Swiss one slide 1`] = `
+[
+  "body",
+  "div",
+  "section flex flex-col gap-4",
+  "div overflow-hidden",
+  "div flex motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-transform",
+  "div shrink-0 w-full",
+  "div",
+  "div flex gap-4 items-center",
+  "button bg-transparent border border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "div [&>div]:h-px [&>span]:font-bh-grotesk flex flex-1 gap-4 items-center",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+  "div bg-bh-rule flex-1 h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+  "button bg-transparent border border-bh-ink cursor-not-allowed focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors opacity-50 rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "p sr-only",
+]
+`;
+
+exports[`web DateStrip class output (characterization) > Playful selected with minValue 1`] = `
+[
+  "body",
+  "div",
+  "div flex gap-2 overflow-x-auto",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+  "label bg-bh-paper border-2 border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[hovered]:border-bh-ink data-[selected]:bg-bh-yellow data-[selected]:border-bh-ink flex flex-col gap-1 items-center min-w-14 px-3 py-3 rounded-none text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none tabular-nums text-2xl",
+]
+`;
+
+exports[`web DateStrip class output (characterization) > Soft selected with minValue 1`] = `
+[
+  "body",
+  "div",
+  "div flex gap-2 overflow-x-auto p-1.5",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+  "label bg-bh-sand cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper flex flex-col gap-1 items-center min-w-16 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] px-3 py-4 rounded-bh-soft text-bh-ink",
+  "span",
+  "input",
+  "span font-bh-body text-xs",
+  "span font-bh-display font-light leading-none tabular-nums text-3xl",
+]
+`;
+
+exports[`web DateStrip class output (characterization) > Swiss selected with minValue 1`] = `
+[
+  "body",
+  "div",
+  "div flex gap-2 overflow-x-auto p-1.5",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+  "label border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink flex flex-col gap-1 items-center min-w-14 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-2 pt-3 px-3 text-bh-muted-text",
+  "span",
+  "input",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal leading-none tabular-nums text-3xl tracking-[-0.03em]",
+]
+`;
+
+exports[`web MenuOverlay class output (characterization) > Playful closed 1`] = `
+[
+  "body",
+  "div",
+  "button active:shadow-none bg-bh-ink data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-bold h-11 hover:shadow-bh-hard inline-flex items-center motion-safe:active:duration-75 motion-safe:active:translate-x-0 motion-safe:active:translate-y-0 motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] outline-hidden px-6 rounded-full text-bh-paper text-sm tracking-wide uppercase",
+]
+`;
+
+exports[`web MenuOverlay class output (characterization) > Playful open 1`] = `
+[
+  "body",
+  "div",
+  "button active:shadow-none bg-bh-ink data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-bold h-11 hover:shadow-bh-hard inline-flex items-center motion-safe:active:duration-75 motion-safe:active:translate-x-0 motion-safe:active:translate-y-0 motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] outline-hidden px-6 rounded-full text-bh-paper text-sm tracking-wide uppercase",
+  "span",
+  "div bg-bh-paper fixed inset-0 z-50",
+  "div h-full overflow-y-auto p-6 text-bh-ink",
+  "section outline-none",
+  "h2 sr-only",
+  "button border-2 border-bh-ink data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-display font-bold h-11 items-center ml-auto outline-hidden px-6 rounded-full text-sm uppercase",
+  "ul border-bh-ink border-t-2 mt-8",
+  "li border-b-2 border-bh-ink",
+  "a aria-[current=page]:bg-bh-ink aria-[current=page]:text-bh-paper block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-extrabold hover:bg-bh-yellow leading-none px-2 py-4 text-5xl uppercase",
+  "li border-b-2 border-bh-ink",
+  "a aria-[current=page]:bg-bh-ink aria-[current=page]:text-bh-paper block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-extrabold hover:bg-bh-yellow leading-none px-2 py-4 text-5xl uppercase",
+  "li border-b-2 border-bh-ink",
+  "a aria-[current=page]:bg-bh-ink aria-[current=page]:text-bh-paper block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-extrabold hover:bg-bh-yellow leading-none px-2 py-4 text-5xl uppercase",
+  "div font-bh-body mt-8 text-xs tracking-[0.1em] uppercase",
+  "span",
+  "span",
+]
+`;
+
+exports[`web MenuOverlay class output (characterization) > Soft closed 1`] = `
+[
+  "body",
+  "div",
+  "button bg-bh-charcoal data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal h-11 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden px-6 rounded-full text-bh-paper text-sm",
+]
+`;
+
+exports[`web MenuOverlay class output (characterization) > Soft open 1`] = `
+[
+  "body",
+  "div",
+  "button bg-bh-charcoal data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal h-11 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden px-6 rounded-full text-bh-paper text-sm",
+  "span",
+  "div bg-bh-paper fixed inset-0 p-4 z-50",
+  "div bg-bh-sand h-full overflow-y-auto p-6 rounded-bh-soft text-bh-ink",
+  "section outline-none",
+  "h2 sr-only",
+  "button bg-bh-paper data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal h-11 hover:bg-[color-mix(in_srgb,var(--color-bh-paper)_90%,var(--color-bh-ink))] inline-flex items-center ml-auto motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden px-6 rounded-full text-bh-ink text-sm",
+  "ul flex flex-col gap-2 mt-8",
+  "li",
+  "a aria-[current=page]:bg-bh-charcoal aria-[current=page]:text-bh-paper block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-light hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors px-4 py-3 rounded-bh-soft text-5xl",
+  "li",
+  "a aria-[current=page]:bg-bh-charcoal aria-[current=page]:text-bh-paper block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-light hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors px-4 py-3 rounded-bh-soft text-5xl",
+  "li",
+  "a aria-[current=page]:bg-bh-charcoal aria-[current=page]:text-bh-paper block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-light hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors px-4 py-3 rounded-bh-soft text-5xl",
+  "div font-bh-body mt-8 px-4 text-sm",
+  "span",
+  "span",
+]
+`;
+
+exports[`web MenuOverlay class output (characterization) > Swiss closed 1`] = `
+[
+  "body",
+  "div",
+  "button bg-transparent border border-bh-ink data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal h-11 hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden px-6 text-bh-ink text-sm tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web MenuOverlay class output (characterization) > Swiss open 1`] = `
+[
+  "body",
+  "div",
+  "button bg-transparent border border-bh-ink data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal h-11 hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden px-6 text-bh-ink text-sm tracking-[0.1em] uppercase",
+  "span",
+  "div bg-bh-paper-white fixed inset-0 z-50",
+  "div h-full overflow-y-auto p-6 text-bh-ink",
+  "section outline-none",
+  "h2 sr-only",
+  "button bg-transparent border border-bh-ink data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal h-11 hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center ml-auto motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden px-6 text-bh-ink text-sm tracking-[0.1em] uppercase",
+  "ul border-bh-rule border-t mt-8",
+  "li border-b border-bh-rule",
+  "a aria-[current=page]:decoration-1 aria-[current=page]:text-bh-ink aria-[current=page]:underline aria-[current=page]:underline-offset-8 block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors px-2 py-4 text-5xl text-bh-muted-text tracking-[-0.03em]",
+  "li border-b border-bh-rule",
+  "a aria-[current=page]:decoration-1 aria-[current=page]:text-bh-ink aria-[current=page]:underline aria-[current=page]:underline-offset-8 block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors px-2 py-4 text-5xl text-bh-muted-text tracking-[-0.03em]",
+  "li border-b border-bh-rule",
+  "a aria-[current=page]:decoration-1 aria-[current=page]:text-bh-ink aria-[current=page]:underline aria-[current=page]:underline-offset-8 block focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors px-2 py-4 text-5xl text-bh-muted-text tracking-[-0.03em]",
+  "div font-bh-grotesk font-normal mt-8 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+  "span",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Playful alertdialog 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper border-2 border-bh-ink flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] shadow-bh-hard-lg text-bh-ink w-full",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b-2 border-bh-ink px-6 py-4 shrink-0",
+  "h2 font-bh-display font-black text-2xl uppercase",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Playful open lg 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper border-2 border-bh-ink flex flex-col max-h-full max-w-2xl motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] shadow-bh-hard-lg text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b-2 border-bh-ink px-6 py-4 shrink-0",
+  "h2 font-bh-display font-black text-2xl uppercase",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Playful open md 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper border-2 border-bh-ink flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] shadow-bh-hard-lg text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b-2 border-bh-ink px-6 py-4 shrink-0",
+  "h2 font-bh-display font-black text-2xl uppercase",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Playful open sm 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper border-2 border-bh-ink flex flex-col max-h-full max-w-sm motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] shadow-bh-hard-lg text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b-2 border-bh-ink px-6 py-4 shrink-0",
+  "h2 font-bh-display font-black text-2xl uppercase",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Playful open with footer 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper border-2 border-bh-ink flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:-translate-y-3 motion-safe:data-[entering]:opacity-0 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-150 motion-safe:ease-out motion-safe:transition-[opacity,translate] shadow-bh-hard-lg text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b-2 border-bh-ink px-6 py-4 shrink-0",
+  "h2 font-bh-display font-black text-2xl uppercase",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "div border-bh-ink border-t-2 flex flex-wrap gap-3 justify-end px-6 py-4 shrink-0",
+  "span",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Soft alertdialog 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-charcoal/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] overflow-hidden rounded-bh-soft text-bh-ink w-full",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div pb-2 pt-6 px-8 shrink-0",
+  "h2 font-bh-display font-light text-2xl",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-8 py-2 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Soft open lg 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-charcoal/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper flex flex-col max-h-full max-w-2xl motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] overflow-hidden rounded-bh-soft text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div pb-2 pt-6 px-8 shrink-0",
+  "h2 font-bh-display font-light text-2xl",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-8 py-2 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Soft open md 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-charcoal/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] overflow-hidden rounded-bh-soft text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div pb-2 pt-6 px-8 shrink-0",
+  "h2 font-bh-display font-light text-2xl",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-8 py-2 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Soft open sm 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-charcoal/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper flex flex-col max-h-full max-w-sm motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] overflow-hidden rounded-bh-soft text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div pb-2 pt-6 px-8 shrink-0",
+  "h2 font-bh-display font-light text-2xl",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-8 py-2 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Soft open with footer 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-charcoal/60 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] p-4 z-50",
+  "div bg-bh-paper flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:opacity-0 motion-safe:data-[entering]:translate-y-2 motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[opacity,translate] overflow-hidden rounded-bh-soft text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div pb-2 pt-6 px-8 shrink-0",
+  "h2 font-bh-display font-light text-2xl",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-body min-h-0 outline-hidden overflow-y-auto px-8 py-2 text-base",
+  "div flex flex-wrap gap-3 justify-end pb-6 pt-2 px-8 shrink-0",
+  "span",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Swiss alertdialog 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/40 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] p-4 z-50",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] text-bh-ink w-full",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b border-bh-rule px-6 py-4 shrink-0",
+  "h2 font-bh-grotesk font-normal text-3xl tracking-[-0.03em]",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-grotesk min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Swiss open lg 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/40 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] p-4 z-50",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex flex-col max-h-full max-w-2xl motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b border-bh-rule px-6 py-4 shrink-0",
+  "h2 font-bh-grotesk font-normal text-3xl tracking-[-0.03em]",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-grotesk min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Swiss open md 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/40 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] p-4 z-50",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b border-bh-rule px-6 py-4 shrink-0",
+  "h2 font-bh-grotesk font-normal text-3xl tracking-[-0.03em]",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-grotesk min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Swiss open sm 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/40 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] p-4 z-50",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex flex-col max-h-full max-w-sm motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b border-bh-rule px-6 py-4 shrink-0",
+  "h2 font-bh-grotesk font-normal text-3xl tracking-[-0.03em]",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-grotesk min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "span",
+]
+`;
+
+exports[`web Modal class output (characterization) > Swiss open with footer 1`] = `
+[
+  "body",
+  "div",
+  "span",
+  "div bg-bh-ink/40 fixed flex inset-0 items-center justify-center motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] p-4 z-50",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex flex-col max-h-full max-w-lg motion-safe:data-[entering]:[clip-path:inset(0_0_100%_0)] motion-safe:data-[exiting]:opacity-0 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-[clip-path,opacity] text-bh-ink w-full",
+  "div",
+  "button",
+  "section flex flex-1 flex-col min-h-0 outline-none",
+  "div border-b border-bh-rule px-6 py-4 shrink-0",
+  "h2 font-bh-grotesk font-normal text-3xl tracking-[-0.03em]",
+  "div flex-1 focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-solid font-bh-grotesk min-h-0 outline-hidden overflow-y-auto px-6 py-4 text-base",
+  "div border-bh-rule border-t flex flex-wrap gap-3 justify-end px-6 py-4 shrink-0",
+  "span",
+  "span",
+]
+`;
+
+exports[`web Table class output (characterization) > Playful actionable rows 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 tabular-nums text-bh-ink text-end text-xs tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "tbody",
+  "tr border-b-2 border-bh-ink cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-paper last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b-2 border-bh-ink cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-paper last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b-2 border-bh-ink cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-paper last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Playful default 1`] = `
+[
+  "body",
+  "div",
+  "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 tabular-nums text-bh-ink text-end text-xs tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "tbody",
+  "tr border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Playful empty 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 tabular-nums text-bh-ink text-end text-xs tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "tbody",
+  "tr",
+  "td",
+  "div font-bh-body p-6 text-center",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Playful sorted ascending 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 tabular-nums text-bh-ink text-end text-xs tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th bg-bh-yellow border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3 text-bh-ink text-start text-xs tracking-[0.1em] uppercase",
+  "tbody",
+  "tr border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b-2 border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid last:border-b-0 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Soft actionable rows 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 tabular-nums text-bh-charcoal text-end text-sm",
+  "span ms-2",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "tbody",
+  "tr cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-paper/80 odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-paper/80 odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-paper/80 odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Soft default 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 tabular-nums text-bh-charcoal text-end text-sm",
+  "span ms-2",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "tbody",
+  "tr data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Soft empty 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 tabular-nums text-bh-charcoal text-end text-sm",
+  "span ms-2",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "tbody",
+  "tr",
+  "td",
+  "div font-bh-body p-6 text-center",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Soft sorted ascending 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
+  "template",
+  "span",
+  "table border-collapse font-bh-body text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 tabular-nums text-bh-ink text-end text-sm",
+  "span ms-2",
+  "th data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden px-4 py-3 text-bh-charcoal text-sm text-start",
+  "tbody",
+  "tr data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid odd:bg-bh-paper/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Swiss actionable rows 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-transparent overflow-x-auto",
+  "template",
+  "span",
+  "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 tabular-nums text-[11px] text-bh-muted-text text-end tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "tbody",
+  "tr border-b border-bh-rule cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-rule/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b border-bh-rule cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-rule/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b border-bh-rule cursor-pointer data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid data-[hovered]:bg-bh-rule/50 outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Swiss default 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-transparent overflow-x-auto",
+  "template",
+  "span",
+  "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 tabular-nums text-[11px] text-bh-muted-text text-end tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "tbody",
+  "tr border-b border-bh-rule data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b border-bh-rule data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b border-bh-rule data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Swiss empty 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-transparent overflow-x-auto",
+  "template",
+  "span",
+  "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 tabular-nums text-[11px] text-bh-muted-text text-end tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "tbody",
+  "tr",
+  "td",
+  "div p-6 text-bh-muted-text text-center",
+  "span",
+  "div",
+]
+`;
+
+exports[`web Table class output (characterization) > Swiss sorted ascending 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div",
+  "div bg-transparent overflow-x-auto",
+  "template",
+  "span",
+  "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
+  "thead",
+  "tr",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 tabular-nums text-[11px] text-bh-ink text-end tracking-[0.1em] uppercase",
+  "span ms-2",
+  "th border-b border-bh-ink data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 pt-3 px-4 text-[11px] text-bh-muted-text text-start tracking-[0.1em] uppercase",
+  "tbody",
+  "tr border-b border-bh-rule data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b border-bh-rule data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "tr border-b border-bh-rule data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
+  "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
+  "span",
+  "div",
+  "div",
+]
+`;
+
+exports[`web Tabs class output (characterization) > Playful default 1`] = `
+[
+  "body",
+  "div",
+  "template",
+  "div flex flex-col gap-4",
+  "div flex flex-wrap gap-2",
+  "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
+  "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
+  "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
+  "div data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-body outline-hidden",
+]
+`;
+
+exports[`web Tabs class output (characterization) > Playful third selected 1`] = `
+[
+  "body",
+  "div",
+  "template",
+  "div flex flex-col gap-4",
+  "div flex flex-wrap gap-2",
+  "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
+  "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
+  "div border-2 border-bh-ink cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-ink data-[selected]:text-bh-paper font-bh-display font-bold outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm tracking-wide uppercase",
+  "div data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-body outline-hidden",
+]
+`;
+
+exports[`web Tabs class output (characterization) > Soft default 1`] = `
+[
+  "body",
+  "div",
+  "template",
+  "div flex flex-col gap-4",
+  "div bg-bh-sand inline-flex p-1 rounded-full self-start",
+  "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
+  "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
+  "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
+  "div data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-body outline-hidden",
+]
+`;
+
+exports[`web Tabs class output (characterization) > Soft third selected 1`] = `
+[
+  "body",
+  "div",
+  "template",
+  "div flex flex-col gap-4",
+  "div bg-bh-sand inline-flex p-1 rounded-full self-start",
+  "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
+  "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
+  "div cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[selected]:bg-bh-charcoal data-[selected]:text-bh-paper font-bh-display font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] outline-hidden px-5 py-2 rounded-full text-bh-ink text-sm",
+  "div data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-body outline-hidden",
+]
+`;
+
+exports[`web Tabs class output (characterization) > Swiss default 1`] = `
+[
+  "body",
+  "div",
+  "template",
+  "div flex flex-col gap-4",
+  "div border-b border-bh-rule flex gap-6",
+  "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
+  "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
+  "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
+  "div data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk outline-hidden text-sm",
+]
+`;
+
+exports[`web Tabs class output (characterization) > Swiss third selected 1`] = `
+[
+  "body",
+  "div",
+  "template",
+  "div flex flex-col gap-4",
+  "div border-b border-bh-rule flex gap-6",
+  "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
+  "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
+  "div -mb-px border-b border-transparent cursor-pointer data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[hovered]:text-bh-ink data-[selected]:border-bh-ink data-[selected]:text-bh-ink font-bh-grotesk font-normal motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors outline-hidden pb-2 text-bh-muted-text text-sm tracking-[0.1em] uppercase",
+  "div data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk outline-hidden text-sm",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful bottom 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 fixed flex flex-col gap-3 inset-x-0 items-center outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-blue border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful bottom-end 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-blue border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color blue 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-blue border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color ink 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-ink border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color navy 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-navy border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color orange 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-orange border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-ink uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color paper 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-paper border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-ink uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color pink 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-pink border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-ink uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color red 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-red border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-ink uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color sky 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-sky border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-ink uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful color yellow 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-yellow border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-ink uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful top 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div fixed flex flex-col gap-3 inset-x-0 items-center outline-none p-4 top-0 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-blue border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Playful top-end 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div end-0 fixed flex flex-col gap-3 items-end outline-none p-4 top-0 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-blue border-2 border-bh-ink flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-black gap-3 items-center motion-safe:duration-150 motion-safe:ease-out motion-safe:starting:-translate-y-3 motion-safe:starting:opacity-0 motion-safe:transition-[opacity,translate] shadow-bh-hard text-bh-paper uppercase",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span text-sm tracking-wide",
+  "span font-bh-body font-normal normal-case text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-xs underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-current data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft bottom 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 fixed flex flex-col gap-3 inset-x-0 items-center outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-paper ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft bottom-end 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-paper ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft tone blue 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-blue ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft tone neutral 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-paper ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft tone red 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-red ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft tone yellow 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-yellow ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft top 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div fixed flex flex-col gap-3 inset-x-0 items-center outline-none p-4 top-0 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-paper ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Soft top-end 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div end-0 fixed flex flex-col gap-3 items-end outline-none p-4 top-0 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-charcoal flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:opacity-0 motion-safe:starting:translate-y-2 motion-safe:transition-[opacity,translate] rounded-full text-bh-paper",
+  "span bg-bh-paper ms-5 rounded-full shrink-0 size-2",
+  "div flex flex-col gap-0.5 px-6 py-3",
+  "span font-bh-display font-normal text-sm",
+  "span font-bh-body font-normal text-xs",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-sm underline underline-offset-4",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-paper data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-display font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Swiss bottom 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 fixed flex flex-col gap-3 inset-x-0 items-center outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:[clip-path:inset(0_0_100%_0)] motion-safe:transition-[clip-path] text-bh-ink",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span font-bh-grotesk font-normal text-base tracking-[-0.03em]",
+  "span font-bh-grotesk text-sm",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid decoration-1 font-bh-grotesk font-normal outline-hidden text-[11px] tracking-[0.1em] underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Swiss bottom-end 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div bottom-0 end-0 fixed flex flex-col gap-3 items-end outline-none p-4 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:[clip-path:inset(0_0_100%_0)] motion-safe:transition-[clip-path] text-bh-ink",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span font-bh-grotesk font-normal text-base tracking-[-0.03em]",
+  "span font-bh-grotesk text-sm",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid decoration-1 font-bh-grotesk font-normal outline-hidden text-[11px] tracking-[0.1em] underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Swiss top 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div fixed flex flex-col gap-3 inset-x-0 items-center outline-none p-4 top-0 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:[clip-path:inset(0_0_100%_0)] motion-safe:transition-[clip-path] text-bh-ink",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span font-bh-grotesk font-normal text-base tracking-[-0.03em]",
+  "span font-bh-grotesk text-sm",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid decoration-1 font-bh-grotesk font-normal outline-hidden text-[11px] tracking-[0.1em] underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal outline-hidden text-lg",
+  "span",
+]
+`;
+
+exports[`web ToastRegion class output (characterization) > Swiss top-end 1`] = `
+[
+  "body",
+  "div",
+  "div",
+  "div end-0 fixed flex flex-col gap-3 items-end outline-none p-4 top-0 z-50",
+  "ol flex flex-col gap-3",
+  "li",
+  "div bg-bh-paper-white border-bh-ink border-t-2 flex focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 items-center motion-safe:duration-200 motion-safe:ease-out motion-safe:starting:[clip-path:inset(0_0_100%_0)] motion-safe:transition-[clip-path] text-bh-ink",
+  "div flex flex-col gap-1 px-5 py-3",
+  "span font-bh-grotesk font-normal text-base tracking-[-0.03em]",
+  "span font-bh-grotesk text-sm",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid decoration-1 font-bh-grotesk font-normal outline-hidden text-[11px] tracking-[0.1em] underline underline-offset-4 uppercase",
+  "button data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid font-bh-grotesk font-normal outline-hidden text-lg",
+  "span",
+]
+`;
