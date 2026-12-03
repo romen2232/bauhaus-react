@@ -10,6 +10,6 @@ export function toastSoftRecipe({ tone }: { tone: SoftTone }): ToastRecipe {
     description: { box: { font: "body", text: "xs", weight: "normal" }, focusRing: false },
     action: { box: { font: "display", text: "sm", weight: "normal", underline: { offset: 4 } }, focusRing: false },
     close: { box: { font: "display", text: "lg", weight: "normal" }, focusRing: false },
-    marker: { box: { size: 2, shrink0: true, radius: "full", ml: 5, bg: tone === "neutral" ? "paper" : tone }, focusRing: false },
+    marker: { box: { size: 2, shrink0: true, radius: "full", ms: 5, bg: tone === "neutral" ? "paper" : tone }, focusRing: false },
   };
 }

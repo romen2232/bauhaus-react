@@ -68,6 +68,7 @@ export function toStyle(
   if (box.minW !== undefined) container.minWidth = space(box.minW);
   if (box.ml !== undefined) container.marginLeft = space(box.ml);
   if (box.mt !== undefined) container.marginTop = space(box.mt);
+  if (box.ms !== undefined) container.marginStart = space(box.ms);
   if (box.mtAuto) container.marginTop = "auto";
   if (box.mlAuto) container.marginLeft = "auto";
   if (box.mtNegPx) container.marginTop = -1;

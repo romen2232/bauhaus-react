@@ -1,4 +1,4 @@
-import type { SortValue, TableColumn } from "./tableTypes.js";
+import type { SortValue, TableColumn } from "./types.ts";
 
 type Direction = "ascending" | "descending";
 type Kind = "missing" | "number" | "string";

@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { RouterProvider } from "react-aria-components";
+import { RouterProvider } from "react-aria";
 import { TableBase } from "./TableBase";
 import type { TableBaseClasses, TableColumn } from "./tableTypes";
 

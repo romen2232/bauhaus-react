@@ -1,22 +1,5 @@
-import type { ReactNode } from "react";
-
-export type SortValue = string | number | Date | null | undefined;
-
-export type TableColumn<T> = {
-  id: keyof T & string;
-  label: string;
-  align?: "start" | "end";
-  isRowHeader?: boolean;
-  allowsSorting?: boolean;
-  /** Value used for sorting. Defaults to the row field. Return `null` or `undefined` to mark it missing. */
-  sortValue?: (row: T) => SortValue;
-  render?: (row: T) => ReactNode;
-};
-
-export type TableSortDescriptor = {
-  column: string;
-  direction: "ascending" | "descending";
-};
+// The table's types live in core; the web keeps this module so its imports and the public type exports stay put.
+export type { SortValue, TableColumn, TableSortDescriptor } from "@bauhaus/core";
 
 export type TableBaseClasses = {
   wrapper: string;

@@ -74,6 +74,12 @@ import { modalSwissRecipe } from "../modal/recipe-swiss.ts";
 import { menuOverlayPlayfulRecipe } from "../menu-overlay/recipe-playful.ts";
 import { menuOverlaySoftRecipe } from "../menu-overlay/recipe-soft.ts";
 import { menuOverlaySwissRecipe } from "../menu-overlay/recipe-swiss.ts";
+import { tablePlayfulRecipe } from "../table/recipe-playful.ts";
+import { toastPlayfulRecipe } from "../toast/recipe-playful.ts";
+import { tableSoftRecipe } from "../table/recipe-soft.ts";
+import { toastSoftRecipe } from "../toast/recipe-soft.ts";
+import { tableSwissRecipe } from "../table/recipe-swiss.ts";
+import { toastSwissRecipe } from "../toast/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -169,6 +175,12 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "MenuOverlayPlayful", recipe: menuOverlayPlayfulRecipe() },
   { look: "soft", name: "MenuOverlaySoft", recipe: menuOverlaySoftRecipe() },
   { look: "swiss", name: "MenuOverlaySwiss", recipe: menuOverlaySwissRecipe() },
+  { look: "playful", name: "TablePlayful", recipe: tablePlayfulRecipe() },
+  { look: "soft", name: "TableSoft", recipe: tableSoftRecipe() },
+  { look: "swiss", name: "TableSwiss", recipe: tableSwissRecipe() },
+  { look: "playful", name: "ToastPlayful", recipe: toastPlayfulRecipe({ color: "blue" }) },
+  { look: "soft", name: "ToastSoft", recipe: toastSoftRecipe({ tone: "neutral" }) },
+  { look: "swiss", name: "ToastSwiss", recipe: toastSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];

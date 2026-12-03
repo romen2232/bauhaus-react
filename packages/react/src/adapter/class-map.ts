@@ -918,3 +918,6 @@ export const AT_NO_BORDER_BOTTOM: Record<"odd" | "last", string> = { odd: "odd:b
 
 /** The current item's underline (Swiss menu): a 1px decoration, offset 8. */
 export const CURRENT_UNDERLINE = "aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-8";
+
+/** Inline-start margin. */
+export const MARGIN_START: Record<number, string> = { 2: "ms-2", 5: "ms-5" };
