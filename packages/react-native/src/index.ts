@@ -56,3 +56,5 @@ export * from "./components/swiss/FooterSwiss/index";
 export * from "./components/playful/BottomNavPlayful/index";
 export * from "./components/soft/BottomNavSoft/index";
 export * from "./components/swiss/BottomNavSwiss/index";
+export * from "./components/primitives/Avatar/index";
+export * from "./components/primitives/MediaBlock/index";

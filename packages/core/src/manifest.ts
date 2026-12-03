@@ -148,6 +148,8 @@ export const PORTED: readonly string[] = [
   "Timeline",
   "Stepper",
   "ProgressRule",
+  "Avatar",
+  "MediaBlock",
   "ButtonPlayful",
   "ButtonSoft",
   "ButtonSwiss",

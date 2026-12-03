@@ -1,16 +1,10 @@
+import type { AvatarOwnProps, AvatarRings, AvatarSize } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type AvatarRings = 0 | 1 | 2 | 3;
-export type AvatarSize = "sm" | "md" | "lg";
+export type { AvatarRings, AvatarSize };
 
-export type AvatarProps = Omit<ComponentProps<"img">, "alt"> & {
-  /** Required: describe the person, or pass "" if the image is purely decorative. */
-  alt: string;
-  /** Concentric outline circles drawn behind the portrait (BauhausConcept). */
-  rings?: AvatarRings;
-  size?: AvatarSize;
-};
+export type AvatarProps = Omit<ComponentProps<"img">, "alt"> & AvatarOwnProps;
 
 const SIZES: Record<AvatarSize, string> = {
   sm: "size-10",

@@ -1,12 +1,9 @@
+import type { MediaBlockOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { BG_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { BG_CLASSES } from "../../../lib/palette.js";
 
-export type MediaBlockProps = Omit<ComponentProps<"div">, "color"> & {
-  src: string;
-  alt: string;
-  color?: FillColor;
-};
+export type MediaBlockProps = Omit<ComponentProps<"div">, "color"> & MediaBlockOwnProps;
 
 /** Black-and-white image placed over a flat colour block (aboutUs, Mobile). */
 export function MediaBlock({ src, alt, color = "blue", className, ...props }: MediaBlockProps) {
