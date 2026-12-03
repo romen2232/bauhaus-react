@@ -37,3 +37,10 @@ it("forwards ref to the root", () => {
   render(<TabsSwiss label="Statement period" items={items} ref={ref} />);
   expect(ref.current).toBe(screen.getByRole("tablist").parentElement);
 });
+
+it("links the selected tab to a panel that exists, even when no key is selected yet", () => {
+  render(<TabsSwiss label="Statement period" items={items} />);
+  const panel = screen.getByRole("tabpanel");
+  expect(screen.getByRole("tab", { name: "Daily" })).toHaveAttribute("aria-controls", panel.id);
+  expect(panel).toHaveAttribute("aria-labelledby", screen.getByRole("tab", { name: "Daily" }).id);
+});
