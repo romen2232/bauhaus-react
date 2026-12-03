@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { componentNames, extractProps, type PropDoc } from "./extract-props.ts";
 
-const ENTRY = resolve(import.meta.dirname, "../../src/index.ts");
+const ENTRY = resolve(import.meta.dirname, "../../packages/react/src/index.ts");
 
 type Own = Extract<PropDoc, { inherited: false }>;
 const own = (docs: PropDoc[]): Own[] => docs.filter((d): d is Own => !d.inherited);

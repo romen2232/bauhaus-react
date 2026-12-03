@@ -10,7 +10,7 @@ export type PropDoc =
   | { inherited: true; from: "dom"; count: number };
 
 const REPO = resolve(import.meta.dirname, "../..");
-const SRC = `${resolve(REPO, "src")}/`;
+const SRC = `${resolve(REPO, "packages/react/src")}/`;
 
 const programs = new Map<string, ts.Program>();
 
@@ -123,7 +123,7 @@ export function extractProps(entry: string, names: string[]): Record<string, Pro
 }
 
 function main() {
-  const entry = resolve(REPO, "src/index.ts");
+  const entry = resolve(REPO, "packages/react/src/index.ts");
   const out = resolve(import.meta.dirname, "../src/generated/props.json");
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify(extractProps(entry, componentNames(entry)), null, 2)}\n`);

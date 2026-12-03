@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "../../src/theme.css";
-@source "../../src";
+@import "../../packages/react/src/theme.css";
+@source "../../packages/react/src";
 @source "./";
 
 @import "@fontsource/outfit/300.css";
