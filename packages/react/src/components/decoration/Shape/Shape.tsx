@@ -1,24 +1,12 @@
+import type { ShapeFill, ShapeKind, ShapeOwnProps, ShapeRotation } from "@bauhaus/core";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 import { BG_CLASSES, HEX, type FillColor } from "../../../lib/palette.js";
-import { Pattern, type PatternKind } from "../Pattern/Pattern.js";
+import { Pattern } from "../Pattern/Pattern.js";
 
-export type ShapeFill = "solid" | "outline" | "pattern";
+export type { ShapeFill, ShapeKind, ShapeRotation };
 
-export type ShapeKind = "circle" | "quarter" | "half" | "triangle" | "square" | "bar";
-export type ShapeRotation = 0 | 90 | 180 | 270;
-
-export type ShapeProps = Omit<ComponentProps<"div">, "color"> & {
-  kind: ShapeKind;
-  color?: FillColor;
-  rotate?: ShapeRotation;
-  /** Slow continuous rotation; disabled for users who prefer reduced motion. */
-  spin?: boolean;
-  /** `solid` (default) fills with colour; `outline` draws a 2px stroke; `pattern` fills with a Pattern. */
-  fill?: ShapeFill;
-  /** Pattern used when `fill="pattern"`. */
-  pattern?: PatternKind;
-};
+export type ShapeProps = Omit<ComponentProps<"div">, "color"> & ShapeOwnProps;
 
 // Every kind fills its square box, so rotation always pivots on the box center.
 const KINDS: Record<ShapeKind, string> = {

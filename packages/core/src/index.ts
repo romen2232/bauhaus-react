@@ -224,3 +224,28 @@ export { useAudioPlayer } from "./audio-player/use-audio-player.ts";
 export { audioPlayerPlayfulRecipe } from "./audio-player/recipe-playful.ts";
 export { audioPlayerSoftRecipe } from "./audio-player/recipe-soft.ts";
 export { audioPlayerSwissRecipe } from "./audio-player/recipe-swiss.ts";
+export { GRAIN, grainDots } from "./decoration/grain.ts";
+export type { GrainDot } from "./decoration/grain.ts";
+export { DECORATION_MOTION } from "./decoration/motion.ts";
+export { PATTERN_TILES } from "./decoration/pattern-tiles.ts";
+export type { PatternMark, PatternTile } from "./decoration/pattern-tiles.ts";
+export { ROTATE_DEG, SHAPE_PATHS } from "./decoration/shape-paths.ts";
+export type {
+  CompositionCell,
+  CompositionOwnProps,
+  CompositionSize,
+  KineticRuleOwnProps,
+  MosaicTile,
+  PatternKind,
+  PatternOwnProps,
+  RibbonAngle,
+  RibbonOwnProps,
+  ShapeFill,
+  ShapeKind,
+  ShapeMosaicCols,
+  ShapeMosaicOwnProps,
+  ShapeOwnProps,
+  ShapeRotation,
+  SkewBarOwnProps,
+  StampOwnProps,
+} from "./decoration/types.ts";

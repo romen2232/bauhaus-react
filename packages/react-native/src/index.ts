@@ -84,6 +84,10 @@ export * from "./components/swiss/LineChartSwiss/index";
 export * from "./components/swiss/DonutChartSwiss/index";
 export * from "./components/swiss/SparklineSwiss/index";
 export * from "./components/swiss/AudioPlayerSwiss/index";
+// Decorations
+export * from "./components/decoration/Shape/index";
+export * from "./components/decoration/Pattern/index";
+export * from "./components/decoration/ShapeMosaic/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
 export * from "./components/primitives/DisplayHeading/index";

@@ -1,14 +1,11 @@
+import type { PatternKind, PatternOwnProps } from "@bauhaus/core";
 import { useId, type ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 import { CURRENT_COLOR_CLASSES, type FillColor } from "../../../lib/palette.js";
 
-export type PatternKind = "hatch-vertical" | "hatch-horizontal" | "checker" | "grid-paper" | "halftone" | "grain";
+export type { PatternKind };
 
-export type PatternProps = Omit<ComponentProps<"div">, "color"> & {
-  kind: PatternKind;
-  /** Line/dot colour (sets currentColor). */
-  color?: FillColor;
-};
+export type PatternProps = Omit<ComponentProps<"div">, "color"> & PatternOwnProps;
 
 // Hard colour stops draw lines and dots, never blends. Static classes only.
 const KINDS: Record<Exclude<PatternKind, "grain">, string> = {

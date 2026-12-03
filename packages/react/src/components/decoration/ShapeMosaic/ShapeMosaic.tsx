@@ -1,22 +1,12 @@
+import type { MosaicTile, ShapeMosaicCols, ShapeMosaicOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { BG_CLASSES, type FillColor } from "../../../lib/palette.js";
-import { Shape, type ShapeKind, type ShapeRotation } from "../Shape/Shape.js";
+import { BG_CLASSES } from "../../../lib/palette.js";
+import { Shape } from "../Shape/Shape.js";
 
-export type MosaicTile = {
-  kind: ShapeKind;
-  color: FillColor;
-  rotate?: ShapeRotation;
-  /** Cell background behind the shape. Defaults to paper. */
-  background?: FillColor;
-};
+export type { MosaicTile, ShapeMosaicCols };
 
-export type ShapeMosaicCols = 2 | 3 | 4 | 5 | 6;
-
-export type ShapeMosaicProps = ComponentProps<"div"> & {
-  cols: ShapeMosaicCols;
-  tiles: MosaicTile[];
-};
+export type ShapeMosaicProps = ComponentProps<"div"> & ShapeMosaicOwnProps;
 
 const COLS: Record<ShapeMosaicCols, string> = {
   2: "grid-cols-2",
