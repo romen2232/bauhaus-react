@@ -53,6 +53,7 @@ export function Scrubber({ value, max, elapsed, total, onSeek, styles, testID }:
         onStartShouldSetResponder={() => true}
         onResponderGrant={seekAt}
         onResponderMove={seekAt}
+        onResponderTerminationRequest={() => false}
       >
         <View pointerEvents="none" style={[styles.trackLine, { position: "absolute", left: 0, right: 0, top: (trackHeight - lineHeight) / 2 }]} />
         <View

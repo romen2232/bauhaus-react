@@ -14,7 +14,7 @@ export type AudioPlayerBaseClasses = {
   time: string;
 };
 
-export type AudioPlayerBaseProps = Pick<AudioPlayerOwnProps, "src" | "title" | "children" | "renderTime" | "onPlayingChange" | "onSeek"> & {
+export type AudioPlayerBaseProps = Pick<AudioPlayerOwnProps, "src" | "title" | "children" | "renderTime" | "onPlayingChange" | "onSeek" | "playing" | "currentTime" | "duration"> & {
   /** The underlying `<audio>` element. */
   ref?: Ref<HTMLAudioElement>;
   className?: string;
