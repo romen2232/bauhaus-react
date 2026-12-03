@@ -189,3 +189,12 @@ export type { ChartFrameSlots, ChartMarks } from "./chart/frame-recipe-playful.t
 export { chartFrameSoftRecipe, chartMarksSoft } from "./chart/frame-recipe-soft.ts";
 export { chartFrameSwissRecipe, chartMarksSwiss } from "./chart/frame-recipe-swiss.ts";
 export type ChartTooltip = { x: number; y: number; text: string } | null;
+export type { ChartLabel, HitArea, Segment } from "./chart/layout-types.ts";
+export { softToneFill } from "./chart/soft-tone.ts";
+export { BAR_LOOK } from "./chart/bar/looks.ts";
+export { barLayout } from "./chart/bar/layout.ts";
+export type { BarLayout } from "./chart/bar/layout.ts";
+export { barMarkPlayful } from "./chart/bar/recipe-playful.ts";
+export { barMarkSoft } from "./chart/bar/recipe-soft.ts";
+export { barMarkSwiss } from "./chart/bar/recipe-swiss.ts";
+export type { BarChartOwnProps } from "./chart/bar/types.ts";

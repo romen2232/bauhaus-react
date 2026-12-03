@@ -25,6 +25,7 @@ export * from "./components/playful/ModalPlayful/index";
 export * from "./components/playful/CarouselPlayful/index";
 export * from "./components/playful/DateStripPlayful/index";
 export * from "./components/playful/TabsPlayful/index";
+export * from "./components/playful/BarChartPlayful/index";
 // Soft look
 export * from "./components/soft/ButtonSoft/index";
 export * from "./components/soft/CardSoft/index";
@@ -47,6 +48,7 @@ export * from "./components/soft/ModalSoft/index";
 export * from "./components/soft/CarouselSoft/index";
 export * from "./components/soft/DateStripSoft/index";
 export * from "./components/soft/TabsSoft/index";
+export * from "./components/soft/BarChartSoft/index";
 // Swiss look
 export * from "./components/swiss/ButtonSwiss/index";
 export * from "./components/swiss/CardSwiss/index";
@@ -69,6 +71,7 @@ export * from "./components/swiss/ModalSwiss/index";
 export * from "./components/swiss/CarouselSwiss/index";
 export * from "./components/swiss/DateStripSwiss/index";
 export * from "./components/swiss/TabsSwiss/index";
+export * from "./components/swiss/BarChartSwiss/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
 export * from "./components/primitives/DisplayHeading/index";

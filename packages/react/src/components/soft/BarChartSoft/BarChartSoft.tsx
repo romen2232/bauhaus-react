@@ -1,7 +1,9 @@
 "use client";
+import { BAR_LOOK, barMarkSoft } from "@bauhaus/core";
+import { toSvgClassName } from "../../../adapter/to-svg-class-name.js";
 import { BarChartBase, type BarChartProps } from "../../_base/BarChart/BarChartBase.js";
 import { CHART_CLASSES } from "../../../lib/chartClasses.js";
-import { SOFT_TONE_SVG_FILL, type SoftTone } from "../../../lib/palette.js";
+import type { SoftTone } from "../../../lib/palette.js";
 
 export type BarChartSoftProps = BarChartProps & {
   /** Tone of the highlighted bar. The highlighted bar always prints its value. */
@@ -12,14 +14,7 @@ const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART
 
 /** Soft bar chart: rounded charcoal bars, one highlighted bar in a tone, no gridlines. */
 export function BarChartSoft({ tone = "blue", ...props }: BarChartSoftProps) {
-  const mark = (_index: number, isHighlighted: boolean) =>
-    isHighlighted ? SOFT_TONE_SVG_FILL[tone] : "fill-bh-charcoal";
-  return (
-    <BarChartBase
-      {...props}
-      classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, mark }}
-      gridlines={false}
-      barRadius={6}
-    />
-  );
+  const markOf = barMarkSoft(tone);
+  const mark = (index: number, isHighlighted: boolean) => toSvgClassName(markOf(index, isHighlighted));
+  return <BarChartBase {...props} classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, mark }} {...BAR_LOOK.soft} />;
 }

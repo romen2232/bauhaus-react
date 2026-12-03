@@ -210,6 +210,9 @@ export const PORTED: readonly string[] = [
   "TablePlayful",
   "TableSoft",
   "TableSwiss",
+  "BarChartPlayful",
+  "BarChartSoft",
+  "BarChartSwiss",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */
