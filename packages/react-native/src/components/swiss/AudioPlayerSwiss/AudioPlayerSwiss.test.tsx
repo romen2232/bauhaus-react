@@ -88,4 +88,9 @@ describe("AudioPlayerSwiss", () => {
     await render(<AudioPlayerSwiss src="a.mp3" title="Intro" duration={60} renderTime={({ elapsed, total }) => `${elapsed} of ${total}`} />);
     expect(screen.getByText("0:00 of 1:00")).toBeTruthy();
   });
+
+  it("keeps the gesture when a parent scroll view asks for it", async () => {
+    await render(<AudioPlayerSwiss src="a.mp3" title="Intro" duration={60} testID="p" />);
+    expect(screen.getByTestId("p-track").props.onResponderTerminationRequest()).toBe(false);
+  });
 });

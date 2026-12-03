@@ -84,6 +84,8 @@ export * from "./components/swiss/LineChartSwiss/index";
 export * from "./components/swiss/DonutChartSwiss/index";
 export * from "./components/swiss/SparklineSwiss/index";
 export * from "./components/swiss/AudioPlayerSwiss/index";
+// Shared public types
+export type { ChartDatum, ChartSeries, CompositionCell, CompositionSize, MosaicTile, PatternKind, RibbonAngle, ShapeFill, ShapeKind, ShapeMosaicCols, ShapeRotation } from "@bauhaus/core";
 // Decorations
 export * from "./components/decoration/Shape/index";
 export * from "./components/decoration/Pattern/index";
