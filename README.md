@@ -319,7 +319,15 @@ Shared behaviour:
 - **Required fields** show the "(required)" marker next to the label, and it is part of the accessible name.
 - **iOS RadioGroup:** the group is not an accessible element on iOS (it would hide the radios from VoiceOver) and iOS has no radiogroup trait, so the group label is not announced there; each radio carries the description and error as its hint instead. Android (TalkBack) reads "radio group" and the hint on the group.
 
-The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives, forms) and is bundled by CI with `expo export`.
+- **ToastRegion mounts at the app root and takes `insets`.** It is an absolutely positioned layer, so render it once near the root. Pass `insets={{ top, bottom }}` from your safe-area values to keep it clear of the notch and home indicator (the library has no safe-area dependency). `toast()` and `createToastQueue()` work the same as on web, including before a region has mounted.
+- **Toast timers pause under a screen reader and on press.** While VoiceOver or TalkBack is on, auto-dismiss is paused (WCAG 2.2.1); a finger held on a toast pauses every timer until release. A new toast is announced.
+- **Modal and MenuOverlay run on one native overlay.** Android back always closes them (as Escape does on web), including an `alertdialog`; a scrim press closes only a dismissable `dialog`. After closing, the screen reader is asked to focus the trigger again. `aria-describedby` is accepted with no effect.
+- **Overlay motion follows the look** (a short drop for Playful, a slide for Soft) and is instant with the OS reduce-motion setting. Swiss's web clip-path wipe is a fade on native.
+- **Tabs and DateStrip have no arrow-key navigation**; they are touch-first. DateStrip weekday names depend on the JS engine's `Intl` (check them on Android Hermes).
+- **Carousel swipes** (a paged scroll) on native; web has buttons only. Reduce motion jumps instead of scrolling, and a button press announces "Slide n of m".
+- **Table scrolls horizontally with 120 px minimum columns.** Rows are mapped, not virtualised, so keep tables small. A sortable header is a button whose accessibility value reads "sorted ascending", "sorted descending" or "not sorted", and each row reads out as "Column: value".
+
+The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives, forms, overlays, collections) and is bundled by CI with `expo export`.
 
 ## Development
 
