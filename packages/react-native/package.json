@@ -1,0 +1,54 @@
+{
+  "name": "bauhaus-react-native",
+  "version": "0.8.0",
+  "description": "Bauhaus-style React Native components",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "build": "tsdown"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": "*",
+    "react-native-gesture-handler": "*",
+    "react-native-reanimated": "*",
+    "react-native-svg": "*"
+  },
+  "dependencies": {
+    "react-stately": "^3.52.0"
+  },
+  "devDependencies": {
+    "@bauhaus/core": "workspace:*",
+    "@bauhaus/tokens": "workspace:*",
+    "@react-native/jest-preset": "^0.88.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.3.0",
+    "expo": "~58.1.1",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-svg": "15.16.0",
+    "react-native-worklets": "0.13.0",
+    "test-renderer": "^1.0.0",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2"
+  }
+}
