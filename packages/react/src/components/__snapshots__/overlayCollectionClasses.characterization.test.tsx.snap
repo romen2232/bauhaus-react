@@ -784,13 +784,7 @@ exports[`web Table class output (characterization) > Playful actionable rows 1`]
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -811,7 +805,6 @@ exports[`web Table class output (characterization) > Playful actionable rows 1`]
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
 ]
 `;
@@ -821,8 +814,6 @@ exports[`web Table class output (characterization) > Playful default 1`] = `
   "body",
   "div",
   "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -843,7 +834,6 @@ exports[`web Table class output (characterization) > Playful default 1`] = `
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
 ]
 `;
@@ -852,13 +842,7 @@ exports[`web Table class output (characterization) > Playful empty 1`] = `
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -870,7 +854,6 @@ exports[`web Table class output (characterization) > Playful empty 1`] = `
   "tr",
   "td",
   "div font-bh-body p-6 text-center",
-  "span",
   "div",
 ]
 `;
@@ -879,13 +862,7 @@ exports[`web Table class output (characterization) > Playful sorted ascending 1`
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-paper-white border-2 border-bh-ink overflow-x-auto shadow-bh-hard",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -906,7 +883,6 @@ exports[`web Table class output (characterization) > Playful sorted ascending 1`
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display font-black outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
   "div",
 ]
@@ -916,14 +892,7 @@ exports[`web Table class output (characterization) > Soft actionable rows 1`] = 
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -944,7 +913,6 @@ exports[`web Table class output (characterization) > Soft actionable rows 1`] = 
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
 ]
 `;
@@ -953,13 +921,7 @@ exports[`web Table class output (characterization) > Soft default 1`] = `
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -980,7 +942,6 @@ exports[`web Table class output (characterization) > Soft default 1`] = `
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
 ]
 `;
@@ -989,14 +950,7 @@ exports[`web Table class output (characterization) > Soft empty 1`] = `
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -1008,7 +962,6 @@ exports[`web Table class output (characterization) > Soft empty 1`] = `
   "tr",
   "td",
   "div font-bh-body p-6 text-center",
-  "span",
   "div",
 ]
 `;
@@ -1017,14 +970,7 @@ exports[`web Table class output (characterization) > Soft sorted ascending 1`] =
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-bh-sand overflow-x-auto p-2 rounded-bh-soft",
-  "template",
-  "span",
   "table border-collapse font-bh-body text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -1045,7 +991,6 @@ exports[`web Table class output (characterization) > Soft sorted ascending 1`] =
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid font-bh-display outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
   "div",
 ]
@@ -1055,15 +1000,7 @@ exports[`web Table class output (characterization) > Swiss actionable rows 1`] =
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-transparent overflow-x-auto",
-  "template",
-  "span",
   "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -1084,7 +1021,6 @@ exports[`web Table class output (characterization) > Swiss actionable rows 1`] =
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
 ]
 `;
@@ -1093,14 +1029,7 @@ exports[`web Table class output (characterization) > Swiss default 1`] = `
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-transparent overflow-x-auto",
-  "template",
-  "span",
   "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -1121,7 +1050,6 @@ exports[`web Table class output (characterization) > Swiss default 1`] = `
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
 ]
 `;
@@ -1130,15 +1058,7 @@ exports[`web Table class output (characterization) > Swiss empty 1`] = `
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-transparent overflow-x-auto",
-  "template",
-  "span",
   "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -1150,7 +1070,6 @@ exports[`web Table class output (characterization) > Swiss empty 1`] = `
   "tr",
   "td",
   "div p-6 text-bh-muted-text text-center",
-  "span",
   "div",
 ]
 `;
@@ -1159,15 +1078,7 @@ exports[`web Table class output (characterization) > Swiss sorted ascending 1`] 
 [
   "body",
   "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
-  "div",
   "div bg-transparent overflow-x-auto",
-  "template",
-  "span",
   "table border-collapse font-bh-grotesk font-normal text-bh-ink text-sm w-full",
   "thead",
   "tr",
@@ -1188,7 +1099,6 @@ exports[`web Table class output (characterization) > Swiss sorted ascending 1`] 
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3 tabular-nums text-end",
   "td data-[focus-visible]:-outline-offset-2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-solid outline-hidden px-4 py-3",
-  "span",
   "div",
   "div",
 ]

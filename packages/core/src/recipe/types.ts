@@ -21,6 +21,8 @@ export type BoxStyle = {
   /** Margin in spacing units (web: `ml-*`, `mt-*`). */
   ml?: number;
   mt?: number;
+  /** Margin at the inline start, in spacing units (web: `ms-*`; native: `marginStart`). */
+  ms?: number;
   w?: number | "full";
   size?: number;
   minH?: number;

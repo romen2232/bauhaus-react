@@ -7,14 +7,13 @@ import { ToastBase, type ToastBaseClasses, type ToastBaseProps } from "../../_ba
 
 export type ToastRegionSoftProps = Omit<ToastBaseProps, "classes">;
 
-// Web-only literals on top of the recipe: the `starting:` entry motion, the action and close focus rings, and the
-// marker's inline-start margin (`ms-5`; the recipe's `ml` is for native).
+// Web-only literals on top of the recipe: the `starting:` entry motion and the action and close focus rings.
 const c = TOAST_CLASSES.soft;
 const classes: ToastBaseClasses = {
   region: "",
   list: "",
   toast: () => cn(c.toast, c.motion),
-  marker: (content) => cn(toClassName(toastSoftRecipe({ tone: content.tone ?? "neutral" }).marker), "ms-5"),
+  marker: (content) => toClassName(toastSoftRecipe({ tone: content.tone ?? "neutral" }).marker),
   content: c.content,
   title: c.title,
   description: c.description,

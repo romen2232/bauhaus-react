@@ -1,5 +1,6 @@
-import { compareSortValues, sortRows } from "./sortRows";
-import type { TableColumn } from "./tableTypes";
+import { expect, it } from "vitest";
+import { compareSortValues, sortRows } from "./sort-rows.ts";
+import type { TableColumn } from "./types.ts";
 
 it("compares numbers numerically", () => {
   expect(compareSortValues(2, 10)).toBeLessThan(0);
