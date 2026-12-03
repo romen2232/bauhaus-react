@@ -1,38 +1,15 @@
 "use client";
+import { LINE_LOOK, lineMarksSwiss } from "@bauhaus/core";
 import { LineChartBase, type LineChartProps } from "../../_base/LineChart/LineChartBase.js";
+import { lineClasses } from "../../_base/LineChart/lineClasses.js";
 import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 
 export type LineChartSwissProps = LineChartProps;
 
 const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.swiss;
+const classes = { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, ...lineClasses(lineMarksSwiss()) };
 
-/** Series are told apart by tone and dash pattern: solid ink, dashed charcoal, dotted muted. */
-const LINES = [
-  "stroke-bh-ink stroke-1",
-  "stroke-bh-charcoal stroke-1 [stroke-dasharray:6_4]",
-  "stroke-bh-muted-text stroke-1 [stroke-dasharray:1_4]",
-];
-const POINTS = ["fill-bh-ink", "fill-bh-charcoal", "fill-bh-muted-text"];
-
-/** Swiss line chart: 1px lines on rule gridlines, one accent point at most. */
+/** Swiss line chart: 1px lines on rule gridlines (solid ink, dashed charcoal, dotted muted), one accent point at most. */
 export function LineChartSwiss(props: LineChartSwissProps) {
-  return (
-    <LineChartBase
-      {...props}
-      classes={{
-        root,
-        caption,
-        plot,
-        tooltip,
-        tick,
-        baseline,
-        grid,
-        valueLabel,
-        line: (i) => LINES[i % LINES.length]!,
-        casing: "",
-        point: (i, isHighlighted) => (isHighlighted ? "fill-bh-accent" : POINTS[i % POINTS.length]!),
-      }}
-      gridlines
-    />
-  );
+  return <LineChartBase {...props} classes={classes} {...LINE_LOOK.swiss} />;
 }
