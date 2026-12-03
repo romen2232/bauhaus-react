@@ -130,7 +130,7 @@ export const MIN_WIDTH: Record<number, string> = { 11: "min-w-11", 14: "min-w-14
 export const WIDTH_FULL = "w-full";
 export const NORMAL_CASE = "normal-case";
 export const MARGIN_LEFT: Record<number, string> = { 0.5: "ml-0.5", 1: "ml-1", 2: "ml-2" };
-export const MARGIN_TOP: Record<number, string> = { 0.5: "mt-0.5", 1: "mt-1", 1.5: "mt-1.5" };
+export const MARGIN_TOP: Record<number, string> = { 8: "mt-8", 0.5: "mt-0.5", 1: "mt-1", 1.5: "mt-1.5" };
 /** Placeholder text colour for native `<input>`s, which expose no state attribute for it. */
 export const PLACEHOLDER_FG: Partial<Record<ColorToken, string>> = {
   mutedText: "placeholder:text-bh-muted-text",
@@ -195,6 +195,7 @@ export const TRACKING: Record<TrackingToken, string> = {
 
 /** Hover colours the shipped looks use. Add an entry here before a recipe uses a new one. */
 export const HOVER_BG: Partial<Record<ColorToken, string>> = {
+  yellow: "hover:bg-bh-yellow",
   ink: "hover:bg-bh-ink",
   charcoal: "hover:bg-bh-charcoal",
 };
@@ -233,6 +234,8 @@ export const GROUP_HOVER_TEXT: Partial<Record<ColorToken, string>> = {
 
 /** `aria-current` background fills. Add an entry here before a recipe uses a new one. */
 export const CURRENT_BG: Partial<Record<ColorToken, string>> = {
+  ink: "aria-[current=page]:bg-bh-ink",
+  charcoal: "aria-[current=page]:bg-bh-charcoal",
   yellow: "aria-[current=page]:bg-bh-yellow",
 };
 
@@ -912,3 +915,6 @@ export const AT_BG: Record<"odd" | "last", Partial<Record<ColorToken, Partial<Re
   last: {},
 };
 export const AT_NO_BORDER_BOTTOM: Record<"odd" | "last", string> = { odd: "odd:border-b-0", last: "last:border-b-0" };
+
+/** The current item's underline (Swiss menu): a 1px decoration, offset 8. */
+export const CURRENT_UNDERLINE = "aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-8";

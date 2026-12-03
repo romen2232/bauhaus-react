@@ -114,7 +114,8 @@ export function toStyle(
   if (box.gapEm !== undefined) container.gap = (label.fontSize ?? text.base.size) * box.gapEm;
 
   if (state.current && slot.current) {
-    const { bg, fg, border } = slot.current;
+    const { bg, fg, border, underline } = slot.current;
+    if (underline) label.textDecorationLine = "underline";
     if (bg) container.backgroundColor = hexOf(bg);
     if (fg) label.color = hexOf(fg);
     if (border) applyBorder(container, border, box.borderSide);
