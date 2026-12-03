@@ -1,5 +1,5 @@
 import type { SlotRecipe } from "@bauhaus/core";
-import { color } from "@bauhaus/tokens";
+import { color, radius } from "@bauhaus/tokens";
 import { toStyle, toStyles } from "./to-style";
 
 const rest = { pressed: false, reducedMotion: false };
@@ -217,5 +217,46 @@ describe("toStyle: project cards", () => {
   it("scales absolute offsets from spacing units to pixels", () => {
     const { container } = toStyle({ box: { position: { absolute: { top: 4, left: 4, right: 0 } } }, focusRing: false }, rest);
     expect(container).toEqual({ position: "absolute", top: 16, left: 16, right: 0 });
+  });
+});
+
+describe("toStyle: bars", () => {
+  it("maps min width, auto left margin, -1px top margin and justify around", () => {
+    expect(
+      toStyle({ box: { minW: 11, mlAuto: true, mtNegPx: true, justify: "around", px: 3, py: 2 }, focusRing: false }, rest).container,
+    ).toMatchObject({ minWidth: 44, marginLeft: "auto", marginTop: -1, justifyContent: "space-around" });
+  });
+
+  it("draws the left, right and bottom sides for notTop, and a transparent border", () => {
+    expect(
+      toStyle({ box: { borderSide: "notTop", border: { width: 1, color: "rule" } }, focusRing: false }, rest).container,
+    ).toMatchObject({ borderLeftWidth: 1, borderRightWidth: 1, borderBottomWidth: 1, borderColor: color.rule });
+    expect(
+      toStyle({ box: { borderSide: "top", border: { width: 1, color: "transparent" } }, focusRing: false }, rest).container,
+    ).toMatchObject({ borderTopWidth: 1, borderColor: "transparent" });
+  });
+
+  it("rounds only the top or bottom corners of a soft radius", () => {
+    expect(toStyle({ box: { radius: "soft", radiusSide: "top" }, focusRing: false }, rest).container).toEqual({
+      borderTopLeftRadius: radius.soft,
+      borderTopRightRadius: radius.soft,
+    });
+    expect(toStyle({ box: { radius: "soft", radiusSide: "bottom" }, focusRing: false }, rest).container).toEqual({
+      borderBottomLeftRadius: radius.soft,
+      borderBottomRightRadius: radius.soft,
+    });
+  });
+
+  it("applies a current fg and border only when current, and the hover fg while pressed", () => {
+    const slot: SlotRecipe = {
+      box: { borderSide: "top", border: { width: 1, color: "transparent" }, fg: "mutedText" },
+      hover: { fg: "ink" },
+      current: { fg: "ink", border: { width: 1, color: "ink" } },
+      focusRing: false,
+    };
+    expect(toStyle(slot, rest).container.borderColor).toBe("transparent");
+    expect(toStyle(slot, { ...rest, current: true }).container.borderColor).toBe(color.ink);
+    expect(toStyle(slot, rest).label.color).toBe(color.mutedText);
+    expect(toStyle(slot, pressed).label.color).toBe(color.ink);
   });
 });

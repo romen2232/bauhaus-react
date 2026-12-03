@@ -1,7 +1,8 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { BottomNavItem } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type BottomNavItem = { href: string; label: string; icon: ReactNode; current?: boolean };
+export type { BottomNavItem };
 
 export type BottomNavBaseClasses = {
   root: string;

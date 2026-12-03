@@ -32,3 +32,12 @@ export * from "./components/swiss/TagSwiss/index";
 export * from "./components/swiss/TextLinkSwiss/index";
 // Primitives
 export * from "./components/primitives/ArrowLink/index";
+export * from "./components/playful/TopBarPlayful/index";
+export * from "./components/soft/TopBarSoft/index";
+export * from "./components/swiss/TopBarSwiss/index";
+export * from "./components/playful/FooterPlayful/index";
+export * from "./components/soft/FooterSoft/index";
+export * from "./components/swiss/FooterSwiss/index";
+export * from "./components/playful/BottomNavPlayful/index";
+export * from "./components/soft/BottomNavSoft/index";
+export * from "./components/swiss/BottomNavSwiss/index";

@@ -166,4 +166,34 @@ describe("toClassName: cards", () => {
     );
     expect(split(toClassName({ box: { position: { absolute: { top: 4, left: 4 } } }, focusRing: false }))).toEqual(["absolute", "left-4", "top-4"]);
   });
+
+  it("maps bar layout, spacing and single-side borders", () => {
+    expect(
+      split(toClassName({ box: { layout: "row", align: "center", justify: "around", gap: 1, minW: 11, px: 3, pt: 2, pb: 3, mlAuto: true, mtNegPx: true }, focusRing: false })),
+    ).toEqual(split("flex items-center justify-around gap-1 min-w-11 px-3 pt-2 pb-3 ml-auto -mt-px").sort());
+    expect(split(toClassName({ box: { py: 3, gap: 6 }, focusRing: false }))).toEqual(["gap-6", "py-3"]);
+    expect(split(toClassName({ box: { borderSide: "notTop", border: { width: 1, color: "rule" } }, focusRing: false }))).toEqual(
+      ["border-b", "border-bh-rule", "border-x"],
+    );
+    expect(split(toClassName({ box: { borderSide: "top", border: { width: 1, color: "transparent" } }, focusRing: false }))).toEqual(
+      ["border-t", "border-transparent"],
+    );
+  });
+
+  it("maps side radii, py-2 and hover and current colours", () => {
+    expect(split(toClassName({ box: { radius: "soft", radiusSide: "top" }, focusRing: false }))).toEqual(["rounded-t-bh-soft"]);
+    expect(split(toClassName({ box: { radius: "soft", radiusSide: "bottom" }, focusRing: false }))).toEqual(["rounded-b-bh-soft"]);
+    expect(
+      split(
+        toClassName({
+          box: {},
+          hover: { fg: "ink" },
+          current: { fg: "paper", border: { width: 1, color: "ink" }, dot: "yellow" },
+          focusRing: false,
+        }),
+      ),
+    ).toEqual(split("hover:text-bh-ink aria-[current=page]:text-bh-paper aria-[current=page]:border-bh-ink"));
+    expect(toClassName({ box: {}, hover: { fg: "paper" }, focusRing: false })).toBe("hover:text-bh-paper");
+    expect(toClassName({ box: {}, current: { bg: "yellow", fg: "ink" }, focusRing: false })).toContain("aria-[current=page]:text-bh-ink");
+  });
 });

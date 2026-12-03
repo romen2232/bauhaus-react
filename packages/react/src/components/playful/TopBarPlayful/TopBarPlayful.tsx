@@ -1,22 +1,24 @@
-import type { ComponentProps, ReactNode } from "react";
+import { topBarPlayfulRecipe } from "@bauhaus/core";
+import type { TopBarOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
+import { toClassName } from "../../../adapter/to-class-name.js";
+import { cn } from "../../../lib/cn.js";
 import { TopBarBase } from "../../_base/TopBar/TopBarBase.js";
 
-export type TopBarPlayfulProps = ComponentProps<"header"> & {
-  brand: ReactNode;
-  /** Small uppercase info cells, shown from the md breakpoint up. */
-  meta?: ReactNode[];
-  /** Right-aligned cell (menu button, CTA). */
-  action?: ReactNode;
-};
+export type TopBarPlayfulProps = ComponentProps<"header"> & TopBarOwnProps;
 
-const CLASSES = {
-  root: "flex items-stretch divide-x divide-bh-ink border-b border-bh-ink bg-bh-paper text-bh-ink",
-  brand: "flex items-center px-4 py-3 font-bh-display font-bold",
-  meta: "hidden px-4 py-3 font-bh-body text-[11px] uppercase tracking-[0.1em] md:block",
-  action: "ml-auto flex items-center px-4 py-2",
-};
+// Web-only literals: ruled cells (`divide-x`) and meta shown from the md breakpoint.
+const DIVIDE = "divide-x divide-bh-ink";
+const META_FROM_MD = "hidden md:block";
 
 /** Site header made of ruled cells. */
 export function TopBarPlayful(props: TopBarPlayfulProps) {
-  return <TopBarBase {...props} classes={CLASSES} />;
+  const r = topBarPlayfulRecipe();
+  const classes = {
+    root: cn(toClassName(r.root), DIVIDE),
+    brand: toClassName(r.brand),
+    meta: cn(toClassName(r.meta), META_FROM_MD),
+    action: toClassName(r.action),
+  };
+  return <TopBarBase {...props} classes={classes} />;
 }

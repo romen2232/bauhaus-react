@@ -18,7 +18,7 @@ export type SlotState = PressState & {
 type Styles = { container: ViewStyle; label: TextStyle; shadow?: ViewStyle };
 
 const ALIGN = { start: "flex-start", center: "center", end: "flex-end", baseline: "baseline", stretch: "stretch" } as const;
-const JUSTIFY = { start: "flex-start", center: "center", end: "flex-end", between: "space-between" } as const;
+const JUSTIFY = { start: "flex-start", center: "center", end: "flex-end", between: "space-between", around: "space-around" } as const;
 const LEADING = { none: 1, tight: 1.25, normal: 1.5 } as const;
 const FONT_FACE = { light: "normal", semibold: "bold", extrabold: "black" } as const;
 
@@ -56,7 +56,10 @@ export function toStyle(
   if (box.w !== undefined) container.width = box.w === "full" ? "100%" : space(box.w);
   if (box.size !== undefined) Object.assign(container, { width: space(box.size), height: space(box.size) });
   if (box.minH !== undefined) container.minHeight = space(box.minH);
+  if (box.minW !== undefined) container.minWidth = space(box.minW);
   if (box.mtAuto) container.marginTop = "auto";
+  if (box.mlAuto) container.marginLeft = "auto";
+  if (box.mtNegPx) container.marginTop = -1;
   if (box.grayscale) container.filter = [{ grayscale: 1 }];
   if (box.position === "relative") container.position = "relative";
   else if (box.position) {
@@ -68,7 +71,11 @@ export function toStyle(
     if (left !== undefined) container.left = space(left);
   }
   if (box.overflowHidden) container.overflow = "hidden";
-  if (box.radius) container.borderRadius = RADIUS_PX[box.radius];
+  if (box.radius && box.radius === "soft" && box.radiusSide) {
+    const r = RADIUS_PX.soft;
+    if (box.radiusSide === "top") Object.assign(container, { borderTopLeftRadius: r, borderTopRightRadius: r });
+    else Object.assign(container, { borderBottomLeftRadius: r, borderBottomRightRadius: r });
+  } else if (box.radius) container.borderRadius = RADIUS_PX[box.radius];
   if (box.bg) container.backgroundColor = box.bg === "transparent" ? "transparent" : hexOf(box.bg);
   if (box.border) applyBorder(container, box.border, box.borderSide);
   if (box.fg) label.color = hexOf(box.fg);
@@ -142,12 +149,13 @@ export function toStyles<S extends string>(recipe: Recipe<S>, state: SlotState):
 
 function applyBorder(
   container: Mutable<ViewStyle>,
-  border: { width: 1 | 2; color: ColorToken },
+  border: { width: 1 | 2; color: ColorToken | "transparent" },
   side: BoxStyle["borderSide"],
 ) {
-  container.borderColor = hexOf(border.color);
+  container.borderColor = border.color === "transparent" ? "transparent" : hexOf(border.color);
   if (side === "top") container.borderTopWidth = border.width;
   else if (side === "bottom") container.borderBottomWidth = border.width;
   else if (side === "left") container.borderLeftWidth = border.width;
+  else if (side === "notTop") Object.assign(container, { borderLeftWidth: border.width, borderRightWidth: border.width, borderBottomWidth: border.width });
   else container.borderWidth = border.width;
 }

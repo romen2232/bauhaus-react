@@ -1,25 +1,24 @@
-import type { ComponentProps, ReactNode } from "react";
+import { topBarSwissRecipe } from "@bauhaus/core";
+import type { TopBarOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
-import { SWISS_DISPLAY, SWISS_LABEL } from "../../../lib/styles.js";
 import { TopBarBase } from "../../_base/TopBar/TopBarBase.js";
 
-export type TopBarSwissProps = ComponentProps<"header"> & {
-  /** Uppercase grotesk wordmark slot. */
-  brand: ReactNode;
-  /** Small uppercase info cells, shown from the md breakpoint up. */
-  meta?: ReactNode[];
-  /** Right-aligned cell (menu button, CTA). */
-  action?: ReactNode;
-};
+export type TopBarSwissProps = ComponentProps<"header"> & TopBarOwnProps;
 
-const CLASSES = {
-  root: "flex items-stretch divide-x divide-bh-rule border-b border-bh-rule bg-bh-paper-white text-bh-ink",
-  brand: cn("flex items-center px-4 py-3 text-xl uppercase", SWISS_DISPLAY),
-  meta: cn("hidden px-4 py-3 text-bh-muted-text md:block", SWISS_LABEL),
-  action: "ml-auto flex items-center px-4 py-2",
-};
+// Web-only literals: hairline-divided cells (`divide-x`) and meta shown from the md breakpoint.
+const DIVIDE = "divide-x divide-bh-rule";
+const META_FROM_MD = "hidden md:block";
 
 /** Swiss site header made of paper-white cells divided by hairlines. */
 export function TopBarSwiss(props: TopBarSwissProps) {
-  return <TopBarBase {...props} classes={CLASSES} />;
+  const r = topBarSwissRecipe();
+  const classes = {
+    root: cn(toClassName(r.root), DIVIDE),
+    brand: toClassName(r.brand),
+    meta: cn(toClassName(r.meta), META_FROM_MD),
+    action: toClassName(r.action),
+  };
+  return <TopBarBase {...props} classes={classes} />;
 }
