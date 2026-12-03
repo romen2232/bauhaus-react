@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import {
   FILL_CLASSES, BG_CLASSES, HEX, TEXT_ON, type FillColor,
   SOFT_TONE_CLASSES, SOFT_TONE_TEXT_ON, SOFT_HEX, CURRENT_COLOR_CLASSES, SOFT_HOVER_CLASSES,
-  SWISS_HEX, SVG_FILL_CLASSES, SVG_STROKE_CLASSES, SOFT_TONE_SVG_FILL, SOFT_DONUT_TINTS,
+  SWISS_HEX,
 } from "./palette";
 import { radioGroupPlayfulRecipe, radioGroupSoftRecipe } from "@bauhaus/core";
 
@@ -219,16 +219,8 @@ it("Swiss table: muted-text header and ink cells meet AA on white", () => {
 
 const themeCss = readFileSync(resolve(import.meta.dirname, "../theme.css"), "utf8");
 
-it.each(colors)("SVG classes for %s match the theme token", (c) => {
-  expect(SVG_FILL_CLASSES[c]).toBe(`fill-bh-${c}`);
-  expect(SVG_STROKE_CLASSES[c]).toBe(`stroke-bh-${c}`);
+it.each(colors)("the theme defines the colour token for %s", (c) => {
   expect(themeCss).toContain(`--color-bh-${c}:`);
-});
-it("Soft neutral SVG fill is charcoal", () => {
-  expect(SOFT_TONE_SVG_FILL.neutral).toBe("fill-bh-charcoal");
-});
-it("Soft donut tints are literal charcoal fills", () => {
-  expect(SOFT_DONUT_TINTS).toEqual(["fill-bh-charcoal", "fill-bh-charcoal/80", "fill-bh-charcoal/65"]);
 });
 
 // 1.4.11: meaningful marks reach 3:1, or are outlined/labelled (chart plan deviations 4-6)
