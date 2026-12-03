@@ -58,7 +58,7 @@ function BodyRow<T>({ recipe, columns, row, index, count, rowHeader, inherit, hr
   const common = { testID, accessibilityLabel: spoken || undefined, style: [row$.container, { flexDirection: "row" as const }] };
   if (actionable) {
     return (
-      <Pressable {...common} role="row" accessibilityRole={href !== undefined ? "link" : "button"} onPress={press} onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}>
+      <Pressable {...common} accessibilityRole={href !== undefined ? "link" : "button"} onPress={press} onPressIn={() => setPressed(true)} onPressOut={() => setPressed(false)}>
         {cells}
       </Pressable>
     );

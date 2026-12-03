@@ -46,7 +46,22 @@ type ItemProps = {
   index: number;
 };
 
-function ToastItem({ item, state, recipe, look, hold, release, testID, index }: ItemProps) {
+function ToastItem({ item, state, recipe, look, hold: holdRegion, release: releaseRegion, testID, index }: ItemProps) {
+  // A tap can unmount the toast before RN delivers its delayed pressOut, so an item releases its own hold on unmount.
+  const held = useRef(false);
+  const hold = () => {
+    if (held.current) return;
+    held.current = true;
+    holdRegion();
+  };
+  const release = () => {
+    if (!held.current) return;
+    held.current = false;
+    releaseRegion();
+  };
+  const releaseOnUnmount = useRef(release);
+  releaseOnUnmount.current = release;
+  useEffect(() => () => releaseOnUnmount.current(), []);
   const reducedMotion = useReducedMotion();
   const motion = OVERLAY_MOTION[look];
   const { timer, timeout } = item;
