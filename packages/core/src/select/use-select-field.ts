@@ -1,7 +1,7 @@
 import { createElement, type ReactNode } from "react";
 import { Item } from "react-stately/Item";
-import { useSelectState } from "react-stately/useSelectState";
-import type { FieldCommonProps } from "../field/types.ts";
+import { useSelectState, type SelectState } from "react-stately/useSelectState";
+import type { FieldCommonProps, ValidationResult } from "../field/types.ts";
 import type { SelectItem, SelectOwnProps } from "./types.ts";
 
 type Options = Pick<
@@ -15,7 +15,15 @@ const key = (k: unknown) => (k === null || k === undefined ? null : String(k));
  * The selection and open state of a select plus its live validation. A thin wrapper over `useSelectState`
  * that builds the collection from `items`. A `selectedKey` that matches no item reads as no selection.
  */
-export function useSelectField(o: Options) {
+export function useSelectField(o: Options): {
+  state: SelectState<SelectItem>;
+  select: (id: string) => void;
+  selectedItem: SelectItem | null;
+  isPlaceholder: boolean;
+  isInvalid: boolean;
+  validation: ValidationResult;
+  errorText: (m: FieldCommonProps["errorMessage"]) => ReactNode;
+} {
   const state = useSelectState<SelectItem>({
     items: o.items,
     children: (item) => createElement(Item<SelectItem>, { key: item.id, textValue: item.label, children: item.label }),
@@ -31,7 +39,7 @@ export function useSelectField(o: Options) {
     validate: o.validate ? (k) => o.validate?.(key(k)) : undefined,
     validationBehavior: o.validationBehavior ?? "aria",
   });
-  const validation = state.displayValidation;
+  const validation: ValidationResult = state.displayValidation;
   const selectedItem = state.selectedItem === null ? null : (o.items.find((i) => i.id === String(state.selectedItem?.key)) ?? null);
   const errorText = (m: FieldCommonProps["errorMessage"]): ReactNode => (typeof m === "function" ? m(validation) : (m ?? validation.validationErrors.join(" ")));
   /** Picks an item the way a press on it does: ignores a disabled one, reports the key and closes the list. */

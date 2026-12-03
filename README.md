@@ -312,8 +312,14 @@ Shared behaviour:
 - **Underline thickness/offset and the TextLink arrow nudge are ignored** on native.
 - **`DisplayHeading` `as` and ProjectCard `headingLevel` have no native effect**, since native has no heading levels.
 - **Grid is single-column below 768**, and `cols` applies from 768 up.
+- **Forms: `name` and `validationBehavior` are accepted and ignored.** There is no form to post or block. `validationDetails` is the react-stately default (a validity-like object), not a DOM `ValidityState`.
+- **Select is a modal anchored list**, not the OS picker. It opens below the trigger and flips above when there is not enough room near the bottom of the screen. The Android back button closes it. Options use the `menuitem` role and the trigger uses `combobox`, since React Native has no `option`/`listbox` role.
+- **Switch animates its thumb** over 150 ms. With the OS reduce-motion setting on, the thumb jumps to its position instead.
+- **TextArea height** is `rows` x line height plus vertical padding, used as a minimum height.
+- **Required fields** show the "(required)" marker next to the label, and it is part of the accessible name.
+- **iOS RadioGroup:** the group is not an accessible element on iOS (it would hide the radios from VoiceOver) and iOS has no radiogroup trait, so the group label and hint are not announced there. Android (TalkBack) reads "radio group" and the hint.
 
-The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives) and is bundled by CI with `expo export`.
+The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives, forms) and is bundled by CI with `expo export`.
 
 ## Development
 
