@@ -300,6 +300,21 @@ Shared behaviour:
 - The types `ChartDatum` (`{ label, value }`) and `ChartSeries` (`{ id, label, data }`) are exported.
 - Consumers must let Tailwind scan the package (the `@source` line in Setup) so the `fill-bh-*` and `stroke-bh-*` classes exist.
 
+## React Native (0.8, in progress)
+
+`bauhaus-react-native` is being built in plans; only some families are ported so far (`pnpm check:parity` lists the rest). Platform divergences from the web package:
+
+- **Soft ProjectCard media (and MediaBlock) is greyscale on Android 12+ only.** On iOS it renders in colour unless the app enables the RN feature flag `enableSwiftUIBasedFilters` (verified from RN 0.88.1 sources, not on a simulator).
+- **Wordmark is static.** Font size is 0.18 x window width, with no scroll shrink and no sticky behaviour.
+- **`md` is width-based.** It means window width >= 768, so tablets get the web desktop layout.
+- **No hover.** The pressed state shows the hover visuals.
+- **`HighlightText.Mark` is a static property** that renders nested bold `Text`.
+- **Underline thickness/offset and the TextLink arrow nudge are ignored** on native.
+- **`DisplayHeading` `as` and ProjectCard `headingLevel` have no native effect**, since native has no heading levels.
+- **Grid is single-column below 768**, and `cols` applies from 768 up.
+
+The Expo fixture in `apps/expo-smoke` has one screen per group (controls, cards, chrome, primitives) and is bundled by CI with `expo export`.
+
 ## Development
 
 ```sh

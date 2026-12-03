@@ -1,53 +1,46 @@
-import { ButtonPlayful, ButtonSoft, ButtonSwiss } from "bauhaus-react-native";
 import { StatusBar } from "expo-status-bar";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import type { ComponentType } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { CardsScreen } from "./screens/CardsScreen";
+import { ChromeScreen } from "./screens/ChromeScreen";
+import { ControlsScreen } from "./screens/ControlsScreen";
+import { PrimitivesScreen } from "./screens/PrimitivesScreen";
 
-const VARIANTS = ["solid", "outline", "color"] as const;
+const SCREENS: { name: string; Screen: ComponentType }[] = [
+  { name: "Controls", Screen: ControlsScreen },
+  { name: "Cards", Screen: CardsScreen },
+  { name: "Chrome", Screen: ChromeScreen },
+  { name: "Primitives", Screen: PrimitivesScreen },
+];
 
-/** Metro smoke screen: every Button look in every variant. */
+/** Metro smoke fixture: one screen per component group, picked from a tab row. */
 export default function App() {
+  const [active, setActive] = useState(0);
+  const { Screen } = SCREENS[active]!;
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
-      <Text style={styles.title}>bauhaus-react-native</Text>
-      <Section title="Playful">
-        {VARIANTS.map((variant) => (
-          <ButtonPlayful key={variant} variant={variant}>
-            {variant}
-          </ButtonPlayful>
+    <View style={styles.root}>
+      <View style={styles.tabs}>
+        {SCREENS.map(({ name }, i) => (
+          <Pressable key={name} accessibilityRole="tab" accessibilityState={{ selected: i === active }} onPress={() => setActive(i)} style={[styles.tab, i === active && styles.tabActive]}>
+            <Text style={[styles.tabText, i === active && styles.tabTextActive]}>{name}</Text>
+          </Pressable>
         ))}
-      </Section>
-      <Section title="Soft">
-        {VARIANTS.map((variant) => (
-          <ButtonSoft key={variant} variant={variant}>
-            {variant}
-          </ButtonSoft>
-        ))}
-      </Section>
-      <Section title="Swiss">
-        {VARIANTS.map((variant) => (
-          <ButtonSwiss key={variant} variant={variant}>
-            {variant}
-          </ButtonSwiss>
-        ))}
-      </Section>
+      </View>
+      <ScrollView contentContainerStyle={styles.screen}>
+        <Screen />
+      </ScrollView>
       <StatusBar style="auto" />
-    </ScrollView>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <Text style={styles.heading}>{title}</Text>
-      <View style={styles.row}>{children}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { padding: 24, paddingTop: 64, gap: 24, backgroundColor: "#f4efe6" },
-  title: { fontSize: 20, fontWeight: "700" },
-  section: { gap: 12 },
-  heading: { fontSize: 14, fontWeight: "700" },
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  root: { flex: 1, backgroundColor: "#f4efe6", paddingTop: 48 },
+  tabs: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingBottom: 8 },
+  tab: { paddingVertical: 8, paddingHorizontal: 12, borderWidth: 1, borderColor: "#111" },
+  tabActive: { backgroundColor: "#111" },
+  tabText: { fontSize: 13, fontWeight: "700", color: "#111" },
+  tabTextActive: { color: "#f4efe6" },
+  screen: { padding: 24, gap: 24 },
 });
