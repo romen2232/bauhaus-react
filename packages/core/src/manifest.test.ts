@@ -6,8 +6,8 @@ describe("manifest", () => {
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !PORTED.includes(n)));
   });
 
-  it("has Button, Card, Chip, IconButton, StackCard, Tag, TextLink and ArrowLink ported so far", () => {
-    const families = ["Button", "Card", "Chip", "IconButton", "StackCard", "Tag", "TextLink"];
+  it("has Button, Card, Chip, IconButton, ProjectCard, StackCard, Tag, TextLink and ArrowLink ported so far", () => {
+    const families = ["Button", "Card", "Chip", "IconButton", "ProjectCard", "StackCard", "Tag", "TextLink"];
     const expected = [...families.flatMap((f) => ["Playful", "Soft", "Swiss"].map((l) => f + l)), "ArrowLink"].sort();
     expect([...PORTED].sort()).toEqual(expected);
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !expected.includes(n)));

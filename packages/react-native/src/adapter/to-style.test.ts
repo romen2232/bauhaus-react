@@ -190,3 +190,32 @@ describe("toStyle: cards", () => {
     expect(container).toEqual({ paddingRight: 16, alignSelf: "center" });
   });
 });
+
+describe("toStyle: project cards", () => {
+  it("grows a large lift to hardLg and moves the card 4px while pressed", () => {
+    const slot: SlotRecipe = { box: {}, lift: "large", focusRing: true };
+    expect(toStyle(slot, rest).shadow).toBeUndefined();
+    expect(toStyle(slot, pressed).container.transform).toEqual([{ translateX: -4 }, { translateY: -4 }]);
+    expect(toStyle(slot, pressed).shadow).toMatchObject({ left: 4, top: 4 });
+  });
+
+  it("maps min height, auto top margin, grayscale, justify and extrabold", () => {
+    const { container, label } = toStyle(
+      { box: { minH: 96, mtAuto: true, grayscale: true, justify: "center", text: "2xl", weight: "extrabold", font: "display" }, focusRing: false },
+      rest,
+    );
+    expect(container).toMatchObject({ minHeight: 384, marginTop: "auto", justifyContent: "center", filter: [{ grayscale: 1 }] });
+    expect(label).toMatchObject({ fontSize: 24, fontFamily: "Outfit-Black" });
+  });
+
+  it("underlines on group hover only while the group is pressed", () => {
+    const slot: SlotRecipe = { box: {}, hoverFrom: "group", hover: { underline: { thickness: 1, offset: 4 } }, focusRing: false };
+    expect(toStyle(slot, pressed).label.textDecorationLine).toBeUndefined();
+    expect(toStyle(slot, { ...rest, groupPressed: true }).label.textDecorationLine).toBe("underline");
+  });
+
+  it("scales absolute offsets from spacing units to pixels", () => {
+    const { container } = toStyle({ box: { position: { absolute: { top: 4, left: 4, right: 0 } } }, focusRing: false }, rest);
+    expect(container).toEqual({ position: "absolute", top: 16, left: 16, right: 0 });
+  });
+});

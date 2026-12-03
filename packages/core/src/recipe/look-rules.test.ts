@@ -21,6 +21,10 @@ import { textLinkSwissRecipe } from "../text-link/recipe-swiss.ts";
 import { cardPlayfulRecipe } from "../card/recipe-playful.ts";
 import { cardSoftRecipe } from "../card/recipe-soft.ts";
 import { cardSwissRecipe } from "../card/recipe-swiss.ts";
+import { PROJECT_CARD_DEFAULTS } from "../project-card/defaults.ts";
+import { projectCardPlayfulRecipe } from "../project-card/recipe-playful.ts";
+import { projectCardSoftRecipe } from "../project-card/recipe-soft.ts";
+import { projectCardSwissRecipe } from "../project-card/recipe-swiss.ts";
 import { STACK_CARD_DEFAULTS } from "../stack-card/defaults.ts";
 import { stackCardPlayfulRecipe } from "../stack-card/recipe-playful.ts";
 import { stackCardSoftRecipe } from "../stack-card/recipe-soft.ts";
@@ -62,6 +66,9 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "StackCardPlayful", recipe: stackCardPlayfulRecipe(STACK_CARD_DEFAULTS.playful) },
   { look: "soft", name: "StackCardSoft", recipe: stackCardSoftRecipe(STACK_CARD_DEFAULTS.soft) },
   { look: "swiss", name: "StackCardSwiss", recipe: stackCardSwissRecipe() },
+  { look: "playful", name: "ProjectCardPlayful", recipe: projectCardPlayfulRecipe(PROJECT_CARD_DEFAULTS.playful) },
+  { look: "soft", name: "ProjectCardSoft", recipe: projectCardSoftRecipe(PROJECT_CARD_DEFAULTS.soft) },
+  { look: "swiss", name: "ProjectCardSwiss", recipe: projectCardSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];
