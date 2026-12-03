@@ -1,0 +1,3200 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`web BottomNav class output (characterization) > BottomNavPlayful showLabels=false 1`] = `
+[
+  "div",
+  "nav bg-bh-ink text-bh-paper",
+  "ul flex items-center justify-around px-2 py-2",
+  "li",
+  "a aria-[current=page]:bg-bh-yellow aria-[current=page]:text-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 items-center min-w-11 px-3 py-2 rounded-full",
+  "span leading-none text-xl",
+  "span sr-only",
+  "li",
+  "a aria-[current=page]:bg-bh-yellow aria-[current=page]:text-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 items-center min-w-11 px-3 py-2 rounded-full",
+  "span leading-none text-xl",
+  "span sr-only",
+  "li",
+  "a aria-[current=page]:bg-bh-yellow aria-[current=page]:text-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 items-center min-w-11 px-3 py-2 rounded-full",
+  "span leading-none text-xl",
+  "span sr-only",
+]
+`;
+
+exports[`web BottomNav class output (characterization) > BottomNavPlayful showLabels=true 1`] = `
+[
+  "div",
+  "nav bg-bh-ink text-bh-paper",
+  "ul flex items-center justify-around px-2 py-2",
+  "li",
+  "a aria-[current=page]:bg-bh-yellow aria-[current=page]:text-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 items-center min-w-11 px-3 py-2 rounded-full",
+  "span leading-none text-xl",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "li",
+  "a aria-[current=page]:bg-bh-yellow aria-[current=page]:text-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 items-center min-w-11 px-3 py-2 rounded-full",
+  "span leading-none text-xl",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+  "li",
+  "a aria-[current=page]:bg-bh-yellow aria-[current=page]:text-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 items-center min-w-11 px-3 py-2 rounded-full",
+  "span leading-none text-xl",
+  "span font-bh-body text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web BottomNav class output (characterization) > BottomNavSoft showLabels=false 1`] = `
+[
+  "div",
+  "nav bg-bh-charcoal rounded-full",
+  "ul flex items-center justify-around px-2 py-1",
+  "li",
+  "a after:absolute after:bottom-1 after:content-[''] after:hidden after:inset-x-0 after:mx-auto after:rounded-full after:size-1.5 aria-[current=page]:after:bg-bh-yellow aria-[current=page]:after:block aria-[current=page]:text-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 hover:text-bh-paper items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 relative rounded-full text-bh-muted",
+  "span leading-none text-xl",
+  "span sr-only",
+  "li",
+  "a after:absolute after:bottom-1 after:content-[''] after:hidden after:inset-x-0 after:mx-auto after:rounded-full after:size-1.5 aria-[current=page]:after:bg-bh-yellow aria-[current=page]:after:block aria-[current=page]:text-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 hover:text-bh-paper items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 relative rounded-full text-bh-muted",
+  "span leading-none text-xl",
+  "span sr-only",
+  "li",
+  "a after:absolute after:bottom-1 after:content-[''] after:hidden after:inset-x-0 after:mx-auto after:rounded-full after:size-1.5 aria-[current=page]:after:bg-bh-yellow aria-[current=page]:after:block aria-[current=page]:text-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 hover:text-bh-paper items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 relative rounded-full text-bh-muted",
+  "span leading-none text-xl",
+  "span sr-only",
+]
+`;
+
+exports[`web BottomNav class output (characterization) > BottomNavSoft showLabels=true 1`] = `
+[
+  "div",
+  "nav bg-bh-charcoal rounded-full",
+  "ul flex items-center justify-around px-2 py-1",
+  "li",
+  "a after:absolute after:bottom-1 after:content-[''] after:hidden after:inset-x-0 after:mx-auto after:rounded-full after:size-1.5 aria-[current=page]:after:bg-bh-yellow aria-[current=page]:after:block aria-[current=page]:text-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 hover:text-bh-paper items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 relative rounded-full text-bh-muted",
+  "span leading-none text-xl",
+  "span font-bh-body text-[11px]",
+  "li",
+  "a after:absolute after:bottom-1 after:content-[''] after:hidden after:inset-x-0 after:mx-auto after:rounded-full after:size-1.5 aria-[current=page]:after:bg-bh-yellow aria-[current=page]:after:block aria-[current=page]:text-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 hover:text-bh-paper items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 relative rounded-full text-bh-muted",
+  "span leading-none text-xl",
+  "span font-bh-body text-[11px]",
+  "li",
+  "a after:absolute after:bottom-1 after:content-[''] after:hidden after:inset-x-0 after:mx-auto after:rounded-full after:size-1.5 aria-[current=page]:after:bg-bh-yellow aria-[current=page]:after:block aria-[current=page]:text-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-paper focus-visible:outline-offset-2 gap-1 hover:text-bh-paper items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 relative rounded-full text-bh-muted",
+  "span leading-none text-xl",
+  "span font-bh-body text-[11px]",
+]
+`;
+
+exports[`web BottomNav class output (characterization) > BottomNavSwiss showLabels=false 1`] = `
+[
+  "div",
+  "nav bg-bh-paper-white border-bh-rule border-t",
+  "ul flex items-center justify-around px-2",
+  "li",
+  "a -mt-px aria-[current=page]:border-bh-ink aria-[current=page]:text-bh-ink border-t border-transparent flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-1 hover:text-bh-ink items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 text-bh-muted-text",
+  "span leading-none text-xl",
+  "span sr-only",
+  "li",
+  "a -mt-px aria-[current=page]:border-bh-ink aria-[current=page]:text-bh-ink border-t border-transparent flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-1 hover:text-bh-ink items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 text-bh-muted-text",
+  "span leading-none text-xl",
+  "span sr-only",
+  "li",
+  "a -mt-px aria-[current=page]:border-bh-ink aria-[current=page]:text-bh-ink border-t border-transparent flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-1 hover:text-bh-ink items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 text-bh-muted-text",
+  "span leading-none text-xl",
+  "span sr-only",
+]
+`;
+
+exports[`web BottomNav class output (characterization) > BottomNavSwiss showLabels=true 1`] = `
+[
+  "div",
+  "nav bg-bh-paper-white border-bh-rule border-t",
+  "ul flex items-center justify-around px-2",
+  "li",
+  "a -mt-px aria-[current=page]:border-bh-ink aria-[current=page]:text-bh-ink border-t border-transparent flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-1 hover:text-bh-ink items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 text-bh-muted-text",
+  "span leading-none text-xl",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "li",
+  "a -mt-px aria-[current=page]:border-bh-ink aria-[current=page]:text-bh-ink border-t border-transparent flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-1 hover:text-bh-ink items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 text-bh-muted-text",
+  "span leading-none text-xl",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+  "li",
+  "a -mt-px aria-[current=page]:border-bh-ink aria-[current=page]:text-bh-ink border-t border-transparent flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-1 hover:text-bh-ink items-center min-w-11 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors pb-3 pt-2 px-3 text-bh-muted-text",
+  "span leading-none text-xl",
+  "span font-bh-grotesk font-normal text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful with header/with footer/article 1`] = `
+[
+  "div",
+  "article bg-bh-paper border-2 border-bh-ink flex flex-col rounded-none shadow-bh-hard text-bh-ink",
+  "div border-b-2 border-bh-ink font-bh-display font-bold p-4 text-lg uppercase",
+  "h3",
+  "div font-bh-body p-4 text-sm",
+  "div border-bh-ink border-t-2 font-bh-body p-4 text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful with header/with footer/link 1`] = `
+[
+  "div",
+  "a bg-bh-paper border-2 border-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard-lg motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-none shadow-bh-hard text-bh-ink",
+  "div border-b-2 border-bh-ink font-bh-display font-bold p-4 text-lg uppercase",
+  "h3",
+  "div font-bh-body p-4 text-sm",
+  "div border-bh-ink border-t-2 font-bh-body p-4 text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful with header/without footer/article 1`] = `
+[
+  "div",
+  "article bg-bh-paper border-2 border-bh-ink flex flex-col rounded-none shadow-bh-hard text-bh-ink",
+  "div border-b-2 border-bh-ink font-bh-display font-bold p-4 text-lg uppercase",
+  "h3",
+  "div font-bh-body p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful with header/without footer/link 1`] = `
+[
+  "div",
+  "a bg-bh-paper border-2 border-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard-lg motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-none shadow-bh-hard text-bh-ink",
+  "div border-b-2 border-bh-ink font-bh-display font-bold p-4 text-lg uppercase",
+  "h3",
+  "div font-bh-body p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful without header/with footer/article 1`] = `
+[
+  "div",
+  "article bg-bh-paper border-2 border-bh-ink flex flex-col rounded-none shadow-bh-hard text-bh-ink",
+  "div font-bh-body p-4 text-sm",
+  "div border-bh-ink border-t-2 font-bh-body p-4 text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful without header/with footer/link 1`] = `
+[
+  "div",
+  "a bg-bh-paper border-2 border-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard-lg motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-none shadow-bh-hard text-bh-ink",
+  "div font-bh-body p-4 text-sm",
+  "div border-bh-ink border-t-2 font-bh-body p-4 text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful without header/without footer/article 1`] = `
+[
+  "div",
+  "article bg-bh-paper border-2 border-bh-ink flex flex-col rounded-none shadow-bh-hard text-bh-ink",
+  "div font-bh-body p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardPlayful without header/without footer/link 1`] = `
+[
+  "div",
+  "a bg-bh-paper border-2 border-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard-lg motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-none shadow-bh-hard text-bh-ink",
+  "div font-bh-body p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft with header/with footer/article 1`] = `
+[
+  "div",
+  "article [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col rounded-bh-soft text-bh-paper",
+  "div font-bh-display font-normal pt-6 px-6 text-xl",
+  "h3",
+  "div font-bh-body px-6 py-4 text-sm",
+  "div font-bh-body pb-6 px-6 text-xs",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft with header/with footer/link 1`] = `
+[
+  "div",
+  "a [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-bh-soft text-bh-paper",
+  "div font-bh-display font-normal pt-6 px-6 text-xl",
+  "h3",
+  "div font-bh-body px-6 py-4 text-sm",
+  "div font-bh-body pb-6 px-6 text-xs",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft with header/without footer/article 1`] = `
+[
+  "div",
+  "article [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col rounded-bh-soft text-bh-paper",
+  "div font-bh-display font-normal pt-6 px-6 text-xl",
+  "h3",
+  "div font-bh-body px-6 py-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft with header/without footer/link 1`] = `
+[
+  "div",
+  "a [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-bh-soft text-bh-paper",
+  "div font-bh-display font-normal pt-6 px-6 text-xl",
+  "h3",
+  "div font-bh-body px-6 py-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft without header/with footer/article 1`] = `
+[
+  "div",
+  "article [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col rounded-bh-soft text-bh-paper",
+  "div font-bh-body px-6 py-4 text-sm",
+  "div font-bh-body pb-6 px-6 text-xs",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft without header/with footer/link 1`] = `
+[
+  "div",
+  "a [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-bh-soft text-bh-paper",
+  "div font-bh-body px-6 py-4 text-sm",
+  "div font-bh-body pb-6 px-6 text-xs",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft without header/without footer/article 1`] = `
+[
+  "div",
+  "article [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col rounded-bh-soft text-bh-paper",
+  "div font-bh-body px-6 py-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSoft without header/without footer/link 1`] = `
+[
+  "div",
+  "a [&_:focus-visible]:outline-bh-paper bg-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-bh-soft text-bh-paper",
+  "div font-bh-body px-6 py-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss with header/with footer/article 1`] = `
+[
+  "div",
+  "article bg-transparent border border-bh-rule flex flex-col text-bh-ink",
+  "div border-b border-bh-rule font-bh-grotesk font-normal p-4 text-lg tracking-[-0.03em]",
+  "h3",
+  "div font-bh-grotesk p-4 text-sm",
+  "div border-bh-rule border-t font-bh-grotesk p-4 text-bh-muted-text text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss with header/with footer/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink",
+  "div border-b border-bh-rule font-bh-grotesk font-normal p-4 text-lg tracking-[-0.03em]",
+  "h3",
+  "div font-bh-grotesk p-4 text-sm",
+  "div border-bh-rule border-t font-bh-grotesk p-4 text-bh-muted-text text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss with header/without footer/article 1`] = `
+[
+  "div",
+  "article bg-transparent border border-bh-rule flex flex-col text-bh-ink",
+  "div border-b border-bh-rule font-bh-grotesk font-normal p-4 text-lg tracking-[-0.03em]",
+  "h3",
+  "div font-bh-grotesk p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss with header/without footer/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink",
+  "div border-b border-bh-rule font-bh-grotesk font-normal p-4 text-lg tracking-[-0.03em]",
+  "h3",
+  "div font-bh-grotesk p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss without header/with footer/article 1`] = `
+[
+  "div",
+  "article bg-transparent border border-bh-rule flex flex-col text-bh-ink",
+  "div font-bh-grotesk p-4 text-sm",
+  "div border-bh-rule border-t font-bh-grotesk p-4 text-bh-muted-text text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss without header/with footer/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink",
+  "div font-bh-grotesk p-4 text-sm",
+  "div border-bh-rule border-t font-bh-grotesk p-4 text-bh-muted-text text-xs tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss without header/without footer/article 1`] = `
+[
+  "div",
+  "article bg-transparent border border-bh-rule flex flex-col text-bh-ink",
+  "div font-bh-grotesk p-4 text-sm",
+]
+`;
+
+exports[`web Card class output (characterization) > CardSwiss without header/without footer/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink",
+  "div font-bh-grotesk p-4 text-sm",
+]
+`;
+
+exports[`web Chip class output (characterization) > ChipPlayful with icon 1`] = `
+[
+  "div",
+  "span bg-bh-ink font-bh-body font-semibold gap-2 inline-flex items-center px-3 py-1 rounded-full text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span inline-flex items-center justify-center size-3.5",
+  "svg",
+]
+`;
+
+exports[`web Chip class output (characterization) > ChipPlayful without icon 1`] = `
+[
+  "div",
+  "span bg-bh-ink font-bh-body font-semibold gap-2 inline-flex items-center px-3 py-1 rounded-full text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Chip class output (characterization) > ChipSoft with icon 1`] = `
+[
+  "div",
+  "span bg-bh-ink font-bh-body font-normal gap-2 inline-flex items-center px-3 py-1 rounded-full text-bh-paper text-xs",
+  "span inline-flex items-center justify-center size-3.5",
+  "svg",
+]
+`;
+
+exports[`web Chip class output (characterization) > ChipSoft without icon 1`] = `
+[
+  "div",
+  "span bg-bh-ink font-bh-body font-normal gap-2 inline-flex items-center px-3 py-1 rounded-full text-bh-paper text-xs",
+]
+`;
+
+exports[`web Chip class output (characterization) > ChipSwiss with icon 1`] = `
+[
+  "div",
+  "span border border-bh-ink font-bh-grotesk font-normal gap-2 inline-flex items-center px-3 py-1 text-bh-ink text-xs",
+  "span inline-flex items-center justify-center size-3.5",
+  "svg",
+]
+`;
+
+exports[`web Chip class output (characterization) > ChipSwiss without icon 1`] = `
+[
+  "div",
+  "span border border-bh-ink font-bh-grotesk font-normal gap-2 inline-flex items-center px-3 py-1 text-bh-ink text-xs",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 1 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-1",
+  "div font-bh-body p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-body px-6 py-3 text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 1 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-1",
+  "div font-bh-body p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 3 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-3",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-body px-6 py-3 text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 3 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-3",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 6 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-body px-6 py-3 text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 6 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 8 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-body px-6 py-3 text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterPlayful 8 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper text-bh-ink",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+  "div font-bh-body p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 1 columns/with bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-1 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body pb-6 px-6 text-bh-muted text-xs",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 1 columns/without bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-1 p-6",
+  "div font-bh-body text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 3 columns/with bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-3 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body pb-6 px-6 text-bh-muted text-xs",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 3 columns/without bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-3 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 6 columns/with bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body pb-6 px-6 text-bh-muted text-xs",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 6 columns/without bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 8 columns/with bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body pb-6 px-6 text-bh-muted text-xs",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSoft 8 columns/without bottom 1`] = `
+[
+  "div",
+  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+  "div font-bh-body text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 1 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-1",
+  "div font-bh-grotesk p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-grotesk font-normal px-6 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 1 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-1",
+  "div font-bh-grotesk p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 3 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-3",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-grotesk font-normal px-6 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 3 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-3",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 6 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-grotesk font-normal px-6 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 6 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 8 columns/with bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div border-b border-bh-rule border-x font-bh-grotesk font-normal px-6 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Footer class output (characterization) > FooterSwiss 8 columns/without bottom 1`] = `
+[
+  "div",
+  "footer bg-bh-paper-white text-bh-ink",
+  "div [&>*]:bg-bh-paper-white bg-bh-rule border border-bh-rule gap-px grid grid-cols-1 md:grid-cols-6",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+  "div font-bh-grotesk p-6 text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful outline/lg/button 1`] = `
+[
+  "div",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-14 text-bh-ink text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful outline/lg/link 1`] = `
+[
+  "div",
+  "a bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-14 text-bh-ink text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful outline/md/button 1`] = `
+[
+  "div",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-ink",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful outline/md/link 1`] = `
+[
+  "div",
+  "a bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-ink",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful outline/sm/button 1`] = `
+[
+  "div",
+  "button bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-8 text-bh-ink text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful outline/sm/link 1`] = `
+[
+  "div",
+  "a bg-transparent border-2 border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-8 text-bh-ink text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful solid/lg/button 1`] = `
+[
+  "div",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-14 text-bh-paper text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful solid/lg/link 1`] = `
+[
+  "div",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-14 text-bh-paper text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful solid/md/button 1`] = `
+[
+  "div",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-paper",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful solid/md/link 1`] = `
+[
+  "div",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-11 text-base text-bh-paper",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful solid/sm/button 1`] = `
+[
+  "div",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-8 text-bh-paper text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonPlayful solid/sm/link 1`] = `
+[
+  "div",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:shadow-bh-hard inline-flex items-center justify-center motion-safe:duration-150 motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 motion-safe:transition-[translate,box-shadow] rounded-full shrink-0 size-8 text-bh-paper text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft outline/lg/button 1`] = `
+[
+  "div",
+  "button bg-bh-sand focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-ink text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft outline/lg/link 1`] = `
+[
+  "div",
+  "a bg-bh-sand focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-ink text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft outline/md/button 1`] = `
+[
+  "div",
+  "button bg-bh-sand focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft outline/md/link 1`] = `
+[
+  "div",
+  "a bg-bh-sand focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft outline/sm/button 1`] = `
+[
+  "div",
+  "button bg-bh-sand focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-ink text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft outline/sm/link 1`] = `
+[
+  "div",
+  "a bg-bh-sand focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-ink text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft solid/lg/button 1`] = `
+[
+  "div",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-paper text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft solid/lg/link 1`] = `
+[
+  "div",
+  "a bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-paper text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft solid/md/button 1`] = `
+[
+  "div",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft solid/md/link 1`] = `
+[
+  "div",
+  "a bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft solid/sm/button 1`] = `
+[
+  "div",
+  "button bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-paper text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSoft solid/sm/link 1`] = `
+[
+  "div",
+  "a bg-bh-charcoal focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-[color-mix(in_srgb,var(--color-bh-charcoal)_90%,var(--color-bh-ink))] inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-paper text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss outline/lg/button 1`] = `
+[
+  "div",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-ink text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss outline/lg/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-ink text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss outline/md/button 1`] = `
+[
+  "div",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss outline/md/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss outline/sm/button 1`] = `
+[
+  "div",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-ink text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss outline/sm/link 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-ink text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss solid/lg/button 1`] = `
+[
+  "div",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-paper-white text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss solid/lg/link 1`] = `
+[
+  "div",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-paper-white text-xl",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss solid/md/button 1`] = `
+[
+  "div",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper-white",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss solid/md/link 1`] = `
+[
+  "div",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper-white",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss solid/sm/button 1`] = `
+[
+  "div",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-paper-white text-sm",
+]
+`;
+
+exports[`web IconButton class output (characterization) > IconButtonSwiss solid/sm/link 1`] = `
+[
+  "div",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-paper-white text-sm",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful blue/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-blue flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-paper",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful blue/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-blue flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-paper",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/-/-/desc 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/-/media/- 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/-/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/tag/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/tag/-/desc 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/tag/media/- 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful default/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful headingLevel=2 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h2 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful headingLevel=3 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful ink/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-paper",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful ink/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-ink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-paper",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful navy/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-navy flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-paper",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful navy/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-navy flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-paper",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful orange/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful orange/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-orange flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful paper/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful paper/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-paper flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful pink/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-pink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful pink/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-pink flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful red/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-red flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful red/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-red flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful sky/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sky flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful sky/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sky flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful yellow/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-yellow flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardPlayful yellow/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-yellow flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 hover:shadow-bh-hard-lg min-h-96 motion-safe:duration-150 motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 motion-safe:transition-[translate,box-shadow] p-6 rounded-none text-bh-ink",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none self-start text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+  "span font-bh-display font-extrabold leading-none text-8xl",
+  "h3 font-bh-display font-bold text-xl uppercase",
+  "div font-bh-body text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft blue/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft blue/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/-/-/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/-/media/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/-/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/tag/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/tag/-/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/tag/media/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft default/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft headingLevel=2 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h2 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft headingLevel=3 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft neutral/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-charcoal flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft neutral/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-charcoal flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-paper",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft red/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-red flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-ink",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft red/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-red flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-ink",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft yellow/-/-/- 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span bg-bh-yellow flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-ink",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSoft yellow/tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-bh-sand flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-2 hover:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))] min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden relative rounded-bh-soft text-bh-ink",
+  "span absolute bg-bh-charcoal font-bh-body font-normal inline-block left-4 px-3 py-1 rounded-full text-[11px] text-bh-paper top-4 tracking-[0.1em] uppercase",
+  "span bg-bh-yellow flex font-bh-display font-light h-40 items-end leading-none p-6 text-8xl text-bh-ink",
+  "h3 font-bh-display font-normal pt-4 px-6 text-xl",
+  "div font-bh-body px-6 text-sm",
+  "div flex flex-1 grayscale items-center justify-center px-6",
+  "span",
+  "span mt-auto pb-6 px-6 text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss -/-/- 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss -/-/desc 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "div font-bh-grotesk text-bh-muted-text text-sm",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss -/media/- 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss -/media/desc 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "div font-bh-grotesk text-bh-muted-text text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss headingLevel=2 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h2 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss headingLevel=3 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss tag/-/- 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span border border-bh-ink font-bh-grotesk font-normal inline-block px-2 py-1 self-start text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss tag/-/desc 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span border border-bh-ink font-bh-grotesk font-normal inline-block px-2 py-1 self-start text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "div font-bh-grotesk text-bh-muted-text text-sm",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss tag/media/- 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span border border-bh-ink font-bh-grotesk font-normal inline-block px-2 py-1 self-start text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web ProjectCard class output (characterization) > ProjectCardSwiss tag/media/desc 1`] = `
+[
+  "div",
+  "a bg-transparent border border-bh-rule flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 gap-3 group hover:border-bh-ink min-h-96 motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors p-6 text-bh-ink",
+  "span border border-bh-ink font-bh-grotesk font-normal inline-block px-2 py-1 self-start text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+  "span font-bh-grotesk font-normal group-hover:text-bh-ink leading-none motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-9xl text-bh-muted-text tracking-[-0.03em]",
+  "h3 decoration-1 font-bh-grotesk font-normal group-hover:underline text-xl tracking-[-0.03em] underline-offset-4",
+  "div font-bh-grotesk text-bh-muted-text text-sm",
+  "div flex flex-1 items-center justify-center",
+  "span",
+  "span mt-auto text-2xl",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful blue/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-blue inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful blue/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-blue inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful ink/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-ink inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful ink/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-ink inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful navy/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-navy inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful navy/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-navy inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful orange/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-orange inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful orange/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-orange inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful paper/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-paper inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful paper/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-paper inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful pink/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-pink inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful pink/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-pink inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful red/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-red inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful red/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-red inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful sky/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-sky inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful sky/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-sky inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful yellow/with action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-yellow inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardPlayful yellow/without action 1`] = `
+[
+  "div",
+  "div bg-bh-paper border-2 border-bh-ink flex gap-4 items-center pl-6 pr-4 py-4 relative rounded-none text-bh-ink",
+  "span absolute bg-bh-yellow inset-y-0 left-0 w-2",
+  "div flex-1 font-bh-body",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft blue/with action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue shrink-0 text-bh-paper w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+  "div pr-4 self-center shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft blue/without action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-blue shrink-0 text-bh-paper w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft neutral/with action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-charcoal shrink-0 text-bh-paper w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+  "div pr-4 self-center shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft neutral/without action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-charcoal shrink-0 text-bh-paper w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft red/with action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-red shrink-0 text-bh-ink w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+  "div pr-4 self-center shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft red/without action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-red shrink-0 text-bh-ink w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft yellow/with action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-yellow shrink-0 text-bh-ink w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+  "div pr-4 self-center shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSoft yellow/without action 1`] = `
+[
+  "div",
+  "div bg-bh-sand flex items-stretch overflow-hidden rounded-bh-soft text-bh-ink",
+  "span bg-bh-yellow shrink-0 text-bh-ink w-2",
+  "div flex-1 font-bh-body p-4 self-center",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSwiss with action 1`] = `
+[
+  "div",
+  "div border border-bh-rule flex gap-4 items-center pl-6 pr-4 py-4 relative text-bh-ink",
+  "span absolute bg-bh-accent inset-y-0 left-0 w-0.5",
+  "div flex-1 font-bh-grotesk",
+  "div shrink-0",
+  "button",
+]
+`;
+
+exports[`web StackCard class output (characterization) > StackCardSwiss without action 1`] = `
+[
+  "div",
+  "div border border-bh-rule flex gap-4 items-center pl-6 pr-4 py-4 relative text-bh-ink",
+  "span absolute bg-bh-accent inset-y-0 left-0 w-0.5",
+  "div flex-1 font-bh-grotesk",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful blue 1`] = `
+[
+  "div",
+  "span bg-bh-blue font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful ink 1`] = `
+[
+  "div",
+  "span bg-bh-ink font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful navy 1`] = `
+[
+  "div",
+  "span bg-bh-navy font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful orange 1`] = `
+[
+  "div",
+  "span bg-bh-orange font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful paper 1`] = `
+[
+  "div",
+  "span bg-bh-paper font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful pink 1`] = `
+[
+  "div",
+  "span bg-bh-pink font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful red 1`] = `
+[
+  "div",
+  "span bg-bh-red font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful sky 1`] = `
+[
+  "div",
+  "span bg-bh-sky font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagPlayful yellow 1`] = `
+[
+  "div",
+  "span bg-bh-yellow font-bh-body font-semibold inline-block px-2 py-1 rounded-none text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagSoft blue 1`] = `
+[
+  "div",
+  "span bg-bh-blue font-bh-body font-normal inline-block px-3 py-1 rounded-full text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagSoft neutral 1`] = `
+[
+  "div",
+  "span bg-bh-charcoal font-bh-body font-normal inline-block px-3 py-1 rounded-full text-[11px] text-bh-paper tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagSoft red 1`] = `
+[
+  "div",
+  "span bg-bh-red font-bh-body font-normal inline-block px-3 py-1 rounded-full text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagSoft yellow 1`] = `
+[
+  "div",
+  "span bg-bh-yellow font-bh-body font-normal inline-block px-3 py-1 rounded-full text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web Tag class output (characterization) > TagSwiss default 1`] = `
+[
+  "div",
+  "span border border-bh-ink font-bh-grotesk font-normal inline-block px-2 py-1 text-[11px] text-bh-ink tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkPlayful arrow=down 1`] = `
+[
+  "div",
+  "a decoration-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-2 inline-flex items-baseline text-bh-ink underline underline-offset-4",
+  "span no-underline",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkPlayful arrow=right 1`] = `
+[
+  "div",
+  "a decoration-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-2 inline-flex items-baseline text-bh-ink underline underline-offset-4",
+  "span no-underline",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkPlayful arrow=undefined 1`] = `
+[
+  "div",
+  "a decoration-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-2 inline-flex items-baseline text-bh-ink underline underline-offset-4",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkPlayful arrow=up-right 1`] = `
+[
+  "div",
+  "a decoration-2 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-2 inline-flex items-baseline text-bh-ink underline underline-offset-4",
+  "span no-underline",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSoft arrow=down 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:text-bh-charcoal inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors no-underline text-bh-ink",
+  "span",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSoft arrow=right 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:text-bh-charcoal inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors no-underline text-bh-ink",
+  "span",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSoft arrow=undefined 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:text-bh-charcoal inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors no-underline text-bh-ink",
+  "span",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSoft arrow=up-right 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:text-bh-charcoal inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors no-underline text-bh-ink",
+  "span",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSwiss arrow=down 1`] = `
+[
+  "div",
+  "a decoration-1 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal gap-2 hover:underline inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline-offset-4",
+  "span",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSwiss arrow=right 1`] = `
+[
+  "div",
+  "a decoration-1 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal gap-2 hover:underline inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline-offset-4",
+  "span",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSwiss arrow=undefined 1`] = `
+[
+  "div",
+  "a decoration-1 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal gap-2 hover:underline inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline-offset-4",
+]
+`;
+
+exports[`web TextLink class output (characterization) > TextLinkSwiss arrow=up-right 1`] = `
+[
+  "div",
+  "a decoration-1 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal gap-2 hover:underline inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline-offset-4",
+  "span",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarPlayful with meta/with action 1`] = `
+[
+  "div",
+  "header bg-bh-paper border-b border-bh-ink divide-bh-ink divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-display font-bold items-center px-4 py-3",
+  "div font-bh-body hidden md:block px-4 py-3 text-[11px] tracking-[0.1em] uppercase",
+  "div font-bh-body hidden md:block px-4 py-3 text-[11px] tracking-[0.1em] uppercase",
+  "div flex items-center ml-auto px-4 py-2",
+  "button",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarPlayful with meta/without action 1`] = `
+[
+  "div",
+  "header bg-bh-paper border-b border-bh-ink divide-bh-ink divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-display font-bold items-center px-4 py-3",
+  "div font-bh-body hidden md:block px-4 py-3 text-[11px] tracking-[0.1em] uppercase",
+  "div font-bh-body hidden md:block px-4 py-3 text-[11px] tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarPlayful without meta/with action 1`] = `
+[
+  "div",
+  "header bg-bh-paper border-b border-bh-ink divide-bh-ink divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-display font-bold items-center px-4 py-3",
+  "div flex items-center ml-auto px-4 py-2",
+  "button",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarPlayful without meta/without action 1`] = `
+[
+  "div",
+  "header bg-bh-paper border-b border-bh-ink divide-bh-ink divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-display font-bold items-center px-4 py-3",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSoft with meta/with action 1`] = `
+[
+  "div",
+  "header bg-bh-sand flex gap-6 items-center px-6 py-3 rounded-b-bh-soft text-bh-ink",
+  "div font-bh-display font-normal text-lg",
+  "div font-bh-body hidden md:block text-xs",
+  "div font-bh-body hidden md:block text-xs",
+  "div flex items-center ml-auto",
+  "button",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSoft with meta/without action 1`] = `
+[
+  "div",
+  "header bg-bh-sand flex gap-6 items-center px-6 py-3 rounded-b-bh-soft text-bh-ink",
+  "div font-bh-display font-normal text-lg",
+  "div font-bh-body hidden md:block text-xs",
+  "div font-bh-body hidden md:block text-xs",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSoft without meta/with action 1`] = `
+[
+  "div",
+  "header bg-bh-sand flex gap-6 items-center px-6 py-3 rounded-b-bh-soft text-bh-ink",
+  "div font-bh-display font-normal text-lg",
+  "div flex items-center ml-auto",
+  "button",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSoft without meta/without action 1`] = `
+[
+  "div",
+  "header bg-bh-sand flex gap-6 items-center px-6 py-3 rounded-b-bh-soft text-bh-ink",
+  "div font-bh-display font-normal text-lg",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSwiss with meta/with action 1`] = `
+[
+  "div",
+  "header bg-bh-paper-white border-b border-bh-rule divide-bh-rule divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-grotesk font-normal items-center px-4 py-3 text-xl tracking-[-0.03em] uppercase",
+  "div font-bh-grotesk font-normal hidden md:block px-4 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+  "div font-bh-grotesk font-normal hidden md:block px-4 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+  "div flex items-center ml-auto px-4 py-2",
+  "button",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSwiss with meta/without action 1`] = `
+[
+  "div",
+  "header bg-bh-paper-white border-b border-bh-rule divide-bh-rule divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-grotesk font-normal items-center px-4 py-3 text-xl tracking-[-0.03em] uppercase",
+  "div font-bh-grotesk font-normal hidden md:block px-4 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+  "div font-bh-grotesk font-normal hidden md:block px-4 py-3 text-[11px] text-bh-muted-text tracking-[0.1em] uppercase",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSwiss without meta/with action 1`] = `
+[
+  "div",
+  "header bg-bh-paper-white border-b border-bh-rule divide-bh-rule divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-grotesk font-normal items-center px-4 py-3 text-xl tracking-[-0.03em] uppercase",
+  "div flex items-center ml-auto px-4 py-2",
+  "button",
+]
+`;
+
+exports[`web TopBar class output (characterization) > TopBarSwiss without meta/without action 1`] = `
+[
+  "div",
+  "header bg-bh-paper-white border-b border-bh-rule divide-bh-rule divide-x flex items-stretch text-bh-ink",
+  "div flex font-bh-grotesk font-normal items-center px-4 py-3 text-xl tracking-[-0.03em] uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink right/hero 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline md:text-8xl text-6xl text-bh-ink tracking-tight underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink right/lg 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline text-3xl text-bh-ink underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink right/md 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline text-bh-ink text-lg underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink right/sm 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline text-bh-ink text-sm underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink up-right/hero 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline md:text-8xl text-6xl text-bh-ink tracking-tight underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink up-right/lg 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline text-3xl text-bh-ink underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink up-right/md 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline text-bh-ink text-lg underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > ArrowLink up-right/sm 1`] = `
+[
+  "div",
+  "a focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-bold gap-[0.25em] group hover:underline inline-flex items-baseline text-bh-ink text-sm underline-offset-4",
+  "span inline-block motion-safe:duration-150 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=0/lg 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-32",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=0/md 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-16",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=0/sm 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-10",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=1/lg 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-32",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=1/md 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-16",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=1/sm 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-10",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=2/lg 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-32",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "span -inset-4 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=2/md 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-16",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "span -inset-4 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=2/sm 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-10",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "span -inset-4 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=3/lg 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-32",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "span -inset-4 absolute border border-bh-ink rounded-full",
+  "span -inset-6 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=3/md 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-16",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "span -inset-4 absolute border border-bh-ink rounded-full",
+  "span -inset-6 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Avatar rings=3/sm 1`] = `
+[
+  "div",
+  "span inline-block relative shrink-0 size-10",
+  "span -inset-2 absolute border border-bh-ink rounded-full",
+  "span -inset-4 absolute border border-bh-ink rounded-full",
+  "span -inset-6 absolute border border-bh-ink rounded-full",
+  "img object-cover relative rounded-full size-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > BigNumber blue 1`] = `
+[
+  "div",
+  "div flex flex-col gap-2",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-blue",
+]
+`;
+
+exports[`web primitive class output (characterization) > BigNumber ink 1`] = `
+[
+  "div",
+  "div flex flex-col gap-2",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+]
+`;
+
+exports[`web primitive class output (characterization) > BigNumber red 1`] = `
+[
+  "div",
+  "div flex flex-col gap-2",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-red",
+]
+`;
+
+exports[`web primitive class output (characterization) > BigNumber with label and caption 1`] = `
+[
+  "div",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "p font-bh-body text-bh-muted-text text-sm",
+]
+`;
+
+exports[`web primitive class output (characterization) > Container as=div 1`] = `
+[
+  "div",
+  "div max-w-7xl md:px-8 mx-auto px-4 w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Container as=footer 1`] = `
+[
+  "div",
+  "footer max-w-7xl md:px-8 mx-auto px-4 w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Container as=header 1`] = `
+[
+  "div",
+  "header max-w-7xl md:px-8 mx-auto px-4 w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Container as=main 1`] = `
+[
+  "div",
+  "main max-w-7xl md:px-8 mx-auto px-4 w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > Container as=section 1`] = `
+[
+  "div",
+  "section max-w-7xl md:px-8 mx-auto px-4 w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading echo 1`] = `
+[
+  "div",
+  "h2 font-bh-display font-extrabold isolate md:text-7xl relative text-5xl tracking-tight uppercase",
+  "span -z-10 absolute left-0 select-none text-bh-sky top-[0.12em]",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h1/2xl 1`] = `
+[
+  "div",
+  "h1 font-bh-display font-extrabold md:text-7xl text-5xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h1/3xl 1`] = `
+[
+  "div",
+  "h1 font-bh-display font-extrabold md:text-8xl text-6xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h1/4xl 1`] = `
+[
+  "div",
+  "h1 font-bh-display font-extrabold md:text-9xl text-7xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h1/xl 1`] = `
+[
+  "div",
+  "h1 font-bh-display font-extrabold md:text-5xl text-4xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h2/2xl 1`] = `
+[
+  "div",
+  "h2 font-bh-display font-extrabold md:text-7xl text-5xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h2/3xl 1`] = `
+[
+  "div",
+  "h2 font-bh-display font-extrabold md:text-8xl text-6xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h2/4xl 1`] = `
+[
+  "div",
+  "h2 font-bh-display font-extrabold md:text-9xl text-7xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h2/xl 1`] = `
+[
+  "div",
+  "h2 font-bh-display font-extrabold md:text-5xl text-4xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h3/2xl 1`] = `
+[
+  "div",
+  "h3 font-bh-display font-extrabold md:text-7xl text-5xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h3/3xl 1`] = `
+[
+  "div",
+  "h3 font-bh-display font-extrabold md:text-8xl text-6xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h3/4xl 1`] = `
+[
+  "div",
+  "h3 font-bh-display font-extrabold md:text-9xl text-7xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > DisplayHeading h3/xl 1`] = `
+[
+  "div",
+  "h3 font-bh-display font-extrabold md:text-5xl text-4xl tracking-tight uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=1 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-1",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=2 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-2",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=3 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-3",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=4 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-4",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=5 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-5",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=6 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-6",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid cols=12 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-12",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid gap=lg 1`] = `
+[
+  "div",
+  "div gap-10 grid grid-cols-12",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid gap=md 1`] = `
+[
+  "div",
+  "div gap-6 grid grid-cols-12",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid gap=none 1`] = `
+[
+  "div",
+  "div gap-0 grid grid-cols-12",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid gap=sm 1`] = `
+[
+  "div",
+  "div gap-2 grid grid-cols-12",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > Grid ruled 1`] = `
+[
+  "div",
+  "div [&>*]:bg-bh-paper bg-bh-rule border border-bh-rule gap-px grid grid-cols-12",
+  "div",
+]
+`;
+
+exports[`web primitive class output (characterization) > HighlightText with Mark 1`] = `
+[
+  "div",
+  "p font-bh-body text-bh-muted-text",
+  "strong font-[inherit] text-bh-ink",
+]
+`;
+
+exports[`web primitive class output (characterization) > IndexCounter current only 1`] = `
+[
+  "div",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+]
+`;
+
+exports[`web primitive class output (characterization) > IndexCounter current/total 1`] = `
+[
+  "div",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+]
+`;
+
+exports[`web primitive class output (characterization) > IndexCounter pad=3 1`] = `
+[
+  "div",
+  "span font-bh-mono tabular-nums text-xs tracking-widest",
+  "span",
+  "span sr-only",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock blue 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-blue bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock ink 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-ink bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock navy 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-navy bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock orange 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-orange bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock paper 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-paper bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock pink 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-pink bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock red 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-red bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock sky 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-sky bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > MediaBlock yellow 1`] = `
+[
+  "div",
+  "div relative",
+  "div absolute bg-bh-yellow bottom-0 inset-x-0 top-1/4",
+  "img block grayscale object-cover relative w-full",
+]
+`;
+
+exports[`web primitive class output (characterization) > NumberStepper ahead=1/pad=1 1`] = `
+[
+  "div",
+  "div flex font-bh-display gap-4 items-baseline leading-none tabular-nums",
+  "span text-7xl",
+  "span flex gap-4 text-5xl text-bh-muted",
+  "span",
+]
+`;
+
+exports[`web primitive class output (characterization) > NumberStepper ahead=1/pad=2 1`] = `
+[
+  "div",
+  "div flex font-bh-display gap-4 items-baseline leading-none tabular-nums",
+  "span text-7xl",
+  "span flex gap-4 text-5xl text-bh-muted",
+  "span",
+]
+`;
+
+exports[`web primitive class output (characterization) > NumberStepper ahead=2/pad=1 1`] = `
+[
+  "div",
+  "div flex font-bh-display gap-4 items-baseline leading-none tabular-nums",
+  "span text-7xl",
+  "span flex gap-4 text-5xl text-bh-muted",
+  "span",
+  "span",
+]
+`;
+
+exports[`web primitive class output (characterization) > NumberStepper ahead=2/pad=2 1`] = `
+[
+  "div",
+  "div flex font-bh-display gap-4 items-baseline leading-none tabular-nums",
+  "span text-7xl",
+  "span flex gap-4 text-5xl text-bh-muted",
+  "span",
+  "span",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule blue 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-blue inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule ink 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-ink inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule navy 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-navy inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule orange 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-orange inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule paper 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-paper inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule pink 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-pink inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule red 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-red inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule sky 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-sky inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule with label 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-blue inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule without label 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-blue inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > ProgressRule yellow 1`] = `
+[
+  "div",
+  "div bg-bh-rule h-0.5 relative w-full",
+  "div absolute bg-bh-yellow inset-y-0 left-0",
+]
+`;
+
+exports[`web primitive class output (characterization) > QuoteBlock with cite 1`] = `
+[
+  "div",
+  "blockquote font-bh-display leading-tight pt-12 relative text-3xl",
+  "span absolute font-bh-display leading-none left-0 text-8xl text-bh-muted top-0",
+  "div relative",
+  "footer font-bh-body mt-6 not-italic text-xs tracking-[0.1em] uppercase",
+  "cite not-italic",
+]
+`;
+
+exports[`web primitive class output (characterization) > QuoteBlock without cite 1`] = `
+[
+  "div",
+  "blockquote font-bh-display leading-tight pt-12 relative text-3xl",
+  "span absolute font-bh-display leading-none left-0 text-8xl text-bh-muted top-0",
+  "div relative",
+]
+`;
+
+exports[`web primitive class output (characterization) > RuledList offsets 0-3 1`] = `
+[
+  "div",
+  "ul border-bh-rule border-t",
+  "li border-b border-bh-rule font-bh-body pl-0 py-2 uppercase",
+  "li border-b border-bh-rule font-bh-body pl-[12.5%] py-2 uppercase",
+  "li border-b border-bh-rule font-bh-body pl-[25%] py-2 uppercase",
+  "li border-b border-bh-rule font-bh-body pl-[37.5%] py-2 uppercase",
+  "li border-b border-bh-rule font-bh-body pl-0 py-2 uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > SectionLabel marker only 1`] = `
+[
+  "div",
+  "span font-bh-body gap-2 inline-flex items-baseline text-xs tracking-[0.1em] uppercase",
+  "span",
+]
+`;
+
+exports[`web primitive class output (characterization) > SectionLabel with children 1`] = `
+[
+  "div",
+  "span font-bh-body gap-2 inline-flex items-baseline text-xs tracking-[0.1em] uppercase",
+  "span",
+  "span",
+]
+`;
+
+exports[`web primitive class output (characterization) > StatColumns 0 items 1`] = `
+[
+  "div",
+  "div border-bh-rule border-y divide-bh-rule divide-y grid grid-cols-1 md:divide-x md:divide-y-0 md:grid-cols-1",
+]
+`;
+
+exports[`web primitive class output (characterization) > StatColumns 1 items 1`] = `
+[
+  "div",
+  "div border-bh-rule border-y divide-bh-rule divide-y grid grid-cols-1 md:divide-x md:divide-y-0 md:grid-cols-1",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "p font-bh-body text-base",
+  "ul font-bh-body text-bh-muted-text text-sm",
+  "li",
+  "li",
+]
+`;
+
+exports[`web primitive class output (characterization) > StatColumns 2 items 1`] = `
+[
+  "div",
+  "div border-bh-rule border-y divide-bh-rule divide-y grid grid-cols-1 md:divide-x md:divide-y-0 md:grid-cols-2",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "p font-bh-body text-base",
+  "ul font-bh-body text-bh-muted-text text-sm",
+  "li",
+  "li",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+]
+`;
+
+exports[`web primitive class output (characterization) > StatColumns 3 items 1`] = `
+[
+  "div",
+  "div border-bh-rule border-y divide-bh-rule divide-y grid grid-cols-1 md:divide-x md:divide-y-0 md:grid-cols-3",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "p font-bh-body text-base",
+  "ul font-bh-body text-bh-muted-text text-sm",
+  "li",
+  "li",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+]
+`;
+
+exports[`web primitive class output (characterization) > StatColumns 4 items 1`] = `
+[
+  "div",
+  "div border-bh-rule border-y divide-bh-rule divide-y grid grid-cols-1 md:divide-x md:divide-y-0 md:grid-cols-4",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "p font-bh-body text-base",
+  "ul font-bh-body text-bh-muted-text text-sm",
+  "li",
+  "li",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+]
+`;
+
+exports[`web primitive class output (characterization) > StatColumns 5 items 1`] = `
+[
+  "div",
+  "div border-bh-rule border-y divide-bh-rule divide-y grid grid-cols-1 md:divide-x md:divide-y-0 md:grid-cols-4",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "p font-bh-body text-base",
+  "ul font-bh-body text-bh-muted-text text-sm",
+  "li",
+  "li",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+  "div flex flex-col gap-4 p-6",
+  "div flex flex-col gap-2",
+  "p font-bh-body text-xs tracking-[0.1em] uppercase",
+  "p font-bh-display leading-none tabular-nums text-7xl text-bh-ink",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper colors and current 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span absolute border-bh-ink border-dashed border-l-2 bottom-0 left-4 top-8",
+  "span bg-bh-blue flex font-bh-display font-bold items-center justify-center relative rounded-full shrink-0 size-8 text-bh-paper text-sm",
+  "span font-bh-body",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span absolute border-bh-ink border-dashed border-l-2 bottom-0 left-4 top-8",
+  "span bg-bh-red flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-ink flex font-bh-display font-bold items-center justify-center relative rounded-full shrink-0 size-8 text-bh-paper text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=blue 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-blue flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-paper text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=ink 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-ink flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-paper text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=navy 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-navy flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-paper text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=orange 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-orange flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=paper 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-paper flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=pink 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-pink flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=red 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-red flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=sky 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-sky flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Stepper step color=yellow 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li flex gap-4 items-center last:pb-0 pb-8 relative",
+  "span bg-bh-yellow flex font-bh-display font-bold items-center justify-center outline-2 outline-bh-ink outline-offset-2 relative rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "span font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Timeline 1`] = `
+[
+  "div",
+  "ol flex flex-col",
+  "li border-bh-rule border-t gap-6 grid grid-cols-[auto_1fr] items-baseline py-4",
+  "time font-bh-display leading-none tabular-nums text-5xl",
+  "div font-bh-body",
+  "li border-bh-rule border-t gap-6 grid grid-cols-[auto_1fr] items-baseline py-4",
+  "time font-bh-display leading-none tabular-nums text-5xl",
+  "div font-bh-body",
+]
+`;
+
+exports[`web primitive class output (characterization) > Wordmark as=h1 1`] = `
+[
+  "div",
+  "h1 font-bh-grotesk font-normal leading-[0.85] motion-safe:supports-[animation-timeline:scroll()]:[animation-fill-mode:both] motion-safe:supports-[animation-timeline:scroll()]:[animation-name:bh-wordmark] motion-safe:supports-[animation-timeline:scroll()]:[animation-range:0_40vh] motion-safe:supports-[animation-timeline:scroll()]:[animation-timeline:scroll()] motion-safe:supports-[animation-timeline:scroll()]:[animation-timing-function:linear] motion-safe:supports-[animation-timeline:scroll()]:sticky motion-safe:supports-[animation-timeline:scroll()]:top-0 origin-top-left text-[18vw] tracking-[-0.03em] uppercase",
+]
+`;
+
+exports[`web primitive class output (characterization) > Wordmark as=p 1`] = `
+[
+  "div",
+  "p font-bh-grotesk font-normal leading-[0.85] motion-safe:supports-[animation-timeline:scroll()]:[animation-fill-mode:both] motion-safe:supports-[animation-timeline:scroll()]:[animation-name:bh-wordmark] motion-safe:supports-[animation-timeline:scroll()]:[animation-range:0_40vh] motion-safe:supports-[animation-timeline:scroll()]:[animation-timeline:scroll()] motion-safe:supports-[animation-timeline:scroll()]:[animation-timing-function:linear] motion-safe:supports-[animation-timeline:scroll()]:sticky motion-safe:supports-[animation-timeline:scroll()]:top-0 origin-top-left text-[18vw] tracking-[-0.03em] uppercase",
+]
+`;
