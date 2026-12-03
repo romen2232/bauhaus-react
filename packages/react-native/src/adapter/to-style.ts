@@ -1,5 +1,6 @@
-import type { SlotRecipe } from "@bauhaus/core";
+import type { BoxStyle, Recipe, SlotRecipe } from "@bauhaus/core";
 import { DARKEN, mixHex } from "@bauhaus/core";
+import type { ColorToken } from "@bauhaus/tokens";
 import { shadow as shadowToken, space, text, tracking } from "@bauhaus/tokens";
 import type { TextStyle, ViewStyle } from "react-native";
 import { DIM_OPACITY, LIFT_PX, RADIUS_PX, familyOf, hexOf } from "./style-map";
@@ -7,6 +8,19 @@ import { DIM_OPACITY, LIFT_PX, RADIUS_PX, familyOf, hexOf } from "./style-map";
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
 export type PressState = { pressed: boolean; reducedMotion: boolean };
+export type SlotState = PressState & {
+  /** The slot's `group` ancestor is pressed. Drives `hoverFrom: "group"`. */
+  groupPressed?: boolean;
+  /** The item this slot belongs to is the current one. Drives `current`. */
+  current?: boolean;
+};
+
+type Styles = { container: ViewStyle; label: TextStyle; shadow?: ViewStyle };
+
+const ALIGN = { start: "flex-start", center: "center", end: "flex-end", baseline: "baseline", stretch: "stretch" } as const;
+const JUSTIFY = { start: "flex-start", center: "center", end: "flex-end", between: "space-between" } as const;
+const LEADING = { none: 1, tight: 1.25, normal: 1.5 } as const;
+const FONT_FACE = { light: "normal", semibold: "bold" } as const;
 
 /**
  * Turns a look recipe into React Native styles. Native has no hover: while pressed, the recipe's
@@ -14,23 +28,41 @@ export type PressState = { pressed: boolean; reducedMotion: boolean };
  */
 export function toStyle(
   slot: SlotRecipe,
-  state: PressState,
-): { container: ViewStyle; label: TextStyle; shadow?: ViewStyle } {
+  state: SlotState,
+): Styles {
   const { box } = slot;
   const container: Mutable<ViewStyle> = {};
   const label: Mutable<TextStyle> = {};
 
   if (box.layout === "inlineCenter") Object.assign(container, { flexDirection: "row", alignItems: "center", justifyContent: "center" });
+  if (box.layout === "row") container.flexDirection = "row";
+  if (box.layout === "column") container.flexDirection = "column";
+  if (box.align) container.alignItems = ALIGN[box.align];
+  if (box.justify) container.justifyContent = JUSTIFY[box.justify];
+  if (box.grow) container.flexGrow = 1;
+  if (box.shrink0) container.flexShrink = 0;
+  if (box.self === "start") container.alignSelf = "flex-start";
   if (box.gap !== undefined) container.gap = space(box.gap);
   if (box.h !== undefined) container.height = space(box.h);
   if (box.px !== undefined) container.paddingHorizontal = space(box.px);
+  if (box.py !== undefined) container.paddingVertical = space(box.py);
+  if (box.p !== undefined) container.padding = space(box.p);
+  if (box.pt !== undefined) container.paddingTop = space(box.pt);
+  if (box.pb !== undefined) container.paddingBottom = space(box.pb);
+  if (box.pl !== undefined) container.paddingLeft = space(box.pl);
+  if (box.w !== undefined) container.width = box.w === "full" ? "100%" : space(box.w);
+  if (box.size !== undefined) Object.assign(container, { width: space(box.size), height: space(box.size) });
+  if (box.minH !== undefined) container.minHeight = space(box.minH);
+  if (box.position === "relative") container.position = "relative";
+  else if (box.position) Object.assign(container, { position: "absolute", ...box.position.absolute });
+  if (box.overflowHidden) container.overflow = "hidden";
   if (box.radius) container.borderRadius = RADIUS_PX[box.radius];
   if (box.bg) container.backgroundColor = box.bg === "transparent" ? "transparent" : hexOf(box.bg);
-  if (box.border) Object.assign(container, { borderWidth: box.border.width, borderColor: hexOf(box.border.color) });
+  if (box.border) applyBorder(container, box.border, box.borderSide);
   if (box.fg) label.color = hexOf(box.fg);
 
   if (box.font) {
-    const family = familyOf(box.font, box.weight);
+    const family = familyOf(box.font, box.weight && (FONT_FACE[box.weight as keyof typeof FONT_FACE] ?? box.weight));
     if (family) label.fontFamily = family;
   }
   if (box.text) {
@@ -38,9 +70,19 @@ export function toStyle(
     label.lineHeight = text[box.text].line;
   }
   if (box.tracking) label.letterSpacing = tracking[box.tracking] * (label.fontSize ?? 14);
+  if (box.leading) label.lineHeight = (label.fontSize ?? text.base.size) * LEADING[box.leading];
   if (box.uppercase) label.textTransform = "uppercase";
+  if (box.underline) label.textDecorationLine = "underline";
 
-  if (state.pressed && slot.hover) {
+  if (state.current && slot.current) {
+    const { bg, fg, border } = slot.current;
+    if (bg) container.backgroundColor = hexOf(bg);
+    if (fg) label.color = hexOf(fg);
+    if (border) applyBorder(container, border, box.borderSide);
+  }
+
+  const hovered = slot.hoverFrom === "group" ? state.groupPressed === true : state.pressed;
+  if (hovered && slot.hover) {
     if ("darken" in slot.hover) {
       const { base, mixWith } = DARKEN[slot.hover.darken];
       container.backgroundColor = mixHex(base, mixWith, 0.9);
@@ -53,9 +95,10 @@ export function toStyle(
   if (slot.dim) container.opacity = DIM_OPACITY;
 
   let shadow: ViewStyle | undefined;
-  if (state.pressed && slot.lift) {
-    const dx = state.reducedMotion ? 0 : -LIFT_PX;
-    if (!state.reducedMotion) container.transform = [{ translateX: -LIFT_PX }, { translateY: -LIFT_PX }];
+  const lifted = state.pressed && slot.lift === true;
+  if (lifted || slot.shadow === "hard") {
+    const dx = lifted && !state.reducedMotion ? -LIFT_PX : 0;
+    if (lifted && !state.reducedMotion) container.transform = [{ translateX: -LIFT_PX }, { translateY: -LIFT_PX }];
     shadow = {
       position: "absolute",
       left: shadowToken.hard.x + dx,
@@ -68,4 +111,23 @@ export function toStyle(
   }
 
   return { container, label, ...(shadow ? { shadow } : {}) };
+}
+
+/** Styles for every slot of a multi-slot recipe, with one shared state. */
+export function toStyles<S extends string>(recipe: Recipe<S>, state: SlotState): Record<S, Styles> {
+  const out = {} as Record<S, Styles>;
+  for (const slot of Object.keys(recipe) as S[]) out[slot] = toStyle(recipe[slot], state);
+  return out;
+}
+
+function applyBorder(
+  container: Mutable<ViewStyle>,
+  border: { width: 1 | 2; color: ColorToken },
+  side: BoxStyle["borderSide"],
+) {
+  container.borderColor = hexOf(border.color);
+  if (side === "top") container.borderTopWidth = border.width;
+  else if (side === "bottom") container.borderBottomWidth = border.width;
+  else if (side === "left") container.borderLeftWidth = border.width;
+  else container.borderWidth = border.width;
 }

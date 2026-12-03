@@ -42,3 +42,30 @@ describe("toClassName", () => {
     expect(toClassName({ box: {}, hover: { darken: "red" }, focusRing: false })).toContain("color-mix(in_srgb,var(--color-bh-red)_90%,var(--color-bh-paper))");
   });
 });
+
+describe("toClassName: multi-slot keys", () => {
+  it("maps layout and vertical padding tokens", () => {
+    const cls = toClassName({ box: { layout: "row", py: 1 }, focusRing: false }).split(" ");
+    expect(cls).toEqual(expect.arrayContaining(["flex", "py-1"]));
+  });
+
+  it("maps a group-driven hover colour", () => {
+    expect(toClassName({ box: {}, hoverFrom: "group", hover: { fg: "red" }, focusRing: false })).toContain("group-hover:text-bh-red");
+  });
+
+  it("marks a slot as a group", () => {
+    expect(toClassName({ box: {}, group: true, focusRing: false }).split(" ")).toContain("group");
+  });
+
+  it("maps the current state to aria-current variants", () => {
+    expect(toClassName({ box: {}, current: { bg: "yellow" }, focusRing: false })).toContain("aria-[current=page]:bg-bh-yellow");
+  });
+
+  it("puts a border on one side only", () => {
+    const cls = toClassName({ box: { borderSide: "top", border: { width: 1, color: "rule" } }, focusRing: false }).split(" ");
+    expect(cls).toContain("border-t");
+    expect(cls).toContain("border-bh-rule");
+    expect(cls).not.toContain("border");
+  });
+});
+

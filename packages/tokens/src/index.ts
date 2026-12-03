@@ -1,3 +1,4 @@
+export { breakpoint } from "./breakpoint.ts";
 export { accent, color, colorGroups, colorNotes } from "./color.ts";
 export type { ColorToken } from "./color.ts";
 export { font } from "./font.ts";

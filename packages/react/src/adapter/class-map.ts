@@ -1,5 +1,5 @@
 import type { BoxStyle } from "@bauhaus/core";
-import type { ColorToken, FontToken, FontWeightToken, TextToken, TrackingToken } from "@bauhaus/tokens";
+import type { ColorToken, FontToken, TextToken, TrackingToken } from "@bauhaus/tokens";
 
 // Every Tailwind class is a string literal in this file, so a consumer's Tailwind can read it whole.
 
@@ -68,6 +68,11 @@ export const BORDER_COLOR: Record<ColorToken, string> = {
 
 export const BG_TRANSPARENT = "bg-transparent";
 
+/** Single-side borders. Add an entry here before a recipe uses a new side or width. */
+export const BORDER_SIDE_WIDTH: Partial<Record<NonNullable<BoxStyle["borderSide"]>, Record<1 | 2, string>>> = {
+  top: { 1: "border-t", 2: "border-t-2" },
+};
+
 export const BORDER_WIDTH: Record<1 | 2, string> = { 1: "border", 2: "border-2" };
 
 export const RADIUS: Record<NonNullable<BoxStyle["radius"]>, string> = {
@@ -78,8 +83,12 @@ export const RADIUS: Record<NonNullable<BoxStyle["radius"]>, string> = {
 
 export const INLINE_CENTER = "inline-flex items-center justify-center";
 
+/** Layouts other than `inlineCenter`. Add an entry here before a recipe uses a new one. */
+export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = { row: "flex" };
+
 export const GAP: Record<number, string> = { 2: "gap-2" };
 export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14" };
+export const PADDING_Y: Record<number, string> = { 1: "py-1" };
 export const PADDING_X: Record<number, string> = { 4: "px-4", 6: "px-6", 8: "px-8" };
 
 export const FONT: Record<FontToken, string> = {
@@ -89,8 +98,10 @@ export const FONT: Record<FontToken, string> = {
   mono: "font-bh-mono",
 };
 
-export const WEIGHT: Record<FontWeightToken, string> = {
+export const WEIGHT: Record<NonNullable<BoxStyle["weight"]>, string> = {
+  light: "font-light",
   normal: "font-normal",
+  semibold: "font-semibold",
   bold: "font-bold",
   black: "font-black",
 };
@@ -119,3 +130,14 @@ export const HOVER_TEXT: Partial<Record<ColorToken, string>> = {
 
 export const DIM = "cursor-not-allowed opacity-50";
 
+export const GROUP = "group";
+
+/** `group-hover:` text colours. Add an entry here before a recipe uses a new one. */
+export const GROUP_HOVER_TEXT: Partial<Record<ColorToken, string>> = {
+  red: "group-hover:text-bh-red",
+};
+
+/** `aria-current` background fills. Add an entry here before a recipe uses a new one. */
+export const CURRENT_BG: Partial<Record<ColorToken, string>> = {
+  yellow: "aria-[current=page]:bg-bh-yellow",
+};

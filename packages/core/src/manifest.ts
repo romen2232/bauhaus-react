@@ -118,7 +118,8 @@ export const COMPONENTS: readonly string[] = [
 /** Components that exist only on the web, with the reason. */
 export const WEB_ONLY: Readonly<Record<string, string>> = {};
 
+/** Components ported to `bauhaus-react-native`. Each family task adds its names here. */
+export const PORTED: readonly string[] = ["ButtonPlayful", "ButtonSoft", "ButtonSwiss"];
+
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */
-export const NOT_YET_PORTED: readonly string[] = COMPONENTS.filter(
-  (name) => !["ButtonPlayful", "ButtonSoft", "ButtonSwiss"].includes(name),
-);
+export const NOT_YET_PORTED: readonly string[] = COMPONENTS.filter((name) => !PORTED.includes(name) && !(name in WEB_ONLY));

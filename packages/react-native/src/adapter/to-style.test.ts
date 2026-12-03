@@ -1,5 +1,5 @@
 import type { SlotRecipe } from "@bauhaus/core";
-import { toStyle } from "./to-style";
+import { toStyle, toStyles } from "./to-style";
 
 const rest = { pressed: false, reducedMotion: false };
 const pressed = { pressed: true, reducedMotion: false };
@@ -74,3 +74,54 @@ describe("toStyle", () => {
     expect(toStyle({ box: {}, dim: true, focusRing: true }, rest).container.opacity).toBe(0.5);
   });
 });
+
+describe("toStyle: multi-slot keys", () => {
+  it("maps padding tokens", () => {
+    const { container } = toStyle({ box: { py: 1, p: 6 }, focusRing: false }, rest);
+    expect(container).toMatchObject({ paddingVertical: 4, padding: 24 });
+  });
+
+  it("maps absolute position", () => {
+    const { container } = toStyle({ box: { position: { absolute: { top: 0, left: 0 } } }, focusRing: false }, rest);
+    expect(container).toMatchObject({ position: "absolute", top: 0, left: 0 });
+  });
+
+  it("applies the current style only when the item is current", () => {
+    const slot: SlotRecipe = { box: { bg: "paper" }, current: { bg: "yellow" }, focusRing: false };
+    expect(toStyle(slot, rest).container.backgroundColor).toBe("#f4efe6");
+    expect(toStyle(slot, { ...rest, current: true }).container.backgroundColor).toBe("#f5b62a");
+  });
+
+  it("applies a group hover only while the group is pressed, never for own press", () => {
+    const slot: SlotRecipe = { box: { fg: "ink" }, hoverFrom: "group", hover: { fg: "red" }, focusRing: false };
+    expect(toStyle(slot, rest).label.color).toBe("#111111");
+    expect(toStyle(slot, pressed).label.color).toBe("#111111");
+    expect(toStyle(slot, { ...rest, groupPressed: true }).label.color).toBe("#ea4535");
+  });
+
+  it("puts a border on one side only", () => {
+    const { container } = toStyle({ box: { borderSide: "bottom", border: { width: 1, color: "rule" } }, focusRing: false }, rest);
+    expect(container).toMatchObject({ borderBottomWidth: 1 });
+    expect(container).not.toHaveProperty("borderWidth");
+    expect(container).not.toHaveProperty("borderTopWidth");
+  });
+
+  it("underlines the label", () => {
+    const { label } = toStyle({ box: { underline: { thickness: 2, offset: 4 } }, focusRing: false }, rest);
+    expect(label.textDecorationLine).toBe("underline");
+  });
+
+  it("renders a static hard shadow without a press", () => {
+    const { shadow } = toStyle({ box: { radius: "none" }, shadow: "hard", focusRing: false }, rest);
+    expect(shadow).toMatchObject({ position: "absolute", left: 4, top: 4, backgroundColor: "#111111" });
+  });
+});
+
+describe("toStyles", () => {
+  it("styles every slot of a recipe", () => {
+    const out = toStyles({ root: { box: { px: 2 }, focusRing: false }, label: { box: { fg: "ink" }, focusRing: false } }, rest);
+    expect(out.root.container.paddingHorizontal).toBe(8);
+    expect(out.label.label.color).toBe("#111111");
+  });
+});
+
