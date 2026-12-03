@@ -63,6 +63,8 @@ export function toStyle(
   if (box.size !== undefined) Object.assign(container, { width: space(box.size), height: space(box.size) });
   if (box.minH !== undefined) container.minHeight = space(box.minH);
   if (box.minW !== undefined) container.minWidth = space(box.minW);
+  if (box.ml !== undefined) container.marginLeft = space(box.ml);
+  if (box.mt !== undefined) container.marginTop = space(box.mt);
   if (box.mtAuto) container.marginTop = "auto";
   if (box.mlAuto) container.marginLeft = "auto";
   if (box.mtNegPx) container.marginTop = -1;
@@ -98,7 +100,7 @@ export function toStyle(
   }
   if (box.tracking) label.letterSpacing = tracking[box.tracking] * (label.fontSize ?? 14);
   if (box.leading) label.lineHeight = (label.fontSize ?? text.base.size) * LEADING[box.leading];
-  if (box.uppercase) label.textTransform = "uppercase";
+  if (box.uppercase !== undefined) label.textTransform = box.uppercase ? "uppercase" : "none";
   if (box.underline) label.textDecorationLine = "underline";
   if (box.noUnderline) label.textDecorationLine = "none";
 

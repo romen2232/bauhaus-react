@@ -102,7 +102,7 @@ export const LAYOUT: Partial<Record<NonNullable<BoxStyle["layout"]>, string>> = 
   column: "flex flex-col",
 };
 
-export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { center: "items-center", stretch: "items-stretch", end: "items-end" };
+export const ALIGN: Partial<Record<NonNullable<BoxStyle["align"]>, string>> = { start: "items-start", center: "items-center", stretch: "items-stretch", end: "items-end" };
 export const SELF: Partial<Record<NonNullable<BoxStyle["self"]>, string>> = { center: "self-center" };
 export const JUSTIFY: Partial<Record<NonNullable<BoxStyle["justify"]>, string>> = { center: "justify-center", around: "justify-around" };
 export const GROW = "flex-1";
@@ -119,12 +119,21 @@ export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2" };
 export const GAP: Record<number, string> = { 1: "gap-1", 2: "gap-2", 3: "gap-3", 4: "gap-4", 6: "gap-6" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
 export const HEIGHT: Record<number, string> = { 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
-export const SIZE: Record<number, string> = { 3.5: "size-3.5", 8: "size-8", 11: "size-11", 14: "size-14" };
+export const SIZE: Record<number, string> = { 2: "size-2", 3: "size-3", 3.5: "size-3.5", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 2: "py-2", 3: "py-3", 4: "py-4" };
 export const PADDING: Record<number, string> = { 4: "p-4", 6: "p-6" }
-export const MIN_HEIGHT: Record<number, string> = { 96: "min-h-96" }
+export const MIN_HEIGHT: Record<number, string> = { 24: "min-h-24", 96: "min-h-96" }
 export const MIN_WIDTH: Record<number, string> = { 11: "min-w-11" };
+export const WIDTH_FULL = "w-full";
+export const NORMAL_CASE = "normal-case";
+export const MARGIN_LEFT: Record<number, string> = { 1: "ml-1" };
+export const MARGIN_TOP: Record<number, string> = { 1: "mt-1", 1.5: "mt-1.5" };
+/** Placeholder text colour for native `<input>`s, which expose no state attribute for it. */
+export const PLACEHOLDER_FG: Partial<Record<ColorToken, string>> = {
+  mutedText: "placeholder:text-bh-muted-text",
+  charcoal: "placeholder:text-bh-charcoal",
+};
 export const MT_AUTO = "mt-auto";
 export const ML_AUTO = "ml-auto";
 export const MT_NEG_PX = "-mt-px";
@@ -133,7 +142,7 @@ export const PADDING_TOP: Record<number, string> = { 2: "pt-2", 4: "pt-4", 6: "p
 export const PADDING_BOTTOM: Record<number, string> = { 3: "pb-3", 6: "pb-6" };
 export const PADDING_LEFT: Record<number, string> = { 6: "pl-6" };
 export const PADDING_RIGHT: Record<number, string> = { 4: "pr-4" };
-export const PADDING_X: Record<number, string> = { 2: "px-2", 3: "px-3", 4: "px-4", 6: "px-6", 8: "px-8" };
+export const PADDING_X: Record<number, string> = { 0: "px-0", 2: "px-2", 3: "px-3", 4: "px-4", 5: "px-5", 6: "px-6", 8: "px-8" };
 
 export const FONT: Record<FontToken, string> = {
   display: "font-bh-display",

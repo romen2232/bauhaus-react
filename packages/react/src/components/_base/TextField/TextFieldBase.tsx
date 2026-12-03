@@ -1,42 +1,21 @@
 "use client";
-import type { ReactNode, Ref } from "react";
-import { Input, TextField } from "react-aria-components";
+import type { TextFieldOwnProps } from "@bauhaus/core";
+import { useRef, type Ref } from "react";
+import { mergeProps, useFocusRing, useTextField } from "react-aria";
 import { cn } from "../../../lib/cn.js";
 import type { FieldClassSet } from "../../../lib/fields.js";
-import {
-  FieldDescription,
-  FieldLabel,
-  FieldMessage,
-  type FieldCommonProps,
-} from "../Field/FieldParts.js";
+import { FieldDescription, FieldLabel, FieldMessage } from "../Field/FieldSlots.js";
 
 export type TextFieldBaseClasses = FieldClassSet & { control: string; input: string };
 
-export type TextFieldBaseProps = FieldCommonProps & {
-  type?: "text" | "email" | "password" | "search" | "url" | "tel";
-  /** Set at mount; toggling it later is not linked via aria-describedby (React Aria slot registration). */
-  description?: ReactNode;
-  /** Participates in native `FormData`. */
-  name?: string;
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  placeholder?: string;
-  autoComplete?: string;
-  isRequired?: boolean;
-  isInvalid?: boolean;
-  isDisabled?: boolean;
-  isReadOnly?: boolean;
-  validate?: (value: string) => string | string[] | true | null | undefined;
-  /** `"aria"` (default) validates live; `"native"` defers to the browser on submit. */
-  validationBehavior?: "aria" | "native";
+export type TextFieldBaseProps = TextFieldOwnProps & {
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;
   classes: TextFieldBaseClasses;
 };
 
-/** Internal: single-line text input on React Aria (label, description and error are linked). */
+/** Internal: single-line text input on react-aria hooks (label, description and error are linked). */
 export function TextFieldBase({
   label,
   hideLabel,
@@ -50,22 +29,41 @@ export function TextFieldBase({
   classes,
   ...rest
 }: TextFieldBaseProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const field = useTextField({ ...rest, label, description, errorMessage, type, placeholder, validationBehavior }, inputRef);
+  const { isFocused, isFocusVisible, focusProps } = useFocusRing({ isTextInput: true });
+  const { isInvalid, validationErrors, validationDetails } = field;
+  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  // The data attributes below are what the class literals (`data-[focused]:`, `group-data-[invalid]:`) read.
   return (
-    <TextField
-      {...rest}
+    <div
       ref={ref}
-      type={type}
-      validationBehavior={validationBehavior}
       className={cn(classes.root, className)}
+      data-disabled={rest.isDisabled || undefined}
+      data-invalid={isInvalid || undefined}
+      data-readonly={rest.isReadOnly || undefined}
+      data-required={rest.isRequired || undefined}
     >
-      <FieldLabel classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+      <FieldLabel classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired} labelProps={field.labelProps}>
         {label}
       </FieldLabel>
       <div className={classes.control}>
-        <Input className={classes.input} placeholder={placeholder} />
+        <input
+          {...mergeProps(field.inputProps, focusProps)}
+          ref={inputRef}
+          className={classes.input}
+          data-focused={isFocused || undefined}
+          data-focus-visible={isFocusVisible || undefined}
+          data-disabled={rest.isDisabled || undefined}
+          data-invalid={isInvalid || undefined}
+        />
       </div>
-      <FieldDescription classes={classes}>{description}</FieldDescription>
-      <FieldMessage classes={classes} errorMessage={errorMessage} />
-    </TextField>
+      <FieldDescription classes={classes} descriptionProps={field.descriptionProps}>
+        {description}
+      </FieldDescription>
+      <FieldMessage classes={classes} errorMessageProps={field.errorMessageProps} isInvalid={isInvalid}>
+        {message}
+      </FieldMessage>
+    </div>
   );
 }

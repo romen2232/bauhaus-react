@@ -11,3 +11,8 @@ export type NativeTextExtras = {
   style?: StyleProp<TextStyle>;
   testID?: string;
 };
+
+/** Extras for text inputs: `style` is the field's outer wrapper, `inputStyle` the input itself. */
+export type NativeTextInputExtras = NativeViewExtras & {
+  inputStyle?: StyleProp<TextStyle>;
+};

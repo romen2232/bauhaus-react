@@ -1,43 +1,21 @@
 "use client";
-import type { ReactNode, Ref } from "react";
-import { TextArea, TextField } from "react-aria-components";
+import type { TextAreaOwnProps } from "@bauhaus/core";
+import { useRef, type Ref } from "react";
+import { mergeProps, useFocusRing, useTextField } from "react-aria";
 import { cn } from "../../../lib/cn.js";
 import type { FieldClassSet } from "../../../lib/fields.js";
-import {
-  FieldDescription,
-  FieldLabel,
-  FieldMessage,
-  type FieldCommonProps,
-} from "../Field/FieldParts.js";
+import { FieldDescription, FieldLabel, FieldMessage } from "../Field/FieldSlots.js";
 
 export type TextAreaBaseClasses = FieldClassSet & { control: string; textarea: string };
 
-export type TextAreaBaseProps = FieldCommonProps & {
-  /** Set at mount; toggling it later is not linked via aria-describedby (React Aria slot registration). */
-  description?: ReactNode;
-  /** Participates in native `FormData`. */
-  name?: string;
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
-  placeholder?: string;
-  autoComplete?: string;
-  /** Visible rows. Defaults to 3. */
-  rows?: number;
-  isRequired?: boolean;
-  isInvalid?: boolean;
-  isDisabled?: boolean;
-  isReadOnly?: boolean;
-  validate?: (value: string) => string | string[] | true | null | undefined;
-  /** `"aria"` (default) validates live; `"native"` defers to the browser on submit. */
-  validationBehavior?: "aria" | "native";
+export type TextAreaBaseProps = TextAreaOwnProps & {
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;
   classes: TextAreaBaseClasses;
 };
 
-/** Internal: multi-line text input on React Aria (label, description and error are linked). */
+/** Internal: multi-line text input on react-aria hooks (label, description and error are linked). */
 export function TextAreaBase({
   label,
   hideLabel,
@@ -51,22 +29,43 @@ export function TextAreaBase({
   classes,
   ...rest
 }: TextAreaBaseProps) {
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const field = useTextField({ ...rest, label, description, errorMessage, placeholder, validationBehavior, inputElementType: "textarea" }, inputRef);
+  const { isFocused, isFocusVisible, focusProps } = useFocusRing({ isTextInput: true });
+  const { isInvalid, validationErrors, validationDetails } = field;
+  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  // The data attributes below are what the class literals (`data-[focused]:`, `group-data-[invalid]:`) read.
   return (
-    <TextField
-      {...rest}
+    <div
       ref={ref}
-      validationBehavior={validationBehavior}
       className={cn(classes.root, className)}
+      data-disabled={rest.isDisabled || undefined}
+      data-invalid={isInvalid || undefined}
+      data-readonly={rest.isReadOnly || undefined}
+      data-required={rest.isRequired || undefined}
     >
-      <FieldLabel classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+      <FieldLabel classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired} labelProps={field.labelProps}>
         {label}
       </FieldLabel>
       <div className={classes.control}>
-        {/* cn() resolves conflicting utilities (e.g. h-11 then h-auto) so the textarea can grow. */}
-        <TextArea className={cn(classes.textarea)} placeholder={placeholder} rows={rows} />
+        <textarea
+          {...mergeProps(field.inputProps, focusProps)}
+          ref={inputRef}
+          rows={rows}
+          // cn() resolves conflicting utilities (e.g. h-11 then h-auto) so the textarea can grow.
+          className={cn(classes.textarea)}
+          data-focused={isFocused || undefined}
+          data-focus-visible={isFocusVisible || undefined}
+          data-disabled={rest.isDisabled || undefined}
+          data-invalid={isInvalid || undefined}
+        />
       </div>
-      <FieldDescription classes={classes}>{description}</FieldDescription>
-      <FieldMessage classes={classes} errorMessage={errorMessage} />
-    </TextField>
+      <FieldDescription classes={classes} descriptionProps={field.descriptionProps}>
+        {description}
+      </FieldDescription>
+      <FieldMessage classes={classes} errorMessageProps={field.errorMessageProps} isInvalid={isInvalid}>
+        {message}
+      </FieldMessage>
+    </div>
   );
 }

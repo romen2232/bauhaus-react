@@ -18,28 +18,6 @@ it.each(looks)("%s fields define every slot", (look) => {
   }
 });
 
-it("never styles an error message in red text", () => {
-  for (const look of looks) {
-    expect(FIELD_CLASSES[look].error).not.toMatch(/text-bh-(red|accent)/);
-  }
-});
-
-it("Playful and Soft markers are red, Swiss text fields have no marker", () => {
-  expect(FIELD_CLASSES.playful.errorMarker).toContain("bg-bh-red");
-  expect(FIELD_CLASSES.soft.errorMarker).toContain("bg-bh-red");
-  expect(FIELD_CLASSES.swiss.errorMarker).toBe("");
-});
-
-it("Swiss invalid turns the rule to the accent, Playful keeps the ink border", () => {
-  expect(FIELD_CLASSES.swiss.input).toContain("data-[invalid]:border-bh-accent");
-  expect(FIELD_CLASSES.playful.input).not.toMatch(/data-\[invalid\]:border/);
-});
-
-it("Soft textarea is rounded-bh-soft, not a pill", () => {
-  expect(FIELD_CLASSES.soft.textarea).toContain("rounded-bh-soft");
-  expect(FIELD_CLASSES.soft.textarea).not.toContain("rounded-full");
-});
-
 import { FILL_CLASSES, SOFT_TONE_CLASSES, type FillColor, type SoftTone } from "./palette";
 import { CHECKBOX_CLASSES, PLAYFUL_CHECKED, SOFT_CHECKED, SOFT_OFF, SWITCH_CLASSES, RADIO_CLASSES } from "./fields";
 

@@ -38,9 +38,24 @@ import { footerSwissRecipe } from "../footer/recipe-swiss.ts";
 import { bottomNavPlayfulRecipe } from "../bottom-nav/recipe-playful.ts";
 import { bottomNavSoftRecipe } from "../bottom-nav/recipe-soft.ts";
 import { bottomNavSwissRecipe } from "../bottom-nav/recipe-swiss.ts";
+import { textAreaPlayfulRecipe } from "../text-area/recipe-playful.ts";
+import { textAreaSoftRecipe } from "../text-area/recipe-soft.ts";
+import { textAreaSwissRecipe } from "../text-area/recipe-swiss.ts";
+import { textFieldPlayfulRecipe } from "../text-field/recipe-playful.ts";
+import { textFieldSoftRecipe } from "../text-field/recipe-soft.ts";
+import { textFieldSwissRecipe } from "../text-field/recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
+
+/**
+ * Soft draws no borders, except the 1px charcoal outline of an interactive form control (WCAG 1.4.11:
+ * a control's boundary must reach 3:1). Each form entry lists the slots that carry it.
+ */
+const SOFT_OUTLINE_SLOTS: Record<string, string[]> = {
+  "TextFieldSoft": ["input"],
+  "TextAreaSoft": ["textarea"],
+};
 
 /** Every family task appends its recipes here. */
 const RECIPES: Entry[] = [
@@ -87,12 +102,18 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "BottomNavPlayful", recipe: bottomNavPlayfulRecipe() },
   { look: "soft", name: "BottomNavSoft", recipe: bottomNavSoftRecipe() },
   { look: "swiss", name: "BottomNavSwiss", recipe: bottomNavSwissRecipe() },
+  { look: "playful", name: "TextFieldPlayful", recipe: textFieldPlayfulRecipe() },
+  { look: "soft", name: "TextFieldSoft", recipe: textFieldSoftRecipe() },
+  { look: "swiss", name: "TextFieldSwiss", recipe: textFieldSwissRecipe() },
+  { look: "playful", name: "TextAreaPlayful", recipe: textAreaPlayfulRecipe() },
+  { look: "soft", name: "TextAreaSoft", recipe: textAreaSoftRecipe() },
+  { look: "swiss", name: "TextAreaSwiss", recipe: textAreaSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];
 
 const slotsOf = (look: Entry["look"]) =>
-  RECIPES.filter((e) => e.look === look).flatMap((e) => Object.entries(e.recipe).map(([slot, r]) => ({ id: `${e.name} / ${slot}`, r })));
+  RECIPES.filter((e) => e.look === look).flatMap((e) => Object.entries(e.recipe).map(([slot, r]) => ({ id: `${e.name} / ${slot}`, r, outline: SOFT_OUTLINE_SLOTS[e.name]?.includes(slot) === true })));
 
 describe("look rules", () => {
   it("has recipes for every look", () => {
@@ -100,8 +121,9 @@ describe("look rules", () => {
   });
 
   describe("Soft", () => {
-    it.each(slotsOf("soft"))("$id has no border, lift or shadow", ({ r }) => {
-      expect(r.box.border).toBeUndefined();
+    it.each(slotsOf("soft"))("$id has no border, lift or shadow", ({ r, outline }) => {
+      if (outline) expect(r.box.border).toEqual({ width: 1, color: "charcoal" });
+      else expect(r.box.border).toBeUndefined();
       expect(r.lift).toBeFalsy();
       expect(r.shadow).toBeUndefined();
     });

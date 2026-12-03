@@ -10,7 +10,7 @@ describe("manifest", () => {
     const TEXT_PRIMITIVES = ["DisplayHeading", "HighlightText", "SectionLabel", "QuoteBlock", "BigNumber", "IndexCounter", "NumberStepper", "Wordmark"];
     const LAYOUT_PRIMITIVES = ["Container", "Grid", "RuledList", "StatColumns", "Timeline", "Stepper", "ProgressRule"];
     const MEDIA_PRIMITIVES = ["Avatar", "MediaBlock"];
-    const families = ["BottomNav", "Button", "Card", "Chip", "Footer", "IconButton", "ProjectCard", "StackCard", "Tag", "TextLink", "TopBar"];
+    const families = ["BottomNav", "Button", "Card", "Chip", "Footer", "IconButton", "ProjectCard", "StackCard", "Tag", "TextArea", "TextField", "TextLink", "TopBar"];
     const expected = [...families.flatMap((f) => ["Playful", "Soft", "Swiss"].map((l) => f + l)), "ArrowLink", ...TEXT_PRIMITIVES, ...LAYOUT_PRIMITIVES, ...MEDIA_PRIMITIVES].sort();
     expect([...PORTED].sort()).toEqual(expected);
     expect([...NOT_YET_PORTED]).toEqual(COMPONENTS.filter((n) => !expected.includes(n)));
