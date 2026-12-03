@@ -46,7 +46,7 @@ function TabButton({ item, state, className }: { item: TabItem; state: TabListSt
 
 function Panel({ item, state, className }: { item: TabItem; state: TabListState<TabItem>; className: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { tabPanelProps } = useTabPanel({}, state as unknown as AriaTabState, ref);
+  const { tabPanelProps } = useTabPanel({ id: item.id }, state as unknown as AriaTabState, ref);
   const { focusProps, isFocusVisible } = useFocusRing();
   return (
     <div {...mergeProps(tabPanelProps, focusProps)} ref={ref} className={className} data-focus-visible={flag(isFocusVisible)}>
