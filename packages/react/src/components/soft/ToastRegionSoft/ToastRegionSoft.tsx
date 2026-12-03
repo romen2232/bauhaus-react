@@ -1,26 +1,20 @@
 "use client";
-import { ToastBase, type ToastBaseClasses, type ToastBaseProps } from "../../_base/Toast/ToastBase.js";
-import { TOAST_CLASSES } from "../../../lib/overlays.js";
-import type { SoftTone } from "../../../lib/palette.js";
-import { FOCUS_RING } from "../../../lib/styles.js";
+import { toastSoftRecipe } from "@bauhaus/core";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
+import { TOAST_CLASSES } from "../../../lib/overlays.js";
+import { ToastBase, type ToastBaseClasses, type ToastBaseProps } from "../../_base/Toast/ToastBase.js";
 
 export type ToastRegionSoftProps = Omit<ToastBaseProps, "classes">;
 
-/** Tone dot colours. Decoration only: the dot is aria-hidden and the title carries the meaning. */
-const TONE_DOT: Record<SoftTone, string> = {
-  red: "bg-bh-red",
-  yellow: "bg-bh-yellow",
-  blue: "bg-bh-blue",
-  neutral: "bg-bh-paper",
-};
-
+// Web-only literals on top of the recipe: the `starting:` entry motion, the action and close focus rings, and the
+// marker's inline-start margin (`ms-5`; the recipe's `ml` is for native).
 const c = TOAST_CLASSES.soft;
 const classes: ToastBaseClasses = {
   region: "",
   list: "",
-  toast: () => cn(c.toast, FOCUS_RING, c.motion),
-  marker: (content) => cn("size-2 shrink-0 rounded-full ms-5", TONE_DOT[content.tone ?? "neutral"]),
+  toast: () => cn(c.toast, c.motion),
+  marker: (content) => cn(toClassName(toastSoftRecipe({ tone: content.tone ?? "neutral" }).marker), "ms-5"),
   content: c.content,
   title: c.title,
   description: c.description,

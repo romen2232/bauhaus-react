@@ -1,0 +1,16 @@
+import type { Recipe } from "../recipe/types.ts";
+import type { ToastQueueHandle } from "./queue.ts";
+
+export type ToastPlacement = "bottom-end" | "bottom" | "top-end" | "top";
+
+export type ToastRegionOwnProps = {
+  /** The queue to render. Default: the shared `toast` queue. */
+  queue?: ToastQueueHandle;
+  /** Default `"bottom-end"`. */
+  placement?: ToastPlacement;
+  /** The region's accessible name. Default "Notifications". */
+  "aria-label"?: string;
+};
+
+/** What a toast recipe returns, for one toast. */
+export type ToastRecipe = Recipe<"toast" | "content" | "title" | "description" | "action" | "close" | "marker">;

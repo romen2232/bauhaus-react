@@ -1,17 +1,18 @@
 "use client";
-import { ToastBase, type ToastBaseClasses, type ToastBaseProps } from "../../_base/Toast/ToastBase.js";
-import { TOAST_CLASSES } from "../../../lib/overlays.js";
-import { FILL_CLASSES } from "../../../lib/palette.js";
-import { FOCUS_RING } from "../../../lib/styles.js";
+import { toastPlayfulRecipe } from "@bauhaus/core";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
+import { TOAST_CLASSES } from "../../../lib/overlays.js";
+import { ToastBase, type ToastBaseClasses, type ToastBaseProps } from "../../_base/Toast/ToastBase.js";
 
 export type ToastRegionPlayfulProps = Omit<ToastBaseProps, "classes">;
 
+// Web-only literals on top of the recipe: the `starting:` entry motion and the action and close focus rings.
 const c = TOAST_CLASSES.playful;
 const classes: ToastBaseClasses = {
   region: "",
   list: "",
-  toast: (content) => cn(FILL_CLASSES[content.color ?? "blue"], c.toast, FOCUS_RING, c.motion),
+  toast: (content) => cn(toClassName(toastPlayfulRecipe({ color: content.color ?? "blue" }).toast), c.motion),
   content: c.content,
   title: c.title,
   description: c.description,

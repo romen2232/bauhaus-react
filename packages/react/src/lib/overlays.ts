@@ -1,8 +1,8 @@
-import { modalPlayfulRecipe, modalSoftRecipe, modalSwissRecipe } from "@bauhaus/core";
-import type { ModalRecipe } from "@bauhaus/core";
+import { modalPlayfulRecipe, modalSoftRecipe, modalSwissRecipe, toastPlayfulRecipe, toastSoftRecipe, toastSwissRecipe } from "@bauhaus/core";
+import type { ModalRecipe, ToastRecipe } from "@bauhaus/core";
 import { toClassName } from "../adapter/to-class-name.js";
 import { cn } from "./cn.js";
-import { SWISS_DISPLAY, SWISS_LABEL, SWISS_RAC_FOCUS } from "./styles.js";
+import { SWISS_DISPLAY, SWISS_RAC_FOCUS } from "./styles.js";
 
 export type OverlayLook = "playful" | "soft" | "swiss";
 
@@ -70,33 +70,20 @@ export const MODAL_CLASSES: Record<OverlayLook, ModalClassSet> = {
   swiss: modalClasses(modalSwissRecipe(), SWISS_WIPE),
 };
 
-/** Toast class maps, one per look. Static literals only; the Playful fill comes from `FILL_CLASSES` in the skin. */
+/** The toast slots of a recipe as classes, with the web-only focus rings and motion appended. */
+const toastClasses = (r: ToastRecipe, ring: string, motion: string): ToastClassSet => ({
+  toast: toClassName(r.toast),
+  content: toClassName(r.content),
+  title: toClassName(r.title),
+  description: toClassName(r.description),
+  action: cn(ring, toClassName(r.action)),
+  close: cn(ring, toClassName(r.close)),
+  motion,
+});
+
+/** Toast class maps, one per look, from the core recipes (Playful at its default fill). Static literals only; the Playful fill comes from the recipe's `color`. */
 export const TOAST_CLASSES: Record<OverlayLook, ToastClassSet> = {
-  playful: {
-    toast: "flex items-center gap-3 border-2 border-bh-ink shadow-bh-hard uppercase font-bh-display font-black",
-    content: "flex flex-col gap-1 px-5 py-3",
-    title: "text-sm tracking-wide",
-    description: "font-bh-body text-xs font-normal normal-case",
-    action: `${PLAYFUL_TOAST_RING} font-bh-display text-xs font-black uppercase underline underline-offset-4`,
-    close: `${PLAYFUL_TOAST_RING} font-bh-display text-lg font-black`,
-    motion: PLAYFUL_TOAST_MOTION,
-  },
-  soft: {
-    toast: "flex items-center gap-3 rounded-full bg-bh-charcoal text-bh-paper",
-    content: "flex flex-col gap-0.5 px-6 py-3",
-    title: "font-bh-display text-sm font-normal",
-    description: "font-bh-body text-xs font-normal",
-    action: `${SOFT_TOAST_RING} font-bh-display text-sm font-normal underline underline-offset-4`,
-    close: `${SOFT_TOAST_RING} font-bh-display text-lg font-normal`,
-    motion: SOFT_TOAST_MOTION,
-  },
-  swiss: {
-    toast: "flex items-center gap-3 bg-bh-paper-white text-bh-ink border-t-2 border-bh-ink",
-    content: "flex flex-col gap-1 px-5 py-3",
-    title: `${SWISS_DISPLAY} text-base`,
-    description: "font-bh-grotesk text-sm",
-    action: `${SWISS_RAC_FOCUS} ${SWISS_LABEL} underline underline-offset-4 decoration-1`,
-    close: `${SWISS_RAC_FOCUS} font-bh-grotesk text-lg font-normal`,
-    motion: SWISS_TOAST_WIPE,
-  },
+  playful: toastClasses(toastPlayfulRecipe({ color: "blue" }), PLAYFUL_TOAST_RING, PLAYFUL_TOAST_MOTION),
+  soft: toastClasses(toastSoftRecipe({ tone: "neutral" }), SOFT_TOAST_RING, SOFT_TOAST_MOTION),
+  swiss: toastClasses(toastSwissRecipe(), SWISS_RAC_FOCUS, SWISS_TOAST_WIPE),
 };
