@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { FillColor } from "@bauhaus/tokens";
 
 export type DisplayHeadingSize = "xl" | "2xl" | "3xl" | "4xl";
 
@@ -43,3 +44,45 @@ export type NumberStepperOwnProps = {
 };
 
 export type WordmarkOwnProps = { as?: "h1" | "p" };
+
+export type ContainerOwnProps = { as?: "div" | "section" | "main" | "header" | "footer" };
+
+export type GridCols = 1 | 2 | 3 | 4 | 5 | 6 | 12;
+export type GridGap = "none" | "sm" | "md" | "lg";
+
+export type GridOwnProps = {
+  cols?: GridCols;
+  gap?: GridGap;
+  /** Draw 1px rules between cells and around the grid. Forces a 1px gap. */
+  ruled?: boolean;
+};
+
+export type RuledListOffset = 0 | 1 | 2 | 3;
+export type RuledListItem = { content: ReactNode; offset?: RuledListOffset };
+export type RuledListOwnProps = { items: RuledListItem[] };
+
+export type StatColumnItem = {
+  label: ReactNode;
+  value: ReactNode;
+  title?: ReactNode;
+  list?: ReactNode[];
+};
+export type StatColumnsOwnProps = { items: StatColumnItem[] };
+
+export type TimelineItem = { year: string; content: ReactNode };
+export type TimelineOwnProps = { items: TimelineItem[] };
+
+export type StepperStep = { label: ReactNode; color?: FillColor };
+export type StepperOwnProps = {
+  steps: StepperStep[];
+  /** 0-based index of the current step. */
+  current: number;
+};
+
+export type ProgressRuleOwnProps = {
+  /** Progress from 0 to 1. Out-of-range values are clamped; NaN counts as 0. */
+  value: number;
+  /** Accessible name. Without it the rule is decorative and hidden from assistive tech. */
+  label?: string;
+  color?: FillColor;
+};

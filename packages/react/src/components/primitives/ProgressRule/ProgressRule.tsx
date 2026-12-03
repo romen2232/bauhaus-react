@@ -1,20 +1,14 @@
+import { clampProgress } from "@bauhaus/core";
+import type { ProgressRuleOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { BG_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { BG_CLASSES } from "../../../lib/palette.js";
 
-export type ProgressRuleProps = Omit<ComponentProps<"div">, "color"> & {
-  /** Progress from 0 to 1. Out-of-range values are clamped; NaN counts as 0. */
-  value: number;
-  /** Accessible name. Without it the rule is decorative and hidden from assistive tech. */
-  label?: string;
-  color?: FillColor;
-};
-
-const clamp = (v: number) => (Number.isNaN(v) ? 0 : Math.min(Math.max(v, 0), 1));
+export type ProgressRuleProps = Omit<ComponentProps<"div">, "color"> & ProgressRuleOwnProps;
 
 /** Thin track with a filled segment (aboutUs). */
 export function ProgressRule({ value, label, color = "blue", className, ...props }: ProgressRuleProps) {
-  const v = clamp(value);
+  const v = clampProgress(value);
   const a11y =
     label === undefined
       ? { "aria-hidden": true as const }

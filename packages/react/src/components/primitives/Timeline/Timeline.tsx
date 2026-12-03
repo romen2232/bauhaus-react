@@ -1,8 +1,9 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { TimelineItem, TimelineOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type TimelineItem = { year: string; content: ReactNode };
-export type TimelineProps = ComponentProps<"ol"> & { items: TimelineItem[] };
+export type { TimelineItem };
+export type TimelineProps = ComponentProps<"ol"> & TimelineOwnProps;
 
 /** Ordered list of year markers in large type, each with its content. */
 export function Timeline({ items, className, ...props }: TimelineProps) {

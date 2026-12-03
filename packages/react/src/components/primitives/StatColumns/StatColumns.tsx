@@ -1,15 +1,11 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { StatColumnItem, StatColumnsOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 import { BigNumber } from "../BigNumber/BigNumber.js";
 
-export type StatColumnItem = {
-  label: ReactNode;
-  value: ReactNode;
-  title?: ReactNode;
-  list?: ReactNode[];
-};
+export type { StatColumnItem };
 
-export type StatColumnsProps = ComponentProps<"div"> & { items: StatColumnItem[] };
+export type StatColumnsProps = ComponentProps<"div"> & StatColumnsOwnProps;
 
 // Static classes: the consumer's Tailwind must see each one whole.
 const COLS: Record<number, string> = {

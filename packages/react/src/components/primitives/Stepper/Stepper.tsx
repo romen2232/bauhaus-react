@@ -1,13 +1,10 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { StepperOwnProps, StepperStep } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
-import { FILL_CLASSES, type FillColor } from "../../../lib/palette.js";
+import { FILL_CLASSES } from "../../../lib/palette.js";
 
-export type StepperStep = { label: ReactNode; color?: FillColor };
-export type StepperProps = ComponentProps<"ol"> & {
-  steps: StepperStep[];
-  /** 0-based index of the current step. */
-  current: number;
-};
+export type { StepperStep };
+export type StepperProps = ComponentProps<"ol"> & StepperOwnProps;
 
 /** Vertical numbered dots joined by a dashed line; colours can encode meaning (Mobile). */
 export function Stepper({ steps, current, className, ...props }: StepperProps) {

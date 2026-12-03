@@ -1,15 +1,10 @@
+import type { GridCols, GridGap, GridOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type GridCols = 1 | 2 | 3 | 4 | 5 | 6 | 12;
-export type GridGap = "none" | "sm" | "md" | "lg";
+export type { GridCols, GridGap };
 
-export type GridProps = ComponentProps<"div"> & {
-  cols?: GridCols;
-  gap?: GridGap;
-  /** Draw 1px rules between cells and around the grid. Forces a 1px gap. */
-  ruled?: boolean;
-};
+export type GridProps = ComponentProps<"div"> & GridOwnProps;
 
 const COLS: Record<GridCols, string> = {
   1: "grid-cols-1",
