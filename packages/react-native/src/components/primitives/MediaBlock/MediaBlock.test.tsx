@@ -22,3 +22,16 @@ it("renders a grayscale image with source uri and alt label", async () => {
   expect(img.props.source).toEqual({ uri: "b.jpg" });
   expect(StyleSheet.flatten(img.props.style).filter).toEqual([{ grayscale: 1 }]);
 });
+
+describe("image accessibility", () => {
+  it("exposes a non-empty alt to screen readers through the alt prop", async () => {
+    await render(<MediaBlock src="b.jpg" alt="Building" />);
+    expect(screen.getByLabelText("Building").props.alt).toBe("Building");
+  });
+
+  it("hides the image when alt is empty", async () => {
+    await render(<MediaBlock src="b.jpg" alt="" />);
+    const img = screen.root!.children.at(-1) as { props: Record<string, unknown> };
+    expect(img.props).toMatchObject({ accessible: false, accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" });
+  });
+});

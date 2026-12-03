@@ -1,7 +1,7 @@
 import type { AvatarOwnProps, AvatarRings, AvatarSize } from "@bauhaus/core";
 import { color, space } from "@bauhaus/tokens";
 import { Image, StyleSheet, View } from "react-native";
-import { HIDDEN } from "../../../lib/a11y";
+import { HIDDEN, imageA11y } from "../../../lib/a11y";
 import type { NativeViewExtras } from "../../../lib/native-extras";
 
 export type { AvatarRings, AvatarSize };
@@ -25,7 +25,7 @@ export function Avatar({ src, alt, rings = 0, size = "md", style, testID }: Avat
           style={[styles.ring, { top: inset, right: inset, bottom: inset, left: inset }]}
         />
       ))}
-      <Image source={{ uri: src }} accessibilityLabel={alt} resizeMode="cover" style={styles.image} />
+      <Image source={{ uri: src }} {...imageA11y(alt)} resizeMode="cover" style={styles.image} />
     </View>
   );
 }

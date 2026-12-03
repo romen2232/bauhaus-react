@@ -33,3 +33,16 @@ it("sizes the wrapper 40 / 64 / 128", async () => {
     expect(StyleSheet.flatten(screen.getByTestId(`s-${size}`).props.style)).toMatchObject({ width: px, height: px });
   }
 });
+
+describe("image accessibility", () => {
+  it("exposes a non-empty alt to screen readers through the alt prop", async () => {
+    await render(<Avatar src="x.png" alt="Ada" />);
+    expect(screen.getByLabelText("Ada").props.alt).toBe("Ada");
+  });
+
+  it("hides the image when alt is empty", async () => {
+    await render(<Avatar src="x.png" alt="" />);
+    const img = screen.root!.children.at(-1) as { props: Record<string, unknown> };
+    expect(img.props).toMatchObject({ accessible: false, accessibilityElementsHidden: true, importantForAccessibility: "no-hide-descendants" });
+  });
+});
