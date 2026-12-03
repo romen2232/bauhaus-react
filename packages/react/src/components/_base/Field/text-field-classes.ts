@@ -18,7 +18,7 @@ const INPUT_LITERALS: Record<Look, string> = {
 // The Swiss recipe's bottom border is the rule; `border-0` clears the other three sides. It must come
 // first: the textarea's cn() lets a later `border-0` swallow an earlier `border-b`.
 const INPUT_RESET: Record<Look, string> = { playful: "", soft: "", swiss: "border-0" };
-const CONTROL_LITERALS: Record<Look, string> = {
+export const CONTROL_LITERALS: Record<Look, string> = {
   playful: "before:absolute before:inset-y-0 before:left-0 before:hidden before:w-1 before:bg-bh-red group-data-[invalid]:before:block",
   soft: "",
   swiss: "",
@@ -29,7 +29,8 @@ const TEXTAREA_HEIGHT: Record<Look, string> = { playful: "h-auto", soft: "", swi
 
 const join = (...parts: (string | undefined | false)[]) => parts.filter(Boolean).join(" ");
 
-const inputClass = (look: Look, slot: SlotRecipe, extra?: string) => {
+/** The input surface: the recipe through `toClassName`, the placeholder colour and the look's web-only literals. A Select trigger reuses it. */
+export const inputClass = (look: Look, slot: SlotRecipe, extra?: string) => {
   const { placeholder, ...on } = slot.on ?? {};
   return join(INPUT_RESET[look], toClassName({ ...slot, on }), placeholder?.fg && PLACEHOLDER_FG[placeholder.fg], INPUT_LITERALS[look], extra);
 };

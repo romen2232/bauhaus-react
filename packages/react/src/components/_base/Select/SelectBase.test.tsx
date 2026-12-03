@@ -303,3 +303,91 @@ describe("required", () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("popover", () => {
+  it("is a dialog named by the field label that holds the listbox", async () => {
+    render(<SelectBase classes={t} label="Fruit" items={items} />);
+    await userEvent.click(trigger());
+    const dialog = screen.getByRole("dialog", { name: /Fruit/ });
+    expect(dialog).toHaveClass("pop");
+    expect(dialog).toContainElement(screen.getByRole("listbox"));
+  });
+
+  it("sets the open, disabled, required and invalid data attributes the class literals read on the root", async () => {
+    render(<SelectBase classes={t} label="Fruit" items={items} isRequired isInvalid errorMessage="Pick one" />);
+    const button = trigger();
+    const root = button.closest(".r")!;
+    expect(root).toHaveAttribute("data-required");
+    expect(root).toHaveAttribute("data-invalid");
+    expect(root).not.toHaveAttribute("data-open");
+    await userEvent.click(button);
+    expect(root).toHaveAttribute("data-open");
+    expect(button).not.toHaveAttribute("data-invalid");
+  });
+
+  it("marks the placeholder value and clears it once something is chosen", async () => {
+    const { container } = render(<SelectBase classes={t} label="Fruit" items={items} />);
+    expect(container.querySelector(".val")).toHaveAttribute("data-placeholder");
+    await userEvent.click(trigger());
+    await userEvent.click(screen.getByRole("option", { name: "Apple" }));
+    expect(container.querySelector(".val")).not.toHaveAttribute("data-placeholder");
+  });
+
+  it("marks option state with data attributes: selected, focused and disabled", async () => {
+    render(<SelectBase classes={t} label="Fruit" items={items} defaultSelectedKey="banana" />);
+    await userEvent.click(trigger());
+    expect(screen.getByRole("option", { name: /Banana/ })).toHaveAttribute("data-selected");
+    expect(screen.getByRole("option", { name: "Cherry" })).toHaveAttribute("data-disabled");
+  });
+
+  describe("enter and exit animation", () => {
+    const original = Object.getOwnPropertyDescriptor(Element.prototype, "getAnimations");
+    // react-aria checks `instanceof CSSTransition` once an element reports animations; jsdom has no such class.
+    beforeAll(() => {
+      vi.stubGlobal("CSSTransition", class {});
+    });
+    afterAll(() => {
+      vi.unstubAllGlobals();
+    });
+    afterEach(() => {
+      if (original) Object.defineProperty(Element.prototype, "getAnimations", original);
+      else delete (Element.prototype as { getAnimations?: unknown }).getAnimations;
+    });
+
+    it("keeps the popover mounted with data-exiting until its animation ends", async () => {
+      let finish!: () => void;
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+      render(<SelectBase classes={t} label="Fruit" items={items} />);
+      await userEvent.click(trigger());
+      expect(screen.getByRole("listbox")).toBeInTheDocument();
+      Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [{ finished, playState: "running", timeline: undefined }] });
+      await userEvent.keyboard("{Escape}");
+      const popover = document.querySelector(".pop")!;
+      expect(popover).toHaveAttribute("data-exiting");
+      expect(popover).not.toHaveAttribute("data-entering");
+      await act(async () => {
+        finish();
+        await finished;
+      });
+      await waitFor(() => expect(document.querySelector(".pop")).toBeNull());
+    });
+
+    it("sets data-entering while the enter animation runs and clears it after", async () => {
+      let finish!: () => void;
+      const finished = new Promise<void>((resolve) => {
+        finish = resolve;
+      });
+      Object.defineProperty(Element.prototype, "getAnimations", { configurable: true, value: () => [{ finished, playState: "running", timeline: undefined }] });
+      render(<SelectBase classes={t} label="Fruit" items={items} />);
+      await userEvent.click(trigger());
+      await waitFor(() => expect(document.querySelector(".pop")).toHaveAttribute("data-entering"));
+      await act(async () => {
+        finish();
+        await finished;
+      });
+      await waitFor(() => expect(document.querySelector(".pop")).not.toHaveAttribute("data-entering"));
+    });
+  });
+});

@@ -189,6 +189,9 @@ export const PORTED: readonly string[] = [
   "RadioGroupPlayful",
   "RadioGroupSoft",
   "RadioGroupSwiss",
+  "SelectPlayful",
+  "SelectSoft",
+  "SelectSwiss",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */

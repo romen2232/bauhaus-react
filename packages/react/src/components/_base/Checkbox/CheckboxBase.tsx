@@ -5,8 +5,7 @@ import { useRef, type Ref } from "react";
 import { mergeProps, useCheckbox, useFocusRing, useId, VisuallyHidden } from "react-aria";
 import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import type { FieldClassSet } from "../../../lib/fields.js";
-import { FieldDescription, FieldLabel, FieldMessage, isEmpty } from "../Field/FieldSlots.js";
+import { FieldDescription, FieldLabel, FieldMessage, isEmpty, type FieldClassSet } from "../Field/FieldSlots.js";
 
 export type CheckboxBaseClasses = FieldClassSet & { button: string; box: string; indicator: string };
 
