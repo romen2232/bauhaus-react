@@ -222,6 +222,9 @@ export const PORTED: readonly string[] = [
   "SparklinePlayful",
   "SparklineSoft",
   "SparklineSwiss",
+  "AudioPlayerPlayful",
+  "AudioPlayerSoft",
+  "AudioPlayerSwiss",
 ];
 
 /** Components not ported to `bauhaus-react-native` yet. Must be empty before 0.8 merges. */

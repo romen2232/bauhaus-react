@@ -1,8 +1,9 @@
 "use client";
-import { useCallback, useRef, useState, type ReactNode, type Ref } from "react";
-import { Slider, SliderThumb, SliderTrack } from "react-aria-components";
+import { AUDIO_GLYPH, SEEK_LABEL, useAudioPlayer, type AudioPlayerOwnProps } from "@bauhaus/core";
+import { useCallback, useRef, useState, type Ref } from "react";
+import { mergeProps, useFocusRing, useHover, useNumberFormatter, useSlider, useSliderThumb, VisuallyHidden } from "react-aria";
+import { useSliderState, type SliderState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
-import { formatTime } from "../../../lib/time.js";
 
 export type AudioPlayerBaseClasses = {
   root: string;
@@ -13,17 +14,7 @@ export type AudioPlayerBaseClasses = {
   time: string;
 };
 
-export type AudioPlayerBaseProps = {
-  src: string;
-  /** Track title; names the play/pause button ("Play {title}"). */
-  title: string;
-  /** Passed into `<audio>`, e.g. `<track kind="captions">`. */
-  children?: ReactNode;
-  /**
-   * Custom time readout; receives formatted strings (`"1:05"`, `"--:--"` before metadata loads).
-   * Defaults to `"elapsed / total"`.
-   */
-  renderTime?: (t: { elapsed: string; total: string }) => ReactNode;
+export type AudioPlayerBaseProps = Pick<AudioPlayerOwnProps, "src" | "title" | "children" | "renderTime" | "onPlayingChange" | "onSeek"> & {
   /** The underlying `<audio>` element. */
   ref?: Ref<HTMLAudioElement>;
   className?: string;
@@ -35,9 +26,32 @@ const assignRef = <T,>(ref: Ref<T> | undefined, value: T | null) => {
   else if (ref) (ref as { current: T | null }).current = value;
 };
 
+/** The seek thumb. Sets the same `data-*` states React Aria Components did, so skins select them as before. */
+function SeekThumb({ state, trackRef, className }: { state: SliderState; trackRef: React.RefObject<HTMLDivElement | null>; className: string }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { thumbProps, inputProps, isDragging } = useSliderThumb({ index: 0, trackRef, inputRef }, state);
+  const { focusProps, isFocusVisible } = useFocusRing();
+  const { hoverProps, isHovered } = useHover({});
+  return (
+    <div
+      {...mergeProps(thumbProps, hoverProps)}
+      className={className}
+      style={{ position: "absolute", left: `${state.getThumbPercent(0) * 100}%`, transform: "translateX(-50%)", touchAction: "none" }}
+      data-dragging={isDragging || undefined}
+      data-focus-visible={isFocusVisible || undefined}
+      data-hovered={isHovered || undefined}
+    >
+      <VisuallyHidden>
+        <input ref={inputRef} {...mergeProps(inputProps, focusProps)} />
+      </VisuallyHidden>
+    </div>
+  );
+}
+
 /** Internal: native `<audio>` with a play/pause button, a React Aria seek slider and elapsed/total time. */
-export function AudioPlayerBase({ src, title, children, renderTime, ref, className, classes }: AudioPlayerBaseProps) {
+export function AudioPlayerBase({ src, title, children, renderTime, onPlayingChange, onSeek, ref, className, classes }: AudioPlayerBaseProps) {
   const audio = useRef<HTMLAudioElement | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(Number.NaN);
@@ -50,26 +64,38 @@ export function AudioPlayerBase({ src, title, children, renderTime, ref, classNa
     [ref],
   );
 
-  // `playing` follows the media's own events, so pauses from the ref, media keys or a refused
-  // play() (autoplay policy, bad src) keep the button honest.
-  const toggle = () => {
-    const el = audio.current;
-    if (!el) return;
-    if (playing) {
-      el.pause();
-    } else {
-      el.play()?.catch(() => setPlaying(false));
-    }
-  };
+  // The element stays the source of truth: it feeds `useAudioPlayer` as controlled values, and `playing`
+  // follows the media's own events, so pauses from the ref, media keys or a refused play() (autoplay
+  // policy, bad src) keep the button honest.
+  const player = useAudioPlayer({
+    title,
+    playing,
+    currentTime: current,
+    duration,
+    onPlayingChange: (next) => {
+      onPlayingChange?.(next);
+      const el = audio.current;
+      if (!el) return;
+      if (next) el.play()?.catch(() => setPlaying(false));
+      else el.pause();
+    },
+    onSeek: (seconds) => {
+      if (audio.current) audio.current.currentTime = seconds;
+      setCurrent(seconds);
+      onSeek?.(seconds);
+    },
+  });
 
-  const seek = (value: number) => {
-    if (audio.current) audio.current.currentTime = value;
-    setCurrent(value);
-  };
-
-  const max = Number.isFinite(duration) ? duration : 0;
-  const elapsed = formatTime(current);
-  const total = formatTime(duration);
+  const numberFormatter = useNumberFormatter();
+  const state = useSliderState({
+    minValue: 0,
+    maxValue: player.max,
+    step: 1,
+    numberFormatter,
+    value: [player.value],
+    onChange: ([v]) => player.seek(v!),
+  });
+  const { groupProps, trackProps } = useSlider({ "aria-label": SEEK_LABEL, minValue: 0, maxValue: player.max, step: 1 }, state, trackRef);
 
   return (
     <div className={cn(classes.root, className)}>
@@ -91,16 +117,16 @@ export function AudioPlayerBase({ src, title, children, renderTime, ref, classNa
       >
         {children}
       </audio>
-      <button type="button" className={classes.play} onClick={toggle}>
-        <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
-        <span className="sr-only">{`${playing ? "Pause" : "Play"} ${title}`}</span>
+      <button type="button" className={classes.play} onClick={player.toggle}>
+        <span aria-hidden="true">{player.playing ? AUDIO_GLYPH.pause : AUDIO_GLYPH.play}</span>
+        <span className="sr-only">{player.playLabel}</span>
       </button>
-      <Slider aria-label="Seek" minValue={0} maxValue={max} step={1} value={Math.min(current, max)} onChange={seek} className={classes.scrubber}>
-        <SliderTrack className={classes.track}>
-          <SliderThumb className={classes.thumb} />
-        </SliderTrack>
-      </Slider>
-      <span className={classes.time}>{renderTime ? renderTime({ elapsed, total }) : `${elapsed} / ${total}`}</span>
+      <div {...groupProps} className={classes.scrubber}>
+        <div {...trackProps} ref={trackRef} className={classes.track}>
+          <SeekThumb state={state} trackRef={trackRef} className={classes.thumb} />
+        </div>
+      </div>
+      <span className={classes.time}>{renderTime ? renderTime({ elapsed: player.elapsed, total: player.total }) : `${player.elapsed} / ${player.total}`}</span>
     </div>
   );
 }

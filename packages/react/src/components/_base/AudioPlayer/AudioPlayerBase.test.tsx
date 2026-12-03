@@ -105,3 +105,24 @@ it("renderTime receives formatted elapsed and total", () => {
   expect(screen.getByText("0:00").tagName).toBe("B");
   expect(screen.getByText("--:--").tagName).toBe("I");
 });
+
+it("reports a toggle through onPlayingChange", async () => {
+  const onPlayingChange = vi.fn();
+  render(<AudioPlayerBase classes={a} src="t.mp3" title="T" onPlayingChange={onPlayingChange} />);
+  await userEvent.click(screen.getByRole("button", { name: "Play T" }));
+  expect(onPlayingChange).toHaveBeenCalledWith(true);
+  await userEvent.click(screen.getByRole("button", { name: "Pause T" }));
+  expect(onPlayingChange).toHaveBeenLastCalledWith(false);
+});
+
+it("reports a scrub through onSeek and moves the audio", async () => {
+  const onSeek = vi.fn();
+  const ref = createRef<HTMLAudioElement>();
+  render(<AudioPlayerBase classes={a} src="t.mp3" title="T" ref={ref} onSeek={onSeek} />);
+  Object.defineProperty(ref.current!, "duration", { configurable: true, value: 125 });
+  fireEvent(ref.current!, new Event("loadedmetadata"));
+  screen.getByRole("slider", { name: "Seek" }).focus();
+  await userEvent.keyboard("{ArrowRight}");
+  expect(onSeek).toHaveBeenCalledWith(1);
+  expect(ref.current!.currentTime).toBe(1);
+});

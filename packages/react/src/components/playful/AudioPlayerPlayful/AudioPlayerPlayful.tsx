@@ -1,25 +1,24 @@
 "use client";
+import { audioPlayerPlayfulRecipe } from "@bauhaus/core";
+import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
-import { FOCUS_RING, HOVER_LIFT, PRESS } from "../../../lib/styles.js";
 import { AudioPlayerBase, type AudioPlayerBaseProps } from "../../_base/AudioPlayer/AudioPlayerBase.js";
 
 export type AudioPlayerPlayfulProps = Omit<AudioPlayerBaseProps, "classes">;
 
+const r = audioPlayerPlayfulRecipe();
+
+// Web-only literals stay appended: the line is drawn with `before:`, the thumb is placed by the slider.
 const CLASSES = {
-  root: "flex items-center gap-4 text-bh-ink",
-  play: cn(
-    "inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-bh-ink text-sm text-bh-paper",
-    HOVER_LIFT,
-    PRESS,
-    FOCUS_RING,
+  root: toClassName(r.root),
+  play: toClassName(r.play),
+  scrubber: toClassName(r.scrubber),
+  track: cn(toClassName(r.track), "before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-bh-ink"),
+  thumb: cn(
+    toClassName(r.thumb),
+    "top-1/2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
   ),
-  scrubber: "flex-1",
-  track: "relative h-6 w-full before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-bh-ink",
-  thumb: [
-    "top-1/2 size-4 rounded-none border-2 border-bh-ink bg-bh-yellow",
-    "data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
-  ].join(" "),
-  time: "font-bh-mono text-xs tabular-nums",
+  time: toClassName(r.time),
 };
 
 /** Audio player with a round ink play button and a yellow square scrubber thumb (BasicMobile). */

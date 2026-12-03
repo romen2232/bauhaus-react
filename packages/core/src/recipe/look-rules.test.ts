@@ -80,6 +80,12 @@ import { tableSoftRecipe } from "../table/recipe-soft.ts";
 import { toastSoftRecipe } from "../toast/recipe-soft.ts";
 import { tableSwissRecipe } from "../table/recipe-swiss.ts";
 import { toastSwissRecipe } from "../toast/recipe-swiss.ts";
+import { audioPlayerPlayfulRecipe } from "../audio-player/recipe-playful.ts";
+import { audioPlayerSoftRecipe } from "../audio-player/recipe-soft.ts";
+import { audioPlayerSwissRecipe } from "../audio-player/recipe-swiss.ts";
+import { chartFramePlayfulRecipe } from "../chart/frame-recipe-playful.ts";
+import { chartFrameSoftRecipe } from "../chart/frame-recipe-soft.ts";
+import { chartFrameSwissRecipe } from "../chart/frame-recipe-swiss.ts";
 import type { Recipe } from "./types.ts";
 
 type Entry = { look: "playful" | "soft" | "swiss"; name: string; recipe: Recipe<string> };
@@ -181,6 +187,12 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "ToastPlayful", recipe: toastPlayfulRecipe({ color: "blue" }) },
   { look: "soft", name: "ToastSoft", recipe: toastSoftRecipe({ tone: "neutral" }) },
   { look: "swiss", name: "ToastSwiss", recipe: toastSwissRecipe() },
+  { look: "playful", name: "ChartFramePlayful", recipe: chartFramePlayfulRecipe },
+  { look: "soft", name: "ChartFrameSoft", recipe: chartFrameSoftRecipe },
+  { look: "swiss", name: "ChartFrameSwiss", recipe: chartFrameSwissRecipe },
+  { look: "playful", name: "AudioPlayerPlayful", recipe: audioPlayerPlayfulRecipe() },
+  { look: "soft", name: "AudioPlayerSoft", recipe: audioPlayerSoftRecipe() },
+  { look: "swiss", name: "AudioPlayerSwiss", recipe: audioPlayerSwissRecipe() },
   // ArrowLink is look-agnostic: every look's rules must hold for it.
   ...(["playful", "soft", "swiss"] as const).map((look): Entry => ({ look, name: `ArrowLink (${look})`, recipe: arrowLinkRecipe({ size: "hero", direction: "up-right" }) })),
 ];

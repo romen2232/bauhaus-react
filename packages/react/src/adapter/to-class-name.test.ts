@@ -12,6 +12,10 @@ describe("class-map.ts", () => {
 });
 
 describe("toClassName", () => {
+  it("aligns items on the baseline", () => {
+    expect(toClassName({ box: { layout: "row", align: "baseline" }, focusRing: false }).split(" ")).toContain("items-baseline");
+  });
+
   it("maps a token background and the focus ring", () => {
     const cls = toClassName({ box: { bg: "ink" }, focusRing: true });
     expect(cls).toContain("bg-bh-ink");
