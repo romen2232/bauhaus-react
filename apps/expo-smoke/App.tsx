@@ -30,14 +30,14 @@ export default function App() {
   const { Screen } = SCREENS[active]!;
   return (
     <View style={styles.root}>
-      <View style={styles.tabs}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabsScroll} contentContainerStyle={styles.tabs}>
         {SCREENS.map(({ name }, i) => (
           <Pressable key={name} accessibilityRole="tab" accessibilityState={{ selected: i === active }} onPress={() => setActive(i)} style={[styles.tab, i === active && styles.tabActive]}>
             <Text style={[styles.tabText, i === active && styles.tabTextActive]}>{name}</Text>
           </Pressable>
         ))}
-      </View>
-      <ScrollView contentContainerStyle={styles.screen}>
+      </ScrollView>
+      <ScrollView style={styles.body} contentContainerStyle={styles.screen}>
         <Screen />
       </ScrollView>
       <StatusBar style="auto" />
@@ -47,6 +47,8 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: "#f4efe6", paddingTop: 48 },
+  tabsScroll: { flexGrow: 0 },
+  body: { flex: 1 },
   tabs: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingBottom: 8 },
   tab: { paddingVertical: 8, paddingHorizontal: 12, borderWidth: 1, borderColor: "#111" },
   tabActive: { backgroundColor: "#111" },
