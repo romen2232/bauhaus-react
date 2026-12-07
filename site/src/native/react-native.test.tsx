@@ -35,3 +35,21 @@ test("native-only view declarations import cleanly and refuse to mount", () => {
   const Circle = codegenNativeComponent("RNSVGCircle");
   expect(() => Circle()).toThrow("Native component RNSVGCircle is not available in react-native-web");
 });
+
+test("maps the native ways of hiding a view from screen readers onto aria-hidden", () => {
+  render(
+    <View testID="root">
+      <View testID="ios" accessibilityElementsHidden />
+      <View testID="android" importantForAccessibility="no-hide-descendants" />
+      <View testID="shown" importantForAccessibility="yes" />
+    </View>,
+  );
+  expect(screen.getByTestId("ios")).toHaveAttribute("aria-hidden", "true");
+  expect(screen.getByTestId("android")).toHaveAttribute("aria-hidden", "true");
+  expect(screen.getByTestId("shown")).not.toHaveAttribute("aria-hidden");
+});
+
+test("keeps live regions, which react-native-web maps itself", () => {
+  render(<View testID="live" accessibilityLiveRegion="polite" />);
+  expect(screen.getByTestId("live")).toHaveAttribute("aria-live", "polite");
+});
