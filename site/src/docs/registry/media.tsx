@@ -19,7 +19,7 @@ import {
   StackCardSwiss,
 } from "bauhaus-react";
 import type { SingleLook } from "../../look/LookContext";
-import { DEMO_CUTOUT, DEMO_IMAGE, cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
+import { DEMO_CUTOUT, DEMO_IMAGE, cap, flag, imports, nativeImports, rnImports, skins, text, type AnyComponent } from "./helpers";
 import type { DocEntry } from "./types";
 
 const AUDIO = `${import.meta.env.BASE_URL}demo-tune.wav`;
@@ -59,6 +59,7 @@ export const MEDIA: DocEntry[] = [
         </C>
       ),
       (n) => `${imports(n)}\n\n<${n} header="Notes" footer="Updated today">\n  <p>Notes on grids, type and colour fields.</p>\n</${n}>`,
+      (n) => `${nativeImports(n)}\n${rnImports("Text")}\n\n<${n} header="Notes" footer="Updated today">\n  <Text>Notes on grids, type and colour fields.</Text>\n</${n}>`,
     ),
     controls: [
       { prop: "header", kind: "text", initial: "Notes" },

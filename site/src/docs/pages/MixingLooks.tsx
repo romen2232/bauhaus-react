@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ButtonPlayful, ButtonSoft, ButtonSwiss, CardPlayful, CardSwiss, TagPlayful } from "bauhaus-react";
+import { usePlatform } from "../../platform/PlatformContext";
 import { CodeBlock } from "./CodeBlock";
 import { H2, Page, P } from "./Prose";
 
@@ -15,6 +16,22 @@ const EXAMPLE = `{/* Square pieces from two looks share a row. The yellow tag is
   <ButtonSoft>Save</ButtonSoft>
   <ButtonSoft variant="outline">Cancel</ButtonSoft>
 </div>`;
+
+const NATIVE_EXAMPLE = `import { View } from "react-native";
+import { ButtonSoft, ButtonSwiss, HEX, TagPlayful } from "bauhaus-react-native";
+
+{/* Square pieces from two looks share a row. The yellow tag is the one accent. */}
+<View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
+  <TagPlayful tone="yellow">New</TagPlayful>
+  <ButtonSwiss>Read</ButtonSwiss>
+  <ButtonSwiss variant="outline">Archive</ButtonSwiss>
+</View>
+
+{/* Soft gets its own rounded container */}
+<View style={{ borderRadius: 20, backgroundColor: HEX.paper, padding: 24, gap: 16 }}>
+  <ButtonSoft>Save</ButtonSoft>
+  <ButtonSoft variant="outline">Cancel</ButtonSoft>
+</View>`;
 
 const ROW = "flex flex-wrap items-center gap-4 p-6";
 const PLAIN = `${ROW} border border-bh-rule bg-bh-paper-white`;
@@ -55,6 +72,7 @@ function Rule({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function MixingLooks() {
+  const { platform } = usePlatform();
   return (
     <Page title="Mixing looks" lead="Looks are chosen per component, by the import. Four rules keep a mixed page looking designed.">
       <H2>How mixing works</H2>
@@ -143,7 +161,7 @@ export function MixingLooks() {
       </Rule>
 
       <H2>In code</H2>
-      <CodeBlock code={EXAMPLE} label="TSX" />
+      <CodeBlock code={platform === "native" ? NATIVE_EXAMPLE : EXAMPLE} label="TSX" />
     </Page>
   );
 }

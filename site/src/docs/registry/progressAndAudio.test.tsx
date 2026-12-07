@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { MemoryRouter } from "react-router";
 import { LookProvider } from "../../look/LookContext";
+import { PlatformProvider } from "../../platform/PlatformContext";
 import { ComponentPage } from "../ComponentPage";
 import { contrastRatio } from "../pages/contrast";
 import { REGISTRY } from "./index";
@@ -38,7 +39,9 @@ describe("progress rule", () => {
     render(
       <MemoryRouter>
         <LookProvider>
-          <ComponentPage entry={progress} />
+          <PlatformProvider>
+            <ComponentPage entry={progress} />
+          </PlatformProvider>
         </LookProvider>
       </MemoryRouter>,
     );

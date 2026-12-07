@@ -21,7 +21,9 @@ export type Control = {
   initial: string | boolean;
 };
 export type Demo = (values: PlaygroundValues) => ReactNode;
-export type LookDemo = { exportName: string; demo: Demo; snippet: string };
+/** `nativeSnippet` replaces the web snippet when the web code does not carry over to React Native. */
+export type Snippets = { snippet: string; nativeSnippet?: string };
+export type LookDemo = Snippets & { exportName: string; demo: Demo };
 export type PrincipleId = `p${number}`;
 
 /** One docs page. Exactly one of `looks` (a component with Playful/Swiss/Soft skins) or `agnostic`. */
@@ -34,7 +36,7 @@ export type DocEntry = {
   about?: string[];
   principles: PrincipleId[];
   looks?: Partial<Record<SingleLook, LookDemo>>;
-  agnostic?: { exportNames: string[]; demo: Demo; snippet: string };
+  agnostic?: Snippets & { exportNames: string[]; demo: Demo };
   controls: Control[];
   dos: string[];
   donts: string[];

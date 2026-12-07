@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { WEB_ONLY } from "../../../packages/core/src/manifest.ts";
 import { PRINCIPLES } from "../landing/PrinciplesStrip";
 import { useLook, type SingleLook } from "../look/LookContext";
+import { PACKAGE_NAME, usePlatform, type Platform } from "../platform/PlatformContext";
 import { LookRow, type RowSpec } from "./LookRow";
 import { Playground } from "./Playground";
-import { PropsTable, propsFor } from "./PropsTable";
+import { PropsTable, exportsComponent, propsFor } from "./PropsTable";
+import { snippetFor } from "./registry/helpers";
 import type { DocEntry, PlaygroundValues } from "./registry/types";
 
 const SINGLE_LOOKS: readonly SingleLook[] = ["playful", "swiss", "soft"];
@@ -12,6 +15,14 @@ const LABEL: Record<SingleLook, string> = { playful: "Playful", swiss: "Swiss", 
 
 const SOFT_BOX = "rounded-bh-soft border-2 p-4";
 const H2 = "font-bh-grotesk text-2xl tracking-[-0.02em] scroll-mt-24";
+
+/** Why a package lacks a component (check:parity's web-only list, or not exported yet); null when it has it. */
+function missingFrom(platform: Platform, exportName: string): string | null {
+  if (platform === "web") return null;
+  const pkg = PACKAGE_NAME[platform];
+  if (exportName in WEB_ONLY) return `${exportName} is not available in ${pkg}. ${WEB_ONLY[exportName]}`;
+  return exportsComponent(exportName, platform) ? null : `${exportName} is not available in ${pkg} yet.`;
+}
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -27,27 +38,34 @@ function Section({ id, title, children }: { id: string; title: string; children:
 /** One component's docs: look rows, playground, generated props, do/don't, accessibility. */
 export function ComponentPage({ entry }: { entry: DocEntry }) {
   const { look } = useLook();
+  const { platform } = usePlatform();
   const soft = look === "soft";
   const [values, setValues] = useState<PlaygroundValues>(() =>
     Object.fromEntries(entry.controls.map((c) => [c.prop, c.initial])),
   );
 
-  const rows: RowSpec[] = entry.agnostic
+  const candidates: RowSpec[] = entry.agnostic
     ? [
         {
           id: "preview",
           label: "Preview",
           look: null,
           exportNames: entry.agnostic.exportNames,
-          snippet: entry.agnostic.snippet,
+          snippet: snippetFor(entry.agnostic, platform),
           demo: entry.agnostic.demo(values),
         },
       ]
     : SINGLE_LOOKS.flatMap((l) => {
         const demo = entry.looks?.[l];
         if (!demo || (look !== "mix" && look !== l)) return [];
-        return [{ id: l, label: LABEL[l], look: l, exportNames: [demo.exportName], snippet: demo.snippet, demo: demo.demo(values) }];
+        return [{ id: l, label: LABEL[l], look: l, exportNames: [demo.exportName], snippet: snippetFor(demo, platform), demo: demo.demo(values) }];
       });
+  // A row stays while its package has at least one of its exports; each missing export says why.
+  const missing = candidates.flatMap((row) => row.exportNames.flatMap((name) => missingFrom(platform, name) ?? []));
+  const rows = candidates.flatMap((row) => {
+    const exportNames = row.exportNames.filter((name) => missingFrom(platform, name) === null);
+    return exportNames.length > 0 ? [{ ...row, exportNames }] : [];
+  });
   const unavailable = !entry.agnostic && look !== "mix" && !entry.looks?.[look];
   const large = look !== "mix" && !entry.agnostic;
 
@@ -55,7 +73,7 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
   const tables = new Map<string, { names: string[]; docs: ReturnType<typeof propsFor> }>();
   for (const row of rows) {
     for (const name of row.exportNames) {
-      const docs = propsFor(name);
+      const docs = propsFor(name, platform);
       const key = JSON.stringify(docs);
       const hit = tables.get(key);
       if (hit) hit.names.push(name);
@@ -67,7 +85,7 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
     ...(entry.about ? [{ id: "about", label: "What it shows" }] : []),
     ...rows.map((r) => ({ id: `row-${r.id}`, label: r.label })),
     ...(entry.controls.length > 0 ? [{ id: "playground", label: "Playground" }] : []),
-    { id: "props", label: "Props" },
+    ...(tables.size > 0 ? [{ id: "props", label: "Props" }] : []),
     ...(entry.dos.length + entry.donts.length > 0 ? [{ id: "do-dont", label: "Do / Don't" }] : []),
     ...(entry.a11y.length > 0 ? [{ id: "a11y", label: "Accessibility" }] : []),
   ];
@@ -96,6 +114,17 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
           </ul>
         </header>
 
+        {platform === "native" && rows.length > 0 && (
+          <p className="max-w-xl border-l-4 border-bh-ink pl-3 text-sm text-bh-charcoal">
+            Previews on this page render bauhaus-react in the browser; bauhaus-react-native draws the same design with React
+            Native views. Code and props below are the native ones. See the{" "}
+            <Link to="/docs/getting-started/install#platform-differences" className="underline underline-offset-4">
+              platform differences
+            </Link>
+            .
+          </p>
+        )}
+
         {entry.about && (
           <Section id="about" title="What it shows">
             {entry.about.map((t) => (
@@ -110,6 +139,11 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
           {rows.map((row) => (
             <LookRow key={row.id} row={row} large={large} />
           ))}
+          {missing.map((text) => (
+            <p key={text} className={`border border-bh-rule p-6 text-bh-muted-text ${soft ? "rounded-bh-soft" : ""}`}>
+              {text}
+            </p>
+          ))}
           {unavailable && <p className={`border border-bh-rule p-6 text-bh-muted-text ${look === "soft" ? "rounded-bh-soft" : ""}`}>Not available in this look</p>}
         </div>
 
@@ -119,16 +153,18 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
           </Section>
         )}
 
-        <Section id="props" title="Props">
-          <div className="flex flex-col gap-8">
-            {[...tables.values()].map(({ names, docs }) => (
-              <div key={names.join()} className="flex flex-col gap-2">
-                <h3 className="font-bh-mono text-sm">{names.join(", ")}</h3>
-                <PropsTable docs={docs} />
-              </div>
-            ))}
-          </div>
-        </Section>
+        {tables.size > 0 && (
+          <Section id="props" title="Props">
+            <div className="flex flex-col gap-8">
+              {[...tables.values()].map(({ names, docs }) => (
+                <div key={names.join()} className="flex flex-col gap-2">
+                  <h3 className="font-bh-mono text-sm">{names.join(", ")}</h3>
+                  <PropsTable docs={docs} />
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
 
         {entry.dos.length + entry.donts.length > 0 && (
           <Section id="do-dont" title="Do / Don't">
