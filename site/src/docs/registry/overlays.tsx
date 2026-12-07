@@ -68,7 +68,7 @@ export const OVERLAYS: DocEntry[] = [
     slug: "toast",
     title: "Toast",
     group: "Overlays",
-    purpose: "A short message that appears over the page and goes away on its own. Fired from anywhere through a queue.",
+    purpose: "A short message that appears over the page, by default closing on its own after a few seconds. Fired from anywhere through a queue.",
     principles: ["p2", "p11"],
     looks: skins(
       "ToastRegion",
@@ -89,8 +89,8 @@ export const OVERLAYS: DocEntry[] = [
         `${imports(n, "toast")}\n\n// Once, near the root of your app:\n<${n} />\n\n// Anywhere:\ntoast({ title: "Saved", description: "Your draft is safe." });`,
     ),
     controls: [{ prop: "title", kind: "text", initial: "Saved" }],
-    dos: ["Keep the title to a few words.", "Use an action for anything the person might want to undo.", "Pass tone to colour a toast; a tone the look does not know falls back to that look's default."],
-    donts: ["Do not put essential information only in a toast: it disappears.", "A toast with an action never auto-dismisses, so do not add one casually."],
+    dos: ["Keep the title to a few words.", "Use an action for anything the person might want to undo.", "Pass tone to colour a toast; a tone the look does not know falls back to that look's default.", "Use dismissible: false (no close button) only when the toast closes by itself or you call close(id) on its queue."],
+    donts: ["Do not put essential information only in a toast: it disappears.", "A toast with an action never auto-dismisses, so do not add one casually.", "Do not combine dismissible: false with an action unless it may stay until the action is pressed or you call close(id)."],
     a11y: ["The region is a live region named Notifications; each toast is announced.", "Timers pause on hover and focus."],
   },
   {

@@ -188,3 +188,12 @@ it("a toast with dismissible false has no close button and the queue can still c
   await act(async () => q.close(id));
   expect(screen.queryByText("Locked")).toBeNull();
 });
+
+it("a toast with dismissible false and an action keeps the inset controls with only the action", async () => {
+  const q = createToastQueue();
+  await render(<ToastRegionPlayful queue={q} testID="r" />);
+  await act(async () => void q({ title: "Locked", dismissible: false, action: { label: "Undo", onAction: () => {} } }));
+  expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  expect(StyleSheet.flatten(screen.getByTestId("r-controls-0").props.style).paddingEnd).toBe(20);
+});

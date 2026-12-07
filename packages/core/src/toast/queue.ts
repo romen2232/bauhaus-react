@@ -6,12 +6,13 @@ export type ToastOptions = {
   description?: string;
   /** Pressing it runs `onAction` and then closes the toast. A toast with an action never auto-dismisses. */
   action?: { label: string; onAction: () => void };
-  /** Milliseconds before auto-dismiss. Default 5000. Ignored when `action` is set. */
+  /** Milliseconds before auto-dismiss. Default 5000; `0` disables auto-dismiss. Ignored when `action` is set. */
   timeout?: number;
   /**
    * Whether the toast shows a close button. Default `true`. With `false` the user cannot close it:
    * it goes away on its timeout, by pressing its action, or when you call `close(id)` on the queue.
-   * A toast with an action has no timeout.
+   * A toast with an action has no timeout, and `timeout: 0` disables auto-dismiss: with `false`, a `timeout: 0`
+   * toast without an action is removed only by `close(id)`.
    */
   dismissible?: boolean;
   /**
