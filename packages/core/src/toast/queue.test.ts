@@ -120,3 +120,11 @@ it("stores dismissible on the toast, defaulting to true", () => {
   const contents = getQueue(q).visibleToasts.map((t) => [t.content.title, t.content.dismissible]);
   expect(contents).toEqual(expect.arrayContaining([["Default", true], ["Locked", false]]));
 });
+
+it("timeout 0 gives the toast no timer, so only close(id) removes it", () => {
+  const q = createToastQueue();
+  const id = q({ title: "Sticky", dismissible: false, timeout: 0 });
+  expect(getQueue(q).visibleToasts[0]?.timer).toBeUndefined();
+  q.close(id);
+  expect(getQueue(q).visibleToasts).toHaveLength(0);
+});
