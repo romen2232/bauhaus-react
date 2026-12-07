@@ -14,7 +14,10 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"],
-    "paths": { "bauhaus-react": ["../packages/react/src/index.ts"] }
+    "paths": {
+      "bauhaus-react": ["../packages/react/src/index.ts"],
+      "@bauhaus/tokens": ["../packages/tokens/src/index.ts"]
+    }
   },
   "include": ["src", "scripts", "vite.config.ts", "vitest.config.ts", "vitest.setup.ts"]
 }

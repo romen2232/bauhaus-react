@@ -23,6 +23,11 @@ export default defineConfig(async ({ command }) => ({
   root: siteDir,
   base: "/bauhaus-react/",
   plugins: [react(), tailwindcss(), copy404()],
-  resolve: { alias: { "bauhaus-react": resolve(siteDir, "../packages/react/src/index.ts") } },
+  resolve: {
+    alias: {
+      "bauhaus-react": resolve(siteDir, "../packages/react/src/index.ts"),
+      "@bauhaus/tokens": resolve(siteDir, "../packages/tokens/src/index.ts"),
+    },
+  },
   build: { outDir: "dist", emptyOutDir: true },
 }));

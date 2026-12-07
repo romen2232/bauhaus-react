@@ -52,6 +52,10 @@ const [loaded] = useFonts({
 
 Keep the splash screen up (`expo-splash-screen`) until `loaded` is true.
 
+## Accessibility
+
+Bauhaus projects must be accessible. Read the [accessibility guide](https://romen2232.github.io/bauhaus-react/docs/accessibility): the WCAG 2.2 AA target, computed contrast ratios and the colour pairs not to use.
+
 ## Platform differences
 
 Divergences from the web package:
