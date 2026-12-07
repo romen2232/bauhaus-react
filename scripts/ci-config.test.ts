@@ -20,3 +20,9 @@ describe("workflows", () => {
     expect(yaml).not.toMatch(/pnpm\/action-setup@\S+\s+with:\s+version:/);
   });
 });
+
+describe("published files", () => {
+  it.each(["packages/react", "packages/react-native"])("%s ships its CHANGELOG", (dir) => {
+    expect(manifest(dir).files).toContain("CHANGELOG.md");
+  });
+});
