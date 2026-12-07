@@ -28,7 +28,7 @@ it("shows an invalid message in non-red text without a marker (one accent rule r
   expect(list.className).not.toMatch(/(^|\s)-m[lx]-|border-l/);
 });
 
-it("has the look circle: 1px ink border, round (flagged pill), ink when on", () => {
+it("has the look circle: 1px ink border, round (flagged round), ink when on", () => {
   const { container } = render(<RadioGroupSwiss label="A" options={options} />);
   for (const c of ["border", "border-bh-ink", "rounded-full", "bg-transparent", "data-[checked]:bg-bh-ink"]) {
     expect(circle(container)).toHaveClass(c);
