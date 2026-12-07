@@ -8,7 +8,7 @@ import { ToastBase, type ToastBaseClasses } from "./ToastBase";
 const classes: ToastBaseClasses = {
   region: "region",
   list: "list",
-  toast: (c) => `toast ${c.color ?? ""}`.trim(),
+  toast: (c) => `toast ${c.tone ?? ""}`.trim(),
   content: "content",
   title: "title",
   description: "description",
@@ -241,13 +241,13 @@ it("placement maps to edge classes", () => {
 
 it("renders classes.marker as an aria-hidden span only when provided, and passes the toast content to classes.toast", () => {
   const q = createToastQueue();
-  const toastClass = vi.fn((c: { color?: string }) => `toast-${c.color}`);
+  const toastClass = vi.fn((c: { tone?: string }) => `toast-${c.tone}`);
   const { unmount } = render(<ToastBase classes={{ ...classes, toast: toastClass }} queue={q} />);
   act(() => {
-    q({ title: "Plain", color: "red", timeout: 60_000 });
+    q({ title: "Plain", tone: "red", timeout: 60_000 });
   });
   expect(screen.getByRole("alertdialog")).toHaveClass("toast-red");
-  expect(toastClass).toHaveBeenCalledWith(expect.objectContaining({ title: "Plain", color: "red" }));
+  expect(toastClass).toHaveBeenCalledWith(expect.objectContaining({ title: "Plain", tone: "red" }));
   unmount();
 
   const q2 = createToastQueue();

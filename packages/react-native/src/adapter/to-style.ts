@@ -112,7 +112,11 @@ export function toStyle(
   if (box.tracking) label.letterSpacing = tracking[box.tracking] * (label.fontSize ?? 14);
   if (box.leading) label.lineHeight = (label.fontSize ?? text.base.size) * LEADING[box.leading];
   if (box.uppercase !== undefined) label.textTransform = box.uppercase ? "uppercase" : "none";
-  if (box.underline) label.textDecorationLine = "underline";
+  if (box.underline) {
+    label.textDecorationLine = "underline";
+    const { color: rule, alpha } = box.underline;
+    if (rule) label.textDecorationColor = alpha !== undefined ? withAlpha(hexOf(rule), alpha) : hexOf(rule);
+  }
   if (box.noUnderline) label.textDecorationLine = "none";
 
   if (box.gapEm !== undefined) container.gap = (label.fontSize ?? text.base.size) * box.gapEm;
@@ -135,6 +139,7 @@ export function toStyle(
       if (slot.hover.bg) container.backgroundColor = slot.hover.alpha !== undefined ? withAlpha(hexOf(slot.hover.bg), slot.hover.alpha) : hexOf(slot.hover.bg);
       if (slot.hover.fg) label.color = hexOf(slot.hover.fg);
       if (slot.hover.underline) label.textDecorationLine = "underline";
+      if (slot.hover.decoration?.color) label.textDecorationColor = hexOf(slot.hover.decoration.color);
     }
   }
 

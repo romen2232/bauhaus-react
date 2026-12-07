@@ -24,7 +24,7 @@ export const Colors: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       {colors.map((c) => (
-        <CheckboxPlayful key={c} label={c} color={c} defaultSelected />
+        <CheckboxPlayful key={c} label={c} tone={c} defaultSelected />
       ))}
     </div>
   ),

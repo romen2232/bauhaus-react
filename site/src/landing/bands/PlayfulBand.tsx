@@ -13,13 +13,13 @@ export function PlayfulBand({ large }: { large: boolean }) {
       />
       <div className={`grid grid-cols-[minmax(0,1fr)] gap-8 px-4 md:grid-cols-[1.2fr_1fr] md:px-8 ${large ? "py-20" : "py-10"}`}>
         <div className="flex flex-col gap-6">
-          <TagPlayful color="yellow">Selected work</TagPlayful>
+          <TagPlayful tone="yellow">Selected work</TagPlayful>
           <h3 className="font-bh-display text-5xl font-extrabold uppercase leading-[0.9] tracking-[-0.03em] md:text-7xl">
             Shapes that carry a brand
           </h3>
           <div className="grid gap-5 sm:grid-cols-2">
-            <ProjectCardPlayful href="#" onClick={stay} initial="M" title="Modulo" description="Identity for a modular furniture maker." color="red" tag={{ label: "Brand" }} headingLevel={3} />
-            <ProjectCardPlayful href="#" onClick={stay} initial="O" title="OffMenu" description="A booking app for pop-up kitchens." color="blue" tag={{ label: "Product" }} headingLevel={3} />
+            <ProjectCardPlayful href="#" onClick={stay} initial="M" title="Modulo" description="Identity for a modular furniture maker." tone="red" tag={{ label: "Brand" }} headingLevel={3} />
+            <ProjectCardPlayful href="#" onClick={stay} initial="O" title="OffMenu" description="A booking app for pop-up kitchens." tone="blue" tag={{ label: "Product" }} headingLevel={3} />
           </div>
         </div>
         <Composition

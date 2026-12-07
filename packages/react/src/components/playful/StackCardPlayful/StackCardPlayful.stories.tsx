@@ -11,7 +11,7 @@ export const Stack: StoryObj<typeof StackCardPlayful> = {
       {(["yellow", "red", "blue"] as const).map((c) => (
         <StackCardPlayful
           key={c}
-          color={c}
+          tone={c}
           action={
             <IconButtonPlayful aria-label="Add lorem" size="sm">
               +

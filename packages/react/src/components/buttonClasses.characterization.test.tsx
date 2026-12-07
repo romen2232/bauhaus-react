@@ -26,7 +26,7 @@ for (const variant of VARIANTS)
         for (const color of colors)
           cases.push([
             `ButtonPlayful ${tag}${color ? `/${color}` : ""}`,
-            <ButtonPlayful variant={variant} size={size} color={color} disabled={disabled} {...extra}>
+            <ButtonPlayful variant={variant} size={size} tone={color} disabled={disabled} {...extra}>
               Go
             </ButtonPlayful>,
           ]);

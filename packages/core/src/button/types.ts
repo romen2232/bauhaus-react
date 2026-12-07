@@ -10,8 +10,10 @@ export type ButtonOwnProps = { disabled?: boolean; href?: string; children: Reac
 
 export type ButtonPlayfulOwnProps = ButtonOwnProps & {
   variant?: ButtonPlayfulVariant;
-  /** Fill color for the `color` variant. Text color is chosen for contrast. */
-  color?: FillColor;
+  /** Fill colour for the `color` variant. Text colour is chosen for contrast. */
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
   size?: ButtonSize;
 };
 export type ButtonSoftOwnProps = ButtonOwnProps & {

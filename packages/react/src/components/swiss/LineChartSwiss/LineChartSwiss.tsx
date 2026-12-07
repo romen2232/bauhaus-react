@@ -6,8 +6,8 @@ import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 
 export type LineChartSwissProps = LineChartProps;
 
-const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.swiss;
-const classes = { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, ...lineClasses(lineMarksSwiss()) };
+const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend } = CHART_CLASSES.swiss;
+const classes = { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend, ...lineClasses(lineMarksSwiss()) };
 
 /** Swiss line chart: 1px lines on rule gridlines (solid ink, dashed charcoal, dotted muted), one accent point at most. */
 export function LineChartSwiss(props: LineChartSwissProps) {

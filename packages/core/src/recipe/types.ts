@@ -1,8 +1,14 @@
 import type { ColorToken, FontToken, FontWeightToken, TextToken, TrackingToken } from "@bauhaus/tokens";
 import type { DarkenTone } from "../color/mix.ts";
 
-/** Underline decoration. Thickness and offset are web-only; native draws a plain underline. */
-export type Underline = { thickness?: 1 | 2 | 4; offset: 2 | 4 };
+/** Underline decoration. Thickness and offset are web-only; native draws a plain underline in the decoration colour. */
+export type Underline = {
+  thickness?: 1 | 2 | 4;
+  offset: 2 | 4;
+  /** Decoration colour; alpha is a percent (web: `decoration-bh-charcoal/40`; native: `textDecorationColor`). */
+  color?: ColorToken;
+  alpha?: 40;
+};
 
 /** Look rules as token references. An adapter turns these into classes (web) or styles (native). */
 export type BoxStyle = {
@@ -55,7 +61,7 @@ export type BoxStyle = {
   bg?: ColorToken | "transparent";
   fg?: ColorToken;
   border?: { width: 1 | 2; color: ColorToken | "transparent" };
-  radius?: "none" | "full" | "soft" | "md";
+  radius?: "none" | "full" | "soft" | "softSm" | "md";
   /** With `radius: "soft"`, rounds only the top or bottom corners. */
   radiusSide?: "top" | "bottom";
   font?: FontToken;
@@ -81,7 +87,17 @@ export type BoxStyle = {
 
 export type { DarkenTone };
 
-export type HoverStyle = { bg?: ColorToken; alpha?: 40 | 50 | 60 | 80; fg?: ColorToken; border?: ColorToken; underline?: Underline } | { darken: DarkenTone };
+export type HoverStyle =
+  | {
+      bg?: ColorToken;
+      alpha?: 40 | 50 | 60 | 80;
+      fg?: ColorToken;
+      border?: ColorToken;
+      underline?: Underline;
+      /** Restyles an underline that is already drawn at rest. Native has no thickness: only `color` applies, while pressed. */
+      decoration?: { thickness?: 2; color?: ColorToken };
+    }
+  | { darken: DarkenTone };
 
 /** What a slot changes while its item is the current one (web: `aria-[current=page]:*`). */
 export type CurrentStyle = { bg?: ColorToken; fg?: ColorToken; border?: { width: 1 | 2; color: ColorToken }; dot?: ColorToken; /** Underlines the current item (web: a 1px decoration, offset 8). */ underline?: true };

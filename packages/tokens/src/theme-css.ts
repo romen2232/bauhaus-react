@@ -32,6 +32,8 @@ ${fonts.join("\n")}
 
   /* Radius: Soft look panels */
   --radius-bh-soft: ${radius.soft}px;
+  /* Soft radius for elements under 32px (checkbox, bar ends): 20px would round them into pills */
+  --radius-bh-soft-sm: ${radius.softSm}px;
 
   /* Elevation: hard offset, never blurred */
   --shadow-bh-hard: ${shadowCss(shadow.hard)};

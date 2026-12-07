@@ -13,6 +13,7 @@ const classes: LineChartClasses = {
   baseline: "base",
   grid: "grid",
   valueLabel: "vlabel",
+  legend: "legend",
   line: () => "line",
   casing: "",
   point: () => "point",
@@ -189,4 +190,45 @@ it("forwards className and ref", () => {
   renderLine({ className: "extra", ref });
   expect(screen.getByRole("figure")).toHaveClass("root", "extra");
   expect(ref.current?.tagName).toBe("FIGURE");
+});
+
+describe("legend", () => {
+  const lineClasses: LineChartClasses = {
+    ...classes,
+    line: (i) => `stroke-s${i} ${i === 1 ? "[stroke-dasharray:6_4]" : ""}`.trim(),
+    casing: "casing",
+  };
+
+  it("is absent for a single series", () => {
+    const { container } = renderLine({ data: undefined, series: [visits] });
+    expect(q(container, "[data-chart-legend]")).toHaveLength(0);
+  });
+
+  it("lists every series for two or more, as an aria-hidden decoration", () => {
+    const { container } = renderLine({ data: undefined, series: [visits, sales], classes: lineClasses });
+    const items = q(container, "li[data-chart-legend]");
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveTextContent("Visits");
+    expect(items[1]).toHaveTextContent("Sales");
+    expect(items[0]!.closest("ul")).toHaveClass("legend");
+    expect(items[0]!.closest("[aria-hidden='true']")).not.toBeNull();
+  });
+
+  it("draws each swatch with the series' own stroke class (colour and dash) over the casing", () => {
+    const { container } = renderLine({ data: undefined, series: [visits, sales], classes: lineClasses });
+    const items = q(container, "li[data-chart-legend]");
+    const first = q(items[0] as HTMLElement, "line");
+    expect(first.map((l) => l.getAttribute("class"))).toEqual(["casing", "stroke-s0"]);
+    const second = q(items[1] as HTMLElement, "line");
+    expect(second.map((l) => l.getAttribute("class"))).toEqual(["casing", "stroke-s1 [stroke-dasharray:6_4]"]);
+  });
+
+  it("omits the casing swatch when the look has none", () => {
+    const { container } = renderLine({
+      data: undefined,
+      series: [visits, sales],
+      classes: { ...lineClasses, casing: "" },
+    });
+    expect(q(q(container, "li[data-chart-legend]")[0] as HTMLElement, "line")).toHaveLength(1);
+  });
 });

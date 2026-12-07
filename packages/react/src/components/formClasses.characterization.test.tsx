@@ -99,7 +99,7 @@ const items = [
     cases.push([`Checkbox ${look} indeterminate`, <C label="Agree" isIndeterminate />]);
   }
   for (const color of FILLS)
-    cases.push([`Checkbox Playful color ${color} checked`, <CheckboxPlayful label="Agree" color={color} defaultSelected />]);
+    cases.push([`Checkbox Playful color ${color} checked`, <CheckboxPlayful label="Agree" tone={color} defaultSelected />]);
   for (const tone of TONES)
     cases.push([`Checkbox Soft tone ${tone} checked`, <CheckboxSoft label="Agree" tone={tone} defaultSelected />]);
   run("Checkbox", cases);
@@ -114,7 +114,7 @@ const items = [
     cases.push([`Switch ${look} checked`, <C label="Alerts" defaultSelected />]);
   }
   for (const color of FILLS)
-    cases.push([`Switch Playful color ${color} checked`, <SwitchPlayful label="Alerts" color={color} defaultSelected />]);
+    cases.push([`Switch Playful color ${color} checked`, <SwitchPlayful label="Alerts" tone={color} defaultSelected />]);
   for (const tone of TONES)
     cases.push([`Switch Soft tone ${tone} checked`, <SwitchSoft label="Alerts" tone={tone} defaultSelected />]);
   run("Switch", cases);
@@ -136,7 +136,7 @@ const items = [
   for (const color of FILLS)
     cases.push([
       `RadioGroup Playful color ${color} checked`,
-      <RadioGroupPlayful label="Via" options={options} defaultValue="a" color={color} />,
+      <RadioGroupPlayful label="Via" options={options} defaultValue="a" tone={color} />,
     ]);
   for (const tone of TONES)
     cases.push([

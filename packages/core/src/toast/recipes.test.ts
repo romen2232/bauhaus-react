@@ -6,7 +6,7 @@ import { toastSwissRecipe } from "./recipe-swiss.ts";
 
 describe("toast recipes", () => {
   it("Playful fills with the colour and its readable text colour on the hard shadow", () => {
-    const r = toastPlayfulRecipe({ color: "yellow" });
+    const r = toastPlayfulRecipe({ tone: "yellow" });
     expect(r.toast.box.bg).toBe("yellow");
     expect(r.toast.box.fg).toBe(TEXT_ON.yellow);
     expect(r.toast.shadow).toBe("hard");

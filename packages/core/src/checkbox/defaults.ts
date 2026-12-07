@@ -1,4 +1,4 @@
 export const CHECKBOX_DEFAULTS = {
-  playful: { color: "ink" },
+  playful: { tone: "ink" },
   soft: { tone: "neutral" },
 } as const;

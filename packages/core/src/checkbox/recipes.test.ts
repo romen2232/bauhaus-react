@@ -19,7 +19,7 @@ describe("checkbox recipes", () => {
   });
 
   it("defaults to an ink fill in Playful and a neutral tone in Soft", () => {
-    expect(CHECKBOX_DEFAULTS).toEqual({ playful: { color: "ink" }, soft: { tone: "neutral" } });
+    expect(CHECKBOX_DEFAULTS).toEqual({ playful: { tone: "ink" }, soft: { tone: "neutral" } });
   });
 
   it.each(looks)("%s defines every slot", (_look, recipe) => {
@@ -57,12 +57,12 @@ describe("checkbox recipes", () => {
   });
 
   it("Playful checked box fills with the colour and the text colour that passes on it", () => {
-    expect(checkboxPlayfulRecipe({ color: "yellow" }).box.on?.checked).toEqual({ bg: "yellow", fg: TEXT_ON.yellow });
-    expect(checkboxPlayfulRecipe({ color: "blue" }).box.on?.checked).toEqual({ bg: "blue", fg: TEXT_ON.blue });
+    expect(checkboxPlayfulRecipe({ tone: "yellow" }).box.on?.checked).toEqual({ bg: "yellow", fg: TEXT_ON.yellow });
+    expect(checkboxPlayfulRecipe({ tone: "blue" }).box.on?.checked).toEqual({ bg: "blue", fg: TEXT_ON.blue });
   });
 
-  it.each(["red", "yellow", "blue", "navy", "sky", "pink", "orange", "ink", "paper"] as const)("Playful %s checked box fills with the colour and its readable text (was PLAYFUL_CHECKED)", (color) => {
-    expect(checkboxPlayfulRecipe({ color }).box.on?.checked).toEqual({ bg: color, fg: TEXT_ON[color] });
+  it.each(["red", "yellow", "blue", "navy", "sky", "pink", "orange", "ink", "paper"] as const)("Playful %s checked box fills with the colour and its readable text (was PLAYFUL_CHECKED)", (tone) => {
+    expect(checkboxPlayfulRecipe({ tone }).box.on?.checked).toEqual({ bg: tone, fg: TEXT_ON[tone] });
   });
 
   it.each(["red", "yellow", "blue", "neutral"] as const)("Soft %s checked box fills with the tone and its readable text (was SOFT_CHECKED)", (tone) => {

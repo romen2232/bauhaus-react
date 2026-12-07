@@ -176,7 +176,7 @@ it.each(softTones)("Soft switch thumb stays visible on the checked %s track (WCA
 const checkedText = (fg: string | undefined) => fg as "ink" | "paper";
 
 it.each(colors)("Playful radio dot is visible on the checked %s fill (WCAG 1.4.11)", (c) => {
-  expect(contrast(HEX[checkedText(radioGroupPlayfulRecipe({ color: c }).circle.on?.checked?.fg)], HEX[c])).toBeGreaterThanOrEqual(3);
+  expect(contrast(HEX[checkedText(radioGroupPlayfulRecipe({ tone: c }).circle.on?.checked?.fg)], HEX[c])).toBeGreaterThanOrEqual(3);
 });
 
 it.each(softTones)("Soft radio dot is visible on the checked %s fill (WCAG 1.4.11)", (t) => {

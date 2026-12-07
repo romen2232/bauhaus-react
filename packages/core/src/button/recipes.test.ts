@@ -14,7 +14,7 @@ const swiss = (o: Partial<Parameters<typeof buttonSwissRecipe>[0]> = {}) =>
 describe("BUTTON_DEFAULTS", () => {
   it("matches the 0.7 web defaults", () => {
     expect(BUTTON_DEFAULTS).toEqual({
-      playful: { variant: "solid", color: "yellow", size: "md" },
+      playful: { variant: "solid", tone: "yellow", size: "md" },
       soft: { variant: "solid", tone: "blue", size: "md" },
       swiss: { variant: "solid", size: "md" },
     });
@@ -30,7 +30,7 @@ describe("buttonPlayfulRecipe", () => {
   });
 
   it("fills the color variant with the chosen color and a contrasting text", () => {
-    const box = playful({ variant: "color", color: "blue" }).box;
+    const box = playful({ variant: "color", tone: "blue" }).box;
     expect(box).toMatchObject({ bg: "blue", fg: "paper", border: { width: 2, color: "ink" } });
   });
 
@@ -62,9 +62,8 @@ describe("buttonSwissRecipe", () => {
     expect(r.dim).toBe(true);
   });
 
-  it("is a pill only at size sm", () => {
-    expect(swiss({ size: "sm" }).box.radius).toBe("full");
-    expect(swiss({ size: "md" }).box.radius).toBeUndefined();
+  it("is square at every size", () => {
+    for (const size of ["sm", "md", "lg"] as const) expect(swiss({ size }).box.radius).toBeUndefined();
   });
 
   it("uses the accent for the color variant and inverts on hover", () => {

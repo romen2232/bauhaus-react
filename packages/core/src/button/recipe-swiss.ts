@@ -13,7 +13,7 @@ const LOOK: Record<Options["variant"], { box: BoxStyle; hover: HoverStyle }> = {
   color: { box: { bg: "accent", fg: "ink" }, hover: { bg: "ink", fg: "paperWhite" } },
 };
 
-/** Swiss button: square geometry (pill only at `sm`), colour-only transitions, no hover when disabled. */
+/** Swiss button: square geometry at every size, colour-only transitions, no hover when disabled. */
 export function buttonSwissRecipe(o: Options): { root: SlotRecipe } {
   const { box, hover } = LOOK[o.variant];
   return {
@@ -22,7 +22,6 @@ export function buttonSwissRecipe(o: Options): { root: SlotRecipe } {
         layout: "inlineCenter",
         gap: 2,
         ...BUTTON_SIZES[o.size],
-        ...(o.size === "sm" ? { radius: "full" as const } : {}),
         font: "grotesk",
         weight: "normal",
         uppercase: true,

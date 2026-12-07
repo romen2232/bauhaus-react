@@ -4,7 +4,7 @@ import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
 import { AudioPlayerBase, type AudioPlayerBaseProps } from "../../_base/AudioPlayer/AudioPlayerBase.js";
 
-export type AudioPlayerSoftProps = Omit<AudioPlayerBaseProps, "classes" | "renderTime">;
+export type AudioPlayerSoftProps = Omit<AudioPlayerBaseProps, "classes">;
 
 const r = audioPlayerSoftRecipe();
 
@@ -24,18 +24,14 @@ const CLASSES = {
 const BIG = toClassName(r.bigTime);
 const SMALL = toClassName(r.smallTime);
 
-/** Soft audio player: charcoal panel, round paper play button, and the elapsed time as a big numeral (BasicMobile). */
-export function AudioPlayerSoft(props: AudioPlayerSoftProps) {
-  return (
-    <AudioPlayerBase
-      {...props}
-      classes={CLASSES}
-      renderTime={({ elapsed, total }) => (
-        <>
-          <span className={BIG}>{elapsed}</span>
-          <span className={SMALL}>/ {total}</span>
-        </>
-      )}
-    />
-  );
+/** Soft audio player: charcoal panel, round paper play button, and the elapsed time as a big numeral (BasicMobile) unless `renderTime` replaces it. */
+export function AudioPlayerSoft({ renderTime = defaultRenderTime, ...props }: AudioPlayerSoftProps) {
+  return <AudioPlayerBase {...props} classes={CLASSES} renderTime={renderTime} />;
 }
+
+const defaultRenderTime: NonNullable<AudioPlayerBaseProps["renderTime"]> = ({ elapsed, total }) => (
+  <>
+    <span className={BIG}>{elapsed}</span>
+    <span className={SMALL}>/ {total}</span>
+  </>
+);

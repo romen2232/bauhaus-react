@@ -7,8 +7,8 @@ import { TopBarBase } from "../../_base/TopBar/TopBarBase.js";
 
 export type TopBarPlayfulProps = ComponentProps<"header"> & TopBarOwnProps;
 
-// Web-only literals: ruled cells (`divide-x`) and meta shown from the md breakpoint.
-const DIVIDE = "divide-x divide-bh-ink";
+// Web-only literals: ruled cells (`divide-x-2`) and meta shown from the md breakpoint.
+const DIVIDE = "divide-x-2 divide-bh-ink";
 const META_FROM_MD = "hidden md:block";
 
 /** Site header made of ruled cells. */

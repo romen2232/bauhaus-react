@@ -72,7 +72,7 @@ export function Hero() {
   }, [target, reduced]);
 
   useEffect(() => {
-    queue({ title: `${label(shown)} look`, description: "Same components, new skin.", timeout: 2500, color: "yellow", tone: "yellow" });
+    queue({ title: `${label(shown)} look`, description: "Same components, new skin.", timeout: 2500, tone: "yellow" });
   }, [queue, shown]);
 
   const kit = HERO_KIT[shown];

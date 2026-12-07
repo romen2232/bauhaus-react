@@ -18,11 +18,11 @@ it("shows an optional arrow outside the accessible name", () => {
   expect(container.querySelector('[aria-hidden="true"]')).toHaveTextContent("↗");
 });
 
-it("underlines only on hover", () => {
+it("is underlined at rest with a thin rule that thickens on hover", () => {
   render(<TextLinkSwiss href="/times">See times</TextLinkSwiss>);
   const link = screen.getByRole("link");
-  expect(link).toHaveClass("hover:underline", "decoration-1", "underline-offset-4");
-  expect(link.className).not.toMatch(/(^| )underline( |$)/);
+  expect(link).toHaveClass("underline", "decoration-1", "underline-offset-4", "hover:decoration-2");
+  expect(link.className).not.toMatch(/no-underline|hover:underline/);
 });
 
 it("forwards className and ref", () => {

@@ -11,7 +11,7 @@ import { SelectPlayful } from "./SelectPlayful/SelectPlayful";
 // Playful look rules (spec §6.1): 2px/4px borders only, no soft radius, no grotesk, no blur,
 // yellow never as text.
 const FORBIDDEN =
-  /^(border(-[xytrbl])?|border(-[xytrbl])?-(1|8)|rounded-bh-soft|font-bh-grotesk|text-bh-yellow|backdrop-blur.*)$/;
+  /^(border(-[xytrbl])?|border(-[xytrbl])?-(1|8)|rounded-bh-soft(-sm)?|font-bh-grotesk|text-bh-yellow|backdrop-blur.*)$/;
 
 const radioOptions = [
   { value: "a", label: "Email" },
@@ -31,13 +31,13 @@ const cases: [string, ReactElement][] = [
   ["TextAreaPlayful invalid", <TextAreaPlayful label="Notes" isInvalid errorMessage="Required" />],
   ["CheckboxPlayful", <CheckboxPlayful label="Terms" />],
   ["CheckboxPlayful invalid", <CheckboxPlayful label="Terms" isInvalid errorMessage="Required" />],
-  ["CheckboxPlayful selected", <CheckboxPlayful label="Terms" defaultSelected color="yellow" />],
+  ["CheckboxPlayful selected", <CheckboxPlayful label="Terms" defaultSelected tone="yellow" />],
   ["SwitchPlayful", <SwitchPlayful label="Alerts" />],
   ["SwitchPlayful invalid", <SwitchPlayful label="Alerts" isInvalid errorMessage="Required" />],
-  ["SwitchPlayful on", <SwitchPlayful label="Alerts" defaultSelected color="yellow" />],
+  ["SwitchPlayful on", <SwitchPlayful label="Alerts" defaultSelected tone="yellow" />],
   ["RadioGroupPlayful", <RadioGroupPlayful label="Via" options={radioOptions} />],
   ["RadioGroupPlayful invalid", <RadioGroupPlayful label="Via" options={radioOptions} isInvalid errorMessage="Required" />],
-  ["RadioGroupPlayful selected", <RadioGroupPlayful label="Via" options={radioOptions} defaultValue="a" color="yellow" />],
+  ["RadioGroupPlayful selected", <RadioGroupPlayful label="Via" options={radioOptions} defaultValue="a" tone="yellow" />],
   ["SelectPlayful", <SelectPlayful label="Fruit" items={selectItems} />],
   ["SelectPlayful invalid", <SelectPlayful label="Fruit" items={selectItems} isInvalid errorMessage="Required" />],
   ["SelectPlayful selected", <SelectPlayful label="Fruit" items={selectItems} defaultSelectedKey="a" />],

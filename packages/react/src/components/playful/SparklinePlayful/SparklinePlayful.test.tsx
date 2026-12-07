@@ -16,15 +16,15 @@ it("is a figure named by its title with a data table", () => {
   expect(screen.getByRole("table", { name: "Trend" })).toBeInTheDocument();
 });
 
-it("draws an ink line with a red outlined end dot by default", () => {
+it("draws an ink line with a blue outlined end dot by default", () => {
   const { container } = render(<SparklinePlayful title="Trend" data={data} />);
   expect(line(container)).toHaveClass("stroke-bh-ink");
-  expect(dot(container)).toHaveClass("fill-bh-red", "stroke-bh-ink");
+  expect(dot(container)).toHaveClass("fill-bh-blue", "stroke-bh-ink");
 });
 
-it("uses the color prop", () => {
-  const { container } = render(<SparklinePlayful title="Trend" data={data} color="blue" />);
-  expect(dot(container)).toHaveClass("fill-bh-blue");
+it("uses the tone prop", () => {
+  const { container } = render(<SparklinePlayful title="Trend" data={data} tone="red" />);
+  expect(dot(container)).toHaveClass("fill-bh-red");
 });
 
 it("forwards className and ref", () => {

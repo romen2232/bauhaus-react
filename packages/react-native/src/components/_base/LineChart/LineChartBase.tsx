@@ -1,8 +1,10 @@
 import type { ChartMarks, LineChartOwnProps, LineMarks } from "@bauhaus/core";
 import { formatNumber, lineLayout, lineSeries } from "@bauhaus/core";
 import { Fragment } from "react";
-import { Circle, Path, Rect } from "react-native-svg";
+import { Text, View } from "react-native";
+import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
 import { toSvgProps } from "../../../adapter/to-svg-props";
+import { HIDDEN } from "../../../lib/a11y";
 import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
 import { ChartFrame, type ChartFrameStyles } from "../ChartFrame/ChartFrame";
 import { ChartLine, ChartText, useTapTooltip } from "../ChartFrame/parts";
@@ -18,7 +20,10 @@ export type LineChartBaseProps = LineChartProps & {
 
 const POINT_RADIUS = 4;
 
-/** Internal: line chart with up to three series. Draws core `lineLayout` with react-native-svg; tap a column for its values. */
+/**
+ * Internal: line chart with up to three series. Draws core `lineLayout` with react-native-svg; tap a column for its values.
+ * Two or more series get a decorative legend whose swatches reuse each series' line mark (colour and dash) over the casing.
+ */
 export function LineChartBase({
   title,
   hideTitle,
@@ -41,8 +46,23 @@ export function LineChartBase({
   const { table } = lineLayout({ series: all, width: 0, height, highlight, showValues, formatValue });
   const id = (part: string, i: number) => (testID ? `${testID}-${part}-${i}` : undefined);
 
+  const legendView =
+    all.length > 1 ? (
+      <View testID={testID ? `${testID}-legend` : undefined} style={[frame.legendBox, { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4 }]} {...HIDDEN}>
+        {all.map((s, si) => (
+          <View key={si} style={{ flexDirection: "row", alignItems: "center", columnGap: 6 }}>
+            <Svg width={28} height={12} viewBox="0 0 28 12">
+              {lineMarks.casing && <Line x1={5} x2={23} y1={6} y2={6} strokeLinecap="round" {...toSvgProps(lineMarks.casing)} />}
+              <Line testID={testID ? `${testID}-legend-line-${si}` : undefined} x1={5} x2={23} y1={6} y2={6} strokeLinecap="round" {...toSvgProps(lineMarks.line(si))} />
+            </Svg>
+            <Text style={frame.legendText}>{s.label}</Text>
+          </View>
+        ))}
+      </View>
+    ) : undefined;
+
   return (
-    <ChartFrame title={title} hideTitle={hideTitle} height={height} table={table} tooltip={tooltip} styles={frame} style={style} testID={testID} ref={ref}>
+    <ChartFrame title={title} hideTitle={hideTitle} height={height} table={table} tooltip={tooltip} styles={frame} after={legendView} style={style} testID={testID} ref={ref}>
       {(width) => {
         const layout = lineLayout({ series: all, width, height, highlight, showValues, formatValue });
         return (

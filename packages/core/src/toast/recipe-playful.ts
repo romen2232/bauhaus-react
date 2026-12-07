@@ -2,11 +2,11 @@ import { TEXT_ON } from "@bauhaus/tokens";
 import type { FillColor } from "@bauhaus/tokens";
 import type { ToastRecipe } from "./types.ts";
 
-/** Playful toast: a solid `color` fill with an ink frame and the hard shadow. */
-export function toastPlayfulRecipe({ color }: { color: FillColor }): ToastRecipe {
+/** Playful toast: a solid `tone` fill with an ink frame and the hard shadow. */
+export function toastPlayfulRecipe({ tone }: { tone: FillColor }): ToastRecipe {
   return {
     toast: {
-      box: { layout: "row", align: "center", gap: 3, bg: color, fg: TEXT_ON[color], border: { width: 2, color: "ink" }, uppercase: true, font: "display", weight: "black" },
+      box: { layout: "row", align: "center", gap: 3, bg: tone, fg: TEXT_ON[tone], border: { width: 2, color: "ink" }, uppercase: true, font: "display", weight: "black" },
       shadow: "hard",
       focusRing: true,
     },

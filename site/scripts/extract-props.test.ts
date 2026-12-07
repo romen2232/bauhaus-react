@@ -10,7 +10,7 @@ describe("extractProps", () => {
   test("extracts own props", () => {
     const docs = own(extractProps(ENTRY, ["ButtonPlayful"]).ButtonPlayful!);
     expect(docs.find((d) => d.name === "href")).toMatchObject({ required: false });
-    expect(docs.find((d) => d.name === "color")!.type).toContain('"red"');
+    expect(docs.find((d) => d.name === "tone")!.type).toContain('"red"');
   }, 60_000);
 
   test("collapses inherited DOM props into one entry", () => {
@@ -37,7 +37,7 @@ describe("extractProps", () => {
 
   test("reads descriptions from JSDoc", () => {
     const docs = own(extractProps(ENTRY, ["ButtonPlayful"]).ButtonPlayful!);
-    expect(docs.find((d) => d.name === "color")!.description).toContain("Fill color");
+    expect(docs.find((d) => d.name === "tone")!.description).toContain("Fill colour");
   }, 60_000);
 });
 

@@ -25,11 +25,11 @@ it("shows an invalid message in non-red text with a marker, and the circles do n
   expect(marks[marks.length - 1]!).toHaveClass("bg-bh-red");
 });
 
-it("defaults to an ink fill and honours color", () => {
+it("defaults to an ink fill and honours tone", () => {
   const a = render(<RadioGroupPlayful label="A" options={options} />);
   expect(circle(a.container).className).toContain("data-[checked]:bg-bh-ink");
   a.unmount();
-  const b = render(<RadioGroupPlayful label="A" options={options} color="blue" />);
+  const b = render(<RadioGroupPlayful label="A" options={options} tone="blue" />);
   expect(circle(b.container).className).toContain("data-[checked]:bg-bh-blue");
 });
 

@@ -109,7 +109,7 @@ test("the props table lists own props and counts inherited DOM props", () => {
   renderPage(entry);
   const props = screen.getByRole("region", { name: "Props" });
   expect(within(props).getAllByRole("table").length).toBeGreaterThan(0);
-  expect(within(props).getAllByRole("cell", { name: "color" }).length).toBeGreaterThan(0);
+  expect(within(props).getAllByRole("cell", { name: "tone" }).length).toBeGreaterThan(0);
   expect(within(props).getAllByText(/Inherits \d+ DOM props/).length).toBeGreaterThan(0);
 });
 

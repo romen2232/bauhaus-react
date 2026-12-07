@@ -32,11 +32,11 @@ describe("TopBarPlayful", () => {
     expect(screen.getByText("Two")).toBeTruthy();
   });
 
-  it("draws a 1px divider before every cell but the first", async () => {
+  it("draws a 2px ink divider before every cell but the first", async () => {
     await render(<TopBarPlayful brand="Brand" meta={["One"]} action={<Text>Menu</Text>} testID="t" />);
     expect(flat("t-brand").borderLeftWidth).toBeUndefined();
-    expect(flat("t-meta-0")).toMatchObject({ borderLeftWidth: 1, borderLeftColor: color.ink });
-    expect(flat("t-action")).toMatchObject({ borderLeftWidth: 1, borderLeftColor: color.ink });
+    expect(flat("t-meta-0")).toMatchObject({ borderLeftWidth: 2, borderLeftColor: color.ink });
+    expect(flat("t-action")).toMatchObject({ borderLeftWidth: 2, borderLeftColor: color.ink });
   });
 
   it("pushes the action to the end", async () => {

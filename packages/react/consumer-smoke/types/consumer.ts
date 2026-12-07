@@ -11,7 +11,7 @@ import {
 const color: FillColor = "navy";
 // @ts-expect-error not a FillColor: proves FillColor resolved to a real union, not `any`
 const bad: FillColor = "purple";
-const props: ButtonPlayfulProps = { children: "Go", variant: "color", color };
+const props: ButtonPlayfulProps = { children: "Go", variant: "color", tone: color };
 
 const datum: ChartDatum = { label: "Jan", value: 1 };
 const series: ChartSeries = { id: "a", label: "A", data: [datum] };

@@ -6,14 +6,14 @@ const tokens = (s: string) => s.split(" ");
 
 describe("checkboxClasses", () => {
   it("adds the browser cursor and the focus ring on the label and the box, not the recipe", () => {
-    const c = checkboxClasses(checkboxPlayfulRecipe({ color: "ink" }));
+    const c = checkboxClasses(checkboxPlayfulRecipe({ tone: "ink" }));
     expect(tokens(c.button)).toEqual(expect.arrayContaining(["group", "flex", "data-[disabled]:opacity-50", "data-[disabled]:cursor-not-allowed"]));
     expect(c.box).toContain("group-data-[focus-visible]:outline-bh-ink");
   });
 
   it("reads the checked fill from the recipe", () => {
-    expect(tokens(checkboxClasses(checkboxPlayfulRecipe({ color: "blue" })).box)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-blue", "data-[checked]:text-bh-paper"]));
-    expect(tokens(checkboxClasses(checkboxSoftRecipe({ tone: "neutral" })).box)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-charcoal", "rounded-md"]));
+    expect(tokens(checkboxClasses(checkboxPlayfulRecipe({ tone: "blue" })).box)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-blue", "data-[checked]:text-bh-paper"]));
+    expect(tokens(checkboxClasses(checkboxSoftRecipe({ tone: "neutral" })).box)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-charcoal", "rounded-bh-soft-sm"]));
     expect(tokens(checkboxClasses(checkboxSwissRecipe()).box)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-ink", "data-[checked]:text-bh-paper-white"]));
   });
 
@@ -25,7 +25,7 @@ describe("checkboxClasses", () => {
 
 describe("switchClasses", () => {
   it("moves the Playful thumb with a translate and eases it", () => {
-    const c = switchClasses("playful", switchPlayfulRecipe({ color: "ink" }));
+    const c = switchClasses("playful", switchPlayfulRecipe({ tone: "ink" }));
     expect(c.thumb).toContain("data-[checked]:translate-x-6");
     expect(c.thumb).toContain("motion-safe:ease-out");
   });

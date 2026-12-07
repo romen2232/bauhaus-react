@@ -1,15 +1,24 @@
 import type { FillColor } from "@bauhaus/tokens";
+import type { SvgMark } from "../svg-mark.ts";
 import type { LineMarks } from "./types.ts";
 
-const DEFAULT_COLORS: FillColor[] = ["red", "blue", "yellow"];
+const DEFAULT_TONES: FillColor[] = ["red", "blue", "yellow"];
+/** Series differ by dash pattern as well as colour (solid, dashed, dotted), so colour is never the only cue. */
+const DASHES: (SvgMark["dash"] | undefined)[] = [undefined, "6 4", "1 4"];
 
-/** Playful lines: each series in a palette colour over a 7px ink casing; points outlined in ink. */
-export function lineMarksPlayful(colors?: FillColor[]): LineMarks {
-  const cycle = colors && colors.length > 0 ? colors : DEFAULT_COLORS;
-  const colour = (i: number) => cycle[i % cycle.length]!;
+/**
+ * Playful lines: each series in a palette colour over a solid 7px ink casing, so light colours still reach 3:1;
+ * points outlined in ink. The highlighted point (first series) is paper-filled.
+ */
+export function lineMarksPlayful(tones?: FillColor[]): LineMarks {
+  const cycle = tones && tones.length > 0 ? tones : DEFAULT_TONES;
+  const tone = (i: number) => cycle[i % cycle.length]!;
   return {
-    line: (i) => ({ stroke: colour(i), strokeWidth: 3 }),
+    line: (i) => {
+      const dash = DASHES[i % DASHES.length];
+      return { stroke: tone(i), strokeWidth: 3, ...(dash ? { dash } : {}) };
+    },
     casing: { stroke: "ink", strokeWidth: 7 },
-    point: (i) => ({ fill: colour(i), stroke: "ink", strokeWidth: 2 }),
+    point: (i, isHighlighted) => ({ fill: isHighlighted ? "paper" : tone(i), stroke: "ink", strokeWidth: 2 }),
   };
 }

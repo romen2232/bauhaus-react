@@ -22,14 +22,14 @@ it("shows a toast with its text in a Notifications region", () => {
   expect(screen.getByText("We will reply soon")).toBeInTheDocument();
 });
 
-it("default colour is blue with paper text; color='yellow' gives yellow with ink text", () => {
+it("default colour is blue with paper text; tone 'yellow' gives yellow with ink text", () => {
   const { q } = setup();
   act(() => {
     q({ title: "Blue" });
   });
   expect(toastEl()).toHaveClass("bg-bh-blue", "text-bh-paper");
   act(() => {
-    q({ title: "Yellow", color: "yellow" });
+    q({ title: "Yellow", tone: "yellow" });
   });
   const yellow = screen.getByRole("alertdialog", { name: "Yellow" });
   expect(yellow).toHaveClass("bg-bh-yellow", "text-bh-ink");
@@ -42,14 +42,6 @@ it("has a 2px ink border, the hard shadow and uppercase text", () => {
     q({ title: "x" });
   });
   expect(toastEl()).toHaveClass("border-2", "border-bh-ink", "shadow-bh-hard", "uppercase");
-});
-
-it("ignores tone", () => {
-  const { q } = setup();
-  act(() => {
-    q({ title: "x", tone: "red" });
-  });
-  expect(toastEl().className).not.toMatch(/bh-red/);
 });
 
 it("enters with a motion-safe starting-style transition and has no exit animation", () => {
@@ -103,4 +95,12 @@ it("forwards className and ref to the region", () => {
   const region = screen.getByRole("region");
   expect(region).toHaveClass("extra");
   expect(ref.current).toBe(region);
+});
+
+it("falls back to blue for a tone it does not know (a Soft-only tone)", () => {
+  const { q } = setup();
+  act(() => {
+    q({ title: "Neutral", tone: "neutral" });
+  });
+  expect(toastEl()).toHaveClass("bg-bh-blue", "text-bh-paper");
 });

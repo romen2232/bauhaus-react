@@ -21,8 +21,9 @@ describe("footer recipes", () => {
     }
   });
 
-  it("draws hairlines on the Playful and Swiss grid only", () => {
-    expect(footerPlayfulRecipe().grid.box.border).toEqual({ width: 1, color: "rule" });
+  it("draws 2px ink rules on the Playful grid, hairlines on the Swiss grid, and none on Soft", () => {
+    expect(footerPlayfulRecipe().grid.box.border).toEqual({ width: 2, color: "ink" });
+    expect(footerPlayfulRecipe().bottom.box.border).toEqual({ width: 2, color: "ink" });
     expect(footerSwissRecipe().grid.box.border).toEqual({ width: 1, color: "rule" });
     expect(footerSoftRecipe().grid.box.border).toBeUndefined();
     expect(footerSoftRecipe().grid.box.gap).toBe(6);

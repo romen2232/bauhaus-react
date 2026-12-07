@@ -250,7 +250,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft checked 1`
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -264,7 +264,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft default 1`
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -278,7 +278,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft descriptio
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
   "span font-bh-body text-bh-muted-text text-sm",
@@ -293,7 +293,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft disabled 1
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -307,7 +307,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft hidden lab
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body sr-only text-base text-bh-ink",
 ]
@@ -321,7 +321,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft indetermin
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -335,7 +335,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft invalid 1`
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
   "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
@@ -351,7 +351,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft required 1
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
@@ -366,7 +366,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone blue 
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -380,7 +380,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone neutr
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -394,7 +394,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone red c
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]
@@ -408,7 +408,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone yello
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
-  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-md shrink-0 size-6",
+  "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
   "span font-bh-body text-base text-bh-ink",
 ]

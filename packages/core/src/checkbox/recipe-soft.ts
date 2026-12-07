@@ -10,7 +10,7 @@ export function checkboxSoftRecipe({ tone }: { tone: SoftTone }): CheckboxRecipe
     ...toggleFieldPartsRecipe("soft"),
     button: { group: true, box: { layout: "row", align: "start", gap: 3 }, on: { disabled: { opacity: 50 } }, focusRing: false },
     box: {
-      box: { mt: 0.5, layout: "row", align: "center", justify: "center", size: 6, shrink0: true, radius: "md", border: { width: 1, color: "charcoal" }, bg: "sand" },
+      box: { mt: 0.5, layout: "row", align: "center", justify: "center", size: 6, shrink0: true, radius: "softSm", border: { width: 1, color: "charcoal" }, bg: "sand" },
       on: { checked: { bg: SOFT_TONE_FILL[tone], fg: SOFT_TONE_TEXT_ON[tone] }, invalid: INVALID_CONTROL.soft },
       focusRing: false,
     },

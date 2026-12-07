@@ -103,7 +103,7 @@ export const MEDIA: DocEntry[] = [
           description="Identity for a modular furniture maker."
           tag={{ label: "Brand" }}
           headingLevel={3}
-          {...(look === "playful" ? { color: v.color } : {})}
+          {...(look === "playful" ? { tone: v.color } : {})}
           className="w-full max-w-xs"
         />
       ),

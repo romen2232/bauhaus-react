@@ -13,7 +13,7 @@ const looks = [
 
 describe("switch recipes", () => {
   it("defaults to an ink fill in Playful and a neutral tone in Soft", () => {
-    expect(SWITCH_DEFAULTS).toEqual({ playful: { color: "ink" }, soft: { tone: "neutral" } });
+    expect(SWITCH_DEFAULTS).toEqual({ playful: { tone: "ink" }, soft: { tone: "neutral" } });
   });
 
   it.each(looks)("%s defines every slot", (_look, recipe) => {
@@ -49,8 +49,8 @@ describe("switch recipes", () => {
   });
 
   it("Playful on-fill uses the colour and its readable text colour on the track", () => {
-    expect(switchPlayfulRecipe({ color: "yellow" }).track.on?.checked).toEqual({ bg: "yellow", fg: TEXT_ON.yellow });
-    expect(switchPlayfulRecipe({ color: "ink" }).thumb.on?.checked?.bg).toBe("paperWhite");
+    expect(switchPlayfulRecipe({ tone: "yellow" }).track.on?.checked).toEqual({ bg: "yellow", fg: TEXT_ON.yellow });
+    expect(switchPlayfulRecipe({ tone: "ink" }).thumb.on?.checked?.bg).toBe("paperWhite");
   });
 
   it("Soft on-fill uses the tone on the track", () => {

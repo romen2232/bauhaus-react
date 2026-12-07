@@ -34,8 +34,14 @@ describe("IconButtonSwiss", () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it("defaults to an outlined circle", async () => {
+  it("defaults to a solid circle, like ButtonSwiss", async () => {
     await render(<IconButtonSwiss aria-label="a">x</IconButtonSwiss>);
+    expect(style()).toMatchObject({ backgroundColor: color.ink, borderRadius: 9999 });
+    expect(style().borderWidth).toBeUndefined();
+  });
+
+  it("draws the outline variant as a 1px ink ring", async () => {
+    await render(<IconButtonSwiss aria-label="a" variant="outline">x</IconButtonSwiss>);
     expect(style()).toMatchObject({ borderWidth: 1, borderColor: color.ink, borderRadius: 9999 });
   });
 });

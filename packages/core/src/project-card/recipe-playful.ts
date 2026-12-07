@@ -5,10 +5,10 @@ import type { Recipe } from "../recipe/types.ts";
 type Slots = "root" | "tag" | "initial" | "title" | "description" | "media" | "arrow";
 
 /** Playful project card: full-bleed colour with a giant initial; hover lifts it onto a large hard shadow. */
-export function projectCardPlayfulRecipe(o: { color: FillColor }): Recipe<Slots> {
+export function projectCardPlayfulRecipe(o: { tone: FillColor }): Recipe<Slots> {
   return {
     root: {
-      box: { layout: "column", gap: 3, minH: 96, p: 6, radius: "none", bg: o.color, fg: TEXT_ON[o.color] },
+      box: { layout: "column", gap: 3, minH: 96, p: 6, radius: "none", bg: o.tone, fg: TEXT_ON[o.tone] },
       lift: "large",
       focusRing: true,
     },

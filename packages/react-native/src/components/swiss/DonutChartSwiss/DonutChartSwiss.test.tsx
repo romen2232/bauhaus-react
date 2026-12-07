@@ -57,4 +57,9 @@ describe("DonutChartSwiss", () => {
     await rerender(<DonutChartSwiss title="Share" data={[{ label: "A", value: Number.NaN }]} />);
     expect(screen.getByRole("image")).toBeTruthy();
   });
+
+  it("draws square legend swatches", async () => {
+    await render(<DonutChartSwiss testID="c" title="Share" data={four} />);
+    for (const i of [0, 1, 2]) expect(screen.getByTestId(`c-swatch-${i}`, HID).type).toBe("RNSVGRect");
+  });
 });

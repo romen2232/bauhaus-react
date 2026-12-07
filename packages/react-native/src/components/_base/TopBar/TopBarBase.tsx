@@ -16,13 +16,14 @@ export type TopBarBaseProps = NativeViewExtras & {
 
 /**
  * Internal: a header row of cells. `meta` shows from the md width, like the web `md:block`.
- * A root with a border is a ruled bar: every cell after the first gets a 1px left rule in that colour (web `divide-x`).
+ * A root with a border is a ruled bar: every cell after the first gets a left rule in that colour and width (web `divide-x`).
  */
 export function TopBarBase({ recipe, brand, meta = [], action, style, testID }: TopBarBaseProps) {
   const wide = useIsWide();
   const s = toStyles(recipe, { pressed: false, reducedMotion: false });
   const border = recipe.root.box.border;
   const rule = border && border.color !== "transparent" ? hexOf(border.color) : undefined;
+  const ruleWidth = border?.width ?? 1;
   const inherit = { color: s.root.label.color };
   const id = (name: string) => testID && `${testID}-${name}`;
   const cells: { key: string; slot: "brand" | "meta" | "action"; content: ReactNode; testID?: string }[] = [
@@ -36,7 +37,7 @@ export function TopBarBase({ recipe, brand, meta = [], action, style, testID }: 
         <View
           key={c.key}
           testID={c.testID}
-          style={[s[c.slot].container, i > 0 && rule ? { borderLeftWidth: 1, borderLeftColor: rule } : null]}
+          style={[s[c.slot].container, i > 0 && rule ? { borderLeftWidth: ruleWidth, borderLeftColor: rule } : null]}
         >
           {labelChildren(c.content, [inherit, s[c.slot].label])}
         </View>

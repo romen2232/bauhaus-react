@@ -5,7 +5,7 @@ import { StackCardPlayful } from "./StackCardPlayful";
 it("colours the spine (red by default)", () => {
   const { container, rerender } = render(<StackCardPlayful>Room</StackCardPlayful>);
   expect(container.querySelector("[aria-hidden='true']")).toHaveClass("bg-bh-red");
-  rerender(<StackCardPlayful color="blue">Room</StackCardPlayful>);
+  rerender(<StackCardPlayful tone="blue">Room</StackCardPlayful>);
   expect(container.querySelector("[aria-hidden='true']")).toHaveClass("bg-bh-blue");
 });
 

@@ -11,7 +11,7 @@ describe("top bar recipes", () => {
   });
 
   it("rules the Playful and Swiss bars along the bottom and leaves Soft ruleless with a rounded bottom", () => {
-    expect(topBarPlayfulRecipe().root.box).toMatchObject({ borderSide: "bottom", border: { width: 1, color: "ink" } });
+    expect(topBarPlayfulRecipe().root.box).toMatchObject({ borderSide: "bottom", border: { width: 2, color: "ink" } });
     expect(topBarSwissRecipe().root.box).toMatchObject({ borderSide: "bottom", border: { width: 1, color: "rule" } });
     expect(topBarSoftRecipe().root.box).toMatchObject({ radius: "soft", radiusSide: "bottom" });
     expect(topBarSoftRecipe().root.box.border).toBeUndefined();

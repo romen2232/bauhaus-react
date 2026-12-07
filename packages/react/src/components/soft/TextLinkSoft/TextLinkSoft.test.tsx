@@ -13,9 +13,17 @@ it("shows the chosen arrow", () => {
   expect(container.querySelector('[aria-hidden="true"]')).toHaveTextContent("↓");
 });
 
-it("has no underline", () => {
+it("is underlined at rest with a subtle decoration that firms up on hover", () => {
   render(<TextLinkSoft href="/x">See times</TextLinkSoft>);
-  expect(screen.getByRole("link")).toHaveClass("no-underline");
+  const link = screen.getByRole("link");
+  expect(link).toHaveClass("underline", "underline-offset-4", "decoration-bh-charcoal/40");
+  expect(link).toHaveClass("hover:decoration-bh-ink", "hover:decoration-2");
+  expect(link.className).not.toMatch(/no-underline/);
+});
+
+it("still defaults to the right arrow", () => {
+  const { container } = render(<TextLinkSoft href="/x">See times</TextLinkSoft>);
+  expect(container.querySelector('[aria-hidden="true"]')).toHaveTextContent("→");
 });
 
 it("forwards className and ref", () => {

@@ -5,7 +5,7 @@ import type { NativeViewExtras } from "../../../lib/native-extras";
 
 export type StackCardSwissProps = StackCardSwissOwnProps & NativeViewExtras;
 
-/** Swiss list card with one 2px accent spine. */
-export function StackCardSwiss(props: StackCardSwissProps) {
-  return <StackCardBase {...props} recipe={stackCardSwissRecipe()} />;
+/** Swiss list card with a 2px ink spine; the accent spine is opt-in via `accent`. */
+export function StackCardSwiss({ accent, ...props }: StackCardSwissProps) {
+  return <StackCardBase {...props} recipe={stackCardSwissRecipe({ accent })} />;
 }

@@ -10,7 +10,7 @@ import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
 export type SkewBarProps = SkewBarOwnProps & NativeViewExtras & { ref?: ViewRef };
 
 /** Parallelogram bar with an optional flat offset duplicate behind it (Courageously). Decorative. */
-export function SkewBar({ color = "orange", shadowColor, label, style, testID, ref }: SkewBarProps) {
+export function SkewBar({ color = "yellow", shadowColor, label, style, testID, ref }: SkewBarProps) {
   const id = (part: string) => (testID ? `${testID}-${part}` : undefined);
   return (
     <View ref={ref} testID={testID} style={[{ alignSelf: "flex-start" }, style]} {...HIDDEN}>

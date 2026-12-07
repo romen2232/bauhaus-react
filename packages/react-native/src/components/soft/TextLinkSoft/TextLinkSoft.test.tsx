@@ -40,11 +40,11 @@ describe("TextLinkSoft", () => {
     expect(screen.getByText(/↗/, { includeHiddenElements: true })).toBeTruthy();
   });
 
-  it("turns charcoal while pressed", async () => {
+  it("is underlined at rest with a faint charcoal rule that firms up to ink while pressed", async () => {
     await render(<TextLinkSoft href="/d">docs</TextLinkSoft>);
     const link = () => StyleSheet.flatten(screen.getByRole("link", { name: /docs/ }).props.style);
-    expect(link().color).toBe(color.ink);
+    expect(link()).toMatchObject({ color: color.ink, textDecorationLine: "underline", textDecorationColor: "rgba(70,70,70,0.4)" });
     await fireEvent(screen.getByRole("link", { name: /docs/ }), "pressIn");
-    expect(link().color).toBe(color.charcoal);
+    expect(link()).toMatchObject({ color: color.ink, textDecorationLine: "underline", textDecorationColor: color.ink });
   });
 });

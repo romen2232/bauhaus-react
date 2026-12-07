@@ -31,7 +31,7 @@ it("defaults to a neutral tone and honours tone", () => {
 it("has the look box: 1px charcoal outline on sand", () => {
   const { container } = render(<CheckboxSoft label="A" />);
   const box = container.querySelector("[aria-hidden]")!;
-  for (const c of ["border", "border-bh-charcoal", "bg-bh-sand", "rounded-md"]) expect(box).toHaveClass(c);
+  for (const c of ["border", "border-bh-charcoal", "bg-bh-sand", "rounded-bh-soft-sm"]) expect(box).toHaveClass(c);
 });
 
 it("merges className onto the root", () => {

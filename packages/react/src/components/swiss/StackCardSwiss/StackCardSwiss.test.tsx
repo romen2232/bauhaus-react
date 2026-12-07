@@ -2,9 +2,23 @@ import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import { StackCardSwiss } from "./StackCardSwiss";
 
-it("has a decorative 2px accent spine", () => {
+it("has a decorative 2px ink spine by default", () => {
   const { container } = render(<StackCardSwiss>Account A</StackCardSwiss>);
-  expect(container.querySelector('[aria-hidden="true"]')).toHaveClass("bg-bh-accent", "w-0.5");
+  const spine = container.querySelector('[aria-hidden="true"]');
+  expect(spine).toHaveClass("bg-bh-ink", "w-0.5");
+  expect(spine!.className).not.toMatch(/bh-accent/);
+});
+
+it("takes the accent spine only when accent is set", () => {
+  const { container } = render(<StackCardSwiss accent>Account A</StackCardSwiss>);
+  const spine = container.querySelector('[aria-hidden="true"]');
+  expect(spine).toHaveClass("bg-bh-accent", "w-0.5");
+  expect(spine!.className).not.toMatch(/bg-bh-ink/);
+});
+
+it("does not leak accent to the DOM", () => {
+  render(<StackCardSwiss accent>Account A</StackCardSwiss>);
+  expect(screen.getByText("Account A").closest("[accent]")).toBeNull();
 });
 
 it("renders the action", () => {

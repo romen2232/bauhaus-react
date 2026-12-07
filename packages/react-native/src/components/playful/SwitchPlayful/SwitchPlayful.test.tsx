@@ -82,7 +82,7 @@ describe("SwitchPlayful", () => {
 
 describe("SwitchPlayful look", () => {
   it("has an ink-bordered pill filled with the colour and a 24px thumb travel", async () => {
-    await render(<SwitchPlayful label="Alerts" defaultSelected color="red" testID="sw" />);
+    await render(<SwitchPlayful label="Alerts" defaultSelected tone="red" testID="sw" />);
     expect(track()).toMatchObject({ borderWidth: 2, borderColor: color.ink, backgroundColor: color.red });
     expect(thumb()).toMatchObject({ backgroundColor: color.paperWhite });
     expect(travel(thumb())).toBe(24);

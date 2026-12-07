@@ -19,4 +19,12 @@ describe("ButtonSwiss", () => {
     await render(<ButtonSwiss variant="outline">Go</ButtonSwiss>);
     expect(style().backgroundColor).toBe("transparent");
   });
+
+  it("is square at every size", async () => {
+    for (const size of ["sm", "md", "lg"] as const) {
+      const { unmount } = await render(<ButtonSwiss size={size}>Go</ButtonSwiss>);
+      expect(style().borderRadius).toBeUndefined();
+      await unmount();
+    }
+  });
 });

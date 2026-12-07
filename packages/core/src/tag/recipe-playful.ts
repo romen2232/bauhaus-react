@@ -3,7 +3,7 @@ import type { FillColor } from "@bauhaus/tokens";
 import type { Recipe } from "../recipe/types.ts";
 
 /** Playful tag: sharp, solid fill, contrast-safe text. */
-export function tagPlayfulRecipe(o: { color: FillColor }): Recipe<"root"> {
+export function tagPlayfulRecipe(o: { tone: FillColor }): Recipe<"root"> {
   return {
     root: {
       box: {
@@ -11,8 +11,8 @@ export function tagPlayfulRecipe(o: { color: FillColor }): Recipe<"root"> {
         px: 2,
         py: 1,
         radius: "none",
-        bg: o.color,
-        fg: TEXT_ON[o.color],
+        bg: o.tone,
+        fg: TEXT_ON[o.tone],
         font: "body",
         weight: "semibold",
         text: "label11",

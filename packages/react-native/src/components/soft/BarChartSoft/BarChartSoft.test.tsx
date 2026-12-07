@@ -13,4 +13,9 @@ describe("BarChartSoft", () => {
     expect(svgProps("c-bar-0").rx).toBe(6);
     expect(svgProps("c-bar-1").fill).toEqual(svgColor(color.red));
   });
+
+  it("highlights in red by default, the Kandinsky bar", async () => {
+    await render(<BarChartSoft testID="c" title="Sales" data={data} highlight="Feb" />);
+    expect(svgProps("c-bar-1").fill).toEqual(svgColor(color.red));
+  });
 });

@@ -23,7 +23,7 @@ export const Colors: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       {colors.map((c) => (
-        <SwitchPlayful key={c} label={c} color={c} defaultSelected />
+        <SwitchPlayful key={c} label={c} tone={c} defaultSelected />
       ))}
     </div>
   ),

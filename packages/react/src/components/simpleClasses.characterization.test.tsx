@@ -94,7 +94,7 @@ const on = (v: boolean) => (v ? "with" : "without");
 // --- Tag
 {
   const cases: Case[] = [];
-  for (const color of FILLS) cases.push([`TagPlayful ${color}`, <TagPlayful color={color}>New</TagPlayful>]);
+  for (const color of FILLS) cases.push([`TagPlayful ${color}`, <TagPlayful tone={color}>New</TagPlayful>]);
   for (const tone of TONES) cases.push([`TagSoft ${tone}`, <TagSoft tone={tone}>New</TagSoft>]);
   cases.push(["TagSwiss default", <TagSwiss>New</TagSwiss>]);
   run("Tag", cases);
@@ -164,7 +164,7 @@ const on = (v: boolean) => (v ? "with" : "without");
         `ProjectCardPlayful ${color}/${label(t, m, d)}`,
         <ProjectCardPlayful
           href="/p"
-          color={color}
+          tone={color}
           initial="T"
           title="Lorem"
           tag={t ? { label: "New" } : undefined}
@@ -237,7 +237,7 @@ const on = (v: boolean) => (v ? "with" : "without");
     for (const a of bool)
       cases.push([
         `StackCardPlayful ${color}/${on(a)} action`,
-        <StackCardPlayful color={color} action={a ? action : undefined}>
+        <StackCardPlayful tone={color} action={a ? action : undefined}>
           Room
         </StackCardPlayful>,
       ]);

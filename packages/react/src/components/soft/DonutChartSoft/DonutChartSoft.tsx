@@ -10,7 +10,7 @@ export type DonutChartSoftProps = DonutChartProps & {
   tone?: SoftTone;
 };
 
-const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend } = CHART_CLASSES.soft;
+const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, swatchShape } = CHART_CLASSES.soft;
 
 /**
  * Soft donut chart: slices cycle three charcoal tints (the triad is reserved for meaning), separated
@@ -20,7 +20,7 @@ export function DonutChartSoft({ tone = "blue", ...props }: DonutChartSoftProps)
   return (
     <DonutChartBase
       {...props}
-      classes={{ root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, ...donutClasses(donutMarksSoft(tone)) }}
+      classes={{ root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, swatchShape, ...donutClasses(donutMarksSoft(tone)) }}
       maxSlices={DONUT_MAX_SLICES.soft}
     />
   );

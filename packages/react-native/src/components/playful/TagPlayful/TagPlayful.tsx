@@ -6,7 +6,7 @@ import type { NativeViewExtras } from "../../../lib/native-extras";
 export type TagPlayfulProps = TagPlayfulOwnProps & NativeViewExtras;
 
 /** Playful solid-colour label: sharp, ink or paper text chosen for contrast. */
-export function TagPlayful({ color, ...rest }: TagPlayfulProps) {
-  const { root } = tagPlayfulRecipe({ color: color ?? TAG_DEFAULTS.playful.color });
+export function TagPlayful({ tone, ...rest }: TagPlayfulProps) {
+  const { root } = tagPlayfulRecipe({ tone: tone ?? TAG_DEFAULTS.playful.tone });
   return <TagBase {...rest} recipe={root} />;
 }

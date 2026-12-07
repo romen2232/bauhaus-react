@@ -7,7 +7,7 @@ import { SparklineSwiss } from "./SparklineSwiss/SparklineSwiss";
 
 /** Swiss charts: no other look's colours, no radius, shadow, translate, heavy weights or thick strokes. */
 const FORBIDDEN_SWISS_CHART =
-  /^((fill|stroke)-bh-(red|yellow|blue|navy|sky|pink|orange|sand|paper|teal|khaki)|text-bh-yellow|rounded.*|shadow.*|-?translate-.*|font-bh-(display|body)|font-(medium|semibold|bold|extrabold|black)|border-(2|4|8)|stroke-(2|3|4)|stroke-\[[2-9]px\])$/;
+  /^((fill|stroke)-bh-(red|yellow|blue|navy|sky|pink|orange|sand|paper)|text-bh-yellow|rounded.*|shadow.*|-?translate-.*|font-bh-(display|body)|font-(medium|semibold|bold|extrabold|black)|border-(2|4|8)|stroke-(2|3|4)|stroke-\[[2-9]px\])$/;
 
 const data = [
   { label: "Jan", value: 12 },

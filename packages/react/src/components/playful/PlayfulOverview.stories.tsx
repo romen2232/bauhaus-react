@@ -88,7 +88,7 @@ export const AllComponents: StoryObj = {
         <div className="flex flex-wrap items-center gap-4">
           <ButtonPlayful>Lorem</ButtonPlayful>
           <ButtonPlayful variant="outline">Ipsum</ButtonPlayful>
-          <ButtonPlayful variant="color" color="red">
+          <ButtonPlayful variant="color" tone="red">
             Dolor
           </ButtonPlayful>
           <IconButtonPlayful aria-label="Next">→</IconButtonPlayful>
@@ -103,17 +103,17 @@ export const AllComponents: StoryObj = {
       <Section title="Labels">
         <div className="flex flex-wrap gap-3">
           <TagPlayful>Lorem</TagPlayful>
-          <TagPlayful color="pink">Ipsum</TagPlayful>
+          <TagPlayful tone="pink">Ipsum</TagPlayful>
           <ChipPlayful>Dolor sit</ChipPlayful>
         </div>
       </Section>
       <Section title="Cards">
         <div className="grid gap-6 md:grid-cols-3">
-          <ProjectCardPlayful href="#" initial="L" title="Lorem" description="Ipsum dolor" color="sky" />
+          <ProjectCardPlayful href="#" initial="L" title="Lorem" description="Ipsum dolor" tone="sky" />
           <CardPlayful header="Lorem">Ipsum dolor sit amet.</CardPlayful>
           <div className="flex flex-col gap-3">
-            <StackCardPlayful color="yellow">Lorem</StackCardPlayful>
-            <StackCardPlayful color="blue">Ipsum</StackCardPlayful>
+            <StackCardPlayful tone="yellow">Lorem</StackCardPlayful>
+            <StackCardPlayful tone="blue">Ipsum</StackCardPlayful>
           </div>
         </div>
       </Section>
@@ -165,7 +165,7 @@ export const AllComponents: StoryObj = {
         <TablePlayful
           aria-label="Projects"
           columns={projectColumns((row) => (
-            <TagPlayful color={row.status === "live" ? "blue" : "yellow"} className="border-2 border-bh-ink">
+            <TagPlayful tone={row.status === "live" ? "blue" : "yellow"} className="border-2 border-bh-ink">
               {row.status}
             </TagPlayful>
           ))}

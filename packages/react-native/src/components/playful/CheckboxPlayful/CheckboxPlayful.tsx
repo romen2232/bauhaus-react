@@ -6,10 +6,12 @@ import { CheckboxBase } from "../../_base/Checkbox/CheckboxBase";
 
 export type CheckboxPlayfulProps = CheckboxOwnProps & NativeViewExtras & {
   /** Checked fill. Defaults to `ink`. */
-  color?: FillColor;
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
 };
 
 /** Playful checkbox. */
-export function CheckboxPlayful({ color = CHECKBOX_DEFAULTS.playful.color, ...props }: CheckboxPlayfulProps) {
-  return <CheckboxBase {...props} recipe={checkboxPlayfulRecipe({ color })} />;
+export function CheckboxPlayful({ tone = CHECKBOX_DEFAULTS.playful.tone, ...props }: CheckboxPlayfulProps) {
+  return <CheckboxBase {...props} recipe={checkboxPlayfulRecipe({ tone })} />;
 }

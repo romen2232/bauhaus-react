@@ -20,9 +20,9 @@ describe("SkewBar", () => {
     expect(shadow.transform).toEqual([{ translateX: 8 }, { translateY: 8 }, { skewX: "-12deg" }]);
   });
 
-  it("is hidden from accessibility and orange by default", async () => {
+  it("is hidden from accessibility and yellow by default", async () => {
     await render(<SkewBar testID="b" />);
     expect(screen.getByTestId("b", HID).props.accessibilityElementsHidden).toBe(true);
-    expect(StyleSheet.flatten(screen.getByTestId("b-bar", HID).props.style).backgroundColor).toBe(HEX.orange);
+    expect(StyleSheet.flatten(screen.getByTestId("b-bar", HID).props.style).backgroundColor).toBe(HEX.yellow);
   });
 });

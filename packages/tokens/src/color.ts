@@ -15,8 +15,6 @@ export const color = {
   pink: "#ff77a8",
   orange: "#f06030",
   sand: "#f5cf8a",
-  teal: "#0c3c54",
-  khaki: "#b4a890",
 } as const;
 
 /** The Swiss accent follows red. It is a reference, so a user who overrides `--color-bh-red` moves it too. */
@@ -26,7 +24,7 @@ export type ColorToken = keyof typeof color | "accent";
 
 /** Contrast notes emitted next to the variable in theme.css. */
 export const colorNotes: Partial<Record<ColorToken, string>> = {
-  muted: "decoration only: fails text contrast",
+  muted: "decoration, or text on charcoal/ink only: fails contrast on paper",
   yellow: "fill only, never text",
 };
 
@@ -40,5 +38,4 @@ export const colorGroups: readonly { title: string; keys: readonly ColorToken[];
     title: "Swiss single accent: fills, rules and text >= 24px only (fails AA for small text)",
     keys: ["accent"],
   },
-  { title: "Reserved for later looks", keys: ["teal", "khaki"] },
 ];

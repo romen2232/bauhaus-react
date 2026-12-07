@@ -10,14 +10,14 @@ export type LineChartSoftProps = LineChartProps & {
   tone?: SoftTone;
 };
 
-const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.soft;
+const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend } = CHART_CLASSES.soft;
 
 /** Soft line chart: charcoal lines told apart by dash pattern, one highlighted point in a tone, no gridlines. */
 export function LineChartSoft({ tone = "blue", ...props }: LineChartSoftProps) {
   return (
     <LineChartBase
       {...(props as LineChartProps)}
-      classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, ...lineClasses(lineMarksSoft(tone)) }}
+      classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend, ...lineClasses(lineMarksSoft(tone)) }}
       {...LINE_LOOK.soft}
     />
   );

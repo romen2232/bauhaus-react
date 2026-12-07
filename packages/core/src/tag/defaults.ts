@@ -1,4 +1,4 @@
 export const TAG_DEFAULTS = {
-  playful: { color: "yellow" },
+  playful: { tone: "yellow" },
   soft: { tone: "neutral" },
 } as const;

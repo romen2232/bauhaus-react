@@ -19,5 +19,5 @@ export default meta;
 type Story = StoryObj<typeof BarChartPlayful>;
 
 export const Default: Story = {};
-export const CustomColors: Story = { args: { colors: ["navy", "pink", "orange"] } };
+export const CustomColors: Story = { args: { tones: ["navy", "pink", "orange"] } };
 export const HiddenTitle: Story = { args: { hideTitle: true, showValues: true } };

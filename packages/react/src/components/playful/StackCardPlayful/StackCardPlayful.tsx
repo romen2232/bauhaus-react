@@ -3,11 +3,16 @@ import type { FillColor } from "@bauhaus/tokens";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { StackCardBase, type StackCardBaseProps } from "../../_base/StackCard/StackCardBase.js";
 
-export type StackCardPlayfulProps = Omit<StackCardBaseProps, "classes" | "color"> & { color?: FillColor };
+export type StackCardPlayfulProps = Omit<StackCardBaseProps, "classes"> & {
+  /** Spine colour. Defaults to red. */
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
+};
 
 /** List card with a coloured spine along its left edge (Mobile stacked cards). */
-export function StackCardPlayful({ color = STACK_CARD_DEFAULTS.playful.color, ...props }: StackCardPlayfulProps) {
-  const { root, spine, body, action } = stackCardPlayfulRecipe({ color });
+export function StackCardPlayful({ tone = STACK_CARD_DEFAULTS.playful.tone, ...props }: StackCardPlayfulProps) {
+  const { root, spine, body, action } = stackCardPlayfulRecipe({ tone });
   return (
     <StackCardBase
       {...props}

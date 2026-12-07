@@ -12,7 +12,7 @@ const looks = [
 
 describe("radio group recipes", () => {
   it("defaults to an ink fill in Playful and a neutral tone in Soft", () => {
-    expect(RADIO_GROUP_DEFAULTS).toEqual({ playful: { color: "ink" }, soft: { tone: "neutral" } });
+    expect(RADIO_GROUP_DEFAULTS).toEqual({ playful: { tone: "ink" }, soft: { tone: "neutral" } });
   });
 
   it.each(looks)("%s defines every slot", (_look, recipe) => {
@@ -64,7 +64,7 @@ describe("radio group recipes", () => {
   });
 
   it("Playful circle is a 2px ink ring on white that fills with the colour with matching text", () => {
-    const r = radioGroupPlayfulRecipe({ color: "red" });
+    const r = radioGroupPlayfulRecipe({ tone: "red" });
     expect(r.circle.box.border).toEqual({ width: 2, color: "ink" });
     expect(r.circle.box.bg).toBe("paperWhite");
     expect(r.circle.on?.checked?.bg).toBe("red");

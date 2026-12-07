@@ -31,7 +31,7 @@ describe("project card recipes", () => {
   });
 
   it("fills the Playful card with its colour, contrast-safe text, and a large hover lift", () => {
-    const { root } = projectCardPlayfulRecipe({ color: "blue" });
+    const { root } = projectCardPlayfulRecipe({ tone: "blue" });
     expect(root.box).toMatchObject({ bg: "blue", fg: "paper" });
     expect(root.lift).toBe("large");
   });
