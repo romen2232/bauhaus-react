@@ -35,6 +35,27 @@ export function jsxTags(code: string): Tag[] {
   return tags;
 }
 
+/** Text written directly inside a `<View>`: React Native throws on raw strings outside `<Text>`. */
+export function rawTextInViews(code: string): string[] {
+  return [...code.matchAll(/<View\b[^>]*>([^<{]*)/g)].map((m) => m[1]!.trim()).filter(Boolean);
+}
+
+/**
+ * `href`, `src` and `uri` values a device cannot open: anything without a URL scheme. A relative `href`
+ * is allowed next to an `onPress` in the same object or tag, which is then what navigates.
+ */
+export function relativeTargets(code: string): string[] {
+  return [...code.matchAll(/\b(href|src|uri)(?:=|:\s*)["'`]([^"'`]*)["'`]/g)]
+    .filter((m) => !/^[a-z][a-z0-9+.-]*:/i.test(m[2]!))
+    .filter((m) => {
+      if (m[1] !== "href") return true;
+      const start = Math.max(code.lastIndexOf("{", m.index), code.lastIndexOf("<", m.index));
+      const ends = ["}", ">"].map((c) => code.indexOf(c, m.index)).filter((i) => i >= 0);
+      return !code.slice(start, Math.min(...ends)).includes("onPress");
+    })
+    .map((m) => `${m[1]}=${m[2]}`);
+}
+
 const imported = (code: string) =>
   new Set([...code.matchAll(/import \{([^}]*)\} from "([^"]+)"/g)].flatMap((m) => m[1]!.split(",").map((s) => s.trim())));
 
@@ -52,6 +73,12 @@ test("reads the JSX it checks", () => {
   ]);
 });
 
+test("finds raw text in views and relative targets", () => {
+  expect(rawTextInViews('<View style={{ a: 1 }}>Hi</View><View><Text>ok</Text></View>')).toEqual(["Hi"]);
+  expect(relativeTargets('<A href="/a" b={{ uri: "pic.png" }} src="https://x.y/z" c={{ uri: `data:x` }} />')).toEqual(["href=/a", "uri=pic.png"]);
+  expect(relativeTargets('items={[{ href: "home", onPress: go }, { href: "stats" }]} <B href="/x" onPress={go} />')).toEqual(["href=stats"]);
+});
+
 describe.each(cases)("native snippet %s / %s", (_slug, _look, snippet) => {
   test("imports from bauhaus-react-native only", () => {
     expect(snippet).toContain('from "bauhaus-react-native"');
@@ -62,6 +89,14 @@ describe.each(cases)("native snippet %s / %s", (_slug, _look, snippet) => {
     const dom = jsxTags(snippet).filter((t) => /^[a-z]/.test(t.name));
     expect(dom.map((t) => t.name)).toEqual([]);
     expect(snippet).not.toMatch(/className|onClick|preventDefault/);
+  });
+
+  test("puts text only inside <Text>, never directly in a <View>", () => {
+    expect(rawTextInViews(snippet)).toEqual([]);
+  });
+
+  test("links and images use URLs a device can open", () => {
+    expect(relativeTargets(snippet)).toEqual([]);
   });
 
   test("imports every component it renders", () => {

@@ -38,11 +38,19 @@ export const MEDIA: DocEntry[] = [
       { playful: AudioPlayerPlayful, swiss: AudioPlayerSwiss, soft: AudioPlayerSoft },
       (C, v) => <C src={AUDIO} title={text(v, "title")} className="w-full" />,
       (n) => `${imports(n)}\n\n<${n} src="/audio/demo.mp3" title="Demo track" />`,
+      // Native has no audio engine: the player shows and drives the state of your audio library.
+      (n) =>
+        `${nativeImports(n)}\n\n// status and player come from your audio library, e.g. expo-audio\n<${n}\n  src="https://example.com/demo.mp3"\n  title="Demo track"\n  playing={status.playing}\n  currentTime={status.currentTime}\n  duration={status.duration}\n  onPlayingChange={(play) => (play ? player.play() : player.pause())}\n  onSeek={(seconds) => player.seekTo(seconds)}\n/>`,
     ),
     controls: [{ prop: "title", kind: "text", initial: "Demo track" }],
     dos: ["Always give it a title: it names the play button.", "Pass a captions track as children when the audio has speech.", "Soft: pass renderTime to restyle the elapsed and total time; the default is a large numeral."],
     donts: ["Do not autoplay."],
     a11y: ["The seek control is a slider with arrow-key support.", "Play and pause are one button whose name changes with the state."],
+    native: {
+      purpose: "The controls of an audio player: a play button, a seek slider and the elapsed time. Drive it from your audio library.",
+      dos: ["Always give it a title: it names the play button.", "Pass playing, currentTime and duration from your audio library's status, and handle onPlayingChange and onSeek; src and children have no effect on native.", "Soft: pass renderTime to restyle the elapsed and total time; the default is a large numeral."],
+      a11y: ["The seek control is one adjustable element: swipe up or down to seek by 5 seconds.", "Play and pause are one button whose name changes with the state."],
+    },
   },
   {
     slug: "card",
@@ -68,6 +76,10 @@ export const MEDIA: DocEntry[] = [
     dos: ["Use href for a card that is one big link; avoid links inside it then."],
     donts: ["Do not nest cards."],
     a11y: ["An article element, or one anchor when it has href.", "Link cards show a focus ring around the whole card."],
+    native: {
+      dos: ["Use href or onPress for a card that is one big pressable; avoid pressables inside it then."],
+      a11y: ["A plain view, or one pressable with the link role when it has href or onPress.", "Pressing a link card shows the look's pressed colours."],
+    },
   },
   {
     slug: "stack-card",
@@ -122,6 +134,8 @@ export const MEDIA: DocEntry[] = [
       ),
       (n, look) =>
         `${imports(n)}\n\n<${n} href="/components" initial="C" title="Components" description="Buttons, forms and charts in three looks." tag={{ label: "Web" }}${look === "playful" ? ' tone="red"' : ""} />`,
+      (n, look) =>
+        `${nativeImports(n)}\n\n<${n} onPress={openComponents} initial="C" title="Components" description="Buttons, forms and charts in three looks." tag={{ label: "Native" }}${look === "playful" ? ' tone="red"' : ""} />`,
     ),
     controls: [
       { prop: "title", kind: "text", initial: "Components" },
@@ -130,6 +144,10 @@ export const MEDIA: DocEntry[] = [
     dos: ["Set headingLevel so the title fits the page outline."],
     donts: ["Do not use a long title: the card is built for one or two words."],
     a11y: ["The whole card is one link named by its title.", "The giant initial is decorative and hidden from assistive tech."],
+    native: {
+      dos: ["Keep the title short; headingLevel has no effect on native, where there are no heading levels."],
+      a11y: ["The whole card is one pressable named by its title.", "The giant initial is decorative and hidden from screen readers."],
+    },
   },
   {
     slug: "avatar",
@@ -148,6 +166,7 @@ export const MEDIA: DocEntry[] = [
         />
       ),
       snippet: `${imports("Avatar")}\n\n<Avatar src="/img/avatar.jpg" alt="Profile picture" rings={2} size="lg" />`,
+      nativeSnippet: `${nativeImports("Avatar")}\n\n<Avatar src="https://example.com/avatar.jpg" alt="Profile picture" rings={2} size="lg" />`,
     },
     controls: [
       { prop: "rings", kind: "select", options: ["0", "1", "2", "3"], initial: "2" },
@@ -156,6 +175,9 @@ export const MEDIA: DocEntry[] = [
     dos: ["Describe the person in alt, or pass an empty alt if the name is next to it."],
     donts: ["Do not crop faces to fit: the circle is the crop."],
     a11y: ["alt is required by the type."],
+    native: {
+      a11y: ["alt is required by the type and becomes the image's accessibility label; an empty alt hides it from screen readers."],
+    },
   },
   {
     slug: "media-block",
@@ -169,11 +191,15 @@ export const MEDIA: DocEntry[] = [
         <MediaBlock src={DEMO_CUTOUT} alt="A composition of a circle, a square and a triangle" color={text(v, "color") as "red" | "blue" | "yellow"} className="w-56" />
       ),
       snippet: `${imports("MediaBlock")}\n\n<MediaBlock src="/img/building-cutout.png" alt="The Dessau building" color="blue" />`,
+      nativeSnippet: `${nativeImports("MediaBlock")}\n\n<MediaBlock src="https://example.com/building-cutout.png" alt="The Dessau building" color="blue" />`,
     },
     controls: [{ prop: "color", kind: "select", options: ["blue", "red", "yellow"], initial: "blue" }],
     dos: ["Use a cut-out photo with a transparent background: the image covers the colour block, so the colour shows only through transparent areas."],
     donts: ["Do not put text over the image."],
     a11y: ["alt is required."],
+    native: {
+      a11y: ["alt is required and becomes the image's accessibility label; an empty alt hides it.", "The image is greyscale on Android 12 and later; on iOS it stays in colour."],
+    },
   },
   {
     slug: "quote-block",
@@ -197,5 +223,8 @@ export const MEDIA: DocEntry[] = [
     dos: ["Attribute every quote."],
     donts: ["Do not use it for long passages."],
     a11y: ["A blockquote with a cite footer. The quote mark is decorative."],
+    native: {
+      a11y: ["The quote is read before its source. The quote mark is decorative."],
+    },
   },
 ];

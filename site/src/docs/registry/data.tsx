@@ -80,6 +80,10 @@ export const DATA: DocEntry[] = [
     dos: ["Mark one column as the row header.", "Right-align numbers."],
     donts: ["Do not use a table for layout.", "A table has row links or a row action, never both."],
     a11y: ["Sortable headers are buttons; the sort direction is announced.", "Always pass aria-label or aria-labelledby."],
+    native: {
+      purpose: "Rows and columns with optional sorting. Wide tables scroll sideways.",
+      a11y: ["Sortable headers are buttons whose value reads the sort direction; each row reads out as \"Column: value\".", "Always pass aria-label or aria-labelledby. Rows are not virtualised, so keep tables small."],
+    },
   },
   {
     slug: "bar-chart",
@@ -100,6 +104,9 @@ export const DATA: DocEntry[] = [
     dos: ["Highlight the one bar the reader should compare against.", "Keep the value axis starting at zero.", "Playful: highlight prints that bar's value and turns the others paper; tones cycles bar colours by position (red by default)."],
     donts: ["Do not use more than about twelve bars.", "Do not use colour as the only way to tell bars apart."],
     a11y: ["The figure has a caption and a hidden data table with the same values.", "Hovering a category shows a tooltip; marks are not focusable, the table carries the data."],
+    native: {
+      a11y: ["The chart is one image for screen readers, labelled with its title and every value.", "Tapping a bar shows its value; tapping it again hides it."],
+    },
   },
   {
     slug: "line-chart",
@@ -120,6 +127,9 @@ export const DATA: DocEntry[] = [
     dos: ["Use for ordered data such as time.", "Playful: tones sets the series colours (red, blue, yellow by default) and highlight prints one point's value."],
     donts: ["Do not connect categories that have no order."],
     a11y: ["Same figure and data table pattern as BarChart.", "Two or more series show a legend (decorative; the data table carries the values). Playful series also differ by dash pattern, so colour is never the only cue."],
+    native: {
+      a11y: ["One image for screen readers, labelled with its title and every value, as BarChart.", "Two or more series show a legend. Playful series also differ by dash pattern, so colour is never the only cue."],
+    },
   },
   {
     slug: "donut-chart",
@@ -140,6 +150,9 @@ export const DATA: DocEntry[] = [
     dos: ["Keep to five slices or fewer."],
     donts: ["Do not compare two donuts by eye; use a bar chart."],
     a11y: ["A legend and a data table list every slice with its value; legend swatches follow each look's shape."],
+    native: {
+      a11y: ["One image for screen readers, labelled with its title and every slice with its value; legend swatches follow each look's shape."],
+    },
   },
   {
     slug: "sparkline",
@@ -160,6 +173,9 @@ export const DATA: DocEntry[] = [
     dos: ["Pair it with a number: the line alone has no scale."],
     donts: ["Do not use it to compare more than one series."],
     a11y: ["The title names the figure even when hidden; a data table carries the values."],
+    native: {
+      a11y: ["One image for screen readers, labelled with its title and its values, even when the title is hidden."],
+    },
   },
   {
     slug: "big-number",

@@ -2,7 +2,7 @@ import { HEX } from "bauhaus-react";
 import type { ComponentType, ReactNode } from "react";
 import type { SingleLook } from "../../look/LookContext";
 import type { Platform } from "../../platform/PlatformContext";
-import type { LookDemo, PlaygroundValues, Snippets } from "./types";
+import type { DocEntry, EntryCopy, LookDemo, PlaygroundValues, Snippets } from "./types";
 
 // Skins of one component differ in props (colour vs tone), so the registry treats them loosely.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,6 +46,12 @@ export const rnImports = (...names: string[]): string => `import { ${names.join(
  * The code sample for a package. Native falls back to the web snippet with the import switched to
  * bauhaus-react-native, which is right whenever the web code uses no DOM elements or DOM props.
  */
+/** The page copy for a platform: the native overrides replace whole fields on bauhaus-react-native. */
+export function copyFor(entry: DocEntry, platform: Platform): EntryCopy {
+  const { purpose, about, dos, donts, a11y } = entry;
+  return { purpose, about, dos, donts, a11y, ...(platform === "native" ? entry.native : {}) };
+}
+
 export function snippetFor(demo: Snippets, platform: Platform): string {
   if (platform === "web") return demo.snippet;
   return demo.nativeSnippet ?? demo.snippet.replaceAll('from "bauhaus-react";', 'from "bauhaus-react-native";');

@@ -38,6 +38,10 @@ export const DECORATION: DocEntry[] = [
     dos: ["Pair colour and shape: yellow with triangles, red with squares, blue with circles."],
     donts: ["Do not add a gradient or a shadow to a shape."],
     a11y: ["Decorative: hidden from assistive tech. Spin stops when reduced motion is on."],
+    native: {
+      purpose: "A Bauhaus primitive: circle, quarter, half, triangle, square or bar. It fills its parent: size it with style.",
+      a11y: ["Decorative: hidden from screen readers. Spin stops with the OS reduce-motion setting."],
+    },
   },
   {
     slug: "shape-mosaic",
@@ -73,6 +77,9 @@ export const DECORATION: DocEntry[] = [
     dos: ["Let shapes touch across tiles to form larger figures."],
     donts: ["Do not centre a small shape in every tile."],
     a11y: ["Decorative and aria-hidden."],
+    native: {
+      a11y: ["Decorative: hidden from screen readers."],
+    },
   },
   {
     slug: "composition",
@@ -125,6 +132,9 @@ export const DECORATION: DocEntry[] = [
     dos: ["Use it to give a flat shape texture."],
     donts: ["Do not put text on a pattern."],
     a11y: ["Decorative and aria-hidden."],
+    native: {
+      a11y: ["Decorative: hidden from screen readers. Grain is a fixed dot field on native."],
+    },
   },
   {
     slug: "ribbon",
@@ -188,6 +198,10 @@ export const DECORATION: DocEntry[] = [
     dos: ["Use for a status or a signature moment."],
     donts: ["Do not rely on the spin to carry meaning."],
     a11y: ["Spin is disabled under reduced motion."],
+    native: {
+      purpose: "A circular badge of text that can rotate. It is 128pt by default; size it with style.",
+      a11y: ["Spin stops with the OS reduce-motion setting."],
+    },
   },
   {
     slug: "kinetic-rule",
@@ -204,5 +218,8 @@ export const DECORATION: DocEntry[] = [
     dos: ["Use it as a divider between large sections."],
     donts: ["Do not use more than one in view at a time."],
     a11y: ["Decorative and aria-hidden. Static under reduced motion."],
+    native: {
+      a11y: ["Decorative: hidden from screen readers. Static with the OS reduce-motion setting."],
+    },
   },
 ];
