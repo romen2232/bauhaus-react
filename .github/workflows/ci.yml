@@ -51,10 +51,14 @@ jobs:
       - run: pnpm lint:pack
         continue-on-error: true
       - run: pnpm size
+      - run: pnpm --filter expo-smoke exec expo export --platform android --platform ios
+      # Keep this LAST: the action checks out the base branch to build it and never returns to the PR head.
+      # continue-on-error: main lacks build:packages/.size-limit.json until the first merge, so the base build
+      # fails on the PR that introduces them. Remove this after the first release PR merges.
       - uses: andresz1/size-limit-action@v1
         if: github.event_name == 'pull_request'
+        continue-on-error: true
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           skip_step: install
           build_script: build:packages
-      - run: pnpm --filter expo-smoke exec expo export --platform android --platform ios
