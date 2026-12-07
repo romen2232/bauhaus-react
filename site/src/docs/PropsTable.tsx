@@ -1,12 +1,23 @@
 import { Fragment } from "react";
 import type { PropDoc, ShapeDoc } from "../../scripts/extract-props.ts";
 import { useLook } from "../look/LookContext";
+import nativePropsJson from "../generated/props.native.json";
 import propsJson from "../generated/props.json";
+import type { Platform } from "../platform/PlatformContext";
 
-const PROPS = propsJson as unknown as Record<string, PropDoc[]>;
+const PROPS: Record<Platform, Record<string, PropDoc[]>> = {
+  web: propsJson as unknown as Record<string, PropDoc[]>,
+  native: nativePropsJson as unknown as Record<string, PropDoc[]>,
+};
 
-export function propsFor(exportName: string): PropDoc[] {
-  return PROPS[exportName] ?? [];
+/** The generated props of one export in one package. Empty when that package does not export it. */
+export function propsFor(exportName: string, platform: Platform = "web"): PropDoc[] {
+  return PROPS[platform][exportName] ?? [];
+}
+
+/** Whether a package exports a component of this name. */
+export function exportsComponent(exportName: string, platform: Platform): boolean {
+  return exportName in PROPS[platform];
 }
 
 /** TSDoc marks identifiers with backticks; show those as inline code. */
