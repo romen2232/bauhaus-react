@@ -1,5 +1,8 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findPackProblems } from "./check-pack.ts";
+import { findPackProblems, loadManifest } from "./check-pack.ts";
 
 const ok = ["package.json", "README.md", "LICENSE", "CHANGELOG.md", "dist/index.js", "dist/index.d.ts"];
 
@@ -20,4 +23,17 @@ describe("findPackProblems", () => {
       "x: missing LICENSE",
       "x: missing CHANGELOG.md",
     ]));
+});
+
+describe("loadManifest", () => {
+  it("reads name and dependencies from the package directory", () => {
+    const dir = mkdtempSync(join(tmpdir(), "manifest-"));
+    try {
+      writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "p", dependencies: { "@bauhaus/core": "workspace:*" } }));
+      const manifest = loadManifest(dir);
+      expect(findPackProblems(ok, manifest)).toEqual(["p: private package in dependencies: @bauhaus/core"]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
