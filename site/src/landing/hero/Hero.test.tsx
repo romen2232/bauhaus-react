@@ -102,6 +102,18 @@ test("quick repeated clicks always end on the selected look", () => {
   expect(app()).toHaveAttribute("data-look", "playful");
 });
 
+test.each(["playful", "swiss", "soft"])("%s hero shows a square, a circle and a triangle instead of a player", (look) => {
+  const { container } = renderHero(`?look=${look}`);
+  expect(container.querySelector("audio")).toBeNull();
+  const shapes = screen.getByTestId("hero-shapes");
+  expect(shapes).toHaveAttribute("aria-hidden", "true");
+  const [square, circle, triangle] = Array.from(shapes.children);
+  expect(shapes.children).toHaveLength(3);
+  expect(square).toHaveClass("rounded-none");
+  expect(circle).toHaveClass("rounded-full");
+  expect(triangle?.className).toContain("polygon(50%_0,100%_100%,0_100%)");
+});
+
 describe("look toast", () => {
   test("does not announce on mount", async () => {
     mockMatchMedia({ [REDUCED]: true });
