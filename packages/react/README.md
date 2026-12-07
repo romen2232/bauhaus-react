@@ -296,7 +296,7 @@ const columns: TableColumn<Row>[] = [
 | `ToastRegionSwiss` | Stack of paper-white toasts with an ink top rule; the action is underlined text |
 
 - `Modal` takes a required `title` (its accessible name), the body as children and an optional `footer`; both can be a function that receives `close`. It opens from a `trigger`, or is controlled with `isOpen`/`onOpenChange`. Focus is trapped inside and returns to the trigger on close. Escape always closes it. `isDismissable` controls closing on a scrim click, `role="alertdialog"` is for destructive confirmations (it never closes on a scrim click), and `size` is `sm`, `md` or `lg`.
-- Render one `ToastRegion` near the root of the app, then call `toast({ title, description, tone, action, timeout })` from anywhere. The region is a live region named "Notifications"; timers pause on hover and focus. `createToastQueue` makes a separate queue, passed to a region with `queue`.
+- Render one `ToastRegion` near the root of the app, then call `toast({ title, description, tone, action, timeout })` from anywhere. `timeout` is in milliseconds (default 5000); `timeout: 0` disables auto-dismiss, and a toast with an `action` never auto-dismisses. `dismissible` (default `true`) shows the close button; with `false`, a `timeout: 0` toast without an action is removed only by `toast.close(id)`, using the id that `toast()` returns. The region is a live region named "Notifications"; timers pause on hover and focus. `createToastQueue` makes a separate queue, passed to a region with `queue`.
 
 ```tsx
 import { ToastRegionSwiss, toast } from "bauhaus-react";

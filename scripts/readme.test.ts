@@ -107,3 +107,13 @@ describe("support matrix", () => {
     expect(firstVersion(native.get("TypeScript")!)?.startsWith(`${major}.${minor}.`)).toBe(true);
   });
 });
+
+describe("toast options", () => {
+  it.each([
+    ["web", webReadme],
+    ["native", nativeReadme],
+  ])("%s README documents dismissible and timeout: 0", (_platform, text) => {
+    expect(text).toContain("`dismissible`");
+    expect(text).toContain("`timeout: 0`");
+  });
+});
