@@ -22,6 +22,7 @@ export type ToastClassSet = {
   title: string;
   description: string;
   action: string;
+  controls: string;
   close: string;
   motion: string;
 };
@@ -77,6 +78,7 @@ const toastClasses = (r: ToastRecipe, ring: string, motion: string): ToastClassS
   title: toClassName(r.title),
   description: toClassName(r.description),
   action: cn(ring, toClassName(r.action)),
+  controls: toClassName(r.controls),
   close: cn(ring, toClassName(r.close)),
   motion,
 });

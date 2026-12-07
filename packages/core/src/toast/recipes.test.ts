@@ -24,3 +24,11 @@ describe("toast recipes", () => {
     expect(r.action.box.underline).toEqual({ thickness: 1, offset: 4 });
   });
 });
+
+it.each([
+  ["Playful", toastPlayfulRecipe({ tone: "blue" })],
+  ["Swiss", toastSwissRecipe()],
+  ["Soft", toastSoftRecipe({ tone: "neutral" })],
+])("%s insets the controls from the end edge by the content padding", (_, r) => {
+  expect(r.controls.box).toMatchObject({ layout: "row", gap: 3, pe: r.content.box.px });
+});

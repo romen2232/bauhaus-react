@@ -104,3 +104,38 @@ it("falls back to blue for a tone it does not know (a Soft-only tone)", () => {
   });
   expect(toastEl()).toHaveClass("bg-bh-blue", "text-bh-paper");
 });
+
+it("renders the close button by default, inset from the end edge by the toast padding", () => {
+  const { q } = setup();
+  act(() => {
+    q({ title: "x" });
+  });
+  expect(screen.getByRole("button", { name: "Close" }).parentElement).toHaveClass("pe-5");
+});
+
+it("a toast with dismissible false has no close button and the queue can still close it", () => {
+  const { q } = setup();
+  let id = "";
+  act(() => {
+    id = q({ title: "Locked", dismissible: false, action: { label: "Undo", onAction: () => {} } });
+  });
+  expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Undo" }).parentElement).toHaveClass("pe-5");
+  act(() => q.close(id));
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+});
+
+it("a toast with dismissible false and no action renders no buttons and still auto-dismisses", () => {
+  vi.useFakeTimers();
+  try {
+    const { q } = setup();
+    act(() => {
+      q({ title: "x", dismissible: false, timeout: 1000 });
+    });
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
+});

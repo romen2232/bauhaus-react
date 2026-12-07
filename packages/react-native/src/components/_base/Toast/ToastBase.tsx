@@ -85,6 +85,7 @@ function ToastItem({ item, state, recipe, look, hold: holdRegion, release: relea
   const description = toStyle(recipe.description, rest);
   const action = toStyle(recipe.action, rest);
   const close = toStyle(recipe.close, rest);
+  const controls = toStyle(recipe.controls, rest);
   const marker = toStyle(recipe.marker, rest);
   const color = { color: frame.label.color };
   const id = (part: string) => (testID ? `${testID}-${part}-${index}` : undefined);
@@ -98,28 +99,34 @@ function ToastItem({ item, state, recipe, look, hold: holdRegion, release: relea
             <Text style={[color, title.label]}>{content.title}</Text>
             {content.description !== undefined ? <Text style={[color, description.label]}>{content.description}</Text> : null}
           </View>
-          {content.action ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={content.action.label}
-              onPressIn={hold}
-              onPressOut={release}
-              onPress={() => {
-                try {
-                  content.action?.onAction();
-                } finally {
-                  state.close(item.key);
-                }
-              }}
-            >
-              <Text style={[color, action.label]}>{content.action.label}</Text>
-            </Pressable>
+          {content.action || content.dismissible !== false ? (
+            <View testID={id("controls")} style={controls.container}>
+              {content.action ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={content.action.label}
+                  onPressIn={hold}
+                  onPressOut={release}
+                  onPress={() => {
+                    try {
+                      content.action?.onAction();
+                    } finally {
+                      state.close(item.key);
+                    }
+                  }}
+                >
+                  <Text style={[color, action.label]}>{content.action.label}</Text>
+                </Pressable>
+              ) : null}
+              {content.dismissible !== false ? (
+                <Pressable accessibilityRole="button" accessibilityLabel={TOAST_CLOSE_LABEL} onPressIn={hold} onPressOut={release} onPress={() => state.close(item.key)}>
+                  <Text {...HIDDEN} style={[color, close.label]}>
+                    {TOAST_CLOSE_GLYPH}
+                  </Text>
+                </Pressable>
+              ) : null}
+            </View>
           ) : null}
-          <Pressable accessibilityRole="button" accessibilityLabel={TOAST_CLOSE_LABEL} onPressIn={hold} onPressOut={release} onPress={() => state.close(item.key)}>
-            <Text {...HIDDEN} style={[color, close.label]}>
-              {TOAST_CLOSE_GLYPH}
-            </Text>
-          </Pressable>
         </View>
       </Pressable>
     </Animated.View>

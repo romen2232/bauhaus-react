@@ -9,6 +9,12 @@ export type ToastOptions = {
   /** Milliseconds before auto-dismiss. Default 5000. Ignored when `action` is set. */
   timeout?: number;
   /**
+   * Whether the toast shows a close button. Default `true`. With `false` the user cannot close it:
+   * it goes away on its timeout, by pressing its action, or when you call `close(id)` on the queue.
+   * A toast with an action has no timeout.
+   */
+  dismissible?: boolean;
+  /**
    * Accent of the toast. The queue is shared by every look, so the type is the union of both looks'
    * values and each region reads only its own:
    * - Playful reads a `FillColor` as the fill; a Soft-only value (`"neutral"`) falls back to blue.
@@ -34,10 +40,10 @@ const queues = new WeakMap<ToastQueueHandle, ToastQueue<ToastContentValue>>();
 export function createToastQueue(): ToastQueueHandle {
   const queue = new ToastQueue<ToastContentValue>({ maxVisibleToasts: MAX_VISIBLE_TOASTS });
   const handle = ((options: ToastOptions): string => {
-    const { title, description, action, tone, timeout } = options;
+    const { title, description, action, tone, timeout, dismissible = true } = options;
     // WCAG 2.2.1: a toast with an action must not disappear on its own.
     const effectiveTimeout = action ? undefined : (timeout ?? DEFAULT_TIMEOUT);
-    return queue.add({ title, description, action, tone }, { timeout: effectiveTimeout });
+    return queue.add({ title, description, action, tone, dismissible }, { timeout: effectiveTimeout });
   }) as ToastQueueHandle;
   handle.close = (id: string) => queue.close(id);
   queues.set(handle, queue);

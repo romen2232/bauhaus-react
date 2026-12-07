@@ -72,3 +72,19 @@ it("className and ref land on the wrapper", () => {
   expect(ref.current).toHaveClass("rounded-bh-soft", "mt-4");
   expect(ref.current).toContainElement(screen.getByRole("grid"));
 });
+
+it("shows a pointer cursor on sortable headers only", () => {
+  render(
+    <TableSoft
+      aria-label="Cursor"
+      columns={[
+        { id: "name", label: "Sortable", allowsSorting: true },
+        { id: "role", label: "Fixed" },
+      ]}
+      rows={[{ name: "Ada", role: "Engineer" }]}
+      getRowId={(row) => row.name}
+    />,
+  );
+  expect(screen.getByRole("columnheader", { name: /Sortable/ })).toHaveClass("cursor-pointer");
+  expect(screen.getByRole("columnheader", { name: "Fixed" }).className).not.toMatch(/cursor-/);
+});

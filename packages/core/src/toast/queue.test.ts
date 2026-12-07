@@ -87,7 +87,7 @@ it("createToastQueue handles are independent of each other and of the default to
 it("stores tone, description and action as content but not the timeout", () => {
   const action = { label: "Undo", onAction() {} };
   h({ title: "T", description: "D", action, tone: "blue", timeout: 10 });
-  expect(visible(h)[0]?.content).toEqual({ title: "T", description: "D", action, tone: "blue" });
+  expect(visible(h)[0]?.content).toEqual({ title: "T", description: "D", action, tone: "blue", dismissible: true });
 });
 
 it("getQueue rejects a foreign function", () => {
@@ -111,4 +111,12 @@ it("a toast added at module load, before any subscriber, is visible once one att
   expect(queue.visibleToasts).toHaveLength(0);
   expect(seen).toEqual([]);
   unsubscribe();
+});
+
+it("stores dismissible on the toast, defaulting to true", () => {
+  const q = createToastQueue();
+  q({ title: "Default" });
+  q({ title: "Locked", dismissible: false });
+  const contents = getQueue(q).visibleToasts.map((t) => [t.content.title, t.content.dismissible]);
+  expect(contents).toEqual(expect.arrayContaining([["Default", true], ["Locked", false]]));
 });

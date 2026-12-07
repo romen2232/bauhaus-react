@@ -6,6 +6,7 @@ export type TableBaseClasses = {
   table: string;
   header: string;
   column: string;
+  columnSortable: string;
   columnSorted: string;
   sortIcon: string;
   body: string;

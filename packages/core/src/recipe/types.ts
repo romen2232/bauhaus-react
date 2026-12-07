@@ -24,6 +24,8 @@ export type BoxStyle = {
   pb?: number;
   pl?: number;
   pr?: number;
+  /** Padding at the inline end, in spacing units (web: `pe-*`; native: `paddingEnd`). */
+  pe?: number;
   /** Margin in spacing units (web: `ml-*`, `mt-*`). */
   ml?: number;
   mt?: number;

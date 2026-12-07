@@ -14,6 +14,7 @@ export function toastPlayfulRecipe({ tone }: { tone: FillColor }): ToastRecipe {
     title: { box: { text: "sm", tracking: "wide" }, focusRing: false },
     description: { box: { font: "body", text: "xs", weight: "normal", uppercase: false }, focusRing: false },
     action: { box: { font: "display", text: "xs", weight: "black", uppercase: true, underline: { offset: 4 } }, focusRing: false },
+    controls: { box: { layout: "row", align: "center", gap: 3, pe: 5 }, focusRing: false },
     close: { box: { font: "display", text: "lg", weight: "black" }, focusRing: false },
     marker: { box: {}, focusRing: false },
   };

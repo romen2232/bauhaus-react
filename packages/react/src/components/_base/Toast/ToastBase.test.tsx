@@ -13,6 +13,7 @@ const classes: ToastBaseClasses = {
   title: "title",
   description: "description",
   action: "action",
+  controls: "controls",
   close: "close",
 };
 

@@ -382,3 +382,7 @@ describe("toStyle: overlay and table vocabulary", () => {
     expect(toStyle(top, rest).container).toMatchObject({ borderTopWidth: 2, borderTopColor: color.ink });
   });
 });
+
+it("maps inline-end padding to paddingEnd", () => {
+  expect(toStyle({ box: { pe: 5 }, focusRing: false }, { pressed: false, reducedMotion: false }).container.paddingEnd).toBe(20);
+});
