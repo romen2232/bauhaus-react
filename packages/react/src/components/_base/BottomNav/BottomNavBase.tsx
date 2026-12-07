@@ -1,8 +1,11 @@
-import type { BottomNavItem } from "@bauhaus/core";
-import type { ComponentProps } from "react";
+import type { BottomNavItem as CoreBottomNavItem } from "@bauhaus/core";
+import type { ComponentProps, MouseEvent } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type { BottomNavItem };
+export type BottomNavItem = CoreBottomNavItem & {
+  /** Web-only: runs on click before the browser follows href; call e.preventDefault() for client-side routing. */
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+};
 
 export type BottomNavBaseClasses = {
   root: string;
@@ -30,7 +33,7 @@ export function BottomNavBase({ label, items, showLabels = false, classes, class
       <ul className={classes.list}>
         {items.map((item) => (
           <li key={item.href} className={classes.item}>
-            <a href={item.href} aria-current={item.current ? "page" : undefined} className={classes.link}>
+            <a href={item.href} onClick={item.onClick} aria-current={item.current ? "page" : undefined} className={classes.link}>
               <span aria-hidden="true" className={classes.icon}>
                 {item.icon}
               </span>

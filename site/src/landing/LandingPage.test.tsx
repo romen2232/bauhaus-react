@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { LookProvider } from "../look/LookContext";
@@ -126,4 +127,16 @@ describe("soft view follows the soft corner rule", () => {
     for (const pre of screen.getByRole("region", { name: "Install in 3 steps" }).querySelectorAll("pre")) sharp(pre);
     sharp(screen.getByTestId("cta"));
   });
+});
+
+test("the Soft app-sections nav switches the visible section", async () => {
+  renderLanding("?look=soft");
+  const soft = screen.getByRole("region", { name: "Soft" });
+  const nav = within(soft).getByRole("navigation", { name: "App sections" });
+  expect(within(nav).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  expect(within(soft).getByText("Settings")).toBeInTheDocument();
+  await userEvent.click(within(nav).getByRole("link", { name: "Stats" }));
+  expect(within(nav).getByRole("link", { name: "Stats" })).toHaveAttribute("aria-current", "page");
+  expect(within(nav).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+  expect(within(soft).queryByText("Settings")).not.toBeInTheDocument();
 });
