@@ -169,3 +169,22 @@ describe("ToastRegionPlayful", () => {
     expect(StyleSheet.flatten(screen.getByTestId("r-frame-0").props.style).backgroundColor).toBe(color.blue);
   });
 });
+
+it("renders the close button by default, inset from the end edge by the toast padding", async () => {
+  const q = createToastQueue();
+  await render(<ToastRegionPlayful queue={q} testID="r" />);
+  await act(async () => void q({ title: "x", timeout: 60_000 }));
+  expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+  expect(StyleSheet.flatten(screen.getByTestId("r-controls-0").props.style).paddingEnd).toBe(20);
+});
+
+it("a toast with dismissible false has no close button and the queue can still close it", async () => {
+  const q = createToastQueue();
+  await render(<ToastRegionPlayful queue={q} testID="r" />);
+  let id = "";
+  await act(async () => void (id = q({ title: "Locked", dismissible: false, timeout: 60_000 })));
+  expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+  expect(screen.queryByTestId("r-controls-0")).toBeNull();
+  await act(async () => q.close(id));
+  expect(screen.queryByText("Locked")).toBeNull();
+});

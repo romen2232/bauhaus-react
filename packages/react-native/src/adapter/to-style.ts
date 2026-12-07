@@ -62,6 +62,7 @@ export function toStyle(
   if (box.pb !== undefined) container.paddingBottom = space(box.pb);
   if (box.pl !== undefined) container.paddingLeft = space(box.pl);
   if (box.pr !== undefined) container.paddingRight = space(box.pr);
+  if (box.pe !== undefined) container.paddingEnd = space(box.pe);
   if (box.w !== undefined) container.width = box.w === "full" ? "100%" : space(box.w);
   if (box.size !== undefined) Object.assign(container, { width: space(box.size), height: space(box.size) });
   if (box.minH !== undefined) container.minHeight = space(box.minH);

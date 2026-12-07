@@ -18,6 +18,8 @@ export type ToastBaseClasses = {
   title: string;
   description: string;
   action: string;
+  /** Wraps the action and close buttons; not rendered when a toast has neither. */
+  controls: string;
   close: string;
 };
 
@@ -70,23 +72,29 @@ function ToastItem({ item, state, classes }: { item: QueuedToast<ToastContentVal
             </span>
           )}
         </div>
-        {content.action && (
-          <PressButton
-            className={classes.action}
-            onPress={() => {
-              try {
-                content.action?.onAction();
-              } finally {
-                state.close(item.key);
-              }
-            }}
-          >
-            {content.action.label}
-          </PressButton>
+        {(content.action || content.dismissible !== false) && (
+          <div className={classes.controls}>
+            {content.action && (
+              <PressButton
+                className={classes.action}
+                onPress={() => {
+                  try {
+                    content.action?.onAction();
+                  } finally {
+                    state.close(item.key);
+                  }
+                }}
+              >
+                {content.action.label}
+              </PressButton>
+            )}
+            {content.dismissible !== false && (
+              <PressButton className={classes.close} onPress={() => state.close(item.key)} label={closeButtonProps["aria-label"]}>
+                <span aria-hidden="true">{TOAST_CLOSE_GLYPH}</span>
+              </PressButton>
+            )}
+          </div>
         )}
-        <PressButton className={classes.close} onPress={() => state.close(item.key)} label={closeButtonProps["aria-label"]}>
-          <span aria-hidden="true">{TOAST_CLOSE_GLYPH}</span>
-        </PressButton>
       </div>
     </li>
   );

@@ -10,6 +10,7 @@ const c: TableBaseClasses = {
   table: "t",
   header: "h",
   column: "col",
+  columnSortable: "sortable",
   columnSorted: "cs",
   sortIcon: "si",
   body: "b",

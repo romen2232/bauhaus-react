@@ -8,6 +8,7 @@ export function toastSwissRecipe(): ToastRecipe {
     title: { box: { font: "grotesk", weight: "normal", tracking: "display", text: "base" }, focusRing: false },
     description: { box: { font: "grotesk", text: "sm" }, focusRing: false },
     action: { box: { font: "grotesk", text: "label11", weight: "normal", uppercase: true, tracking: "label", underline: { thickness: 1, offset: 4 } }, focusRing: false },
+    controls: { box: { layout: "row", align: "center", gap: 3, pe: 5 }, focusRing: false },
     close: { box: { font: "grotesk", text: "lg", weight: "normal" }, focusRing: false },
     marker: { box: {}, focusRing: false },
   };

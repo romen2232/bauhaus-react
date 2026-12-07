@@ -334,3 +334,7 @@ describe("toClassName: overlay and table vocabulary", () => {
     expect(groupInvalid(slot)).toBe("group-data-[invalid]:border-bh-accent");
   });
 });
+
+it("maps inline-end padding to pe-*", () => {
+  expect(toClassName({ box: { pe: 5 }, focusRing: false })).toBe("pe-5");
+});

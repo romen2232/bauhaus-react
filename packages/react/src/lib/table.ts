@@ -11,6 +11,7 @@ const tableClasses = (r: TableRecipe, hover: string): TableBaseClasses => ({
   table: cn(toClassName(r.table), "border-collapse"),
   header: "",
   column: cn(toClassName(r.column), TABLE_RAC_FOCUS),
+  columnSortable: "cursor-pointer",
   columnSorted: toClassName(r.columnSorted),
   sortIcon: toClassName(r.sortIcon),
   body: "",

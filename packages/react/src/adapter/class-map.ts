@@ -156,6 +156,7 @@ export const PADDING_TOP: Record<number, string> = { 2: "pt-2", 3: "pt-3", 4: "p
 export const PADDING_BOTTOM: Record<number, string> = { 2: "pb-2", 3: "pb-3", 6: "pb-6" };
 export const PADDING_LEFT: Record<number, string> = { 3: "pl-3", 6: "pl-6" };
 export const PADDING_RIGHT: Record<number, string> = { 4: "pr-4" };
+export const PADDING_END: Record<number, string> = { 5: "pe-5", 6: "pe-6" };
 export const PADDING_X: Record<number, string> = { 0: "px-0", 2: "px-2", 3: "px-3", 4: "px-4", 5: "px-5", 6: "px-6", 8: "px-8" };
 
 export const FONT: Record<FontToken, string> = {

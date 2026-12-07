@@ -13,4 +13,4 @@ export type ToastRegionOwnProps = {
 };
 
 /** What a toast recipe returns, for one toast. */
-export type ToastRecipe = Recipe<"toast" | "content" | "title" | "description" | "action" | "close" | "marker">;
+export type ToastRecipe = Recipe<"toast" | "content" | "title" | "description" | "action" | "controls" | "close" | "marker">;

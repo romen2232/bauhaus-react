@@ -39,7 +39,7 @@ function ColumnHeader<T>({ node, ctx }: { node: Node<T>; ctx: Ctx<T> }) {
   const direction = ctx.state.sortDescriptor?.column === node.key ? ctx.state.sortDescriptor?.direction : undefined;
   const sortable = Boolean(node.props?.allowsSorting);
   return (
-    <th {...mergeProps(columnHeaderProps, focusProps)} ref={ref} className={cn(ctx.classes.column, column?.align === "end" && ctx.classes.alignEnd, direction && ctx.classes.columnSorted)} data-focus-visible={flag(isFocusVisible)}>
+    <th {...mergeProps(columnHeaderProps, focusProps)} ref={ref} className={cn(ctx.classes.column, sortable && ctx.classes.columnSortable, column?.align === "end" && ctx.classes.alignEnd, direction && ctx.classes.columnSorted)} data-focus-visible={flag(isFocusVisible)}>
       {node.rendered}
       {sortable && (
         <span aria-hidden="true" className={ctx.classes.sortIcon}>
