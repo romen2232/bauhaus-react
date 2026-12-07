@@ -120,7 +120,7 @@ Soft components use colour only to encode meaning (status, category, step), thro
 
 ### Swiss look
 
-Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `ink` emphasis. Each component uses at most one `bh-accent`, only as a fill or rule. The default accent carries ink text (4.86:1) but not white text (3.89:1); if you override `--color-bh-accent`, keep ink text readable on it. Structural hairlines are 1px, geometry is square except for the specified circular controls, and hover states change colour only.
+Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `ink` emphasis. Each component uses at most one `bh-accent`, only as a fill or rule. The default accent carries ink text (4.86:1) but not white text (3.89:1); if you override `--color-bh-accent`, keep ink text readable on it. Structural hairlines are 1px, geometry is square (the radio button is the one round control), and hover states change colour only.
 
 `<Grid ruled>` paints `paper` cells by default. On a Swiss ground, override them with `className="[&>*]:bg-bh-paper-white"`.
 
@@ -179,7 +179,7 @@ Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `in
 | `DateStripSoft` | Single-select strip of rounded day tiles |
 | `AudioPlayerSoft` | Charcoal player with the elapsed time as a big numeral |
 | `ButtonSwiss` | Square button: `solid`, `outline`, accent `color`; square at every size; renders `<a>` with `href` |
-| `IconButtonSwiss` | Circular icon button, solid by default (`aria-label` required); `size="lg"` is the FAB |
+| `IconButtonSwiss` | Square icon button, solid by default (`aria-label` required); `size="lg"` is the FAB |
 | `TextLinkSwiss` | Text link underlined at rest (thickens on hover) with an optional arrow |
 | `TagSwiss` | Sharp, outlined uppercase label |
 | `ChipSwiss` | Sharp, outlined metadata chip |
@@ -193,7 +193,7 @@ Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `in
 | `MenuOverlaySwiss` | Fullscreen paper-white menu with large muted links and hairline divisions |
 | `CarouselSwiss` | Slide carousel with outlined arrows and a grotesk index + hairline progress pager |
 | `DateStripSwiss` | Single-select strip of days with an ink selection underline |
-| `AudioPlayerSwiss` | Audio player with a circular outlined play button, hairline track and square thumb |
+| `AudioPlayerSwiss` | Audio player with a square outlined play button, hairline track and square thumb |
 | `TablePlayful` | Framed table with a yellow header and hard shadow |
 | `TableSoft` | Tonal rows on a sand panel |
 | `TableSwiss` | Hairline table with tabular numerals |

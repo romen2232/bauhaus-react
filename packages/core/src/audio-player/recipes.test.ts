@@ -27,9 +27,10 @@ describe("audio player recipes", () => {
     expect(r.thumb.box).toMatchObject({ bg: "yellow", radius: "none", border: { width: 2, color: "ink" } });
   });
 
-  it("Swiss has an outlined play button, a hairline track and a square ink thumb", () => {
+  it("Swiss has a square outlined play button, a hairline track and a square ink thumb", () => {
     const r = audioPlayerSwissRecipe();
-    expect(r.play.box).toMatchObject({ border: { width: 1, color: "ink" }, radius: "full" });
+    expect(r.play.box).toMatchObject({ border: { width: 1, color: "ink" } });
+    expect(r.play.box.radius).toBeUndefined();
     expect(r.trackLine.box).toMatchObject({ bg: "ink", h: 0.25 });
     expect(r.thumb.box).toMatchObject({ bg: "ink" });
     expect(r.thumb.box.radius).toBeUndefined();

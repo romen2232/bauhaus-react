@@ -104,7 +104,7 @@ export const AllComponents: StoryObj = {
           <ButtonSwiss>Solid</ButtonSwiss>
           <ButtonSwiss variant="outline">Outline</ButtonSwiss>
           <ButtonSwiss variant="color">Accent</ButtonSwiss>
-          <ButtonSwiss size="sm">Small pill</ButtonSwiss>
+          <ButtonSwiss size="sm">Small</ButtonSwiss>
           <IconButtonSwiss aria-label="Next">→</IconButtonSwiss>
           <IconButtonSwiss aria-label="Previous" variant="solid">←</IconButtonSwiss>
           <IconButtonSwiss aria-label="Add" size="lg">+</IconButtonSwiss>

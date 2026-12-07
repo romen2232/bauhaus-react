@@ -49,8 +49,9 @@ const chartSeries = ["A", "B", "C"].map((id) => ({ id, label: id, data: chartDat
 
 const donutMany = Array.from({ length: 8 }, (_, i) => ({ label: `Item ${i + 1}`, value: i + 1 }));
 
-type LookCase = [string, ReactElement, { pill?: boolean }?];
+type LookCase = [string, ReactElement, { round?: boolean }?];
 
+// Only RadioGroupSwiss may be round: a square radio would read as a checkbox.
 const radioOptions = [
   { value: "a", label: "Email" },
   { value: "b", label: "Phone" },
@@ -60,14 +61,13 @@ const cases: LookCase[] = [
   ["ButtonSwiss solid", <ButtonSwiss>Transfer</ButtonSwiss>],
   ["ButtonSwiss outline", <ButtonSwiss variant="outline">Transfer</ButtonSwiss>],
   ["ButtonSwiss color", <ButtonSwiss variant="color">Transfer</ButtonSwiss>],
-  ["ButtonSwiss small", <ButtonSwiss size="sm">Transfer</ButtonSwiss>, { pill: true }],
-  ["IconButtonSwiss outline", <IconButtonSwiss aria-label="Add">+</IconButtonSwiss>, { pill: true }],
+  ["ButtonSwiss small", <ButtonSwiss size="sm">Transfer</ButtonSwiss>],
+  ["IconButtonSwiss outline", <IconButtonSwiss aria-label="Add">+</IconButtonSwiss>],
   [
     "IconButtonSwiss solid",
     <IconButtonSwiss aria-label="Add" variant="solid">
       +
     </IconButtonSwiss>,
-    { pill: true },
   ],
   ["TextLinkSwiss", <TextLinkSwiss href="#">See times</TextLinkSwiss>],
   ["TagSwiss", <TagSwiss>Open</TagSwiss>],
@@ -106,9 +106,8 @@ const cases: LookCase[] = [
       <div>A</div>
       <div>B</div>
     </CarouselSwiss>,
-    { pill: true },
   ],
-  ["AudioPlayerSwiss", <AudioPlayerSwiss src="/a.mp3" title="Intro" />, { pill: true }],
+  ["AudioPlayerSwiss", <AudioPlayerSwiss src="/a.mp3" title="Intro" />],
   ["TextFieldSwiss", <TextFieldSwiss label="Name" />],
   ["TextFieldSwiss invalid", <TextFieldSwiss label="Name" isInvalid errorMessage="Required" />],
   ["TextAreaSwiss", <TextAreaSwiss label="Notes" />],
@@ -119,9 +118,9 @@ const cases: LookCase[] = [
   ["SwitchSwiss", <SwitchSwiss label="Alerts" />],
   ["SwitchSwiss invalid", <SwitchSwiss label="Alerts" isInvalid errorMessage="Required" />],
   ["SwitchSwiss on", <SwitchSwiss label="Alerts" defaultSelected />],
-  ["RadioGroupSwiss", <RadioGroupSwiss label="Via" options={radioOptions} />, { pill: true }],
-  ["RadioGroupSwiss invalid", <RadioGroupSwiss label="Via" options={radioOptions} isInvalid errorMessage="Required" />, { pill: true }],
-  ["RadioGroupSwiss selected", <RadioGroupSwiss label="Via" options={radioOptions} defaultValue="a" />, { pill: true }],
+  ["RadioGroupSwiss", <RadioGroupSwiss label="Via" options={radioOptions} />, { round: true }],
+  ["RadioGroupSwiss invalid", <RadioGroupSwiss label="Via" options={radioOptions} isInvalid errorMessage="Required" />, { round: true }],
+  ["RadioGroupSwiss selected", <RadioGroupSwiss label="Via" options={radioOptions} defaultValue="a" />, { round: true }],
   ["SelectSwiss", <SelectSwiss label="Fruit" items={selectItems} />],
   ["SelectSwiss invalid", <SelectSwiss label="Fruit" items={selectItems} isInvalid errorMessage="Required" />],
   ["SelectSwiss selected", <SelectSwiss label="Fruit" items={selectItems} defaultSelectedKey="a" />],
@@ -159,7 +158,7 @@ it.each(cases)("%s follows the Swiss look rules", (_name, element, options) => {
       FORBIDDEN.test(bare) ||
       (bare.startsWith("rounded") &&
         bare !== "rounded-none" &&
-        !(options?.pill && bare === "rounded-full"))
+        !(options?.round && bare === "rounded-full"))
     );
   });
   expect(offending).toEqual([]);

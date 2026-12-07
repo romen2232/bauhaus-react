@@ -23,7 +23,7 @@ export function MixingLooks() {
 
       <H2>The corner rule</H2>
       <P>
-        Use one corner style per row. Playful and Swiss share sharp corners and circles, so they sit together happily. Soft uses
+        Use one corner style per row. Playful and Swiss share sharp corners, so they sit together happily. Soft uses
         the 20px radius, so give it its own container. Never put a Soft component and a sharp one side by side in the same row.
       </P>
 

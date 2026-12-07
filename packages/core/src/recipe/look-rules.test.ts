@@ -215,10 +215,12 @@ describe("look rules", () => {
   });
 
   describe("Swiss", () => {
-    it.each(slotsOf("swiss"))("$id has no lift or shadow and only square or full radius", ({ r }) => {
+    it.each(slotsOf("swiss"))("$id has no lift or shadow and square corners", ({ id, r }) => {
       expect(r.lift).toBeFalsy();
       expect(r.shadow).toBeUndefined();
-      if (r.box.radius !== undefined) expect(["none", "full"]).toContain(r.box.radius);
+      // The radio circle and its dot stay round: a square one would read as a checkbox.
+      const allowed = /^RadioGroupSwiss.* \/ (circle|dot)$/.test(id) ? ["full"] : ["none"];
+      if (r.box.radius !== undefined) expect(allowed).toContain(r.box.radius);
     });
   });
 

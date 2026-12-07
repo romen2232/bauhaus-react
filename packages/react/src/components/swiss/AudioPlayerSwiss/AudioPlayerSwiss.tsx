@@ -21,7 +21,7 @@ const CLASSES = {
   time: toClassName(r.time),
 };
 
-/** Swiss audio player with a round outlined play button, hairline track and square thumb. */
+/** Swiss audio player with a square outlined play button, hairline track and square thumb. */
 export function AudioPlayerSwiss(props: AudioPlayerSwissProps) {
   return <AudioPlayerBase {...props} classes={CLASSES} />;
 }

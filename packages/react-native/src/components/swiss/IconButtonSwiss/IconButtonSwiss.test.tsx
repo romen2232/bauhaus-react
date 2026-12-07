@@ -14,10 +14,11 @@ describe("IconButtonSwiss", () => {
     expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
   });
 
-  it("is a round square of the default size", async () => {
+  it("is a square of the default size", async () => {
     await render(<IconButtonSwiss aria-label="Close">x</IconButtonSwiss>);
     expect(ICON_BUTTON_DEFAULTS.swiss.size).toBe("md");
-    expect(style()).toMatchObject({ width: 44, height: 44, borderRadius: 9999 });
+    expect(style()).toMatchObject({ width: 44, height: 44 });
+    expect(style().borderRadius).toBeUndefined();
   });
 
   it("calls onPress", async () => {
@@ -34,14 +35,16 @@ describe("IconButtonSwiss", () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it("defaults to a solid circle, like ButtonSwiss", async () => {
+  it("defaults to a solid square, like ButtonSwiss", async () => {
     await render(<IconButtonSwiss aria-label="a">x</IconButtonSwiss>);
-    expect(style()).toMatchObject({ backgroundColor: color.ink, borderRadius: 9999 });
+    expect(style()).toMatchObject({ backgroundColor: color.ink });
+    expect(style().borderRadius).toBeUndefined();
     expect(style().borderWidth).toBeUndefined();
   });
 
-  it("draws the outline variant as a 1px ink ring", async () => {
+  it("draws the outline variant as a square 1px ink frame", async () => {
     await render(<IconButtonSwiss aria-label="a" variant="outline">x</IconButtonSwiss>);
-    expect(style()).toMatchObject({ borderWidth: 1, borderColor: color.ink, borderRadius: 9999 });
+    expect(style()).toMatchObject({ borderWidth: 1, borderColor: color.ink });
+    expect(style().borderRadius).toBeUndefined();
   });
 });

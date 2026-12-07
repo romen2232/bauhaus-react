@@ -16,7 +16,9 @@ it("has a square thumb and a hairline track", () => {
 
 it("has a named play button and seek slider", () => {
   render(<AudioPlayerSwiss src="/a.mp3" title="Intro" />);
-  expect(screen.getByRole("button", { name: "Play Intro" })).toHaveClass("rounded-full", "border-bh-ink");
+  const play = screen.getByRole("button", { name: "Play Intro" });
+  expect(play).toHaveClass("border-bh-ink");
+  expect(play.className).not.toMatch(/rounded/);
   expect(screen.getByRole("slider", { name: "Seek" })).toBeInTheDocument();
 });
 

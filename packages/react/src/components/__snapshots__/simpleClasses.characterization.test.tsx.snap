@@ -879,84 +879,84 @@ exports[`web IconButton class output (characterization) > IconButtonSoft solid/s
 exports[`web IconButton class output (characterization) > IconButtonSwiss outline/lg/button 1`] = `
 [
   "div",
-  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-ink text-xl",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-14 text-bh-ink text-xl",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss outline/lg/link 1`] = `
 [
   "div",
-  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-ink text-xl",
+  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-14 text-bh-ink text-xl",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss outline/md/button 1`] = `
 [
   "div",
-  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-11 text-base text-bh-ink",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss outline/md/link 1`] = `
 [
   "div",
-  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-ink",
+  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-11 text-base text-bh-ink",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss outline/sm/button 1`] = `
 [
   "div",
-  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "button bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-8 text-bh-ink text-sm",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss outline/sm/link 1`] = `
 [
   "div",
-  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-ink text-sm",
+  "a bg-transparent border border-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-ink hover:text-bh-paper-white inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-8 text-bh-ink text-sm",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss solid/lg/button 1`] = `
 [
   "div",
-  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-paper-white text-xl",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-14 text-bh-paper-white text-xl",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss solid/lg/link 1`] = `
 [
   "div",
-  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-14 text-bh-paper-white text-xl",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-14 text-bh-paper-white text-xl",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss solid/md/button 1`] = `
 [
   "div",
-  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper-white",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-11 text-base text-bh-paper-white",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss solid/md/link 1`] = `
 [
   "div",
-  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-11 text-base text-bh-paper-white",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-11 text-base text-bh-paper-white",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss solid/sm/button 1`] = `
 [
   "div",
-  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-paper-white text-sm",
+  "button bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-8 text-bh-paper-white text-sm",
 ]
 `;
 
 exports[`web IconButton class output (characterization) > IconButtonSwiss solid/sm/link 1`] = `
 [
   "div",
-  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors rounded-full shrink-0 size-8 text-bh-paper-white text-sm",
+  "a bg-bh-ink focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-grotesk font-normal hover:bg-bh-charcoal inline-flex items-center justify-center motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors shrink-0 size-8 text-bh-paper-white text-sm",
 ]
 `;
 
