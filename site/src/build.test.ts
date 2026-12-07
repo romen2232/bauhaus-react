@@ -8,7 +8,7 @@ const DIST = resolve(REPO, "site/dist");
 
 describe("static build", () => {
   beforeAll(() => {
-    execSync("pnpm site:build", { cwd: REPO, stdio: "pipe" });
+    execSync("pnpm site:build", { cwd: REPO, stdio: "pipe", env: { ...process.env, NPM_DOWNLOADS: "off" } });
   }, 180_000);
 
   test("404.html is a copy of index.html (GitHub Pages SPA fallback)", () => {

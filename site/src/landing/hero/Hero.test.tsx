@@ -3,16 +3,16 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { mockMatchMedia } from "../../../vitest.setup";
 import { LookProvider } from "../../look/LookContext";
-import { Hero } from "./Hero";
+import { Hero, type HeroProps } from "./Hero";
 import { heroLook } from "./heroKit";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
-function renderHero(search = "") {
+function renderHero(search = "", props: HeroProps = {}) {
   return render(
     <MemoryRouter initialEntries={[`/${search}`]}>
       <LookProvider>
-        <Hero />
+        <Hero {...props} />
       </LookProvider>
     </MemoryRouter>,
   );
@@ -85,9 +85,29 @@ test("shows the install command and copies it", async () => {
   expect(await navigator.clipboard.readText()).toBe("pnpm add bauhaus-react");
 });
 
-test("the soft stat card sits on paper so the sparkline stays visible", () => {
+const totals = () => screen.getAllByRole("term").map((term) => [term.textContent, term.nextElementSibling?.textContent]);
+
+test.each(["playful", "swiss", "soft"])("%s hero shows the npm downloads of each package", (look) => {
+  renderHero(`?look=${look}`, { downloads: { "bauhaus-react": 12345, "bauhaus-react-native": 0 } });
+  expect(screen.getByText("Total npm downloads")).toBeInTheDocument();
+  expect(totals()).toEqual([
+    ["bauhaus-react", "12,345"],
+    ["bauhaus-react-native", "0"],
+  ]);
+});
+
+test("shows a dash, announced as not available, when there is no total", () => {
+  renderHero();
+  expect(totals()).toEqual([
+    ["bauhaus-react", "\u2014Not available"],
+    ["bauhaus-react-native", "\u2014Not available"],
+  ]);
+  expect(screen.getAllByText("\u2014")[0]).toHaveAttribute("aria-hidden", "true");
+});
+
+test("the soft stat card sits on paper instead of the default charcoal", () => {
   renderHero("?look=soft");
-  const card = screen.getByText("Visits this week").closest("article");
+  const card = screen.getByText("Total npm downloads").closest("article");
   expect(card).toHaveClass("bg-bh-paper");
   expect(card).not.toHaveClass("bg-bh-charcoal");
 });

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DisplayHeading, Shape, createToastQueue, type ShapeProps } from "bauhaus-react";
+import { PACKAGES, type DownloadTotals } from "../../../scripts/npm-downloads";
 import { LOOKS, useLook, type SingleLook } from "../../look/LookContext";
 import { useReducedMotion } from "../../look/useReducedMotion";
 import { HERO_KIT, heroLook } from "./heroKit";
@@ -8,22 +9,12 @@ import { ShapeWipe, WIPE_MS, type WipeKind } from "./ShapeWipe";
 const INSTALL = "pnpm add bauhaus-react";
 const CYCLE: readonly SingleLook[] = LOOKS.filter((l): l is SingleLook => l !== "mix");
 const WIPE_KINDS: readonly WipeKind[] = ["circle", "square", "triangle"];
-const VISITS = [
-  { label: "Mon", value: 12 },
-  { label: "Tue", value: 18 },
-  { label: "Wed", value: 15 },
-  { label: "Thu", value: 26 },
-  { label: "Fri", value: 22 },
-  { label: "Sat", value: 34 },
-  { label: "Sun", value: 31 },
-];
-
 const PANEL: Record<SingleLook, string> = {
   playful: "bg-bh-blue",
   swiss: "border border-bh-ink bg-bh-paper-white",
   soft: "rounded-bh-soft bg-bh-sand",
 };
-// Chart marks are drawn for light grounds: Soft's default charcoal card would hide the sparkline.
+// Soft's default charcoal card is too heavy on the sand panel: keep the hero cards on paper.
 const STAT_CARD: Record<SingleLook, string> = { playful: "", swiss: "", soft: "bg-bh-paper text-bh-ink" };
 const CODE: Record<SingleLook, string> = {
   playful: "border-2 border-bh-ink bg-bh-paper-white",
@@ -40,8 +31,13 @@ const SHAPES: readonly { kind: "square" | "circle" | "triangle"; color: ShapePro
 
 const label = (look: SingleLook) => look[0]!.toUpperCase() + look.slice(1);
 
+export type HeroProps = {
+  /** npm download totals; defaults to the numbers read when the site was built. */
+  downloads?: DownloadTotals;
+};
+
 /** Landing hero: giant type on one side, a live mini-app that re-skins with the selected look on the other. */
-export function Hero() {
+export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
   const { look, setLook } = useLook();
   const reduced = useReducedMotion();
   const target = heroLook(look);
@@ -121,9 +117,22 @@ export function Hero() {
 
       <div data-testid="hero-app" data-look={shown} className={`relative min-w-0 overflow-hidden p-6 md:p-8 ${PANEL[shown]}`}>
         <div className="flex flex-col gap-5">
-          <kit.Card header="Visits this week" className={STAT_CARD[shown]}>
-            <p className="font-bh-display text-4xl font-bold">2,376</p>
-            <kit.Sparkline title="Visits per day" hideTitle data={VISITS} className="w-full" />
+          <kit.Card header="Total npm downloads" className={STAT_CARD[shown]}>
+            <dl className="flex flex-wrap gap-x-10 gap-y-4">
+              {PACKAGES.map((name) => (
+                <div key={name} className="flex flex-col-reverse">
+                  <dt className="font-bh-mono text-sm">{name}</dt>
+                  <dd className="font-bh-display text-4xl font-bold">
+                    {downloads[name]?.toLocaleString("en-US") ?? (
+                      <>
+                        <span aria-hidden="true">{"\u2014"}</span>
+                        <span className="sr-only">Not available</span>
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </kit.Card>
           <kit.Card className={STAT_CARD[shown]}>
             <div data-testid="hero-shapes" aria-hidden="true" className="flex items-center justify-around gap-4 py-2">
