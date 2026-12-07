@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +9,11 @@ export type PackManifest = {
   dependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
 };
+
+/** `pnpm pack --json` omits dependency fields, so read them from the package directory's package.json. */
+export function loadManifest(dir: string): PackManifest {
+  return JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as PackManifest;
+}
 
 const REQUIRED = ["README.md", "LICENSE", "CHANGELOG.md"];
 const ROOT_FILES = new Set(["package.json", ...REQUIRED]);
@@ -45,7 +50,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const out = execFileSync("pnpm", ["pack", "--json", "--pack-destination", dest], { cwd, encoding: "utf8" });
       const packed = JSON.parse(out.slice(out.indexOf("{")));
       const files = (packed.files as { path: string }[]).map((f) => f.path);
-      problems.push(...findPackProblems(files, packed));
+      problems.push(...findPackProblems(files, loadManifest(cwd)));
     } finally {
       rmSync(dest, { recursive: true, force: true });
     }
