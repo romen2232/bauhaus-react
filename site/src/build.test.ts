@@ -24,7 +24,7 @@ describe("static build", () => {
 
   test("ships the favicon and the demo audio", () => {
     expect(existsSync(resolve(DIST, "favicon.svg"))).toBe(true);
-    expect(existsSync(resolve(DIST, "silence.wav"))).toBe(true);
+    expect(existsSync(resolve(DIST, "demo-tune.wav"))).toBe(true);
   });
 
   test("bundles css and js assets", () => {

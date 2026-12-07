@@ -22,7 +22,7 @@ import type { SingleLook } from "../../look/LookContext";
 import { DEMO_CUTOUT, DEMO_IMAGE, cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
 import type { DocEntry } from "./types";
 
-const AUDIO = `${import.meta.env.BASE_URL}silence.wav`;
+const AUDIO = `${import.meta.env.BASE_URL}demo-tune.wav`;
 
 const ICON_BUTTON: Record<SingleLook, AnyComponent> = { playful: IconButtonPlayful, swiss: IconButtonSwiss, soft: IconButtonSoft };
 
