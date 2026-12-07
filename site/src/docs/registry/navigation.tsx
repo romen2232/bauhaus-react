@@ -1,3 +1,4 @@
+import { useState, type ComponentProps, type ComponentType } from "react";
 import {
   ArrowLink,
   BottomNavPlayful,
@@ -29,6 +30,24 @@ function stepColor(i: number, current: number) {
   if (i < current) return { color: "blue" as const };
   if (i === current) return { color: "yellow" as const };
   return {};
+}
+
+type Page = "home" | "stats" | "plan";
+
+/** Controlled demo: the caller owns `current` and updates it from onClick. */
+function StatefulBottomNav({ C, showLabels }: { C: ComponentType<ComponentProps<typeof BottomNavSoft>>; showLabels: boolean }) {
+  const [page, setPage] = useState<Page>("home");
+  const item = (id: Page, label: string, icon: string) => ({
+    href: `#${id}`,
+    label,
+    icon,
+    current: page === id,
+    onClick: (e: { preventDefault: () => void }) => {
+      e.preventDefault();
+      setPage(id);
+    },
+  });
+  return <C label="App sections" showLabels={showLabels} className="w-full" items={[item("home", "Home", "●"), item("stats", "Stats", "■"), item("plan", "Plan", "▲")]} />;
 }
 
 export const NAVIGATION: DocEntry[] = [
@@ -69,21 +88,12 @@ export const NAVIGATION: DocEntry[] = [
       "BottomNav",
       { playful: BottomNavPlayful, swiss: BottomNavSwiss, soft: BottomNavSoft },
       (C, v) => (
-        <C
-          label="App sections"
-          showLabels={flag(v, "labels")}
-          className="w-full"
-          items={[
-            { href: "#home", label: "Home", icon: "●", current: true },
-            { href: "#stats", label: "Stats", icon: "■" },
-            { href: "#plan", label: "Plan", icon: "▲" },
-          ]}
-        />
+        <StatefulBottomNav C={C} showLabels={flag(v, "labels")} />
       ),
-      (n) => `${imports(n)}\n\n<${n} label="App sections" showLabels items={[{ href: "/", label: "Home", icon: "●", current: true }]} />`,
+      (n) => `${imports(n)}\n\nconst [page, setPage] = useState("home");\n\n<${n}\n  label="App sections"\n  showLabels\n  items={[\n    { href: "#home", label: "Home", icon: "●", current: page === "home", onClick: (e) => { e.preventDefault(); setPage("home"); } },\n    { href: "#stats", label: "Stats", icon: "■", current: page === "stats", onClick: (e) => { e.preventDefault(); setPage("stats"); } },\n  ]}\n/>`,
     ),
     controls: [{ prop: "labels", kind: "boolean", initial: true }],
-    dos: ["Limit it to three to five destinations.", "Mark the current one with current: true."],
+    dos: ["Limit it to three to five destinations.", "Keep current in state and update it from onClick."],
     donts: ["Do not use icons without labels unless they are universally understood."],
     a11y: ["A nav landmark named by label; the current link has aria-current=\"page\".", "With showLabels off the text stays available to screen readers."],
   },
