@@ -15,7 +15,7 @@ import {
   TextLinkSoft,
   TextLinkSwiss,
 } from "bauhaus-react";
-import { flag, imports, skins, text } from "./helpers";
+import { flag, imports, nativeImports, rnImports, skins, text } from "./helpers";
 import type { DocEntry } from "./types";
 
 export const ACTIONS: DocEntry[] = [
@@ -115,6 +115,7 @@ export const ACTIONS: DocEntry[] = [
         </>
       ),
       (n) => `${imports(n)}\n\n<${n}>Web</${n}>\n<${n} icon={<span aria-hidden="true">●</span>}>React Native</${n}>`,
+      (n) => `${nativeImports(n)}\n${rnImports("Text")}\n\n<${n}>Web</${n}>\n<${n} icon={<Text>●</Text>}>React Native</${n}>`,
     ),
     controls: [{ prop: "label", kind: "text", initial: "Web" }],
     dos: ["Keep chips to one or two words.", "Group related chips in one row."],

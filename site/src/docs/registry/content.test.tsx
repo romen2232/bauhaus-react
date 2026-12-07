@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { LookProvider } from "../../look/LookContext";
+import { PlatformProvider } from "../../platform/PlatformContext";
 import { ComponentPage } from "../ComponentPage";
 import { REGISTRY } from "./index";
 import { GROUPS, type Group } from "./types";
@@ -17,7 +18,7 @@ const EXPECTED: Record<Group, number> = {
   Decoration: 8,
 };
 
-const SEARCHES = ["", "?look=playful", "?look=swiss", "?look=soft"];
+const SEARCHES = ["", "?look=playful", "?look=swiss", "?look=soft", "?platform=native", "?platform=native&look=soft"];
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -44,7 +45,9 @@ describe.each(REGISTRY.map((e) => [e.slug, e] as const))("%s", (_slug, entry) =>
     render(
       <MemoryRouter initialEntries={[`/${search}`]}>
         <LookProvider>
-          <ComponentPage entry={entry} />
+          <PlatformProvider>
+            <ComponentPage entry={entry} />
+          </PlatformProvider>
         </LookProvider>
       </MemoryRouter>,
     );

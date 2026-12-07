@@ -1,5 +1,5 @@
 import { Container, DisplayHeading, Grid, HighlightText, RuledList, SectionLabel, Wordmark } from "bauhaus-react";
-import { flag, imports, text } from "./helpers";
+import { flag, imports, nativeImports, rnImports, text } from "./helpers";
 import type { DocEntry } from "./types";
 
 const CELL = "grid min-h-20 place-items-center bg-bh-paper font-bh-mono text-xs";
@@ -43,6 +43,7 @@ export const LAYOUT: DocEntry[] = [
         </Grid>
       ),
       snippet: `${imports("Grid")}\n\n<Grid cols={3} gap="sm" ruled>\n  <div>1</div>\n  <div>2</div>\n</Grid>`,
+      nativeSnippet: `${nativeImports("Grid")}\n${rnImports("Text")}\n\n<Grid cols={3} gap="sm" ruled>\n  <Text>1</Text>\n  <Text>2</Text>\n</Grid>`,
     },
     controls: [
       { prop: "cols", kind: "select", options: ["2", "3", "4"], initial: "3" },

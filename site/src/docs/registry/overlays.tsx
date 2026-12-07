@@ -15,7 +15,7 @@ import {
   type ToastQueueHandle,
 } from "bauhaus-react";
 import type { SingleLook } from "../../look/LookContext";
-import { cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
+import { cap, flag, imports, nativeImports, skins, text, type AnyComponent } from "./helpers";
 import type { DocEntry } from "./types";
 
 const BUTTON: Record<SingleLook, AnyComponent> = { playful: ButtonPlayful, swiss: ButtonSwiss, soft: ButtonSoft };
@@ -54,6 +54,10 @@ export const OVERLAYS: DocEntry[] = [
       (n, look) => {
         const button = `Button${cap(look)}`;
         return `${imports(n, button)}\n\n<${n}\n  title="Publish release"\n  trigger={<${button}>Open modal</${button}>}\n  footer={({ close }) => <${button} onClick={close}>Close</${button}>}\n>\n  Publishing makes the release visible to everyone with the link.\n</${n}>`;
+      },
+      (n, look) => {
+        const button = `Button${cap(look)}`;
+        return `${nativeImports(n, button)}\n\n<${n}\n  title="Publish release"\n  trigger={<${button}>Open modal</${button}>}\n  footer={({ close }) => <${button} onPress={close}>Close</${button}>}\n>\n  Publishing makes the release visible to everyone with the link.\n</${n}>`;
       },
     ),
     controls: [

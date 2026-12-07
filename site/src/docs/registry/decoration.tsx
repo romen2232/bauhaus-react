@@ -1,5 +1,5 @@
 import { Composition, KineticRule, Pattern, Ribbon, Shape, ShapeMosaic, SkewBar, Stamp } from "bauhaus-react";
-import { flag, imports, text } from "./helpers";
+import { flag, imports, nativeImports, rnImports, text } from "./helpers";
 import type { DocEntry } from "./types";
 
 type Color = "red" | "yellow" | "blue" | "ink";
@@ -25,6 +25,8 @@ export const DECORATION: DocEntry[] = [
         </div>
       ),
       snippet: `${imports("Shape")}\n\n<div className="size-40">\n  <Shape kind="triangle" color="yellow" rotate={90} />\n</div>`,
+      // Native decorations fill their parent: give them a sized box.
+      nativeSnippet: `${nativeImports("Shape")}\n${rnImports("View")}\n\n<View style={{ width: 160, height: 160 }}>\n  <Shape kind="triangle" color="yellow" rotate={90} />\n</View>`,
     },
     controls: [
       { prop: "kind", kind: "select", options: ["circle", "quarter", "half", "triangle", "square", "bar"], initial: "circle" },
@@ -114,6 +116,7 @@ export const DECORATION: DocEntry[] = [
         </div>
       ),
       snippet: `${imports("Pattern")}\n\n<div className="relative size-40"><Pattern kind="checker" color="red" /></div>`,
+      nativeSnippet: `${nativeImports("Pattern")}\n${rnImports("View")}\n\n<View style={{ width: 160, height: 160 }}>\n  <Pattern kind="checker" color="red" />\n</View>`,
     },
     controls: [
       { prop: "kind", kind: "select", options: ["hatch-vertical", "hatch-horizontal", "checker", "grid-paper", "halftone", "grain"], initial: "checker" },

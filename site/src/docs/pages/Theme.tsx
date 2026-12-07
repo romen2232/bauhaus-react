@@ -1,6 +1,10 @@
 import { Link } from "react-router";
+import nativeReadme from "../../../../packages/react-native/README.md?raw";
+import { usePlatform } from "../../platform/PlatformContext";
 import { CodeBlock } from "./CodeBlock";
+import { Markdown } from "./markdown";
 import { H2, Page, P } from "./Prose";
+import { readmeSection } from "./readme";
 
 const FONT_IMPORTS = `@import "@fontsource/outfit/300.css"; /* Soft look: light weights */
 @import "@fontsource/outfit/400.css";
@@ -13,7 +17,34 @@ const OVERRIDE = `@theme {
   --color-bh-red: #e63b2e;
 }`;
 
+/** Theme and fonts for the package chosen in the header. */
 export function Theme() {
+  const { platform } = usePlatform();
+  return platform === "native" ? <ThemeNative /> : <ThemeWeb />;
+}
+
+function ThemeNative() {
+  return (
+    <Page title="Theme & fonts" lead="The design tokens are compiled into every component: there is no stylesheet to load.">
+      <H2>Fonts</H2>
+      <Markdown>{readmeSection(nativeReadme, "Fonts")}</Markdown>
+
+      <H2>Tokens</H2>
+      <P>
+        Colours, type sizes and spacing are the web theme's tokens, compiled in. There are no CSS variables to override: change a
+        single component with its <code>style</code> prop, which is applied after the component's own styles.
+      </P>
+      <P>
+        To colour your own views to match, import the palettes: <code>HEX</code> (the fills), <code>SWISS_HEX</code>,{" "}
+        <code>SOFT_HEX</code>; <code>TEXT_ON</code> and <code>SOFT_TONE_TEXT_ON</code> name the text colour (ink or paper) that
+        passes WCAG AA on each fill. See the <Link to="/docs/colour" className="underline underline-offset-4">Colour page</Link> for every value.
+      </P>
+      <CodeBlock code={'import { Text, View } from "react-native";\nimport { HEX, TEXT_ON } from "bauhaus-react-native";\n\n<View style={{ backgroundColor: HEX.blue }}>\n  <Text style={{ color: HEX[TEXT_ON.blue] }}>On blue</Text>\n</View>'} label="TSX" />
+    </Page>
+  );
+}
+
+function ThemeWeb() {
   return (
     <Page title="Theme & fonts" lead="Every design decision is a CSS variable, exposed as a Tailwind utility.">
       <H2>Fonts</H2>

@@ -18,7 +18,7 @@ import {
   TopBarSoft,
   TopBarSwiss,
 } from "bauhaus-react";
-import { flag, imports, skins, text } from "./helpers";
+import { cap, flag, imports, nativeImports, rnImports, skins, text } from "./helpers";
 import type { DocEntry } from "./types";
 
 const SLIDE = "grid min-h-32 place-items-center bg-bh-paper font-bh-display text-2xl font-bold";
@@ -69,6 +69,10 @@ export const NAVIGATION: DocEntry[] = [
         />
       ),
       (n) => `${imports(n)}\n\n<${n} brand="bauhaus-react" meta={["Web", "React Native"]} action={<a href="/docs">Docs</a>} />`,
+      (n, look) => {
+        const link = `TextLink${cap(look)}`;
+        return `${nativeImports(n, link)}\n\n<${n} brand="bauhaus-react" meta={["Web", "React Native"]} action={<${link} href="https://example.com/docs">Docs</${link}>} />`;
+      },
     ),
     controls: [
       { prop: "brand", kind: "text", initial: "bauhaus-react" },
@@ -91,6 +95,8 @@ export const NAVIGATION: DocEntry[] = [
         <StatefulBottomNav C={C} showLabels={flag(v, "labels")} />
       ),
       (n) => `${imports(n)}\n\nconst [page, setPage] = useState("home");\n\n<${n}\n  label="App sections"\n  showLabels\n  items={[\n    { href: "#home", label: "Home", icon: "●", current: page === "home", onClick: (e) => { e.preventDefault(); setPage("home"); } },\n    { href: "#stats", label: "Stats", icon: "■", current: page === "stats", onClick: (e) => { e.preventDefault(); setPage("stats"); } },\n  ]}\n/>`,
+      // Native runs onPress, then opens href; an in-app href (the key) cannot be opened and is ignored.
+      (n) => `${nativeImports(n)}\n\nconst [page, setPage] = useState("home");\n\n<${n}\n  label="App sections"\n  showLabels\n  items={[\n    { href: "home", label: "Home", icon: "●", current: page === "home", onPress: () => setPage("home") },\n    { href: "stats", label: "Stats", icon: "■", current: page === "stats", onPress: () => setPage("stats") },\n  ]}\n/>`,
     ),
     controls: [{ prop: "labels", kind: "boolean", initial: true }],
     dos: ["Limit it to three to five destinations.", "Keep current in state and update it from onClick."],
@@ -117,6 +123,7 @@ export const NAVIGATION: DocEntry[] = [
         />
       ),
       (n) => `${imports(n)}\n\n<${n} columns={[<ul>…</ul>, <ul>…</ul>]} bottom="© 2026" />`,
+      (n) => `${nativeImports(n)}\n${rnImports("View")}\n\n<${n} columns={[<View>…</View>, <View>…</View>]} bottom="© 2026" />`,
     ),
     controls: [],
     dos: ["Group links by purpose, one column each."],
@@ -143,6 +150,7 @@ export const NAVIGATION: DocEntry[] = [
         />
       ),
       (n) => `${imports(n)}\n\n<${n} label="Sections" items={[{ id: "web", title: "Web", content: <p>…</p> }]} />`,
+      (n) => `${nativeImports(n)}\n${rnImports("Text")}\n\n<${n} label="Sections" items={[{ id: "web", title: "Web", content: <Text>…</Text> }]} />`,
     ),
     controls: [
       { prop: "label", kind: "text", initial: "Sections" },
@@ -169,6 +177,7 @@ export const NAVIGATION: DocEntry[] = [
         </C>
       ),
       (n) => `${imports(n)}\n\n<${n} label="Highlights">\n  <div>One</div>\n  <div>Two</div>\n</${n}>`,
+      (n) => `${nativeImports(n)}\n${rnImports("View")}\n\n<${n} label="Highlights">\n  <View>…</View>\n  <View>…</View>\n</${n}>`,
     ),
     controls: [{ prop: "label", kind: "text", initial: "Highlights" }],
     dos: ["Keep slides to the same height."],

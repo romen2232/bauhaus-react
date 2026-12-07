@@ -264,3 +264,55 @@ describe("mixing looks guide", () => {
     for (const pre of document.querySelectorAll("pre")) expect(pre.textContent).not.toContain("ButtonPlayful");
   });
 });
+
+describe("bauhaus-react-native getting started", () => {
+  const text = () => document.body.textContent ?? "";
+
+  test("install page installs the native package and its peers, with no CSS step", () => {
+    renderAt("/docs/getting-started/install?platform=native");
+    expect(screen.getByRole("heading", { level: 1, name: "Install" })).toBeInTheDocument();
+    expect(text()).toContain("npm install bauhaus-react-native");
+    expect(text()).toContain("npx expo install react-native-svg react-native-reanimated react-native-worklets expo-font");
+    expect(text()).not.toContain("theme.css");
+    expect(text()).not.toContain("pnpm add bauhaus-react\n");
+    expect(text()).toContain('from "bauhaus-react-native"');
+  });
+
+  test("install page shows the support matrix from the package README", () => {
+    renderAt("/docs/getting-started/install?platform=native");
+    const matrix = screen.getAllByRole("table").find((t) => within(t).queryByRole("columnheader", { name: "Minimum version" }));
+    expect(matrix).toBeDefined();
+    const rn = within(matrix!).getByRole("cell", { name: "React Native" }).closest("tr")!;
+    expect(rn).toHaveTextContent("0.88.0");
+  });
+
+  test("install page lists the platform differences under a stable anchor", () => {
+    renderAt("/docs/getting-started/install?platform=native");
+    expect(screen.getByRole("heading", { name: "Platform differences" })).toHaveAttribute("id", "platform-differences");
+    expect(screen.getByText(/Wordmark is static/).closest("li")).not.toBeNull();
+  });
+
+  test("theme page registers the fonts with expo-font instead of CSS", () => {
+    renderAt("/docs/getting-started/theme?platform=native");
+    expect(screen.getByRole("heading", { level: 1, name: "Theme & fonts" })).toBeInTheDocument();
+    expect(text()).toContain('import { useFonts } from "expo-font";');
+    expect(text()).toContain('"Outfit-Regular": Outfit_400Regular');
+    expect(text()).not.toContain("@fontsource");
+    expect(text()).not.toContain("@theme");
+    expect(text()).toContain("SOFT_HEX");
+  });
+
+  test("mixing looks shows the example in React Native", () => {
+    renderAt("/docs/getting-started/mixing-looks?platform=native");
+    const code = screen.getByText(/Soft gets its own rounded container/, { selector: "code" });
+    expect(code.textContent).toContain('from "bauhaus-react-native"');
+    expect(code.textContent).toContain("<View");
+    expect(code.textContent).not.toContain("className");
+  });
+
+  test("the web pages are unchanged", () => {
+    renderAt("/docs/getting-started/mixing-looks");
+    const code = screen.getByText(/Soft gets its own rounded container/, { selector: "code" });
+    expect(code.textContent).toContain("className");
+  });
+});

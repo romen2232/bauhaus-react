@@ -2,8 +2,14 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { LookProvider } from "../look/LookContext";
+import { PlatformProvider } from "../platform/PlatformContext";
 import { ComponentPage } from "./ComponentPage";
 import type { DocEntry } from "./registry/types";
+
+vi.mock("../../../packages/core/src/manifest.ts", async (load) => ({
+  ...(await load<object>()),
+  WEB_ONLY: { ButtonSwiss: "It needs the DOM's clip-path." },
+}));
 
 const probe = (look: string) => (p: Record<string, unknown>) => (
   <output data-testid={`probe-${look}`}>{`${look}:${String(p.disabled)}:${String(p.label)}`}</output>
@@ -46,7 +52,9 @@ function renderPage(e: DocEntry, search = "") {
   return render(
     <MemoryRouter initialEntries={[`/${search}`]}>
       <LookProvider>
-        <ComponentPage entry={e} />
+        <PlatformProvider>
+          <ComponentPage entry={e} />
+        </PlatformProvider>
       </LookProvider>
     </MemoryRouter>,
   );
@@ -186,5 +194,64 @@ describe("soft view follows the soft corner rule", () => {
   test("the agnostic preview stays sharp outside Soft", () => {
     renderPage(agnostic, "?look=swiss");
     sharp(screen.getByTestId("look-row"));
+  });
+});
+
+describe("bauhaus-react-native docs", () => {
+  const native = (e: DocEntry = entry, look = "") => renderPage(e, `?platform=native${look}`);
+  const nativeEntry: DocEntry = {
+    ...entry,
+    looks: {
+      ...entry.looks,
+      playful: { ...entry.looks!.playful!, snippet: 'import { ButtonPlayful } from "bauhaus-react";', nativeSnippet: "<ButtonPlayful onPress={go} />" },
+      soft: { ...entry.looks!.soft!, snippet: 'import { ButtonSoft } from "bauhaus-react";\n\n<ButtonSoft>Go</ButtonSoft>' },
+    },
+  };
+
+  test("shows the native code samples", () => {
+    native(nativeEntry);
+    expect(within(screen.getByRole("region", { name: "Playful" })).getByText("<ButtonPlayful onPress={go} />")).toBeInTheDocument();
+    const soft = within(screen.getByRole("region", { name: "Soft" })).getByText(/ButtonSoft>Go/);
+    expect(soft.textContent).toBe('import { ButtonSoft } from "bauhaus-react-native";\n\n<ButtonSoft>Go</ButtonSoft>');
+  });
+
+  test("reads the prop tables from the native types", () => {
+    native(entry, "&look=playful");
+    const table = within(screen.getByRole("region", { name: "Props" })).getByTestId("props-table");
+    expect(within(table).getByRole("cell", { name: "onPress" })).toBeInTheDocument();
+    expect(within(table).queryByRole("cell", { name: "className" })).toBeNull();
+  });
+
+  test("says the previews render the web package", () => {
+    native();
+    const note = screen.getByText(/Previews on this page render bauhaus-react/);
+    expect(within(note).getByRole("link", { name: "platform differences" })).toHaveAttribute(
+      "href",
+      "/docs/getting-started/install#platform-differences",
+    );
+  });
+
+  test("the web docs carry no such note", () => {
+    renderPage(entry);
+    expect(screen.queryByText(/Previews on this page render bauhaus-react/)).toBeNull();
+  });
+
+  test("a component listed as web-only says so with the reason, and has no native code or props", () => {
+    native(entry, "&look=swiss");
+    expect(screen.getByText("ButtonSwiss is not available in bauhaus-react-native. It needs the DOM's clip-path.")).toBeInTheDocument();
+    expect(screen.queryByTestId("look-row")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Props" })).toBeNull();
+  });
+
+  test("a component the native package does not export says so", () => {
+    const missing: DocEntry = { ...agnostic, agnostic: { ...agnostic.agnostic!, exportNames: ["Nope"] } };
+    native(missing);
+    expect(screen.getByText("Nope is not available in bauhaus-react-native yet.")).toBeInTheDocument();
+  });
+
+  test("in mix, the other looks stay documented beside the web-only one", () => {
+    native();
+    expect(screen.getAllByTestId("look-row").map((r) => r.getAttribute("aria-label"))).toEqual(["Playful", "Soft"]);
+    expect(screen.getByText(/ButtonSwiss is not available in bauhaus-react-native/)).toBeInTheDocument();
   });
 });

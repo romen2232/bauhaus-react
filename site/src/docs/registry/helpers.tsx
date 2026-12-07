@@ -1,7 +1,8 @@
 import { HEX } from "bauhaus-react";
 import type { ComponentType, ReactNode } from "react";
 import type { SingleLook } from "../../look/LookContext";
-import type { LookDemo, PlaygroundValues } from "./types";
+import type { Platform } from "../../platform/PlatformContext";
+import type { LookDemo, PlaygroundValues, Snippets } from "./types";
 
 // Skins of one component differ in props (colour vs tone), so the registry treats them loosely.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -11,17 +12,24 @@ export const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
 /**
  * Builds the three look demos of one component. `base` is the export name without the look suffix
- * (e.g. "Button" gives ButtonPlayful, ButtonSwiss, ButtonSoft).
+ * (e.g. "Button" gives ButtonPlayful, ButtonSwiss, ButtonSoft). `nativeSnippet` is for components
+ * whose web snippet does not carry over to React Native.
  */
 export function skins(
   base: string,
   components: Record<SingleLook, AnyComponent>,
   render: (C: AnyComponent, values: PlaygroundValues, look: SingleLook) => ReactNode,
   snippet: (exportName: string, look: SingleLook) => string,
+  nativeSnippet?: (exportName: string, look: SingleLook) => string,
 ): Record<SingleLook, LookDemo> {
   const build = (look: SingleLook): LookDemo => {
     const exportName = `${base}${cap(look)}`;
-    return { exportName, demo: (values) => render(components[look], values, look), snippet: snippet(exportName, look) };
+    return {
+      exportName,
+      demo: (values) => render(components[look], values, look),
+      snippet: snippet(exportName, look),
+      ...(nativeSnippet && { nativeSnippet: nativeSnippet(exportName, look) }),
+    };
   };
   return { playful: build("playful"), swiss: build("swiss"), soft: build("soft") };
 }
@@ -30,6 +38,18 @@ export const text = (values: PlaygroundValues, key: string): string => String(va
 export const flag = (values: PlaygroundValues, key: string): boolean => Boolean(values[key]);
 
 export const imports = (...names: string[]): string => `import { ${names.join(", ")} } from "bauhaus-react";`;
+export const nativeImports = (...names: string[]): string => `import { ${names.join(", ")} } from "bauhaus-react-native";`;
+/** React Native core components for native snippets that need a plain view or text. */
+export const rnImports = (...names: string[]): string => `import { ${names.join(", ")} } from "react-native";`;
+
+/**
+ * The code sample for a package. Native falls back to the web snippet with the import switched to
+ * bauhaus-react-native, which is right whenever the web code uses no DOM elements or DOM props.
+ */
+export function snippetFor(demo: Snippets, platform: Platform): string {
+  if (platform === "web") return demo.snippet;
+  return demo.nativeSnippet ?? demo.snippet.replaceAll('from "bauhaus-react";', 'from "bauhaus-react-native";');
+}
 
 const svg = (inner: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${inner}</svg>`)}`;
 
