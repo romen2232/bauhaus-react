@@ -98,6 +98,12 @@ describe("header and footer", () => {
     expect(header.className).not.toContain("flex-wrap");
   });
 
+  test("the footer names both packages", () => {
+    renderAt("/");
+    const footer = screen.getAllByRole("contentinfo").at(-1)!;
+    expect(footer).toHaveTextContent("bauhaus-react and bauhaus-react-native · MIT licensed");
+  });
+
   test("the GitHub link leaves the header below sm and stays reachable in the footer", () => {
     renderAt("/");
     const header = screen.getAllByRole("banner")[0]!;

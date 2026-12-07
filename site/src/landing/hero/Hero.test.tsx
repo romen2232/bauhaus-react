@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { mockMatchMedia } from "../../../vitest.setup";
 import { LookProvider } from "../../look/LookContext";
+import { PlatformProvider } from "../../platform/PlatformContext";
 import { Hero, type HeroProps } from "./Hero";
 import { heroLook } from "./heroKit";
 
@@ -12,7 +13,9 @@ function renderHero(search = "", props: HeroProps = {}) {
   return render(
     <MemoryRouter initialEntries={[`/${search}`]}>
       <LookProvider>
-        <Hero {...props} />
+        <PlatformProvider>
+          <Hero {...props} />
+        </PlatformProvider>
       </LookProvider>
     </MemoryRouter>,
   );
@@ -83,6 +86,19 @@ test("shows the install command and copies it", async () => {
   expect(screen.getByText("pnpm add bauhaus-react")).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: /copy/i }));
   expect(await navigator.clipboard.readText()).toBe("pnpm add bauhaus-react");
+});
+
+test("shows the native install command when the docs are on bauhaus-react-native", async () => {
+  const user = userEvent.setup();
+  renderHero("?platform=native");
+  expect(screen.getByText("npm install bauhaus-react-native")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: /copy/i }));
+  expect(await navigator.clipboard.readText()).toBe("npm install bauhaus-react-native");
+});
+
+test("introduces both packages", () => {
+  renderHero();
+  expect(screen.getByText(/Bauhaus components for React on the web and React Native/)).toBeInTheDocument();
 });
 
 const totals = () => screen.getAllByRole("term").map((term) => [term.textContent, term.nextElementSibling?.textContent]);

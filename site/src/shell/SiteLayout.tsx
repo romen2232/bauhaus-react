@@ -16,7 +16,7 @@ export function SiteLayout() {
               <Outlet />
             </main>
             <footer className="border-t border-bh-rule px-4 py-6 font-bh-grotesk text-sm text-bh-muted-text md:px-8">
-              bauhaus-react · MIT licensed ·{" "}
+              bauhaus-react and bauhaus-react-native · MIT licensed ·{" "}
               <a href={GITHUB} className="underline underline-offset-4 hover:text-bh-ink">
                 GitHub
               </a>

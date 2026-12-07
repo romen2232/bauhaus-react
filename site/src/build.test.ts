@@ -48,4 +48,28 @@ describe("static build", () => {
     const html = readFileSync(resolve(DIST, "index.html"), "utf8");
     expect(html).toContain('href="/bauhaus-react/favicon.svg"');
   });
+
+  describe("bauhaus-react-native loads on demand", () => {
+    const assets = () => readdirSync(resolve(DIST, "assets")).filter((f) => f.endsWith(".js"));
+    const entry = () => {
+      const html = readFileSync(resolve(DIST, "index.html"), "utf8");
+      return /<script[^>]+src="\/bauhaus-react\/assets\/([^"]+\.js)"/.exec(html)![1]!;
+    };
+    const read = (file: string) => readFileSync(resolve(DIST, "assets", file), "utf8");
+    // react-native-web's style sheet groups, and a prop only the native package declares.
+    const RNW = "stylesheet-group";
+    const NATIVE_PROP = "accessibilityLabel";
+
+    test("the first page carries neither react-native-web nor the native prop tables", () => {
+      const code = read(entry());
+      expect(code).not.toContain(RNW);
+      expect(code).not.toContain(NATIVE_PROP);
+    });
+
+    test("both ship as separate chunks", () => {
+      const others = assets().filter((f) => f !== entry());
+      expect(others.some((f) => read(f).includes(RNW))).toBe(true);
+      expect(others.some((f) => read(f).includes(NATIVE_PROP))).toBe(true);
+    });
+  });
 });

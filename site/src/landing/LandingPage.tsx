@@ -4,6 +4,7 @@ import { surfaceRadius } from "../look/surfaceRadius";
 import { Hero } from "./hero/Hero";
 import { InstallSteps } from "./InstallSteps";
 import { MosaicBand } from "./mosaic/MosaicBand";
+import { NativeShowcase } from "./native/NativeShowcase";
 import { PrinciplesStrip } from "./PrinciplesStrip";
 import { LookScreens } from "./screens/LookScreens";
 
@@ -14,6 +15,7 @@ export function LandingPage() {
       <Hero />
       <MosaicBand />
       <LookScreens />
+      <NativeShowcase />
       <PrinciplesStrip />
       <InstallSteps />
       <div

@@ -3,10 +3,11 @@ import { DisplayHeading, Shape, createToastQueue, type ShapeProps } from "bauhau
 import { PACKAGES, type DownloadTotals } from "../../../scripts/npm-downloads";
 import { LOOKS, useLook, type SingleLook } from "../../look/LookContext";
 import { useReducedMotion } from "../../look/useReducedMotion";
+import { usePlatform, type Platform } from "../../platform/PlatformContext";
 import { HERO_KIT, heroLook } from "./heroKit";
 import { ShapeWipe, WIPE_MS, type WipeKind } from "./ShapeWipe";
 
-const INSTALL = "pnpm add bauhaus-react";
+const INSTALL: Record<Platform, string> = { web: "pnpm add bauhaus-react", native: "npm install bauhaus-react-native" };
 const CYCLE: readonly SingleLook[] = LOOKS.filter((l): l is SingleLook => l !== "mix");
 const WIPE_KINDS: readonly WipeKind[] = ["circle", "square", "triangle"];
 const PANEL: Record<SingleLook, string> = {
@@ -39,6 +40,8 @@ export type HeroProps = {
 /** Landing hero: giant type on one side, a live mini-app that re-skins with the selected look on the other. */
 export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
   const { look, setLook } = useLook();
+  const { platform } = usePlatform();
+  const install = INSTALL[platform];
   const reduced = useReducedMotion();
   const target = heroLook(look);
   const [shown, setShown] = useState<SingleLook>(target);
@@ -87,7 +90,7 @@ export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
   const cycleNext = () => setLook(CYCLE[(CYCLE.indexOf(target) + 1) % CYCLE.length]!);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(INSTALL);
+      await navigator.clipboard.writeText(install);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -102,12 +105,12 @@ export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
           <span className="block">One idea.</span> <span className="block text-bh-red">Three looks.</span>
         </DisplayHeading>
         <p className="max-w-md font-bh-body text-lg text-bh-charcoal">
-          Bauhaus components for React and Tailwind. Flat colour, primitive shapes, hard geometry. Pick a look, or mix them.
+          Bauhaus components for React on the web and React Native. Flat colour, primitive shapes, hard geometry. Pick a look, or mix them.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <kit.Button onClick={cycleNext}>Try it</kit.Button>
           <span className={`flex items-center gap-3 px-4 py-2 font-bh-mono text-sm ${CODE[shown]}`}>
-            <code>{INSTALL}</code>
+            <code>{install}</code>
             <button type="button" onClick={copy} aria-label="Copy install command" className="underline underline-offset-4">
               {copied ? "Copied" : "Copy"}
             </button>

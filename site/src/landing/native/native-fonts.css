@@ -1,0 +1,42 @@
+/*
+ * bauhaus-react-native names its fonts by family ("Outfit-Bold") rather than family plus weight.
+ * Register those seven names, as an app does with expo-font, from the files the site already ships.
+ */
+@font-face {
+  font-family: "Outfit-Regular";
+  font-display: swap;
+  src: url("../../../../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit-Bold";
+  font-display: swap;
+  src: url("../../../../node_modules/@fontsource/outfit/files/outfit-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Outfit-Black";
+  font-display: swap;
+  src: url("../../../../node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2") format("woff2");
+}
+/* One variable file; the declared weight pins the axis. */
+@font-face {
+  font-family: "Inter-Regular";
+  font-display: swap;
+  font-weight: 400;
+  src: url("../../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter-Bold";
+  font-display: swap;
+  font-weight: 700;
+  src: url("../../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "InterTight-Regular";
+  font-display: swap;
+  src: url("../../../../node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "InterTight-Bold";
+  font-display: swap;
+  src: url("../../../../node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2") format("woff2");
+}

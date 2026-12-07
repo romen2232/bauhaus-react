@@ -19,7 +19,19 @@ export function mockMatchMedia(matches: Record<string, boolean>): void {
   });
 }
 
+/** jsdom has no IntersectionObserver: an inert one, so lazy sections stay unloaded unless a test reveals them. */
+class InertIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+
 beforeEach(() => {
   // Node-environment tests (the build test) have no window.
-  if (typeof window !== "undefined") mockMatchMedia({});
+  if (typeof window === "undefined") return;
+  mockMatchMedia({});
+  Object.defineProperty(window, "IntersectionObserver", { configurable: true, writable: true, value: InertIntersectionObserver });
 });
