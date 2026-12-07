@@ -218,7 +218,7 @@ export const DATA: DocEntry[] = [
     ],
     principles: ["p9", "p4"],
     agnostic: {
-      exportNames: ["IndexCounter", "ProgressRule"],
+      exportNames: ["ProgressRule", "IndexCounter"],
       demo: (v) => {
         const value = Number(text(v, "value"));
         const color = text(v, "color") as "blue" | "ink" | "red";
