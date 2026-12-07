@@ -16,3 +16,5 @@ docs/superpowers/
 ToDo.md
 docs/*-manual-pass.md
 packages/*/LICENSE
+.next/
+next-env.d.ts

@@ -35,6 +35,8 @@ jobs:
       - run: pnpm site:test
       - run: pnpm --filter bauhaus-react exec playwright install --with-deps chromium
       - run: node packages/react/consumer-smoke/check-storybook-a11y.mjs
+      - run: pnpm --filter bauhaus-react build
+      - run: pnpm --filter next-smoke exec next build
       - run: pnpm --filter bauhaus-react-native build
       - run: pnpm lint:dist packages/react/dist packages/react-native/dist
       # removed in the README task
