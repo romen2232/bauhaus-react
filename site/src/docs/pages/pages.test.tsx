@@ -327,3 +327,13 @@ describe("code blocks", () => {
     expect(copy.parentElement!.contains(caption)).toBe(false);
   });
 });
+
+describe("web install: client components", () => {
+  test('names every family that is marked "use client"', () => {
+    renderAt("/docs/getting-started/install?platform=web");
+    const note = screen.getByText(/are marked/, { selector: "p" });
+    const families = ["Tabs", "MenuOverlay", "Modal", "ToastRegion", "toast", "Carousel", "DateStrip", "AudioPlayer", "Table", "TextField", "TextArea", "Select", "Checkbox", "RadioGroup", "Switch", "BarChart", "LineChart", "DonutChart", "Sparkline"];
+    expect(families.filter((f) => !new RegExp(`\\b${f}\\b`).test(note.textContent!))).toEqual([]);
+    expect(note).not.toHaveTextContent("React Aria Components");
+  });
+});
