@@ -8,10 +8,10 @@ export type ButtonPlayfulSize = ButtonSize;
 export type ButtonPlayfulProps = ButtonPlayfulOwnProps & NativeButtonExtras;
 
 /** Playful pill button. Pressing it shows the web hover lift and hard shadow. */
-export function ButtonPlayful({ variant, color, size, ...rest }: ButtonPlayfulProps) {
+export function ButtonPlayful({ variant, tone, size, ...rest }: ButtonPlayfulProps) {
   const { root } = buttonPlayfulRecipe({
     variant: variant ?? BUTTON_DEFAULTS.playful.variant,
-    color: color ?? BUTTON_DEFAULTS.playful.color,
+    tone: tone ?? BUTTON_DEFAULTS.playful.tone,
     size: size ?? BUTTON_DEFAULTS.playful.size,
     disabled: rest.disabled === true,
   });

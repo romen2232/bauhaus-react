@@ -38,13 +38,14 @@ it("tone selects the dot colour and the dot is aria-hidden decoration; default t
   expect(red).toHaveAccessibleName("Failed");
 });
 
-it("ignores color", () => {
+it("falls back to the neutral dot for a tone it does not know (a Playful-only colour)", () => {
   const q = setup();
   act(() => {
-    q({ title: "x", color: "yellow" });
+    q({ title: "x", tone: "pink" });
   });
-  expect(toastEl().className).not.toMatch(/bh-yellow/);
+  expect(toastEl().className).not.toMatch(/bh-pink/);
   expect(toastEl()).toHaveClass("bg-bh-charcoal");
+  expect(dot()).toHaveClass("bg-bh-paper");
 });
 
 it("inner controls use a paper ring, the toast root keeps the ink ring", () => {

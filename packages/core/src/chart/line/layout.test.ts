@@ -89,6 +89,13 @@ describe("line marks", () => {
     expect(lineMarksPlayful().line(1).stroke).toBe("blue");
   });
 
+  it("Playful also tells series apart by dash (solid, dashed, dotted) and keeps the casing solid", () => {
+    const m = lineMarksPlayful();
+    expect([0, 1, 2, 3].map((i) => m.line(i).dash)).toEqual([undefined, "6 4", "1 4", undefined]);
+    expect(m.casing).not.toHaveProperty("dash");
+    expect(m.point(0, true)).toEqual({ fill: "paper", stroke: "ink", strokeWidth: 2 });
+  });
+
   it("Soft tells series apart by dash, not colour, and has no casing", () => {
     const m = lineMarksSoft();
     expect([0, 1, 2, 3].map((i) => m.line(i).dash)).toEqual([undefined, "6 4", "1 4", undefined]);

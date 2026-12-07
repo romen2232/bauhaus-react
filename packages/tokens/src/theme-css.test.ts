@@ -8,10 +8,10 @@ const declarations = (css: string) =>
 const fixture = readFileSync(new URL("./__fixtures__/theme-0.7.css", import.meta.url), "utf8");
 
 describe("buildThemeCss", () => {
-  it("declares the same variables with the same values as 0.7", () => {
-    const expected = declarations(fixture);
-    expect(Object.keys(expected).length).toBe(29);
-    expect(declarations(buildThemeCss())).toEqual(expected);
+  it("declares the 0.7 variables with the same values, minus the unused teal and khaki, plus the small Soft radius", () => {
+    const { "--color-bh-teal": _teal, "--color-bh-khaki": _khaki, ...kept } = declarations(fixture);
+    expect(Object.keys(kept).length).toBe(27);
+    expect(declarations(buildThemeCss())).toEqual({ ...kept, "--radius-bh-soft-sm": "6px" });
   });
 
   it("keeps the accent as a reference to red", () => {

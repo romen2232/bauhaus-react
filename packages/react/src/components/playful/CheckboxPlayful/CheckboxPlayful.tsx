@@ -6,10 +6,12 @@ import type { FillColor } from "../../../lib/palette.js";
 
 export type CheckboxPlayfulProps = Omit<CheckboxBaseProps, "classes"> & {
   /** Checked fill. Defaults to `ink`. */
-  color?: FillColor;
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
 };
 
 /** Playful checkbox. */
-export function CheckboxPlayful({ color = "ink", ...props }: CheckboxPlayfulProps) {
-  return <CheckboxBase {...props} classes={checkboxClasses(checkboxPlayfulRecipe({ color }))} />;
+export function CheckboxPlayful({ tone = "ink", ...props }: CheckboxPlayfulProps) {
+  return <CheckboxBase {...props} classes={checkboxClasses(checkboxPlayfulRecipe({ tone }))} />;
 }

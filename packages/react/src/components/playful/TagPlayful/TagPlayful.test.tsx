@@ -7,11 +7,11 @@ it("defaults to a sharp yellow tag with ink text", () => {
 });
 
 it("uses the contrast-safe pair for its color", () => {
-  render(<TagPlayful color="pink">Label two</TagPlayful>);
+  render(<TagPlayful tone="pink">Label two</TagPlayful>);
   expect(screen.getByText("Label two")).toHaveClass("bg-bh-pink", "text-bh-ink");
 });
 
 it("navy tag gets paper text", () => {
-  render(<TagPlayful color="navy">Label three</TagPlayful>);
+  render(<TagPlayful tone="navy">Label three</TagPlayful>);
   expect(screen.getByText("Label three")).toHaveClass("text-bh-paper");
 });

@@ -12,7 +12,7 @@ describe("TagPlayful", () => {
   });
 
   it("uses paper text on navy", async () => {
-    await render(<TagPlayful color="navy">New</TagPlayful>);
+    await render(<TagPlayful tone="navy">New</TagPlayful>);
     expect(StyleSheet.flatten(screen.getByText("New").props.style).color).toBe(color.paper);
   });
 });

@@ -23,3 +23,10 @@ it("draws a tone dot as the marker, red for tone red", async () => {
   expect(StyleSheet.flatten(screen.getByTestId("r-marker-0", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.red);
   expect(StyleSheet.flatten(screen.getByTestId("r-frame-0").props.style).backgroundColor).toBe(color.charcoal);
 });
+
+it("falls back to the neutral dot for a tone it does not know (a Playful-only colour)", async () => {
+  const q = createToastQueue();
+  await render(<ToastRegionSoft queue={q} testID="r" />);
+  await act(async () => void q({ title: "Saved", tone: "pink", timeout: 60_000 }));
+  expect(StyleSheet.flatten(screen.getByTestId("r-marker-0", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.paper);
+});

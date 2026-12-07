@@ -14,7 +14,7 @@ export type LineChartProps = CommonChartProps &
 
 export type LineChartClasses = Pick<
   ChartLookClasses,
-  "root" | "caption" | "plot" | "tooltip" | "tick" | "baseline" | "grid" | "valueLabel"
+  "root" | "caption" | "plot" | "tooltip" | "tick" | "baseline" | "grid" | "valueLabel" | "legend"
 > & {
   line: (seriesIndex: number) => string;
   /** Stroke class of a casing path drawn under every line; empty for none. */
@@ -32,7 +32,9 @@ const POINT_RADIUS = 4;
 /**
  * Internal: line chart with up to three series. The value axis does not force zero. Marks are not
  * focusable; hovering a category column shows a tooltip with every series value, and the frame's
- * data table carries the same values. The geometry comes from core `lineLayout`.
+ * data table carries the same values. Two or more series get a decorative (`aria-hidden`) legend whose
+ * swatches reuse each series' line classes, so colour and dash pattern match the chart. The geometry
+ * comes from core `lineLayout`.
  */
 export function LineChartBase({
   title,
@@ -52,6 +54,21 @@ export function LineChartBase({
   const all = lineSeries({ data, series });
   const table = lineLayout({ series: all, width: 0, height, highlight, showValues, formatValue }).table;
 
+  const legend =
+    all.length > 1 ? (
+      <ul aria-hidden="true" className={classes.legend}>
+        {all.map((s, si) => (
+          <li key={si} data-chart-legend="" className="flex items-center gap-1.5">
+            <svg width={28} height={12} viewBox="0 0 28 12" aria-hidden="true" className="shrink-0">
+              {classes.casing && <line className={classes.casing} x1={5} x2={23} y1={6} y2={6} strokeLinecap="round" />}
+              <line className={classes.line(si)} x1={5} x2={23} y1={6} y2={6} strokeLinecap="round" />
+            </svg>
+            <span>{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    ) : undefined;
+
   return (
     <ChartFrame
       title={title}
@@ -62,6 +79,7 @@ export function LineChartBase({
       className={className}
       ref={ref}
       tooltip={hover}
+      after={legend}
     >
       {(width) => {
         const layout = lineLayout({ series: all, width, height, highlight, showValues, formatValue });

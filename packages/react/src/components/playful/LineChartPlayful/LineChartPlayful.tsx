@@ -5,24 +5,26 @@ import { lineClasses } from "../../_base/LineChart/lineClasses.js";
 import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 import type { FillColor } from "../../../lib/palette.js";
 
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
-
-export type LineChartPlayfulProps = DistributiveOmit<LineChartProps, "highlight"> & {
-  /** Series colours, cycled by position. Defaults to red, blue, yellow. */
-  colors?: FillColor[];
+export type LineChartPlayfulProps = LineChartProps & {
+  /** Series tones, cycled by position. Defaults to red, blue, yellow. */
+  tones?: FillColor[];
+  /** @deprecated Renamed to `tones` in 1.0. */
+  colors?: never;
 };
 
-const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.playful;
+const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend } = CHART_CLASSES.playful;
 
 /**
- * Playful line chart: each series in a palette colour over a 2px ink casing, so light colours
- * (yellow, sky, pink, orange) still reach 3:1 against the paper. Points are outlined in ink.
+ * Playful line chart: each series in a palette colour over a solid ink casing, so light colours
+ * (yellow, sky, pink, orange) still reach 3:1 against the paper. Series also differ by dash pattern
+ * (solid, dashed, dotted), so colour is never the only cue. Points are outlined in ink; the highlighted
+ * point (first series) is paper-filled and prints its value.
  */
-export function LineChartPlayful({ colors, ...props }: LineChartPlayfulProps) {
+export function LineChartPlayful({ tones, ...props }: LineChartPlayfulProps) {
   return (
     <LineChartBase
-      {...(props as LineChartProps)}
-      classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, ...lineClasses(lineMarksPlayful(colors)) }}
+      {...props}
+      classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, legend, ...lineClasses(lineMarksPlayful(tones)) }}
       {...LINE_LOOK.playful}
     />
   );

@@ -8,7 +8,7 @@ jest.mock("react-native-reanimated", () => ({ useReducedMotion: jest.fn(() => fa
 
 const swiss = buttonSwissRecipe({ variant: "solid", size: "md", disabled: false }).root;
 const swissDisabled = buttonSwissRecipe({ variant: "solid", size: "md", disabled: true }).root;
-const playful = buttonPlayfulRecipe({ variant: "solid", color: "yellow", size: "md", disabled: false }).root;
+const playful = buttonPlayfulRecipe({ variant: "solid", tone: "yellow", size: "md", disabled: false }).root;
 
 let openURL: jest.SpyInstance;
 beforeEach(() => {

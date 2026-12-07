@@ -77,7 +77,7 @@ export const OVERLAYS: DocEntry[] = [
         return (
           <>
             <C queue={queue} />
-            <Button onClick={() => queue({ title: text(v, "title"), description: "Your draft is safe.", timeout: 4000, color: "yellow", tone: "yellow" })}>
+            <Button onClick={() => queue({ title: text(v, "title"), description: "Your draft is safe.", timeout: 4000, tone: "yellow" })}>
               Show toast
             </Button>
           </>

@@ -6,8 +6,8 @@ import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 
 export type DonutChartSwissProps = DonutChartProps;
 
-const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend } = CHART_CLASSES.swiss;
-const classes = { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, ...donutClasses(donutMarksSwiss()) };
+const { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, swatchShape } = CHART_CLASSES.swiss;
+const classes = { root, caption, plot, tooltip, valueLabel, centre, centreCaption, legend, swatchShape, ...donutClasses(donutMarksSwiss()) };
 
 /** Swiss donut chart: at most three slices in ink, charcoal and one accent, split by 1px white gaps. The accent appears once per chart. */
 export function DonutChartSwiss(props: DonutChartSwissProps) {

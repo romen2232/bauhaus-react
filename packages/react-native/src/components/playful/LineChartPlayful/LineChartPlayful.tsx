@@ -3,16 +3,19 @@ import type { FillColor } from "@bauhaus/tokens";
 import { LineChartBase, type LineChartProps } from "../../_base/LineChart/LineChartBase";
 import { chartFrameStyles } from "../../_base/ChartFrame/ChartFrame";
 
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
-
-export type LineChartPlayfulProps = DistributiveOmit<LineChartProps, "highlight"> & {
-  /** Series colours, cycled by position. Defaults to red, blue, yellow. */
-  colors?: FillColor[];
+export type LineChartPlayfulProps = LineChartProps & {
+  /** Series tones, cycled by position. Defaults to red, blue, yellow. */
+  tones?: FillColor[];
+  /** @deprecated Renamed to `tones` in 1.0. */
+  colors?: never;
 };
 
 const frame = chartFrameStyles(chartFramePlayfulRecipe);
 
-/** Playful line chart: each series in a palette colour over a 7px ink casing; points outlined in ink. */
-export function LineChartPlayful({ colors, ...props }: LineChartPlayfulProps) {
-  return <LineChartBase {...(props as LineChartProps)} frame={frame} marks={chartMarksPlayful} lineMarks={lineMarksPlayful(colors)} {...LINE_LOOK.playful} />;
+/**
+ * Playful line chart: each series in a palette colour over a solid 7px ink casing, told apart by dash pattern
+ * as well as colour; points outlined in ink, the highlighted one paper-filled.
+ */
+export function LineChartPlayful({ tones, ...props }: LineChartPlayfulProps) {
+  return <LineChartBase {...props} frame={frame} marks={chartMarksPlayful} lineMarks={lineMarksPlayful(tones)} {...LINE_LOOK.playful} />;
 }

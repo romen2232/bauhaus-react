@@ -31,9 +31,9 @@ describe("ProjectCardPlayful", () => {
     expect(screen.getByTestId("c-media", { includeHiddenElements: true }).props).toMatchObject(HIDDEN);
   });
 
-  it("fills with the colour (default orange) and contrast-safe text", async () => {
+  it("fills with the tone (default yellow) and contrast-safe text", async () => {
     await render(<ProjectCardPlayful href="/a" initial="A" title="Atlas" testID="c" />);
-    expect(flat("c").backgroundColor.toLowerCase()).toBe(HEX.orange.toLowerCase());
+    expect(flat("c").backgroundColor.toLowerCase()).toBe(HEX.yellow.toLowerCase());
   });
 
   it("renders the Playful tag, ink by default", async () => {

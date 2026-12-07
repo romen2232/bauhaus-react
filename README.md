@@ -67,7 +67,7 @@ export function Hero() {
       <DisplayHeading as="h1" size="4xl" echo>Lorem ipsum</DisplayHeading>
       <ButtonPlayful href="/start">Get started</ButtonPlayful>
       <Grid cols={3} gap="sm">
-        <ProjectCardPlayful href="/alpha" initial="A" title="Alpha" color="pink" />
+        <ProjectCardPlayful href="/alpha" initial="A" title="Alpha" tone="pink" />
       </Grid>
     </>
   );
@@ -117,7 +117,7 @@ Soft components use colour only to encode meaning (status, category, step), thro
 
 ### Swiss look
 
-Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `ink` emphasis. Each component uses at most one `bh-accent`, only as a fill or rule. The default accent carries ink text (4.86:1) but not white text (3.89:1); if you override `--color-bh-accent`, keep ink text readable on it. Structural hairlines are 1px, geometry is square except for the specified circular controls and small button, and hover states change colour only.
+Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `ink` emphasis. Each component uses at most one `bh-accent`, only as a fill or rule. The default accent carries ink text (4.86:1) but not white text (3.89:1); if you override `--color-bh-accent`, keep ink text readable on it. Structural hairlines are 1px, geometry is square except for the specified circular controls, and hover states change colour only.
 
 `<Grid ruled>` paints `paper` cells by default. On a Swiss ground, override them with `className="[&>*]:bg-bh-paper-white"`.
 
@@ -143,7 +143,7 @@ Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `in
 | `MediaBlock` | Black-and-white image over a colour block |
 | `QuoteBlock` | Quotation with an oversized quote mark |
 | `Wordmark` | Giant word that shrinks on scroll (CSS only) |
-| `ButtonPlayful` | Pill button: `solid`, `outline`, `color`; renders `<a>` with `href` |
+| `ButtonPlayful` | Pill button: `solid`, `outline`, `color` (fill set by `tone`); renders `<a>` with `href` |
 | `IconButtonPlayful` | Circular icon button (`aria-label` required); `size="lg"` is the FAB; renders `<a>` with `href` |
 | `TextLinkPlayful` | Text link with a thick underline and optional arrow |
 | `TagPlayful` | Solid colour label |
@@ -161,7 +161,7 @@ Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `in
 | `AudioPlayerPlayful` | Play/pause, seek slider and time |
 | `ButtonSoft` | Pill button: `solid` (charcoal), `outline` (sand fill), `color` (`tone`); renders `<a>` with `href` |
 | `IconButtonSoft` | Circular icon button (`aria-label` required); `size="lg"` is the FAB |
-| `TextLinkSoft` | Text link without underline; always shows an arrow (default `→`) |
+| `TextLinkSoft` | Text link underlined at rest with a faint rule; always shows an arrow (default `→`) |
 | `TagSoft` | Pill label with a `tone` |
 | `ChipSoft` | Ink metadata pill |
 | `ProjectCardSoft` | Rounded card with a `tone` header block and black-and-white media; the whole card is a link |
@@ -175,14 +175,14 @@ Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `in
 | `CarouselSoft` | Slide carousel with rounded slides and an index + progress pager |
 | `DateStripSoft` | Single-select strip of rounded day tiles |
 | `AudioPlayerSoft` | Charcoal player with the elapsed time as a big numeral |
-| `ButtonSwiss` | Square button: `solid`, `outline`, accent `color`; `size="sm"` is a pill; renders `<a>` with `href` |
-| `IconButtonSwiss` | Circular icon button, outlined by default (`aria-label` required); `size="lg"` is the FAB |
-| `TextLinkSwiss` | Text link with a hover-only underline and optional arrow |
+| `ButtonSwiss` | Square button: `solid`, `outline`, accent `color`; square at every size; renders `<a>` with `href` |
+| `IconButtonSwiss` | Circular icon button, solid by default (`aria-label` required); `size="lg"` is the FAB |
+| `TextLinkSwiss` | Text link underlined at rest (thickens on hover) with an optional arrow |
 | `TagSwiss` | Sharp, outlined uppercase label |
 | `ChipSwiss` | Sharp, outlined metadata chip |
 | `ProjectCardSwiss` | Ruled card with a giant muted initial; the whole card is a link |
 | `CardSwiss` | Hairline content panel; a link with `href` |
-| `StackCardSwiss` | Ruled list card with a 2px accent spine |
+| `StackCardSwiss` | Ruled list card with a 2px ink spine (`accent` draws it in the accent) |
 | `TopBarSwiss` | Paper-white header made of hairline cells |
 | `FooterSwiss` | Paper-white hairline grid footer |
 | `BottomNavSwiss` | Hairline navigation bar; the current page gets an ink top rule |
@@ -214,9 +214,9 @@ Six inputs in each look: `TextField`, `TextArea`, `Select`, `Checkbox`, `RadioGr
 | `TextFieldPlayful` | Bordered paper-white text input; focus adds the hard shadow |
 | `TextAreaPlayful` | Multi-line text input with the same bordered field |
 | `SelectPlayful` | Button-triggered listbox with a bordered hard-shadow popover |
-| `CheckboxPlayful` | Square checkbox; `color` sets the checked fill (default `ink`) |
-| `RadioGroupPlayful` | Group of circular radios; `color` sets the checked fill (default `ink`) |
-| `SwitchPlayful` | Square-track switch; `color` sets the checked fill (default `ink`) |
+| `CheckboxPlayful` | Square checkbox; `tone` sets the checked fill (default `ink`) |
+| `RadioGroupPlayful` | Group of circular radios; `tone` sets the checked fill (default `ink`) |
+| `SwitchPlayful` | Square-track switch; `tone` sets the checked fill (default `ink`) |
 | `TextFieldSoft` | Pill text input on a sand fill with a 1px charcoal outline |
 | `TextAreaSoft` | Rounded multi-line text input on sand with a 1px charcoal outline |
 | `SelectSoft` | Pill trigger with a rounded sand popover |
@@ -239,7 +239,7 @@ Shared props:
 - `isInvalid`, `isDisabled`, `isReadOnly` (not on `Select`), `name`, `className`, `ref` (on the field root).
 - Sizes: `md` only.
 - Per component: `TextField` takes `type`, `value`/`defaultValue`/`onChange`, `placeholder`, `autoComplete`; `TextArea` adds `rows`; `Checkbox` and `Switch` take `isSelected`/`defaultSelected`/`onChange` (`Checkbox` also `isIndeterminate`); `RadioGroup` takes `options` (`{ value, label, isDisabled? }`), `value`/`defaultValue`/`onChange` and `orientation`; `Select` takes `items` (`{ id, label, isDisabled? }`), `selectedKey`/`defaultSelectedKey`/`onSelectionChange` and `placeholder`.
-- Colour: Playful `color` and Soft `tone` set the checked fill of `Checkbox`, `RadioGroup` and `Switch`. Swiss has no colour prop.
+- Colour: Playful and Soft `tone` set the checked fill of `Checkbox`, `RadioGroup` and `Switch`. Swiss has no colour prop.
 
 Validation uses React Aria's native validation plus `validate` (return a message, an array of messages, or `true`/`null` for valid) and `errorMessage`. `validationBehavior` defaults to `"aria"`: errors are announced and shown while the user edits, with no browser tooltips. Pass `"native"` to defer to the browser on form submit. There is no form-state library.
 
@@ -277,24 +277,24 @@ Four charts in each look: `BarChart`, `LineChart`, `DonutChart` and `Sparkline` 
 
 | Component | What it is |
 |---|---|
-| `BarChartPlayful` | Bars from `colors` with 2px ink outlines on an ink baseline |
-| `LineChartPlayful` | Up to three coloured lines over an ink casing |
+| `BarChartPlayful` | Red bars (`tones` cycles others) with 2px ink outlines on an ink baseline; `highlight` sets the others to paper |
+| `LineChartPlayful` | Up to three coloured lines (solid, dashed, dotted) over an ink casing; a legend for two or more series |
 | `DonutChartPlayful` | Ring of coloured, ink-outlined slices with a centre numeral |
-| `SparklinePlayful` | Ink trend line ending in a coloured dot (`color`) |
+| `SparklinePlayful` | Ink trend line ending in a coloured dot (`tone`) |
 | `BarChartSoft` | Charcoal bars with one highlighted bar in a `tone` |
 | `LineChartSoft` | Charcoal lines told apart by dash pattern, one toned point |
 | `DonutChartSoft` | Charcoal-tint ring with one toned slice |
 | `SparklineSoft` | Charcoal trend line ending in a toned dot |
 | `BarChartSwiss` | Ink bars on 1px rule gridlines, one accent bar |
 | `LineChartSwiss` | 1px ink, charcoal and muted lines on rule gridlines |
-| `DonutChartSwiss` | Ink, charcoal and accent ring (at most 3 slices) |
+| `DonutChartSwiss` | Ink and neutral ring, one accent slice when highlighted (at most 3 slices) |
 | `SparklineSwiss` | 1px ink trend line ending in an accent dot |
 
 Shared behaviour:
 
 - Every chart is a `<figure>` with a required `title` (`hideTitle` hides it visually; it stays the accessible name), a visually hidden data table holding the same values, and an `aria-hidden` SVG with nothing focusable inside.
 - Values come from the hover tooltip, the data table, or `showValues`. `Sparkline` has no tooltip or axes.
-- `highlight` takes a label. Playful takes `colors`, Soft takes `tone`. A highlighted mark always prints its value.
+- `highlight` takes a label. Playful takes `tones`, Soft takes `tone`. A highlighted mark always prints its value.
 - `DonutChart` draws at most 6 slices (Swiss 3) and groups the rest as "Other". `LineChart` takes up to 3 series through `series`, or one series through `data`.
 - The chart fills its container's width, so give the parent a width. `height` sets the chart height.
 - The types `ChartDatum` (`{ label, value }`) and `ChartSeries` (`{ id, label, data }`) are exported.

@@ -6,10 +6,12 @@ import { SwitchBase } from "../../_base/Switch/SwitchBase";
 
 export type SwitchPlayfulProps = SwitchOwnProps & NativeViewExtras & {
   /** On fill. Defaults to `ink`. */
-  color?: FillColor;
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
 };
 
 /** Playful switch. */
-export function SwitchPlayful({ color = SWITCH_DEFAULTS.playful.color, ...props }: SwitchPlayfulProps) {
-  return <SwitchBase {...props} recipe={switchPlayfulRecipe({ color })} />;
+export function SwitchPlayful({ tone = SWITCH_DEFAULTS.playful.tone, ...props }: SwitchPlayfulProps) {
+  return <SwitchBase {...props} recipe={switchPlayfulRecipe({ tone })} />;
 }

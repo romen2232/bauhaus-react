@@ -6,11 +6,11 @@ const twMerge = extendTailwindMerge({
     theme: {
       color: [
         "bh-paper", "bh-paper-white", "bh-ink", "bh-charcoal", "bh-rule", "bh-muted", "bh-muted-text",
-        "bh-red", "bh-yellow", "bh-blue", "bh-navy", "bh-sky", "bh-pink", "bh-orange", "bh-teal", "bh-khaki",
+        "bh-red", "bh-yellow", "bh-blue", "bh-navy", "bh-sky", "bh-pink", "bh-orange",
         "bh-sand", "bh-accent",
       ],
       font: ["bh-display", "bh-body", "bh-mono", "bh-grotesk"],
-      radius: ["bh-soft"],
+      radius: ["bh-soft", "bh-soft-sm"],
       shadow: ["bh-hard", "bh-hard-lg"],
       animate: ["bh-spin", "bh-slide", "bh-grow", "bh-wordmark"],
     },

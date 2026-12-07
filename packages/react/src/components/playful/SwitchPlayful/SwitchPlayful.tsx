@@ -6,10 +6,12 @@ import type { FillColor } from "../../../lib/palette.js";
 
 export type SwitchPlayfulProps = Omit<SwitchBaseProps, "classes"> & {
   /** On fill. Defaults to `ink`. */
-  color?: FillColor;
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
 };
 
 /** Playful switch. */
-export function SwitchPlayful({ color = "ink", ...props }: SwitchPlayfulProps) {
-  return <SwitchBase {...props} classes={switchClasses("playful", switchPlayfulRecipe({ color }))} />;
+export function SwitchPlayful({ tone = "ink", ...props }: SwitchPlayfulProps) {
+  return <SwitchBase {...props} classes={switchClasses("playful", switchPlayfulRecipe({ tone }))} />;
 }

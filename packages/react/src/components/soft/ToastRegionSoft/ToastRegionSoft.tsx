@@ -1,5 +1,5 @@
 "use client";
-import { toastSoftRecipe } from "@bauhaus/core";
+import { softToastTone, toastSoftRecipe } from "@bauhaus/core";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
 import { TOAST_CLASSES } from "../../../lib/overlays.js";
@@ -13,7 +13,7 @@ const classes: ToastBaseClasses = {
   region: "",
   list: "",
   toast: () => cn(c.toast, c.motion),
-  marker: (content) => toClassName(toastSoftRecipe({ tone: content.tone ?? "neutral" }).marker),
+  marker: (content) => toClassName(toastSoftRecipe({ tone: softToastTone(content.tone) }).marker),
   content: c.content,
   title: c.title,
   description: c.description,

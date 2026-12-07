@@ -6,6 +6,6 @@ import type { NativeViewExtras } from "../../../lib/native-extras";
 export type StackCardPlayfulProps = StackCardPlayfulOwnProps & NativeViewExtras;
 
 /** List card with a coloured spine along its left edge. */
-export function StackCardPlayful({ color, ...rest }: StackCardPlayfulProps) {
-  return <StackCardBase {...rest} recipe={stackCardPlayfulRecipe({ color: color ?? STACK_CARD_DEFAULTS.playful.color })} />;
+export function StackCardPlayful({ tone, ...rest }: StackCardPlayfulProps) {
+  return <StackCardBase {...rest} recipe={stackCardPlayfulRecipe({ tone: tone ?? STACK_CARD_DEFAULTS.playful.tone })} />;
 }

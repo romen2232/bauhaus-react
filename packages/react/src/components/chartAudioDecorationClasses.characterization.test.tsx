@@ -98,7 +98,7 @@ run("BarChart", [
     const C = BAR[l];
     return <C title="Sales" data={[]} />;
   }),
-  ["BarChart Playful colors", () => <BarChartPlayful title="Sales" data={five} colors={["blue"]} />],
+  ["BarChart Playful colors", () => <BarChartPlayful title="Sales" data={five} tones={["blue"]} />],
   ["BarChart Soft tone red", () => <BarChartSoft title="Sales" data={five} tone="red" />],
 ]);
 
@@ -177,7 +177,7 @@ run("Sparkline", [
     const C = SPARK[l];
     return <C title="Trend" data={six} {...hl(l, "P2")} />;
   }),
-  ["Sparkline Playful color blue", () => <SparklinePlayful title="Trend" data={six} color="blue" />],
+  ["Sparkline Playful color blue", () => <SparklinePlayful title="Trend" data={six} tone="blue" />],
 ]);
 
 // --- AudioPlayer

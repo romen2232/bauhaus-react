@@ -16,9 +16,17 @@ type Common = {
 };
 
 export type ProjectCardPlayfulOwnProps = Common & {
-  color?: FillColor;
+  /** Fill colour. Defaults to yellow. */
+  tone?: FillColor;
+  /** @deprecated Renamed to `tone` in 1.0. */
+  color?: never;
   /** Tag defaults to ink so it stays visible on any fill. */
-  tag?: { label: string; color?: FillColor };
+  tag?: {
+    label: string;
+    tone?: FillColor;
+    /** @deprecated Renamed to `tone` in 1.0. */
+    color?: never;
+  };
 };
 export type ProjectCardSoftOwnProps = Common & {
   /** Tone of the header block; encodes category. */

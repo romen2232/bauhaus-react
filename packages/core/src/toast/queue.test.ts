@@ -84,10 +84,10 @@ it("createToastQueue handles are independent of each other and of the default to
   toast.close(sharedId);
 });
 
-it("stores color, tone, description and action as content but not the timeout", () => {
+it("stores tone, description and action as content but not the timeout", () => {
   const action = { label: "Undo", onAction() {} };
-  h({ title: "T", description: "D", action, color: "red", tone: "blue", timeout: 10 });
-  expect(visible(h)[0]?.content).toEqual({ title: "T", description: "D", action, color: "red", tone: "blue" });
+  h({ title: "T", description: "D", action, tone: "blue", timeout: 10 });
+  expect(visible(h)[0]?.content).toEqual({ title: "T", description: "D", action, tone: "blue" });
 });
 
 it("getQueue rejects a foreign function", () => {

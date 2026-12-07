@@ -1,5 +1,5 @@
 import { color } from "@bauhaus/tokens";
-import { render } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
 import { svgColor, svgProps } from "../../../test/svg-props";
 import { DonutChartSoft } from "./DonutChartSoft";
 
@@ -17,5 +17,10 @@ describe("DonutChartSoft", () => {
   it("takes the tone on the highlighted slice", async () => {
     await render(<DonutChartSoft testID="c" title="Share" data={data} highlight="B" tone="red" />);
     expect(svgProps("c-slice-1").fill).toEqual(svgColor(color.red));
+  });
+
+  it("draws round legend swatches", async () => {
+    await render(<DonutChartSoft testID="c" title="Share" data={[{ label: "A", value: 4 }, { label: "B", value: 3 }]} />);
+    for (const i of [0, 1]) expect(screen.getByTestId(`c-swatch-${i}`, { includeHiddenElements: true }).type).toBe("RNSVGCircle");
   });
 });

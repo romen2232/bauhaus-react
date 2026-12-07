@@ -16,13 +16,14 @@ export type FooterBaseProps = NativeViewExtras & {
 
 /**
  * Internal: a footer of column cells. Below md the columns stack; from md they lay out in rows of
- * `footerColumns(n)`. A grid with a border is ruled: 1px separator views stand in for the web `gap-px` hairlines.
+ * `footerColumns(n)`. A grid with a border is ruled: separator views of the grid border width stand in for the web gap rules.
  */
 export function FooterBase({ recipe, columns, bottom, style, testID }: FooterBaseProps) {
   const wide = useIsWide();
   const s = toStyles(recipe, { pressed: false, reducedMotion: false });
   const border = recipe.grid.box.border;
   const rule = border && border.color !== "transparent" ? hexOf(border.color) : undefined;
+  const ruleWidth = border?.width ?? 1;
   const inherit = { color: s.root.label.color };
   const id = (name: string) => testID && `${testID}-${name}`;
   const perRow = wide ? footerColumns(columns.length) : 1;
@@ -34,7 +35,7 @@ export function FooterBase({ recipe, columns, bottom, style, testID }: FooterBas
       <View
         key={key}
         testID={id("separator")}
-        style={vertical ? { width: 1, alignSelf: "stretch", backgroundColor: rule } : { height: 1, backgroundColor: rule }}
+        style={vertical ? { width: ruleWidth, alignSelf: "stretch", backgroundColor: rule } : { height: ruleWidth, backgroundColor: rule }}
       />
     ) : null;
   return (

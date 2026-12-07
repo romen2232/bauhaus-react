@@ -69,8 +69,8 @@ describe("sparklineLayout", () => {
 describe("sparkline marks", () => {
   it("Playful: ink line, dot in a palette colour outlined in ink", () => {
     expect(sparklineMarksPlayful().line).toEqual({ stroke: "ink", strokeWidth: 2 });
-    expect(sparklineMarksPlayful().dot(true)).toEqual({ fill: "red", stroke: "ink", strokeWidth: 2 });
-    expect(sparklineMarksPlayful("blue").dot(true).fill).toBe("blue");
+    expect(sparklineMarksPlayful().dot(true)).toEqual({ fill: "blue", stroke: "ink", strokeWidth: 2 });
+    expect(sparklineMarksPlayful("red").dot(true).fill).toBe("red");
     expect(sparklineMarksPlayful().casing).toBeNull();
   });
   it("Soft: charcoal line, dot in a tone", () => {

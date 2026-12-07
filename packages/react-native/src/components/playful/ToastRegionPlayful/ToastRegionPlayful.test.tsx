@@ -156,10 +156,16 @@ describe("ToastRegionPlayful", () => {
 
   it("fills with the colour, defaulting to blue, and places by insets", async () => {
     const { q } = await setup({ placement: "top", insets: { top: 44 } });
-    await show(q, { title: "Hi", color: "yellow" });
+    await show(q, { title: "Hi", tone: "yellow" });
     expect(StyleSheet.flatten(screen.getByTestId("r-frame-0").props.style).backgroundColor).toBe(color.yellow);
     const region = StyleSheet.flatten(screen.getByTestId("r").props.style);
     expect(region).toMatchObject({ position: "absolute", top: 44 });
     expect(screen.getByTestId("r").props.pointerEvents).toBe("box-none");
+  });
+
+  it("falls back to blue for a tone it does not know (a Soft-only tone)", async () => {
+    const { q } = await setup();
+    await show(q, { title: "Hi", tone: "neutral" });
+    expect(StyleSheet.flatten(screen.getByTestId("r-frame-0").props.style).backgroundColor).toBe(color.blue);
   });
 });

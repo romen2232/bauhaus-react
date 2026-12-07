@@ -6,7 +6,7 @@ const tokens = (s: string) => s.split(" ");
 
 describe("radioGroupClasses", () => {
   it("makes the root and each radio a group and adds the browser cursor and focus ring", () => {
-    const c = radioGroupClasses(radioGroupPlayfulRecipe({ color: "ink" }));
+    const c = radioGroupClasses(radioGroupPlayfulRecipe({ tone: "ink" }));
     expect(tokens(c.root)).toEqual(expect.arrayContaining(["group", "flex", "flex-col", "gap-2"]));
     expect(tokens(c.radio)).toEqual(expect.arrayContaining(["group", "data-[disabled]:opacity-50", "data-[disabled]:cursor-not-allowed"]));
     expect(c.circle).toContain("group-data-[focus-visible]:outline-bh-ink");
@@ -22,7 +22,7 @@ describe("radioGroupClasses", () => {
   });
 
   it("reads the checked fill from the recipe", () => {
-    expect(tokens(radioGroupClasses(radioGroupPlayfulRecipe({ color: "blue" })).circle)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-blue", "data-[checked]:text-bh-paper", "rounded-full", "border-2"]));
+    expect(tokens(radioGroupClasses(radioGroupPlayfulRecipe({ tone: "blue" })).circle)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-blue", "data-[checked]:text-bh-paper", "rounded-full", "border-2"]));
     expect(tokens(radioGroupClasses(radioGroupSoftRecipe({ tone: "red" })).circle)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-red", "border-bh-charcoal", "bg-bh-sand"]));
     expect(tokens(radioGroupClasses(radioGroupSwissRecipe()).circle)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-ink", "data-[checked]:text-bh-paper-white"]));
   });

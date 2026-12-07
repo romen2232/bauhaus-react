@@ -6,7 +6,7 @@ type Slots = "root" | "brand" | "meta" | "action";
 export function topBarPlayfulRecipe(): Recipe<Slots> {
   return {
     root: {
-      box: { layout: "row", align: "stretch", borderSide: "bottom", border: { width: 1, color: "ink" }, bg: "paper", fg: "ink" },
+      box: { layout: "row", align: "stretch", borderSide: "bottom", border: { width: 2, color: "ink" }, bg: "paper", fg: "ink" },
       focusRing: false,
     },
     brand: { box: { layout: "row", align: "center", px: 4, py: 3, font: "display", weight: "bold" }, focusRing: false },

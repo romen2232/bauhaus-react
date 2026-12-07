@@ -1,7 +1,7 @@
 import type { ChartMarks, DonutChartOwnProps, DonutMarks } from "@bauhaus/core";
 import { donutLayout, formatNumber } from "@bauhaus/core";
 import { Text, View } from "react-native";
-import Svg, { Path, Rect } from "react-native-svg";
+import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { toSvgProps } from "../../../adapter/to-svg-props";
 import { HIDDEN } from "../../../lib/a11y";
 import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
@@ -16,6 +16,8 @@ export type DonutChartBaseProps = DonutChartProps & {
   donutMarks: DonutMarks;
   /** Slices beyond this limit are grouped into "Other". */
   maxSlices: number;
+  /** Legend swatch shape: a circle (Playful, Soft) or a square (Swiss). */
+  swatchShape: "circle" | "square";
 };
 
 /** Internal: donut chart. Draws core `donutLayout` with react-native-svg; tap a slice for its value. */
@@ -33,6 +35,7 @@ export function DonutChartBase({
   marks,
   donutMarks,
   maxSlices,
+  swatchShape,
   style,
   testID,
   ref,
@@ -46,7 +49,11 @@ export function DonutChartBase({
       {legend.map((item, i) => (
         <View key={i} style={{ flexDirection: "row", alignItems: "center", columnGap: 6 }}>
           <Svg width={10} height={10} viewBox="0 0 10 10">
-            <Rect x={1} y={1} width={8} height={8} {...toSvgProps(donutMarks.swatch(i, i === highlightIndex, highlightIndex))} />
+            {swatchShape === "circle" ? (
+              <Circle testID={testID ? `${testID}-swatch-${i}` : undefined} cx={5} cy={5} r={4} {...toSvgProps(donutMarks.swatch(i, i === highlightIndex, highlightIndex))} />
+            ) : (
+              <Rect testID={testID ? `${testID}-swatch-${i}` : undefined} x={1} y={1} width={8} height={8} {...toSvgProps(donutMarks.swatch(i, i === highlightIndex, highlightIndex))} />
+            )}
           </Svg>
           <Text style={frame.legendText}>{item.label}</Text>
           {item.value !== undefined && <Text style={frame.legendText}>{item.value}</Text>}

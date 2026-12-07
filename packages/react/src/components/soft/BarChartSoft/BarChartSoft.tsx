@@ -13,7 +13,7 @@ export type BarChartSoftProps = BarChartProps & {
 const { root, caption, plot, tooltip, tick, baseline, grid, valueLabel } = CHART_CLASSES.soft;
 
 /** Soft bar chart: rounded charcoal bars, one highlighted bar in a tone, no gridlines. */
-export function BarChartSoft({ tone = "blue", ...props }: BarChartSoftProps) {
+export function BarChartSoft({ tone = "red", ...props }: BarChartSoftProps) {
   const markOf = barMarkSoft(tone);
   const mark = (index: number, isHighlighted: boolean) => toSvgClassName(markOf(index, isHighlighted));
   return <BarChartBase {...props} classes={{ root, caption, plot, tooltip, tick, baseline, grid, valueLabel, mark }} {...BAR_LOOK.soft} />;

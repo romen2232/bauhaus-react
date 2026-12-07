@@ -151,7 +151,7 @@ run(
   "ToastRegion",
   [
     ...LOOKS.flatMap((l: Look) => PLACEMENTS.map((p) => [`${l} ${p}`, toastCase(l, p)] as Case)),
-    ...FILLS.map((color) => [`Playful color ${color}`, toastCase("Playful", "bottom-end", { color })] as Case),
+    ...FILLS.map((color) => [`Playful color ${color}`, toastCase("Playful", "bottom-end", { tone: color })] as Case),
     ...TONES.map((tone) => [`Soft tone ${tone}`, toastCase("Soft", "bottom-end", { tone })] as Case),
   ],
 );

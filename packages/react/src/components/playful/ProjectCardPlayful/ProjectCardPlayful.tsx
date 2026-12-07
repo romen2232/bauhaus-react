@@ -10,18 +10,18 @@ export type ProjectCardPlayfulProps = Omit<ComponentProps<"a">, "title" | "media
 
 /** Full-bleed color card with a giant initial; the whole card is one link. */
 export function ProjectCardPlayful({
-  color = PROJECT_CARD_DEFAULTS.playful.color,
+  tone = PROJECT_CARD_DEFAULTS.playful.tone,
   tag,
   ...props
 }: ProjectCardPlayfulProps) {
-  const r = projectCardPlayfulRecipe({ color });
+  const r = projectCardPlayfulRecipe({ tone });
   return (
     <ProjectCardBase
       {...props}
       tag={
         tag && (
           // `self-start` is a web literal: the shared SELF table has no `start`, so a lone Tag's classes stay as they were.
-          <TagPlayful color={tag.color ?? PROJECT_CARD_DEFAULTS.playful.tagColor} className={cn(toClassName(r.tag), "self-start")}>
+          <TagPlayful tone={tag.tone ?? PROJECT_CARD_DEFAULTS.playful.tagTone} className={cn(toClassName(r.tag), "self-start")}>
             {tag.label}
           </TagPlayful>
         )

@@ -1,4 +1,4 @@
 export const PROJECT_CARD_DEFAULTS = {
-  playful: { color: "orange", tagColor: "ink" },
+  playful: { tone: "yellow", tagTone: "ink" },
   soft: { tone: "blue", tagTone: "neutral" },
 } as const;

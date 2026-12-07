@@ -7,15 +7,15 @@ import { tagSwissRecipe } from "./recipe-swiss.ts";
 
 describe("TAG_DEFAULTS", () => {
   it("matches the 0.7 web defaults", () => {
-    expect(TAG_DEFAULTS).toEqual({ playful: { color: "yellow" }, soft: { tone: "neutral" } });
+    expect(TAG_DEFAULTS).toEqual({ playful: { tone: "yellow" }, soft: { tone: "neutral" } });
   });
 });
 
 describe("tagPlayfulRecipe", () => {
   it("is a sharp label filled with the color and a contrasting text", () => {
-    expect(tagPlayfulRecipe({ color: "yellow" }).root.box).toMatchObject({ bg: "yellow", fg: "ink", radius: "none" });
-    expect(tagPlayfulRecipe({ color: "ink" }).root.box.fg).toBe(TEXT_ON.ink);
-    expect(tagPlayfulRecipe({ color: "navy" }).root.box.fg).toBe("paper");
+    expect(tagPlayfulRecipe({ tone: "yellow" }).root.box).toMatchObject({ bg: "yellow", fg: "ink", radius: "none" });
+    expect(tagPlayfulRecipe({ tone: "ink" }).root.box.fg).toBe(TEXT_ON.ink);
+    expect(tagPlayfulRecipe({ tone: "navy" }).root.box.fg).toBe("paper");
   });
 });
 

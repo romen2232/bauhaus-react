@@ -1,4 +1,5 @@
 import {
+  DONUT_SWATCH_SHAPE,
   chartFramePlayfulRecipe,
   chartFrameSoftRecipe,
   chartFrameSwissRecipe,
@@ -25,13 +26,15 @@ export type ChartLookClasses = {
   centre: string;
   centreCaption: string;
   legend: string;
+  /** Shape of a legend swatch for slice charts: a circle (Playful, Soft) or a square (Swiss). */
+  swatchShape: "circle" | "square";
 };
 
 const slot = (recipe: Recipe<ChartFrameSlots>, name: ChartFrameSlots) => toClassName(recipe[name]);
 const mark = (m: ChartMarks[keyof ChartMarks]) => (m ? toSvgClassName(m) : "");
 
 /** Web-only literals the recipe cannot say: reset margin, stacking, no pointer events, flex gaps. */
-const build = (recipe: Recipe<ChartFrameSlots>, marks: ChartMarks): ChartLookClasses => ({
+const build = (recipe: Recipe<ChartFrameSlots>, marks: ChartMarks, swatchShape: ChartLookClasses["swatchShape"]): ChartLookClasses => ({
   root: cn(slot(recipe, "root"), "m-0"),
   caption: slot(recipe, "caption"),
   plot: slot(recipe, "plot"),
@@ -43,11 +46,12 @@ const build = (recipe: Recipe<ChartFrameSlots>, marks: ChartMarks): ChartLookCla
   centre: mark(marks.centre),
   centreCaption: mark(marks.centreCaption),
   legend: cn(slot(recipe, "legend"), "gap-x-4 gap-y-1"),
+  swatchShape,
 });
 
 /** Class strings per look, built from the core frame recipes and SVG marks. */
 export const CHART_CLASSES: { playful: ChartLookClasses; soft: ChartLookClasses; swiss: ChartLookClasses } = {
-  playful: build(chartFramePlayfulRecipe, chartMarksPlayful),
-  soft: build(chartFrameSoftRecipe, chartMarksSoft),
-  swiss: build(chartFrameSwissRecipe, chartMarksSwiss),
+  playful: build(chartFramePlayfulRecipe, chartMarksPlayful, DONUT_SWATCH_SHAPE.playful),
+  soft: build(chartFrameSoftRecipe, chartMarksSoft, DONUT_SWATCH_SHAPE.soft),
+  swiss: build(chartFrameSwissRecipe, chartMarksSwiss, DONUT_SWATCH_SHAPE.swiss),
 };

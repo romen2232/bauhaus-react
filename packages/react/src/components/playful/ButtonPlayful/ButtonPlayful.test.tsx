@@ -46,7 +46,7 @@ it("outline variant has an ink border and transparent fill", () => {
 });
 
 it("color variant uses the contrast-safe fill pair", () => {
-  render(<ButtonPlayful variant="color" color="blue">Go</ButtonPlayful>);
+  render(<ButtonPlayful variant="color" tone="blue">Go</ButtonPlayful>);
   expect(screen.getByRole("button")).toHaveClass("bg-bh-blue", "text-bh-paper");
 });
 

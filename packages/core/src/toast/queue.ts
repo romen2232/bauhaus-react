@@ -8,10 +8,15 @@ export type ToastOptions = {
   action?: { label: string; onAction: () => void };
   /** Milliseconds before auto-dismiss. Default 5000. Ignored when `action` is set. */
   timeout?: number;
-  /** Playful fill colour. */
-  color?: FillColor;
-  /** Soft tone dot. */
-  tone?: SoftTone;
+  /**
+   * Accent of the toast. The queue is shared by every look, so the type is the union of both looks'
+   * values and each region reads only its own:
+   * - Playful reads a `FillColor` as the fill; a Soft-only value (`"neutral"`) falls back to blue.
+   * - Soft reads a `SoftTone` as the dot colour; a Playful-only colour (`"pink"`, `"navy"`...) falls back to `"neutral"`.
+   * - Swiss ignores it.
+   * `"red"`, `"yellow"` and `"blue"` mean the same in Playful and Soft.
+   */
+  tone?: FillColor | SoftTone;
 };
 
 /** What the queue stores per toast (the timeout lives on the queue entry). Internal. */
@@ -29,10 +34,10 @@ const queues = new WeakMap<ToastQueueHandle, ToastQueue<ToastContentValue>>();
 export function createToastQueue(): ToastQueueHandle {
   const queue = new ToastQueue<ToastContentValue>({ maxVisibleToasts: MAX_VISIBLE_TOASTS });
   const handle = ((options: ToastOptions): string => {
-    const { title, description, action, color, tone, timeout } = options;
+    const { title, description, action, tone, timeout } = options;
     // WCAG 2.2.1: a toast with an action must not disappear on its own.
     const effectiveTimeout = action ? undefined : (timeout ?? DEFAULT_TIMEOUT);
-    return queue.add({ title, description, action, color, tone }, { timeout: effectiveTimeout });
+    return queue.add({ title, description, action, tone }, { timeout: effectiveTimeout });
   }) as ToastQueueHandle;
   handle.close = (id: string) => queue.close(id);
   queues.set(handle, queue);

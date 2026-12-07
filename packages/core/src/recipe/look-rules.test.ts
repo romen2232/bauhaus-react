@@ -184,7 +184,7 @@ const RECIPES: Entry[] = [
   { look: "playful", name: "TablePlayful", recipe: tablePlayfulRecipe() },
   { look: "soft", name: "TableSoft", recipe: tableSoftRecipe() },
   { look: "swiss", name: "TableSwiss", recipe: tableSwissRecipe() },
-  { look: "playful", name: "ToastPlayful", recipe: toastPlayfulRecipe({ color: "blue" }) },
+  { look: "playful", name: "ToastPlayful", recipe: toastPlayfulRecipe({ tone: "blue" }) },
   { look: "soft", name: "ToastSoft", recipe: toastSoftRecipe({ tone: "neutral" }) },
   { look: "swiss", name: "ToastSwiss", recipe: toastSwissRecipe() },
   { look: "playful", name: "ChartFramePlayful", recipe: chartFramePlayfulRecipe },

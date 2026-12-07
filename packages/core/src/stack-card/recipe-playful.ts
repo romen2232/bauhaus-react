@@ -2,7 +2,7 @@ import type { FillColor } from "@bauhaus/tokens";
 import type { Recipe } from "../recipe/types.ts";
 
 /** Playful list card: ink-bordered row with a coloured spine along its left edge. */
-export function stackCardPlayfulRecipe(o: { color: FillColor }): Recipe<"root" | "spine" | "body" | "action"> {
+export function stackCardPlayfulRecipe(o: { tone: FillColor }): Recipe<"root" | "spine" | "body" | "action"> {
   return {
     root: {
       box: {
@@ -20,7 +20,7 @@ export function stackCardPlayfulRecipe(o: { color: FillColor }): Recipe<"root" |
       },
       focusRing: false,
     },
-    spine: { box: { position: { absolute: { top: 0, bottom: 0, left: 0 } }, w: 2, bg: o.color, hidden: true }, focusRing: false },
+    spine: { box: { position: { absolute: { top: 0, bottom: 0, left: 0 } }, w: 2, bg: o.tone, hidden: true }, focusRing: false },
     body: { box: { grow: true, font: "body" }, focusRing: false },
     action: { box: { shrink0: true }, focusRing: false },
   };

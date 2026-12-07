@@ -18,15 +18,17 @@ it("outline variant has a 1px ink border and no fill", () => {
   expect(screen.getByRole("button")).toHaveClass("border", "border-bh-ink", "bg-transparent");
 });
 
-it("is square except at size sm", () => {
+it("is square at every size", () => {
   render(
     <>
       <ButtonSwiss size="sm">S</ButtonSwiss>
       <ButtonSwiss size="md">M</ButtonSwiss>
+      <ButtonSwiss size="lg">L</ButtonSwiss>
     </>,
   );
-  expect(screen.getByRole("button", { name: "S" })).toHaveClass("rounded-full");
-  expect(screen.getByRole("button", { name: "M" }).className).not.toMatch(/rounded/);
+  for (const name of ["S", "M", "L"]) {
+    expect(screen.getByRole("button", { name }).className).not.toMatch(/rounded/);
+  }
 });
 
 it("a disabled button keeps no hover classes", () => {

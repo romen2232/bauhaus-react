@@ -1,3 +1,4 @@
+import { accent, color } from "@bauhaus/tokens";
 import { render, screen } from "@testing-library/react-native";
 import { StyleSheet, Text } from "react-native";
 import { StackCardSwiss } from "./StackCardSwiss";
@@ -32,8 +33,11 @@ describe("StackCardSwiss", () => {
     expect(screen.getByTestId("s").props.accessibilityRole).toBeUndefined();
   });
 
-  it("draws a 2px accent spine", async () => {
+  it("draws a 2px ink spine by default and the accent spine only when asked", async () => {
     await render(<StackCardSwiss testID="s">Room</StackCardSwiss>);
-    expect(flat("s-spine", { includeHiddenElements: true })).toMatchObject({ width: 2 });
+    expect(flat("s-spine", { includeHiddenElements: true })).toMatchObject({ width: 2, backgroundColor: color.ink });
+    await screen.unmount();
+    await render(<StackCardSwiss accent testID="s">Room</StackCardSwiss>);
+    expect(flat("s-spine", { includeHiddenElements: true })).toMatchObject({ width: 2, backgroundColor: color[accent.ref] });
   });
 });

@@ -8,7 +8,7 @@ export type SkewBarProps = Omit<ComponentProps<"div">, "color"> & SkewBarOwnProp
 const BAR = "-skew-x-12 px-6 py-2";
 
 /** Parallelogram bar with an optional flat offset duplicate behind it (Courageously). */
-export function SkewBar({ color = "orange", shadowColor, label, className, ...props }: SkewBarProps) {
+export function SkewBar({ color = "yellow", shadowColor, label, className, ...props }: SkewBarProps) {
   return (
     <div aria-hidden="true" className={cn("relative inline-grid", className)} {...props}>
       {shadowColor && (

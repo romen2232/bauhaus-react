@@ -8,7 +8,7 @@ const renderCard = (props: Partial<Parameters<typeof ProjectCardPlayful>[0]> = {
       initial="A"
       title="Alpha"
       description="Lorem ipsum dolor sit amet."
-      tag={{ label: "New", color: "yellow" }}
+      tag={{ label: "New", tone: "yellow" }}
       media={<img src="x.png" alt="" />}
       {...props}
     />,
@@ -39,13 +39,13 @@ it("hides the initial and the media from assistive tech", () => {
 });
 
 it("uses the contrast-safe fill: blue gets paper text", () => {
-  renderCard({ color: "blue" });
+  renderCard({ tone: "blue" });
   expect(screen.getByRole("link")).toHaveClass("bg-bh-blue", "text-bh-paper", "rounded-none");
 });
 
-it("defaults to orange", () => {
+it("defaults to a primary (yellow)", () => {
   renderCard();
-  expect(screen.getByRole("link")).toHaveClass("bg-bh-orange");
+  expect(screen.getByRole("link")).toHaveClass("bg-bh-yellow");
 });
 
 it("renders the tag label", () => {

@@ -36,7 +36,7 @@ describe("StackCardPlayful", () => {
   it("defaults the spine to red and accepts a colour", async () => {
     await render(<StackCardPlayful testID="s">Room</StackCardPlayful>);
     expect(flat("s-spine", { includeHiddenElements: true }).backgroundColor).toBe(color.red);
-    await render(<StackCardPlayful testID="t" color="blue">Room</StackCardPlayful>);
+    await render(<StackCardPlayful testID="t" tone="blue">Room</StackCardPlayful>);
     expect(flat("t-spine", { includeHiddenElements: true }).backgroundColor).toBe(color.blue);
   });
 });

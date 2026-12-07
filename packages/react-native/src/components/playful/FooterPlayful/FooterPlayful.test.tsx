@@ -48,14 +48,14 @@ describe("FooterPlayful", () => {
     expect(StyleSheet.flatten(screen.getByText("Fine print").props.style).color).toBeDefined();
   });
 
-  it("draws 1px rule separators between cells and rows", async () => {
+  it("draws 2px ink rule separators between cells and rows", async () => {
     await render(<FooterPlayful columns={cols(3)} testID="f" />);
     expect(screen.getAllByTestId("f-separator")).toHaveLength(2);
-    expect(StyleSheet.flatten(screen.getAllByTestId("f-separator")[0]!.props.style)).toMatchObject({ width: 1, backgroundColor: color.rule });
+    expect(StyleSheet.flatten(screen.getAllByTestId("f-separator")[0]!.props.style)).toMatchObject({ width: 2, backgroundColor: color.ink });
     await screen.unmount();
     width(767);
     await render(<FooterPlayful columns={cols(3)} testID="f" />);
     expect(screen.getAllByTestId("f-separator")).toHaveLength(2);
-    expect(StyleSheet.flatten(screen.getAllByTestId("f-separator")[0]!.props.style)).toMatchObject({ height: 1, backgroundColor: color.rule });
+    expect(StyleSheet.flatten(screen.getAllByTestId("f-separator")[0]!.props.style)).toMatchObject({ height: 2, backgroundColor: color.ink });
   });
 });

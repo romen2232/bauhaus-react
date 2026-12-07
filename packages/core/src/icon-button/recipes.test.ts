@@ -9,11 +9,11 @@ const soft = (o = {}) => iconButtonSoftRecipe({ ...ICON_BUTTON_DEFAULTS.soft, di
 const swiss = (o = {}) => iconButtonSwissRecipe({ ...ICON_BUTTON_DEFAULTS.swiss, disabled: false, ...o }).root;
 
 describe("ICON_BUTTON_DEFAULTS", () => {
-  it("matches the 0.7 web defaults", () => {
+  it("matches the 1.0 defaults", () => {
     expect(ICON_BUTTON_DEFAULTS).toEqual({
       playful: { variant: "solid", size: "md" },
       soft: { variant: "solid", size: "md" },
-      swiss: { variant: "outline", size: "md" },
+      swiss: { variant: "solid", size: "md" },
     });
   });
 });

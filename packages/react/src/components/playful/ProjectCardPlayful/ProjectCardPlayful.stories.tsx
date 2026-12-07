@@ -8,7 +8,7 @@ export default meta;
 type Story = StoryObj<typeof ProjectCardPlayful>;
 
 export const Single: Story = {
-  args: { href: "#", initial: "A", title: "Alpha", description: "Lorem ipsum dolor sit amet.", color: "pink" },
+  args: { href: "#", initial: "A", title: "Alpha", description: "Lorem ipsum dolor sit amet.", tone: "pink" },
 };
 
 const row: Array<[string, string, FillColor]> = [
@@ -23,7 +23,7 @@ export const CardRow: Story = {
   render: () => (
     <Grid cols={5} gap="sm">
       {row.map(([initial, title, color]) => (
-        <ProjectCardPlayful key={title} href="#" initial={initial} title={title} color={color} description="Short description." />
+        <ProjectCardPlayful key={title} href="#" initial={initial} title={title} tone={color} description="Short description." />
       ))}
     </Grid>
   ),

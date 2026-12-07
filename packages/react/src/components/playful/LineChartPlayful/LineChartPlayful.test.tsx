@@ -26,9 +26,42 @@ it("colours each series and casts it in ink", () => {
   for (const p of container.querySelectorAll("[data-chart-mark]")) expect(p).toHaveClass("stroke-bh-ink");
 });
 
+it("tells series apart by dash pattern too: first solid, then dashed, then dotted", () => {
+  const { container } = render(<LineChartPlayful title="Visits" series={series(["A", "B", "C"])} />);
+  const l = lines(container);
+  expect(l[1]).not.toHaveClass("[stroke-dasharray:6_4]", "[stroke-dasharray:1_4]");
+  expect(l[3]).toHaveClass("[stroke-dasharray:6_4]");
+  expect(l[5]).toHaveClass("[stroke-dasharray:1_4]");
+  // the ink casing under a dashed line stays solid so the gaps keep their contrast
+  expect(l[2]).not.toHaveClass("[stroke-dasharray:6_4]");
+});
+
+it("shows a legend for two or more series, each swatch repeating the colour and the dash", () => {
+  const { container } = render(<LineChartPlayful title="Visits" series={series(["A", "B", "C"])} />);
+  const items = [...container.querySelectorAll("li[data-chart-legend]")];
+  expect(items).toHaveLength(3);
+  const colour = (i: number) => items[i]!.querySelectorAll("line")[1]!;
+  expect(colour(0)).toHaveClass("stroke-bh-red");
+  expect(colour(1)).toHaveClass("stroke-bh-blue", "[stroke-dasharray:6_4]");
+  expect(colour(2)).toHaveClass("stroke-bh-yellow", "[stroke-dasharray:1_4]");
+  expect(items[0]!.querySelectorAll("line")[0]).toHaveClass("stroke-bh-ink");
+});
+
+it("has no legend for a single series", () => {
+  const { container } = render(<LineChartPlayful title="Visits" series={series(["A"])} />);
+  expect(container.querySelectorAll("[data-chart-legend]")).toHaveLength(0);
+});
+
+it("highlights a point on the first series: its value is printed and the point is paper", () => {
+  const { container } = render(<LineChartPlayful title="Visits" series={series(["A", "B"])} highlight="Feb" />);
+  expect(container.querySelectorAll("[data-chart-label]")).toHaveLength(1);
+  const pts = [...container.querySelectorAll("[data-chart-mark]")];
+  expect(pts.filter((p) => p.classList.contains("fill-bh-paper"))).toHaveLength(1);
+});
+
 it("takes a custom colour cycle and has no gridlines", () => {
   const { container } = render(
-    <LineChartPlayful title="Visits" series={series(["A", "B"])} colors={["navy", "pink"]} />,
+    <LineChartPlayful title="Visits" series={series(["A", "B"])} tones={["navy", "pink"]} />,
   );
   const l = lines(container);
   expect(l[1]).toHaveClass("stroke-bh-navy");

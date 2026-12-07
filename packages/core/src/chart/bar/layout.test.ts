@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { assertFinite } from "../assert-finite.ts";
 import { BAR_LOOK } from "./looks.ts";
 import { barLayout } from "./layout.ts";
-import { barMarkPlayful } from "./recipe-playful.ts";
+import { barMarkPlayful, hasHighlightLabel } from "./recipe-playful.ts";
 import { barMarkSoft } from "./recipe-soft.ts";
 import { barMarkSwiss } from "./recipe-swiss.ts";
 
@@ -72,12 +72,22 @@ describe("barLayout", () => {
 });
 
 describe("bar marks", () => {
-  it("Playful cycles its colours, outlined in ink", () => {
+  it("Playful draws every bar red by default and cycles custom tones, outlined in ink", () => {
     const mark = barMarkPlayful(["blue"]);
     expect(mark(0, false)).toEqual({ fill: "blue", stroke: "ink", strokeWidth: 2 });
     expect(mark(3, true)).toEqual({ fill: "blue", stroke: "ink", strokeWidth: 2 });
-    expect(barMarkPlayful()(1, false).fill).toBe("blue");
-    expect(barMarkPlayful([])(2, false).fill).toBe("yellow");
+    expect([0, 1, 2].map((i) => barMarkPlayful()(i, false).fill)).toEqual(["red", "red", "red"]);
+    expect([0, 1, 2].map((i) => barMarkPlayful([])(i, false).fill)).toEqual(["red", "red", "red"]);
+    expect([0, 1, 2].map((i) => barMarkPlayful(["navy", "pink"])(i, false).fill)).toEqual(["navy", "pink", "navy"]);
+  });
+
+  it("Playful turns the other bars paper while one is highlighted, keeping its own tone", () => {
+    const mark = barMarkPlayful(["navy", "pink"], true);
+    expect(mark(1, true)).toEqual({ fill: "pink", stroke: "ink", strokeWidth: 2 });
+    expect(mark(0, false).fill).toBe("paper");
+    expect(hasHighlightLabel([{ label: "A" }, { label: "B" }], "B")).toBe(true);
+    expect(hasHighlightLabel([{ label: "A" }], "Nope")).toBe(false);
+    expect(hasHighlightLabel([{ label: "A" }], undefined)).toBe(false);
   });
 
   it("Soft is charcoal with one tone bar", () => {

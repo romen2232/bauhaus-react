@@ -40,7 +40,10 @@ import {
   RADIUS_SOFT_SIDE,
   BORDER_WIDTH,
   CURRENT_BG,
+  DECORATION_ALPHA,
   DECORATION_THICKNESS,
+  HOVER_DECORATION_COLOR,
+  HOVER_DECORATION_THICKNESS,
   DIM,
   FONT,
   GAP,
@@ -102,7 +105,12 @@ import {
   WRAP,
 } from "./class-map.js";
 
-const underlineClasses = (u: Underline) => cn(u.thickness && DECORATION_THICKNESS[u.thickness], UNDERLINE_OFFSET[u.offset]);
+const underlineClasses = (u: Underline) =>
+  cn(
+    u.thickness && DECORATION_THICKNESS[u.thickness],
+    UNDERLINE_OFFSET[u.offset],
+    u.color && u.alpha !== undefined && DECORATION_ALPHA[u.color]?.[u.alpha],
+  );
 
 const absoluteClasses = (p: { top?: number; right?: number; bottom?: number; left?: number }) =>
   cn(
@@ -117,6 +125,8 @@ const hoverClasses = (hover: NonNullable<SlotRecipe["hover"]>, fromGroup: boolea
     ? SOFT_HOVER_CLASSES[hover.darken]
     : cn(
         hover.underline && cn(fromGroup ? GROUP_HOVER_UNDERLINE : HOVER_UNDERLINE, underlineClasses(hover.underline)),
+        hover.decoration?.thickness && HOVER_DECORATION_THICKNESS[hover.decoration.thickness],
+        hover.decoration?.color && HOVER_DECORATION_COLOR[hover.decoration.color],
         hover.border && HOVER_BORDER[hover.border],
         hover.bg && !fromGroup && HOVER_BG[hover.bg],
         hover.fg && (fromGroup ? GROUP_HOVER_TEXT[hover.fg] : HOVER_TEXT[hover.fg]),

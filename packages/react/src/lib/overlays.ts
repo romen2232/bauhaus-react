@@ -83,7 +83,7 @@ const toastClasses = (r: ToastRecipe, ring: string, motion: string): ToastClassS
 
 /** Toast class maps, one per look, from the core recipes (Playful at its default fill). Static literals only; the Playful fill comes from the recipe's `color`. */
 export const TOAST_CLASSES: Record<OverlayLook, ToastClassSet> = {
-  playful: toastClasses(toastPlayfulRecipe({ color: "blue" }), PLAYFUL_TOAST_RING, PLAYFUL_TOAST_MOTION),
+  playful: toastClasses(toastPlayfulRecipe({ tone: "blue" }), PLAYFUL_TOAST_RING, PLAYFUL_TOAST_MOTION),
   soft: toastClasses(toastSoftRecipe({ tone: "neutral" }), SOFT_TOAST_RING, SOFT_TOAST_MOTION),
   swiss: toastClasses(toastSwissRecipe(), SWISS_RAC_FOCUS, SWISS_TOAST_WIPE),
 };

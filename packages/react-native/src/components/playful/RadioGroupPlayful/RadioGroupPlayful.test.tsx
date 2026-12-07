@@ -20,7 +20,7 @@ describe("RadioGroupPlayful", () => {
     expect(circle("a").backgroundColor).toBe(color.ink);
     expect(StyleSheet.flatten(screen.getByTestId("rg-dot-a", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.paper);
     await screen.unmount();
-    await render(<RadioGroupPlayful label="Plan" options={options} defaultValue="c" color="yellow" testID="rg" />);
+    await render(<RadioGroupPlayful label="Plan" options={options} defaultValue="c" tone="yellow" testID="rg" />);
     expect(circle("c").backgroundColor).toBe(color.yellow);
     expect(StyleSheet.flatten(screen.getByTestId("rg-dot-c", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.ink);
   });

@@ -19,8 +19,6 @@ export const BG: Record<ColorToken, string> = {
   pink: "bg-bh-pink",
   orange: "bg-bh-orange",
   sand: "bg-bh-sand",
-  teal: "bg-bh-teal",
-  khaki: "bg-bh-khaki",
   accent: "bg-bh-accent",
 };
 
@@ -40,8 +38,6 @@ export const TEXT_COLOR: Record<ColorToken, string> = {
   pink: "text-bh-pink",
   orange: "text-bh-orange",
   sand: "text-bh-sand",
-  teal: "text-bh-teal",
-  khaki: "text-bh-khaki",
   accent: "text-bh-accent",
 };
 
@@ -61,8 +57,6 @@ export const BORDER_COLOR: Record<ColorToken, string> = {
   pink: "border-bh-pink",
   orange: "border-bh-orange",
   sand: "border-bh-sand",
-  teal: "border-bh-teal",
-  khaki: "border-bh-khaki",
   accent: "border-bh-accent",
 };
 
@@ -83,6 +77,7 @@ export const RADIUS: Record<NonNullable<BoxStyle["radius"]>, string> = {
   none: "rounded-none",
   full: "rounded-full",
   soft: "rounded-bh-soft",
+  softSm: "rounded-bh-soft-sm",
   md: "rounded-md",
 };
 
@@ -272,6 +267,11 @@ export const NO_UNDERLINE = "no-underline";
 export const HOVER_UNDERLINE = "hover:underline";
 export const GROUP_HOVER_UNDERLINE = "group-hover:underline";
 export const DECORATION_THICKNESS: Record<1 | 2 | 4, string> = { 1: "decoration-1", 2: "decoration-2", 4: "decoration-4" };
+/** Decoration colour at an alpha, for the rest underline. */
+export const DECORATION_ALPHA: Partial<Record<ColorToken, Partial<Record<40, string>>>> = { charcoal: { 40: "decoration-bh-charcoal/40" } };
+/** `hover:` restyles of a rest underline. */
+export const HOVER_DECORATION_THICKNESS: Record<2, string> = { 2: "hover:decoration-2" };
+export const HOVER_DECORATION_COLOR: Partial<Record<ColorToken, string>> = { ink: "hover:decoration-bh-ink" };
 export const UNDERLINE_OFFSET: Record<2 | 4, string> = { 2: "underline-offset-2", 4: "underline-offset-4" };
 
 // Field states: `data-[state]:*` reads the attribute the base sets; `group-data-[state]:*` reads it on a `group` ancestor.
@@ -294,8 +294,6 @@ export const ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[checked]:bg-bh-pink",
     orange: "data-[checked]:bg-bh-orange",
     sand: "data-[checked]:bg-bh-sand",
-    teal: "data-[checked]:bg-bh-teal",
-    khaki: "data-[checked]:bg-bh-khaki",
     accent: "data-[checked]:bg-bh-accent",
   },
   selected: {
@@ -314,8 +312,6 @@ export const ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[selected]:bg-bh-pink",
     orange: "data-[selected]:bg-bh-orange",
     sand: "data-[selected]:bg-bh-sand",
-    teal: "data-[selected]:bg-bh-teal",
-    khaki: "data-[selected]:bg-bh-khaki",
     accent: "data-[selected]:bg-bh-accent",
   },
   focused: {
@@ -334,8 +330,6 @@ export const ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[focused]:bg-bh-pink",
     orange: "data-[focused]:bg-bh-orange",
     sand: "data-[focused]:bg-bh-sand",
-    teal: "data-[focused]:bg-bh-teal",
-    khaki: "data-[focused]:bg-bh-khaki",
     accent: "data-[focused]:bg-bh-accent",
   },
   open: {
@@ -354,8 +348,6 @@ export const ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[open]:bg-bh-pink",
     orange: "data-[open]:bg-bh-orange",
     sand: "data-[open]:bg-bh-sand",
-    teal: "data-[open]:bg-bh-teal",
-    khaki: "data-[open]:bg-bh-khaki",
     accent: "data-[open]:bg-bh-accent",
   },
 };
@@ -377,8 +369,6 @@ export const ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[checked]:text-bh-pink",
     orange: "data-[checked]:text-bh-orange",
     sand: "data-[checked]:text-bh-sand",
-    teal: "data-[checked]:text-bh-teal",
-    khaki: "data-[checked]:text-bh-khaki",
     accent: "data-[checked]:text-bh-accent",
   },
   selected: {
@@ -397,8 +387,6 @@ export const ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[selected]:text-bh-pink",
     orange: "data-[selected]:text-bh-orange",
     sand: "data-[selected]:text-bh-sand",
-    teal: "data-[selected]:text-bh-teal",
-    khaki: "data-[selected]:text-bh-khaki",
     accent: "data-[selected]:text-bh-accent",
   },
   focused: {
@@ -417,8 +405,6 @@ export const ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[focused]:text-bh-pink",
     orange: "data-[focused]:text-bh-orange",
     sand: "data-[focused]:text-bh-sand",
-    teal: "data-[focused]:text-bh-teal",
-    khaki: "data-[focused]:text-bh-khaki",
     accent: "data-[focused]:text-bh-accent",
   },
   placeholder: {
@@ -437,8 +423,6 @@ export const ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[placeholder]:text-bh-pink",
     orange: "data-[placeholder]:text-bh-orange",
     sand: "data-[placeholder]:text-bh-sand",
-    teal: "data-[placeholder]:text-bh-teal",
-    khaki: "data-[placeholder]:text-bh-khaki",
     accent: "data-[placeholder]:text-bh-accent",
   },
   invalid: {
@@ -457,8 +441,6 @@ export const ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[invalid]:text-bh-pink",
     orange: "data-[invalid]:text-bh-orange",
     sand: "data-[invalid]:text-bh-sand",
-    teal: "data-[invalid]:text-bh-teal",
-    khaki: "data-[invalid]:text-bh-khaki",
     accent: "data-[invalid]:text-bh-accent",
   },
   disabled: {
@@ -477,8 +459,6 @@ export const ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>> = {
     pink: "data-[disabled]:text-bh-pink",
     orange: "data-[disabled]:text-bh-orange",
     sand: "data-[disabled]:text-bh-sand",
-    teal: "data-[disabled]:text-bh-teal",
-    khaki: "data-[disabled]:text-bh-khaki",
     accent: "data-[disabled]:text-bh-accent",
   },
 };
@@ -500,8 +480,6 @@ export const ON_BORDER: Partial<Record<FieldState, Record<ColorToken, string>>> 
     pink: "data-[checked]:border-bh-pink",
     orange: "data-[checked]:border-bh-orange",
     sand: "data-[checked]:border-bh-sand",
-    teal: "data-[checked]:border-bh-teal",
-    khaki: "data-[checked]:border-bh-khaki",
     accent: "data-[checked]:border-bh-accent",
   },
   selected: {
@@ -520,8 +498,6 @@ export const ON_BORDER: Partial<Record<FieldState, Record<ColorToken, string>>> 
     pink: "data-[selected]:border-bh-pink",
     orange: "data-[selected]:border-bh-orange",
     sand: "data-[selected]:border-bh-sand",
-    teal: "data-[selected]:border-bh-teal",
-    khaki: "data-[selected]:border-bh-khaki",
     accent: "data-[selected]:border-bh-accent",
   },
   focused: {
@@ -540,8 +516,6 @@ export const ON_BORDER: Partial<Record<FieldState, Record<ColorToken, string>>> 
     pink: "data-[focused]:border-bh-pink",
     orange: "data-[focused]:border-bh-orange",
     sand: "data-[focused]:border-bh-sand",
-    teal: "data-[focused]:border-bh-teal",
-    khaki: "data-[focused]:border-bh-khaki",
     accent: "data-[focused]:border-bh-accent",
   },
   invalid: {
@@ -560,8 +534,6 @@ export const ON_BORDER: Partial<Record<FieldState, Record<ColorToken, string>>> 
     pink: "data-[invalid]:border-bh-pink",
     orange: "data-[invalid]:border-bh-orange",
     sand: "data-[invalid]:border-bh-sand",
-    teal: "data-[invalid]:border-bh-teal",
-    khaki: "data-[invalid]:border-bh-khaki",
     accent: "data-[invalid]:border-bh-accent",
   },
   open: {
@@ -580,8 +552,6 @@ export const ON_BORDER: Partial<Record<FieldState, Record<ColorToken, string>>> 
     pink: "data-[open]:border-bh-pink",
     orange: "data-[open]:border-bh-orange",
     sand: "data-[open]:border-bh-sand",
-    teal: "data-[open]:border-bh-teal",
-    khaki: "data-[open]:border-bh-khaki",
     accent: "data-[open]:border-bh-accent",
   },
 };
@@ -612,8 +582,6 @@ export const GROUP_ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[checked]:bg-bh-pink",
     orange: "group-data-[checked]:bg-bh-orange",
     sand: "group-data-[checked]:bg-bh-sand",
-    teal: "group-data-[checked]:bg-bh-teal",
-    khaki: "group-data-[checked]:bg-bh-khaki",
     accent: "group-data-[checked]:bg-bh-accent",
   },
   selected: {
@@ -632,8 +600,6 @@ export const GROUP_ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[selected]:bg-bh-pink",
     orange: "group-data-[selected]:bg-bh-orange",
     sand: "group-data-[selected]:bg-bh-sand",
-    teal: "group-data-[selected]:bg-bh-teal",
-    khaki: "group-data-[selected]:bg-bh-khaki",
     accent: "group-data-[selected]:bg-bh-accent",
   },
   focused: {
@@ -652,8 +618,6 @@ export const GROUP_ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[focused]:bg-bh-pink",
     orange: "group-data-[focused]:bg-bh-orange",
     sand: "group-data-[focused]:bg-bh-sand",
-    teal: "group-data-[focused]:bg-bh-teal",
-    khaki: "group-data-[focused]:bg-bh-khaki",
     accent: "group-data-[focused]:bg-bh-accent",
   },
   open: {
@@ -672,8 +636,6 @@ export const GROUP_ON_BG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[open]:bg-bh-pink",
     orange: "group-data-[open]:bg-bh-orange",
     sand: "group-data-[open]:bg-bh-sand",
-    teal: "group-data-[open]:bg-bh-teal",
-    khaki: "group-data-[open]:bg-bh-khaki",
     accent: "group-data-[open]:bg-bh-accent",
   },
 };
@@ -695,8 +657,6 @@ export const GROUP_ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[checked]:text-bh-pink",
     orange: "group-data-[checked]:text-bh-orange",
     sand: "group-data-[checked]:text-bh-sand",
-    teal: "group-data-[checked]:text-bh-teal",
-    khaki: "group-data-[checked]:text-bh-khaki",
     accent: "group-data-[checked]:text-bh-accent",
   },
   selected: {
@@ -715,8 +675,6 @@ export const GROUP_ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[selected]:text-bh-pink",
     orange: "group-data-[selected]:text-bh-orange",
     sand: "group-data-[selected]:text-bh-sand",
-    teal: "group-data-[selected]:text-bh-teal",
-    khaki: "group-data-[selected]:text-bh-khaki",
     accent: "group-data-[selected]:text-bh-accent",
   },
   focused: {
@@ -735,8 +693,6 @@ export const GROUP_ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[focused]:text-bh-pink",
     orange: "group-data-[focused]:text-bh-orange",
     sand: "group-data-[focused]:text-bh-sand",
-    teal: "group-data-[focused]:text-bh-teal",
-    khaki: "group-data-[focused]:text-bh-khaki",
     accent: "group-data-[focused]:text-bh-accent",
   },
   placeholder: {
@@ -755,8 +711,6 @@ export const GROUP_ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[placeholder]:text-bh-pink",
     orange: "group-data-[placeholder]:text-bh-orange",
     sand: "group-data-[placeholder]:text-bh-sand",
-    teal: "group-data-[placeholder]:text-bh-teal",
-    khaki: "group-data-[placeholder]:text-bh-khaki",
     accent: "group-data-[placeholder]:text-bh-accent",
   },
   invalid: {
@@ -775,8 +729,6 @@ export const GROUP_ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[invalid]:text-bh-pink",
     orange: "group-data-[invalid]:text-bh-orange",
     sand: "group-data-[invalid]:text-bh-sand",
-    teal: "group-data-[invalid]:text-bh-teal",
-    khaki: "group-data-[invalid]:text-bh-khaki",
     accent: "group-data-[invalid]:text-bh-accent",
   },
   disabled: {
@@ -795,8 +747,6 @@ export const GROUP_ON_FG: Partial<Record<FieldState, Record<ColorToken, string>>
     pink: "group-data-[disabled]:text-bh-pink",
     orange: "group-data-[disabled]:text-bh-orange",
     sand: "group-data-[disabled]:text-bh-sand",
-    teal: "group-data-[disabled]:text-bh-teal",
-    khaki: "group-data-[disabled]:text-bh-khaki",
     accent: "group-data-[disabled]:text-bh-accent",
   },
 };
@@ -818,8 +768,6 @@ export const GROUP_ON_BORDER: Partial<Record<FieldState, Record<ColorToken, stri
     pink: "group-data-[checked]:border-bh-pink",
     orange: "group-data-[checked]:border-bh-orange",
     sand: "group-data-[checked]:border-bh-sand",
-    teal: "group-data-[checked]:border-bh-teal",
-    khaki: "group-data-[checked]:border-bh-khaki",
     accent: "group-data-[checked]:border-bh-accent",
   },
   selected: {
@@ -838,8 +786,6 @@ export const GROUP_ON_BORDER: Partial<Record<FieldState, Record<ColorToken, stri
     pink: "group-data-[selected]:border-bh-pink",
     orange: "group-data-[selected]:border-bh-orange",
     sand: "group-data-[selected]:border-bh-sand",
-    teal: "group-data-[selected]:border-bh-teal",
-    khaki: "group-data-[selected]:border-bh-khaki",
     accent: "group-data-[selected]:border-bh-accent",
   },
   focused: {
@@ -858,8 +804,6 @@ export const GROUP_ON_BORDER: Partial<Record<FieldState, Record<ColorToken, stri
     pink: "group-data-[focused]:border-bh-pink",
     orange: "group-data-[focused]:border-bh-orange",
     sand: "group-data-[focused]:border-bh-sand",
-    teal: "group-data-[focused]:border-bh-teal",
-    khaki: "group-data-[focused]:border-bh-khaki",
     accent: "group-data-[focused]:border-bh-accent",
   },
   invalid: {
@@ -878,8 +822,6 @@ export const GROUP_ON_BORDER: Partial<Record<FieldState, Record<ColorToken, stri
     pink: "group-data-[invalid]:border-bh-pink",
     orange: "group-data-[invalid]:border-bh-orange",
     sand: "group-data-[invalid]:border-bh-sand",
-    teal: "group-data-[invalid]:border-bh-teal",
-    khaki: "group-data-[invalid]:border-bh-khaki",
     accent: "group-data-[invalid]:border-bh-accent",
   },
   open: {
@@ -898,8 +840,6 @@ export const GROUP_ON_BORDER: Partial<Record<FieldState, Record<ColorToken, stri
     pink: "group-data-[open]:border-bh-pink",
     orange: "group-data-[open]:border-bh-orange",
     sand: "group-data-[open]:border-bh-sand",
-    teal: "group-data-[open]:border-bh-teal",
-    khaki: "group-data-[open]:border-bh-khaki",
     accent: "group-data-[open]:border-bh-accent",
   },
 };

@@ -11,6 +11,6 @@ export type BarChartSoftProps = BarChartProps & {
 const frame = chartFrameStyles(chartFrameSoftRecipe);
 
 /** Soft bar chart: rounded charcoal bars, one highlighted bar in a tone, no gridlines. */
-export function BarChartSoft({ tone = "blue", ...props }: BarChartSoftProps) {
+export function BarChartSoft({ tone = "red", ...props }: BarChartSoftProps) {
   return <BarChartBase {...props} frame={frame} marks={chartMarksSoft} mark={barMarkSoft(tone)} {...BAR_LOOK.soft} />;
 }

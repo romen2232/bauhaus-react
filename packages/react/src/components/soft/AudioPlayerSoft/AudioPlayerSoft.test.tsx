@@ -21,3 +21,15 @@ it("merges className onto a rounded charcoal root and forwards the audio ref", (
   expect(ref.current).toBeInstanceOf(HTMLAudioElement);
   expect(ref.current!.parentElement).toHaveClass("max-w-md", "rounded-bh-soft", "bg-bh-charcoal");
 });
+
+it("renderTime replaces the default big-numeral time with the formatted elapsed and total", () => {
+  render(
+    <AudioPlayerSoft
+      src="/a.mp3"
+      title="Intro"
+      renderTime={({ elapsed, total }) => <span data-testid="time">{`${elapsed} of ${total}`}</span>}
+    />,
+  );
+  expect(screen.getByTestId("time")).toHaveTextContent("0:00 of --:--");
+  expect(document.querySelector(".text-6xl")).toBeNull();
+});

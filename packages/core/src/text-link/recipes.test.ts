@@ -12,10 +12,10 @@ describe("text link recipes", () => {
     }
   });
 
-  it("Swiss has no underline until hover, and hover adds it", () => {
+  it("Swiss is underlined at rest with a thin rule that thickens on hover", () => {
     const { root } = textLinkSwissRecipe();
-    expect(root.box.underline).toBeUndefined();
-    expect(root.hover).toMatchObject({ underline: { thickness: 1, offset: 4 } });
+    expect(root.box.underline).toEqual({ thickness: 1, offset: 4 });
+    expect(root.hover).toEqual({ decoration: { thickness: 2 } });
   });
 
   it("Playful underlines the root but not the arrow", () => {
@@ -25,11 +25,11 @@ describe("text link recipes", () => {
     expect(arrow.box.noUnderline).toBe(true);
   });
 
-  it("Soft never underlines and darkens on hover", () => {
+  it("Soft is underlined at rest with a faint charcoal rule that firms up to ink on hover", () => {
     const { root } = textLinkSoftRecipe();
-    expect(root.box.underline).toBeUndefined();
-    expect(root.box.noUnderline).toBe(true);
-    expect(root.hover).toMatchObject({ fg: "charcoal" });
+    expect(root.box.underline).toEqual({ thickness: 1, offset: 4, color: "charcoal", alpha: 40 });
+    expect(root.box.noUnderline).toBeUndefined();
+    expect(root.hover).toEqual({ decoration: { thickness: 2, color: "ink" } });
   });
 
   it("exposes the arrow glyphs and the Soft default arrow", () => {

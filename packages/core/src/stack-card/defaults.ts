@@ -1,4 +1,4 @@
 export const STACK_CARD_DEFAULTS = {
-  playful: { color: "red" },
+  playful: { tone: "red" },
   soft: { tone: "red" },
 } as const;

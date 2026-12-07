@@ -15,7 +15,7 @@ type Story = StoryObj<typeof ToastRegionPlayful>;
 export const Default: Story = {
   render: (args) => (
     <>
-      <ButtonPlayful onClick={() => toast({ title: "Message sent", color: "blue" })}>Show toast</ButtonPlayful>{" "}
+      <ButtonPlayful onClick={() => toast({ title: "Message sent", tone: "blue" })}>Show toast</ButtonPlayful>{" "}
       <ButtonPlayful onClick={() => toast({ title: "Item deleted", action: { label: "Undo", onAction: () => {} } })}>
         Show action toast
       </ButtonPlayful>
@@ -32,7 +32,7 @@ export const Colors: Story = {
     <>
       <ButtonPlayful
         onClick={() => {
-          for (const color of colors) colorQueue({ title: `${color} toast`, color, timeout: 60000 });
+          for (const color of colors) colorQueue({ title: `${color} toast`, tone: color, timeout: 60000 });
         }}
       >
         Show three fills

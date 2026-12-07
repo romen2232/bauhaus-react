@@ -64,9 +64,9 @@ const OPTION_LABEL = { playful: "font-bh-body text-base text-bh-ink", soft: "fon
 
 describe("Checkbox and Switch option text matches the radio option label", () => {
   it.each(LOOKS)("%s recipes share the radio option label", (look) => {
-    const radio = { playful: radioGroupPlayfulRecipe({ color: "yellow" }), soft: radioGroupSoftRecipe({ tone: "neutral" }), swiss: radioGroupSwissRecipe() }[look];
-    const checkbox = { playful: checkboxPlayfulRecipe({ color: "yellow" }), soft: checkboxSoftRecipe({ tone: "neutral" }), swiss: checkboxSwissRecipe() }[look];
-    const toggle = { playful: switchPlayfulRecipe({ color: "yellow" }), soft: switchSoftRecipe({ tone: "neutral" }), swiss: switchSwissRecipe() }[look];
+    const radio = { playful: radioGroupPlayfulRecipe({ tone: "yellow" }), soft: radioGroupSoftRecipe({ tone: "neutral" }), swiss: radioGroupSwissRecipe() }[look];
+    const checkbox = { playful: checkboxPlayfulRecipe({ tone: "yellow" }), soft: checkboxSoftRecipe({ tone: "neutral" }), swiss: checkboxSwissRecipe() }[look];
+    const toggle = { playful: switchPlayfulRecipe({ tone: "yellow" }), soft: switchSoftRecipe({ tone: "neutral" }), swiss: switchSwissRecipe() }[look];
     expect(checkbox.optionLabel).toEqual(radio.optionLabel);
     expect(toggle.optionLabel).toEqual(radio.optionLabel);
     expect(toClassName(radio.optionLabel).split(" ").sort()).toEqual(OPTION_LABEL[look].split(" ").sort());

@@ -8,6 +8,7 @@ export const RADIUS_PX: Record<NonNullable<BoxStyle["radius"]>, number> = {
   none: 0,
   full: 9999,
   soft: radius.soft,
+  softSm: radius.softSm,
   /** Tailwind `rounded-md` (0.375rem). */
   md: 6,
 };

@@ -14,3 +14,9 @@ it("Swiss strings stay inside the Swiss look", () => {
   const swiss = Object.values(CHART_CLASSES.swiss).join(" ");
   expect(swiss).not.toMatch(/rounded|shadow|font-bh-(display|body)|font-(medium|semibold|bold|extrabold|black)|border-(2|4|8)/);
 });
+
+it("gives each look its legend swatch shape: circle in Playful and Soft, square in Swiss", () => {
+  expect(CHART_CLASSES.playful.swatchShape).toBe("circle");
+  expect(CHART_CLASSES.soft.swatchShape).toBe("circle");
+  expect(CHART_CLASSES.swiss.swatchShape).toBe("square");
+});
