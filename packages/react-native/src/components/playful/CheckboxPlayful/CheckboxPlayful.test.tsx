@@ -1,5 +1,5 @@
 import { CHECKBOX_DEFAULTS } from "@bauhaus/core";
-import { color } from "@bauhaus/tokens";
+import { color, text } from "@bauhaus/tokens";
 import { render, screen } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
 import { CheckboxPlayful } from "./CheckboxPlayful";
@@ -25,5 +25,13 @@ describe("CheckboxPlayful", () => {
   it("marks an invalid field with a red marker next to the error", async () => {
     await render(<CheckboxPlayful label="Agree" isInvalid errorMessage="Bad" testID="cb" />);
     expect(StyleSheet.flatten(screen.getByTestId("field-error-marker", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.red);
+  });
+
+  it("turns an invalid box border red and sets the option text like a radio option", async () => {
+    await render(<CheckboxPlayful label="Agree" isInvalid errorMessage="Bad" testID="cb" />);
+    expect(box()).toMatchObject({ borderWidth: 2, borderColor: color.red });
+    const label = StyleSheet.flatten(screen.getByText("Agree").props.style);
+    expect(label).toMatchObject({ color: color.ink, fontSize: text.base.size });
+    expect(label.textTransform).toBeUndefined();
   });
 });

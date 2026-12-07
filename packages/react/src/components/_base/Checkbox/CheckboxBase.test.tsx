@@ -6,6 +6,7 @@ import { CheckboxBase } from "./CheckboxBase";
 const t = {
   root: "r",
   label: "",
+  optionLabel: "",
   required: "",
   description: "",
   error: "",

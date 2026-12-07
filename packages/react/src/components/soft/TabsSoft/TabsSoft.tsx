@@ -7,8 +7,6 @@ import { TabsBase, type TabsBaseProps } from "../../_base/Tabs/TabsBase.js";
 
 export type TabsSoftProps = Omit<TabsBaseProps, "classes">;
 
-// Panels get no focus offset (unlike tabs).
-const PANEL_FOCUS = "outline-hidden data-[focus-visible]:outline-solid data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink";
 const R = tabsSoftRecipe();
 const CLASSES = {
   root: toClassName(R.root),
@@ -21,7 +19,7 @@ const CLASSES = {
     "not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))]",
     RAC_FOCUS,
   ),
-  panel: cn(toClassName(R.panel), PANEL_FOCUS),
+  panel: cn(toClassName(R.panel), RAC_FOCUS),
 };
 
 /** Soft tabs as a tonal segmented control; the selected tab is a charcoal pill. */

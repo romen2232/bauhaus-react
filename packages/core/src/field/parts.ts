@@ -1,4 +1,4 @@
-import type { Recipe } from "../recipe/types.ts";
+import type { Recipe, SlotRecipe, StateStyle } from "../recipe/types.ts";
 import type { FieldSlotRecipes } from "./types.ts";
 
 type Look = "playful" | "soft" | "swiss";
@@ -38,17 +38,24 @@ export function textFieldPartsRecipe(look: Look): FieldSlotRecipes {
 }
 
 /**
- * The field parts of a toggle control (Checkbox, Switch). Its root is not a `group` (the button row is),
- * and Swiss lays its error out as a row with an accent square, unlike the plain Swiss text field error.
+ * The field parts of a toggle control (Checkbox, Switch). Its root is not a `group` (the button row is).
+ * Swiss draws no error marker: its one accent per field rides on the invalid control instead.
  */
 export function toggleFieldPartsRecipe(look: Look): FieldSlotRecipes {
-  const parts = textFieldPartsRecipe(look);
-  const root = { box: { layout: "column" as const, gap: 2 }, focusRing: false };
-  if (look !== "swiss") return { ...parts, root };
-  return {
-    ...parts,
-    root,
-    error: slot({ layout: "row", align: "start", gap: 2, font: "grotesk", text: "sm", fg: "ink" }),
-    errorMarker: slot({ mt: 1.5, size: 2, shrink0: true, bg: "accent" }),
-  };
+  return { ...textFieldPartsRecipe(look), root: { box: { layout: "column" as const, gap: 2 }, focusRing: false } };
 }
+
+/** The option text of a checkbox, switch or radio: body-size ink, the same in every control of a look. */
+export function optionLabelRecipe(look: Look): SlotRecipe {
+  return { box: { font: look === "swiss" ? "grotesk" : "body", text: "base", fg: "ink" }, focusRing: false };
+}
+
+/**
+ * What an invalid toggle control shows, read from the toggle's `group` (web) or its own state (native):
+ * a red border (Playful), a red ring (Soft) or an accent border (Swiss).
+ */
+export const INVALID_CONTROL = {
+  playful: { border: { width: 2, color: "red" } },
+  soft: { ring: { width: 2, color: "red" } },
+  swiss: { border: { width: 1, color: "accent" } },
+} as const satisfies Record<Look, StateStyle>;

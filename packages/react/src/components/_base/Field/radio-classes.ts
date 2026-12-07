@@ -1,5 +1,5 @@
 import type { RadioGroupRecipe } from "@bauhaus/core";
-import { toClassName } from "../../../adapter/to-class-name.js";
+import { groupInvalid, toClassName, withoutInvalid } from "../../../adapter/to-class-name.js";
 import { BOX_FOCUS } from "../../../lib/styles.js";
 import type { RadioGroupBaseClasses } from "../RadioGroup/RadioGroupBase.js";
 
@@ -8,6 +8,8 @@ import type { RadioGroupBaseClasses } from "../RadioGroup/RadioGroupBase.js";
 // (native draws the dot only while selected, in the circle's text colour).
 const CURSOR = "data-[disabled]:cursor-not-allowed";
 const DOT = "hidden bg-current data-[checked]:block";
+// Swiss draws its invalid rule on the option list with a pseudo-element, so the rule appears without shifting layout.
+const RULE_LEFT = "before:absolute before:inset-y-0 before:left-0 before:w-px group-data-[invalid]:before:bg-bh-accent";
 
 const join = (...parts: string[]) => parts.filter(Boolean).join(" ");
 
@@ -20,9 +22,9 @@ export function radioGroupClasses(r: RadioGroupRecipe): RadioGroupBaseClasses {
     description: toClassName(r.description),
     error: toClassName(r.error),
     errorMarker: toClassName(r.errorMarker),
-    options: toClassName(r.options),
+    options: join(toClassName(r.options), r.options.on?.invalid?.ruleLeft === "accent" ? RULE_LEFT : ""),
     radio: join(toClassName(r.radio), CURSOR),
-    circle: join(toClassName(r.circle), BOX_FOCUS),
+    circle: join(toClassName(withoutInvalid(r.circle)), groupInvalid(r.circle), BOX_FOCUS),
     dot: join(toClassName(r.dot), DOT),
     optionLabel: toClassName(r.optionLabel),
   };

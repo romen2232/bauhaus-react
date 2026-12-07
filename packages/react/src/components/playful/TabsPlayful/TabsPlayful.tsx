@@ -7,15 +7,13 @@ import { TabsBase, type TabsBaseProps } from "../../_base/Tabs/TabsBase.js";
 
 export type TabsPlayfulProps = Omit<TabsBaseProps, "classes">;
 
-// Panels get no focus offset (unlike tabs).
-const PANEL_FOCUS = "outline-hidden data-[focus-visible]:outline-solid data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink";
 const R = tabsPlayfulRecipe();
 const CLASSES = {
   root: toClassName(R.root),
   list: toClassName(R.list),
   // Web-only: pointer cursors and the data-attribute focus ring.
   tab: cn(toClassName(withoutHover(R.tab)), "cursor-pointer data-[disabled]:cursor-not-allowed", RAC_FOCUS),
-  panel: cn(toClassName(R.panel), PANEL_FOCUS),
+  panel: cn(toClassName(R.panel), RAC_FOCUS),
 };
 
 /** Tabs whose selected tab becomes a filled ink pill. */

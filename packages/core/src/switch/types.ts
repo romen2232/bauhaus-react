@@ -5,4 +5,4 @@ import type { ToggleOwnProps } from "../toggle/types.ts";
 export type SwitchOwnProps = ToggleOwnProps;
 
 /** What a switch recipe returns. */
-export type SwitchRecipe = FieldSlotRecipes & Recipe<"button" | "track" | "thumb">;
+export type SwitchRecipe = FieldSlotRecipes & Recipe<"button" | "track" | "thumb" | "optionLabel">;

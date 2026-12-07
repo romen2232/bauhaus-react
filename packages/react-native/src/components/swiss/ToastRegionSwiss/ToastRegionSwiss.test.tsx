@@ -16,10 +16,18 @@ jest.mock("react-native-reanimated", () => {
   };
 });
 
-it("has a 2px ink top rule on a paper-white toast", async () => {
+it("has a 2px ink top rule over a 1px rule frame on a paper-white toast", async () => {
   const q = createToastQueue();
   await render(<ToastRegionSwiss queue={q} testID="r" />);
   await act(async () => void q({ title: "Saved", timeout: 60_000 }));
   const frame = StyleSheet.flatten(screen.getByTestId("r-frame-0").props.style);
-  expect(frame).toMatchObject({ borderTopWidth: 2, borderColor: color.ink, backgroundColor: color.paperWhite });
+  expect(frame).toMatchObject({
+    borderTopWidth: 2,
+    borderTopColor: color.ink,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: color.rule,
+    backgroundColor: color.paperWhite,
+  });
 });

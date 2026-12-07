@@ -1,5 +1,6 @@
+import { color } from "@bauhaus/tokens";
 import { render, screen } from "@testing-library/react-native";
-import { Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import { ChipSoft } from "./ChipSoft";
 
 describe("ChipSoft", () => {
@@ -23,5 +24,10 @@ describe("ChipSoft", () => {
   it("renders no icon wrapper without an icon", async () => {
     await render(<ChipSoft testID="chip">1 Day</ChipSoft>);
     expect(screen.queryByTestId("chip-icon", { includeHiddenElements: true })).toBeNull();
+  });
+
+  it("fills with charcoal like the other Soft solids", async () => {
+    await render(<ChipSoft testID="chip">1 Day</ChipSoft>);
+    expect(StyleSheet.flatten(screen.getByTestId("chip").props.style).backgroundColor).toBe(color.charcoal);
   });
 });

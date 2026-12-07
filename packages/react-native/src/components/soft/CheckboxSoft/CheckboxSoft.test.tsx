@@ -1,4 +1,4 @@
-import { color } from "@bauhaus/tokens";
+import { color, text } from "@bauhaus/tokens";
 import { SOFT_HEX } from "@bauhaus/tokens";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
@@ -101,5 +101,13 @@ describe("CheckboxSoft", () => {
   it("passes style to the root", async () => {
     await render(<CheckboxSoft label="Agree" style={{ marginTop: 9 }} testID="cb" />);
     expect(StyleSheet.flatten(screen.getByTestId("cb-root").props.style).marginTop).toBe(9);
+  });
+
+  it("rings an invalid box in red and sets the option text like a radio option", async () => {
+    await render(<CheckboxSoft label="Agree" isInvalid errorMessage="Bad" testID="cb" />);
+    expect(box()).toMatchObject({ outlineWidth: 2, outlineColor: color.red });
+    const label = StyleSheet.flatten(screen.getByText("Agree").props.style);
+    expect(label).toMatchObject({ color: color.ink, fontSize: text.base.size });
+    expect(label.textTransform).toBeUndefined();
   });
 });

@@ -6,7 +6,7 @@ import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
 import { FieldDescription, FieldLabel, FieldMessage, isEmpty, type FieldClassSet } from "../Field/FieldSlots.js";
 
-export type SwitchBaseClasses = FieldClassSet & { button: string; track: string; thumb: string };
+export type SwitchBaseClasses = FieldClassSet & { button: string; track: string; thumb: string; optionLabel: string };
 
 export type SwitchBaseProps = SwitchOwnProps & {
   className?: string;
@@ -61,7 +61,7 @@ export function SwitchBase({
         <span aria-hidden="true" data-checked={isSelected || undefined} className={classes.track}>
           <span data-checked={isSelected || undefined} className={classes.thumb} />
         </span>
-        <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+        <FieldLabel elementType="span" classes={{ label: classes.optionLabel, required: classes.required }} hideLabel={hideLabel} isRequired={rest.isRequired}>
           {label}
         </FieldLabel>
       </label>

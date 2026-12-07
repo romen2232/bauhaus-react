@@ -8,7 +8,7 @@ const LINES: SvgMark[] = [
 ];
 const POINTS: SvgMark[] = [{ fill: "ink" }, { fill: "charcoal" }, { fill: "mutedText" }];
 
-/** Swiss lines: solid ink, dashed charcoal, dotted muted hairlines; one accent point at most. */
+/** Swiss lines: solid ink, dashed charcoal, dotted muted-text hairlines (each at least 3:1 on white and paper); one accent point at most. */
 export function lineMarksSwiss(): LineMarks {
   return {
     line: (i) => LINES[i % LINES.length]!,

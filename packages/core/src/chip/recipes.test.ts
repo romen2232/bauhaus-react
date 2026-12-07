@@ -11,9 +11,9 @@ describe("chip recipes", () => {
     }
   });
 
-  it("fills Playful and Soft with ink, and outlines Swiss", () => {
+  it("fills Playful with ink and Soft with charcoal, and outlines Swiss", () => {
     expect(chipPlayfulRecipe().root.box).toMatchObject({ bg: "ink", fg: "paper", radius: "full", weight: "semibold" });
-    expect(chipSoftRecipe().root.box).toMatchObject({ bg: "ink", fg: "paper", radius: "full", weight: "normal" });
+    expect(chipSoftRecipe().root.box).toMatchObject({ bg: "charcoal", fg: "paper", radius: "full", weight: "normal" });
     expect(chipSwissRecipe().root.box).toMatchObject({ border: { width: 1, color: "ink" }, fg: "ink" });
     expect(chipSwissRecipe().root.box.bg).toBeUndefined();
   });

@@ -11,7 +11,7 @@ export type ToggleStyles = (slot: SlotRecipe) => ReturnType<typeof toStyle>;
 export type ToggleFieldProps = ToggleOwnProps &
   NativeViewExtras & {
     role: "checkbox" | "switch";
-    recipe: FieldSlotRecipes & Recipe<"button">;
+    recipe: FieldSlotRecipes & Recipe<"button" | "optionLabel">;
     /** Reads as `"mixed"` to screen readers and draws as checked; a press still toggles `isSelected`. */
     isIndeterminate?: boolean;
     /** Renders the control (box or track). It gets the style function for the current state. */
@@ -46,7 +46,7 @@ export function ToggleField(p: ToggleFieldProps) {
         style={style(recipe.button).container}
       >
         {p.renderControl({ selected: t.isSelected, checked, style })}
-        <FieldLabel styles={{ label: style(recipe.label), required: style(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>
+        <FieldLabel styles={{ label: style(recipe.optionLabel), required: style(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>
           {p.label}
         </FieldLabel>
       </Pressable>

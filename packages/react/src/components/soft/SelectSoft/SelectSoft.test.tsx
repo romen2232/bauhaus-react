@@ -54,9 +54,9 @@ it("fills the focused option charcoal with paper text and marks the selected one
   expect(banana).toHaveTextContent("✓");
 });
 
-it("uses charcoal, never muted-text, for the placeholder and the empty state on sand", async () => {
+it("uses charcoal, never muted-text (3.6:1), for the placeholder mix (4.56:1) and the empty state on sand", async () => {
   render(<SelectSoft label="Fruit" items={[]} />);
-  expect(trigger().querySelector("[data-placeholder]")).toHaveClass("data-[placeholder]:text-bh-charcoal");
+  expect(trigger().querySelector("[data-placeholder]")).toHaveClass("data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]");
   await userEvent.click(trigger());
   expect(screen.getByText("No options")).toHaveClass("text-bh-charcoal");
 });

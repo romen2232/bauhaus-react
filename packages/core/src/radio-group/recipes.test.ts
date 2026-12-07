@@ -53,10 +53,14 @@ describe("radio group recipes", () => {
     expect(recipe().error.box.fg).toBe("ink");
   });
 
-  it("gives Playful and Soft a red error marker and Swiss an accent square", () => {
+  it("gives Playful and Soft a red error marker and Swiss none (one accent rule rides on the option list)", () => {
     expect(radioGroupPlayfulRecipe(RADIO_GROUP_DEFAULTS.playful).errorMarker.box.bg).toBe("red");
     expect(radioGroupSoftRecipe(RADIO_GROUP_DEFAULTS.soft).errorMarker.box.radius).toBe("full");
-    expect(radioGroupSwissRecipe().errorMarker.box.bg).toBe("accent");
+    expect(radioGroupSwissRecipe().errorMarker.box.bg).toBeUndefined();
+    expect(radioGroupSwissRecipe().options.on?.invalid?.ruleLeft).toBe("accent");
+    expect(radioGroupSwissRecipe().circle.on?.invalid).toBeUndefined();
+    expect(radioGroupPlayfulRecipe(RADIO_GROUP_DEFAULTS.playful).circle.on?.invalid?.border).toEqual({ width: 2, color: "red" });
+    expect(radioGroupSoftRecipe(RADIO_GROUP_DEFAULTS.soft).circle.on?.invalid?.ring).toEqual({ width: 2, color: "red" });
   });
 
   it("Playful circle is a 2px ink ring on white that fills with the colour with matching text", () => {

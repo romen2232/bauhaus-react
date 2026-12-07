@@ -1,4 +1,4 @@
-import { PLACEHOLDER_FG } from "../../../adapter/class-map.js";
+import { PLACEHOLDER_FG, PLACEHOLDER_FG_MIX } from "../../../adapter/class-map.js";
 import type { SlotRecipe, TextAreaRecipe, TextFieldRecipe } from "@bauhaus/core";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { RAC_FOCUS } from "../../../lib/styles.js";
@@ -32,7 +32,7 @@ const join = (...parts: (string | undefined | false)[]) => parts.filter(Boolean)
 /** The input surface: the recipe through `toClassName`, the placeholder colour and the look's web-only literals. A Select trigger reuses it. */
 export const inputClass = (look: Look, slot: SlotRecipe, extra?: string) => {
   const { placeholder, ...on } = slot.on ?? {};
-  return join(INPUT_RESET[look], toClassName({ ...slot, on }), placeholder?.fg && PLACEHOLDER_FG[placeholder.fg], INPUT_LITERALS[look], extra);
+  return join(INPUT_RESET[look], toClassName({ ...slot, on }), placeholder?.fgMix ? PLACEHOLDER_FG_MIX[placeholder.fgMix] : placeholder?.fg && PLACEHOLDER_FG[placeholder.fg], INPUT_LITERALS[look], extra);
 };
 
 const partClasses = (r: TextFieldRecipe | TextAreaRecipe) => ({

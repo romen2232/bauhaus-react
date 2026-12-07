@@ -367,7 +367,7 @@ exports[`web Chip class output (characterization) > ChipPlayful without icon 1`]
 exports[`web Chip class output (characterization) > ChipSoft with icon 1`] = `
 [
   "div",
-  "span bg-bh-ink font-bh-body font-normal gap-2 inline-flex items-center px-3 py-1 rounded-full text-bh-paper text-xs",
+  "span bg-bh-charcoal font-bh-body font-normal gap-2 inline-flex items-center px-3 py-1 rounded-full text-bh-paper text-xs",
   "span inline-flex items-center justify-center size-3.5",
   "svg",
 ]
@@ -376,7 +376,7 @@ exports[`web Chip class output (characterization) > ChipSoft with icon 1`] = `
 exports[`web Chip class output (characterization) > ChipSoft without icon 1`] = `
 [
   "div",
-  "span bg-bh-ink font-bh-body font-normal gap-2 inline-flex items-center px-3 py-1 rounded-full text-bh-paper text-xs",
+  "span bg-bh-charcoal font-bh-body font-normal gap-2 inline-flex items-center px-3 py-1 rounded-full text-bh-paper text-xs",
 ]
 `;
 

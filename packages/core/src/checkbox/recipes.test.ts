@@ -38,14 +38,16 @@ describe("checkbox recipes", () => {
     expect(recipe().root.group).toBeFalsy();
   });
 
-  it("gives Playful and Soft a red error marker and Swiss an accent square next to a flex error", () => {
+  it("gives Playful and Soft a red error marker and Swiss none (its accent rides on the invalid box)", () => {
     expect(checkboxPlayfulRecipe(CHECKBOX_DEFAULTS.playful).errorMarker.box.bg).toBe("red");
     expect(checkboxSoftRecipe(CHECKBOX_DEFAULTS.soft).errorMarker.box.bg).toBe("red");
     expect(checkboxSoftRecipe(CHECKBOX_DEFAULTS.soft).errorMarker.box.radius).toBe("full");
     const swiss = checkboxSwissRecipe();
-    expect(swiss.errorMarker.box.bg).toBe("accent");
-    expect(swiss.errorMarker.box.radius).toBeUndefined();
-    expect(swiss.error.box.layout).toBe("row");
+    expect(swiss.errorMarker.box.bg).toBeUndefined();
+    expect(swiss.box.on?.invalid?.border).toEqual({ width: 1, color: "accent" });
+    expect(checkboxSoftRecipe(CHECKBOX_DEFAULTS.soft).box.on?.invalid?.ring).toEqual({ width: 2, color: "red" });
+    expect(checkboxPlayfulRecipe(CHECKBOX_DEFAULTS.playful).box.on?.invalid?.border).toEqual({ width: 2, color: "red" });
+    expect(swiss.optionLabel.box).toEqual({ font: "grotesk", text: "base", fg: "ink" });
   });
 
   it("Soft unchecked box has a 1px charcoal outline on sand", () => {

@@ -1,4 +1,4 @@
-import { color } from "@bauhaus/tokens";
+import { accent, color } from "@bauhaus/tokens";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
 import { useReducedMotion, withTiming } from "react-native-reanimated";
@@ -89,8 +89,9 @@ describe("SwitchSwiss look", () => {
     expect(travel(thumb())).toBe(18);
   });
 
-  it("marks an invalid field with the accent square", async () => {
+  it("marks an invalid field with an accent track border and no error marker", async () => {
     await render(<SwitchSwiss label="Alerts" isInvalid errorMessage="Bad" testID="sw" />);
-    expect(StyleSheet.flatten(screen.getByTestId("field-error-marker", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.red);
+    expect(screen.queryByTestId("field-error-marker", { includeHiddenElements: true })).toBeNull();
+    expect(StyleSheet.flatten(screen.getByTestId("sw-track", { includeHiddenElements: true }).props.style)).toMatchObject({ borderWidth: 1, borderColor: color[accent.ref], height: 28, width: 48 });
   });
 });

@@ -9,13 +9,13 @@ const VARIANT: Record<IconButtonVariant, { box: BoxStyle; hover: HoverStyle }> =
   outline: { box: { bg: "sand", fg: "ink" }, hover: { darken: "sand" } },
 };
 
-/** Soft round icon button: tonal fill, no border. The hover step is kept when disabled (0.7 web output). */
+/** Soft round icon button: tonal fill, no border. A disabled button takes no hover step. */
 export function iconButtonSoftRecipe(o: Options): Recipe<"root"> {
   const { box, hover } = VARIANT[o.variant];
   return {
     root: {
       box: { layout: "inlineCenter", shrink0: true, radius: "full", ...ICON_BUTTON_SIZES[o.size], ...box },
-      hover,
+      ...(o.disabled ? {} : { hover }),
       motion: "colors",
       dim: o.disabled,
       focusRing: true,

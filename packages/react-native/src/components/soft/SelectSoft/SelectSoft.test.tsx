@@ -1,3 +1,4 @@
+import { mixHex } from "@bauhaus/core";
 import { color } from "@bauhaus/tokens";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { StyleSheet, View } from "react-native";
@@ -146,9 +147,9 @@ describe("SelectSoft", () => {
     expect(pop.borderWidth).toBeUndefined();
   });
 
-  it("colours the placeholder charcoal, and the chosen value ink", async () => {
+  it("colours the placeholder with the charcoal-over-sand mix, and the chosen value ink", async () => {
     await render(<SelectSoft label="Fruit" items={items} testID="sel" />);
-    expect(style(screen.getByTestId("sel-value")).color).toBe(color.charcoal);
+    expect(style(screen.getByTestId("sel-value")).color).toBe(mixHex(color.charcoal, color.sand, 0.85));
     await fireEvent.press(trigger());
     await fireEvent.press(option("Apple"));
     expect(style(screen.getByTestId("sel-value")).color).toBe(color.ink);

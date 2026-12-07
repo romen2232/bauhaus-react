@@ -16,6 +16,10 @@ import {
   GROUP_ON_BG,
   GROUP_ON_BORDER,
   GROUP_ON_FG,
+  GROUP_ON_RING,
+  ON_FG_MIX,
+  ON_RING,
+  RULE_TOP,
   GROUP_ON_GAP_X,
   GROUP_ON_ROW,
   GROUP_ON_WRAP,
@@ -134,7 +138,9 @@ const stateClasses = (state: FieldState, s: StateStyle, group: boolean) => {
   const opacity = group ? GROUP_ON_OPACITY : ON_OPACITY;
   return cn(
     s.bg && s.bg !== "transparent" && bg[state]?.[s.bg],
-    s.fg && fg[state]?.[s.fg],
+    s.fg && !s.fgMix && fg[state]?.[s.fg],
+    s.fgMix && ON_FG_MIX[state]?.[s.fgMix],
+    s.ring && (group ? GROUP_ON_RING : ON_RING)[state]?.[s.ring.color],
     s.border && s.border.color !== "transparent" && border[state]?.[s.border.color],
     s.opacity !== undefined && opacity[state]?.[s.opacity],
     !group && s.translateX !== undefined && ON_TRANSLATE_X[state]?.[s.translateX],
@@ -194,6 +200,7 @@ export function toClassName(slot: SlotRecipe): string {
     box.bg && (box.bg === "transparent" ? BG_TRANSPARENT : box.alpha !== undefined ? BG_ALPHA[box.bg]?.[box.alpha] : BG[box.bg]),
     box.fg && TEXT_COLOR[box.fg],
     borderClasses(box),
+    box.ruleTop && RULE_TOP[box.ruleTop.color],
     box.radius && (box.radius === "soft" && box.radiusSide ? RADIUS_SOFT_SIDE[box.radiusSide] : RADIUS[box.radius]),
     box.font && FONT[box.font],
     box.weight && WEIGHT[box.weight],
@@ -222,6 +229,19 @@ export function toClassName(slot: SlotRecipe): string {
     slot.focusRing && FOCUS_RING,
   );
 }
+
+/**
+ * A slot's `invalid` style as classes that read the nearest `group` ancestor. Controls inside a toggle's
+ * label or a select's root do not carry `data-invalid` themselves; their `group` does.
+ */
+export const groupInvalid = (slot: SlotRecipe): string =>
+  slot.on?.invalid ? toClassName({ box: {}, focusRing: false, on: { invalid: slot.on.invalid }, onFrom: "group" }) : "";
+
+/** The slot without its `invalid` style, for skins that apply it through `groupInvalid` instead. */
+export const withoutInvalid = (slot: SlotRecipe): SlotRecipe => {
+  const { invalid: _invalid, ...on } = slot.on ?? {};
+  return { ...slot, on };
+};
 
 /**
  * The recipe without its `hover`. Overlay and collection skins on React Aria hooks style hover from the

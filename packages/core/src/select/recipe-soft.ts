@@ -7,7 +7,7 @@ export function selectSoftRecipe(): SelectRecipe {
   return selectSlots("soft", {
     field: textFieldSoftRecipe(),
     popover: selectSlot({ radius: "soft", bg: "sand", p: 1 }),
-    value: selectSlot({}, { on: { placeholder: { fg: "charcoal" } } }),
+    value: selectSlot({}, { on: { placeholder: { fg: "charcoal", fgMix: "softPlaceholder" } } }),
     option: selectSlot(
       { layout: "row", align: "center", justify: "between", radius: "full", px: 4, py: 2, font: "body", text: "sm", fg: "ink" },
       { on: { focused: { bg: "charcoal", fg: "paper" }, disabled: { opacity: 50 } } },

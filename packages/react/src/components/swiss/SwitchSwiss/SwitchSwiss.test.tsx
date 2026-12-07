@@ -9,7 +9,7 @@ it("is a named, required switch", () => {
   expect(screen.getByRole("switch", { name: /Notifications/ })).toBeRequired();
 });
 
-it("shows an invalid message in non-red text with a marker, and the track does not change", () => {
+it("shows an invalid message in non-red text without a marker (the accent rides on the track via group-data-[invalid])", () => {
   const valid = render(<SwitchSwiss label="Terms" />);
   const validTrack = track(valid.container).className;
   valid.unmount();
@@ -18,7 +18,8 @@ it("shows an invalid message in non-red text with a marker, and the track does n
   expect(msg.closest("[class]")!.className).not.toMatch(/text-bh-(red|accent)/);
   const marks = container.querySelectorAll("[aria-hidden]");
   expect(marks[0]!.className).toBe(validTrack);
-  expect(marks[marks.length - 1]!).toHaveClass("bg-bh-accent");
+  expect(marks).toHaveLength(1);
+  expect(marks[0]!.className).toContain("group-data-[invalid]:border-bh-accent");
 });
 
 it("has the look track: 1px ink border, square, ink when on, thumb moves without translate", () => {
