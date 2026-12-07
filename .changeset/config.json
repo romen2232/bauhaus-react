@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "romen2232/bauhaus-react" }],
+  "commit": false,
+  "fixed": [["bauhaus-react", "bauhaus-react-native"]],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@bauhaus/core", "@bauhaus/tokens", "expo-smoke", "next-smoke"],
+  "privatePackages": { "version": false, "tag": false }
+}
