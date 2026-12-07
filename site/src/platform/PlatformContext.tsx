@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { useSearchParams } from "react-router";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { safeStorage } from "../look/LookContext";
 
 export const PLATFORMS = ["web", "native"] as const;
@@ -31,35 +31,45 @@ type PlatformValue = { platform: Platform; setPlatform: (next: Platform) => void
 
 const PlatformContext = createContext<PlatformValue | null>(null);
 
+function store(platform: Platform) {
+  try {
+    safeStorage()?.setItem(STORAGE_KEY, platform);
+  } catch {
+    // Blocked storage: the choice still holds for this session.
+  }
+}
+
 /**
  * Which package the docs describe. Kept in localStorage so it survives visits; `?platform=` is read
- * once for shared links and removed when the reader switches, so a reload never undoes the choice.
+ * once for shared links (and remembered, like a switch), then removed when the reader switches, so a
+ * reload never undoes the choice. Switching keeps the path, the other params and the hash.
  */
 export function PlatformProvider({ children }: { children: ReactNode }) {
-  const [params, setParams] = useSearchParams();
-  const [platform, setPlatformState] = useState<Platform>(() =>
-    resolveInitialPlatform(`?${params.toString()}`, safeStorage()),
-  );
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [platform, setPlatformState] = useState<Platform>(() => resolveInitialPlatform(location.search, safeStorage()));
 
+  // A shared link counts as a choice: remember the platform it opened on. Only the arrival URL matters.
+  const [fromLink] = useState(() => {
+    const value = new URLSearchParams(location.search).get(PARAM);
+    return isPlatform(value) ? value : null;
+  });
+  useEffect(() => {
+    if (fromLink) store(fromLink);
+  }, [fromLink]);
+
+  const { pathname, search, hash } = location;
   const setPlatform = useCallback(
     (next: Platform) => {
       setPlatformState(next);
-      try {
-        safeStorage()?.setItem(STORAGE_KEY, next);
-      } catch {
-        // Blocked storage: the choice still holds for this session.
-      }
-      setParams(
-        (prev) => {
-          if (!prev.has(PARAM)) return prev;
-          const copy = new URLSearchParams(prev);
-          copy.delete(PARAM);
-          return copy;
-        },
-        { replace: true },
-      );
+      store(next);
+      const params = new URLSearchParams(search);
+      if (!params.has(PARAM)) return;
+      params.delete(PARAM);
+      const rest = params.toString();
+      navigate({ pathname, search: rest ? `?${rest}` : "", hash }, { replace: true });
     },
-    [setParams],
+    [navigate, pathname, search, hash],
   );
 
   const value = useMemo(() => ({ platform, setPlatform }), [platform, setPlatform]);

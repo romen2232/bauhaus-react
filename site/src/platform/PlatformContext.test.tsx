@@ -15,7 +15,10 @@ function wrapperAt(path: string) {
   };
 }
 
-const usePlatformAndSearch = () => ({ ...usePlatform(), search: useLocation().search });
+const usePlatformAndSearch = () => {
+  const { search, hash, pathname } = useLocation();
+  return { ...usePlatform(), search, hash, pathname };
+};
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -69,6 +72,25 @@ describe("PlatformProvider", () => {
     act(() => result.current.setPlatform("web"));
     expect(result.current.platform).toBe("web");
     expect(result.current.search).toBe("?look=soft");
+  });
+
+  test("a shared link becomes the remembered choice", () => {
+    const shared = renderHook(() => usePlatform(), { wrapper: wrapperAt("/docs?platform=native") });
+    expect(shared.result.current.platform).toBe("native");
+    shared.unmount();
+
+    const next = renderHook(() => usePlatform(), { wrapper: wrapperAt("/") });
+    expect(next.result.current.platform).toBe("native");
+  });
+
+  test("switching keeps the path and the hash", () => {
+    const { result } = renderHook(() => usePlatformAndSearch(), {
+      wrapper: wrapperAt("/docs/getting-started/install?platform=native#platform-differences"),
+    });
+    act(() => result.current.setPlatform("web"));
+    expect(result.current.pathname).toBe("/docs/getting-started/install");
+    expect(result.current.search).toBe("");
+    expect(result.current.hash).toBe("#platform-differences");
   });
 
   test("survives storage that throws on write", () => {
