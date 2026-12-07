@@ -19,9 +19,15 @@
     "lint:pins": "node --experimental-strip-types scripts/check-private-pins.ts",
     "lint:versions": "node --experimental-strip-types scripts/check-versions.ts",
     "lint:dist": "node --experimental-strip-types scripts/check-dist-imports.ts",
-    "lint:pack": "node --experimental-strip-types scripts/check-pack.ts packages/react packages/react-native"
+    "lint:pack": "node --experimental-strip-types scripts/check-pack.ts packages/react packages/react-native",
+    "lint:changeset": "node --experimental-strip-types scripts/check-changeset.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node --experimental-strip-types scripts/sync-version-const.ts && pnpm install --lockfile-only",
+    "release": "pnpm -r --filter bauhaus-react --filter bauhaus-react-native build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/inter-tight": "^5.3.0",
     "@fontsource/outfit": "^5.3.0",

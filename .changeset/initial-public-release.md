@@ -1,7 +1,11 @@
-# 1.0 release notes (draft)
+---
+"bauhaus-react": major
+"bauhaus-react-native": major
+---
 
-Source for `.changeset/initial-public-release.md` (Task 8). Deleted once consumed. Ported from `[Unreleased]` of `chore/0.9-consistency`, with React Native added to renamed-prop lines.
+Initial public release.
 
+Bauhaus-style components in three looks (Playful, Swiss and Soft) for React with Tailwind CSS v4 (`bauhaus-react`) and for React Native (`bauhaus-react-native`), sharing one design-token set and one API.
 
 ### Added
 
