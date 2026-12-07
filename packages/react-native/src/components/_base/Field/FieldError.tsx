@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { useGroundText } from "../../../lib/ground";
 import type { StyleSet } from "./style-set";
 
 export type FieldErrorProps = {
@@ -13,6 +14,7 @@ const isEmpty = (children: ReactNode) => children === undefined || children === 
 
 /** Internal: the error text, announced politely when it appears. Render it only while the field is invalid. */
 export function FieldError({ styles, marker, children }: FieldErrorProps) {
+  const ground = useGroundText();
   if (isEmpty(children)) return null;
   return (
     <View style={styles.error.container}>
@@ -24,7 +26,7 @@ export function FieldError({ styles, marker, children }: FieldErrorProps) {
           style={styles.errorMarker.container}
         />
       ) : null}
-      <Text accessibilityLiveRegion="polite" style={styles.error.label}>
+      <Text accessibilityLiveRegion="polite" style={[ground, styles.error.label]}>
         {children}
       </Text>
     </View>

@@ -60,7 +60,7 @@ describe("Soft buttons do not tint on hover while disabled", () => {
 });
 
 const LOOKS = ["playful", "soft", "swiss"] as const;
-const OPTION_LABEL = { playful: "font-bh-body text-base text-bh-ink", soft: "font-bh-body text-base text-bh-ink", swiss: "font-bh-grotesk text-base text-bh-ink" };
+const OPTION_LABEL = { playful: "font-bh-body text-base text-bh-ink", soft: "font-bh-body text-base", swiss: "font-bh-grotesk text-base text-bh-ink" };
 
 describe("Checkbox and Switch option text matches the radio option label", () => {
   it.each(LOOKS)("%s recipes share the radio option label", (look) => {

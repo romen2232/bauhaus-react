@@ -28,11 +28,11 @@ export function textFieldPartsRecipe(look: Look): FieldSlotRecipes {
     label: slot(
       playful
         ? { font: "display", text: "sm", weight: "black", uppercase: true, tracking: "wide", fg: "ink" }
-        : { font: "display", text: "sm", weight: "normal", fg: "charcoal" },
+        : { font: "display", text: "sm", weight: "normal" },
     ),
     required: required({ font: "body", text: "xs", weight: "normal", fg: "mutedText" }),
     description: slot({ font: "body", text: "sm", fg: "mutedText" }),
-    error: slot({ layout: "row", align: "start", gap: 2, font: "body", text: "sm", fg: "ink" }),
+    error: slot({ layout: "row", align: "start", gap: 2, font: "body", text: "sm", ...(playful ? { fg: "ink" as const } : {}) }),
     errorMarker: slot(playful ? { mt: 1, size: 3, shrink0: true, bg: "red" } : { mt: 1.5, size: 2, shrink0: true, radius: "full", bg: "red" }),
   };
 }
@@ -45,9 +45,13 @@ export function toggleFieldPartsRecipe(look: Look): FieldSlotRecipes {
   return { ...textFieldPartsRecipe(look), root: { box: { layout: "column" as const, gap: 2 }, focusRing: false } };
 }
 
-/** The option text of a checkbox, switch or radio: body-size ink, the same in every control of a look. */
+/**
+ * The option text of a checkbox, switch or radio: body size, the same in every control of a look.
+ * Soft sets no colour (nor on its field label and error): they take the ground's, so they stay readable
+ * on a charcoal card as well as on sand or paper.
+ */
 export function optionLabelRecipe(look: Look): SlotRecipe {
-  return { box: { font: look === "swiss" ? "grotesk" : "body", text: "base", fg: "ink" }, focusRing: false };
+  return { box: { font: look === "swiss" ? "grotesk" : "body", text: "base", ...(look === "soft" ? {} : { fg: "ink" as const }) }, focusRing: false };
 }
 
 /**

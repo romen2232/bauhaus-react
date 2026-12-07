@@ -252,7 +252,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft checked 1`
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -266,7 +266,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft default 1`
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -280,7 +280,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft descriptio
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "span font-bh-body text-bh-muted-text text-sm",
 ]
 `;
@@ -295,7 +295,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft disabled 1
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -309,7 +309,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft hidden lab
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body sr-only text-base text-bh-ink",
+  "span font-bh-body sr-only text-base",
 ]
 `;
 
@@ -323,7 +323,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft indetermin
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -337,8 +337,8 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft invalid 1`
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
-  "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
+  "span font-bh-body text-base",
+  "span flex font-bh-body gap-2 items-start text-sm",
   "span bg-bh-red mt-1.5 rounded-full shrink-0 size-2",
 ]
 `;
@@ -353,7 +353,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft required 1
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
 ]
 `;
@@ -368,7 +368,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone blue 
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -382,7 +382,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone neutr
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -396,7 +396,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone red c
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -410,7 +410,7 @@ exports[`web Checkbox class output (characterization) > Checkbox Soft tone yello
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-bh-soft-sm shrink-0 size-6",
   "span font-bh-body font-bold leading-none text-base",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1014,26 +1014,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft defaul
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1042,26 +1042,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft descri
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "span font-bh-body text-bh-muted-text text-sm",
 ]
 `;
@@ -1071,26 +1071,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft disabl
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1099,26 +1099,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft hidden
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal sr-only text-bh-charcoal text-sm",
+  "span font-bh-display font-normal sr-only text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1127,26 +1127,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft horizo
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1155,27 +1155,27 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft invali
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
-  "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
+  "span font-bh-body text-base",
+  "span flex font-bh-body gap-2 items-start text-sm",
   "span bg-bh-red mt-1.5 rounded-full shrink-0 size-2",
 ]
 `;
@@ -1185,7 +1185,7 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft requir
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
@@ -1193,19 +1193,19 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft requir
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1214,26 +1214,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft tone b
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1242,26 +1242,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft tone n
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1270,26 +1270,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft tone r
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1298,26 +1298,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft tone y
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1326,26 +1326,26 @@ exports[`web RadioGroup class output (characterization) > RadioGroup Soft vertic
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div flex flex-col gap-3 group-data-[orientation=horizontal]:flex-row group-data-[orientation=horizontal]:flex-wrap group-data-[orientation=horizontal]:gap-x-6",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "label data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 flex gap-3 group items-start",
   "span",
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red items-center justify-center mt-0.5 rounded-full shrink-0 size-6",
   "span bg-current data-[checked]:block hidden rounded-full size-2.5",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -1828,7 +1828,7 @@ exports[`web Select class output (characterization) > Select Soft closed placeho
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -1849,7 +1849,7 @@ exports[`web Select class output (characterization) > Select Soft closed selecte
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -1871,7 +1871,7 @@ exports[`web Select class output (characterization) > Select Soft default 1`] = 
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -1892,7 +1892,7 @@ exports[`web Select class output (characterization) > Select Soft description 1`
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -1914,7 +1914,7 @@ exports[`web Select class output (characterization) > Select Soft disabled 1`] =
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -1935,7 +1935,7 @@ exports[`web Select class output (characterization) > Select Soft hidden label 1
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal sr-only text-bh-charcoal text-sm",
+  "span font-bh-display font-normal sr-only text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -1956,12 +1956,12 @@ exports[`web Select class output (characterization) > Select Soft invalid 1`] = 
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
   "span ml-2 shrink-0",
-  "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
+  "span flex font-bh-body gap-2 items-start text-sm",
   "span bg-bh-red mt-1.5 rounded-full shrink-0 size-2",
   "div",
   "label",
@@ -1979,7 +1979,7 @@ exports[`web Select class output (characterization) > Select Soft open empty 1`]
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -2011,7 +2011,7 @@ exports[`web Select class output (characterization) > Select Soft open selected 
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
   "span data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
@@ -2052,7 +2052,7 @@ exports[`web Select class output (characterization) > Select Soft required 1`] =
   "div",
   "template",
   "div flex flex-col gap-2 group",
-  "span font-bh-display font-normal text-bh-charcoal text-sm",
+  "span font-bh-display font-normal text-sm",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
   "div",
   "button bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid flex font-bh-body group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-11 items-center justify-between outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink text-left w-full",
@@ -2551,7 +2551,7 @@ exports[`web Switch class output (characterization) > Switch Soft checked 1`] = 
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2565,7 +2565,7 @@ exports[`web Switch class output (characterization) > Switch Soft default 1`] = 
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2579,7 +2579,7 @@ exports[`web Switch class output (characterization) > Switch Soft description 1`
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "span font-bh-body text-bh-muted-text text-sm",
 ]
 `;
@@ -2594,7 +2594,7 @@ exports[`web Switch class output (characterization) > Switch Soft disabled 1`] =
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2608,7 +2608,7 @@ exports[`web Switch class output (characterization) > Switch Soft hidden label 1
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body sr-only text-base text-bh-ink",
+  "span font-bh-body sr-only text-base",
 ]
 `;
 
@@ -2622,8 +2622,8 @@ exports[`web Switch class output (characterization) > Switch Soft invalid 1`] = 
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
-  "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
+  "span font-bh-body text-base",
+  "span flex font-bh-body gap-2 items-start text-sm",
   "span bg-bh-red mt-1.5 rounded-full shrink-0 size-2",
 ]
 `;
@@ -2638,7 +2638,7 @@ exports[`web Switch class output (characterization) > Switch Soft required 1`] =
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
 ]
 `;
@@ -2653,7 +2653,7 @@ exports[`web Switch class output (characterization) > Switch Soft tone blue chec
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-blue data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2667,7 +2667,7 @@ exports[`web Switch class output (characterization) > Switch Soft tone neutral c
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-charcoal data-[checked]:text-bh-paper flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2681,7 +2681,7 @@ exports[`web Switch class output (characterization) > Switch Soft tone red check
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-red data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2695,7 +2695,7 @@ exports[`web Switch class output (characterization) > Switch Soft tone yellow ch
   "input",
   "span bg-bh-sand border border-bh-charcoal data-[checked]:bg-bh-yellow data-[checked]:text-bh-ink flex group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-bh-ink group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-solid group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red h-7 items-center mt-0.5 rounded-full shrink-0 w-12",
   "span bg-bh-charcoal border border-bh-charcoal data-[checked]:bg-bh-paper data-[checked]:ml-auto data-[checked]:mr-1 ml-1 rounded-full size-4",
-  "span font-bh-body text-base text-bh-ink",
+  "span font-bh-body text-base",
 ]
 `;
 
@@ -2886,7 +2886,7 @@ exports[`web TextArea class output (characterization) > TextArea Soft default 1`
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
 ]
@@ -2897,7 +2897,7 @@ exports[`web TextArea class output (characterization) > TextArea Soft descriptio
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
   "span font-bh-body text-bh-muted-text text-sm",
@@ -2909,7 +2909,7 @@ exports[`web TextArea class output (characterization) > TextArea Soft disabled 1
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
 ]
@@ -2920,7 +2920,7 @@ exports[`web TextArea class output (characterization) > TextArea Soft hidden lab
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal sr-only text-bh-charcoal text-sm",
+  "label font-bh-display font-normal sr-only text-sm",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
 ]
@@ -2931,10 +2931,10 @@ exports[`web TextArea class output (characterization) > TextArea Soft invalid 1`
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
-  "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
+  "span flex font-bh-body gap-2 items-start text-sm",
   "span bg-bh-red mt-1.5 rounded-full shrink-0 size-2",
 ]
 `;
@@ -2944,7 +2944,7 @@ exports[`web TextArea class output (characterization) > TextArea Soft required 1
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
@@ -2956,7 +2956,7 @@ exports[`web TextArea class output (characterization) > TextArea Soft rows 5 1`]
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "textarea bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body min-h-24 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 py-3 rounded-bh-soft text-base text-bh-ink w-full",
 ]
@@ -3183,7 +3183,7 @@ exports[`web TextField class output (characterization) > TextField Soft default 
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3194,7 +3194,7 @@ exports[`web TextField class output (characterization) > TextField Soft descript
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
   "span font-bh-body text-bh-muted-text text-sm",
@@ -3206,7 +3206,7 @@ exports[`web TextField class output (characterization) > TextField Soft disabled
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3217,7 +3217,7 @@ exports[`web TextField class output (characterization) > TextField Soft hidden l
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal sr-only text-bh-charcoal text-sm",
+  "label font-bh-display font-normal sr-only text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3228,10 +3228,10 @@ exports[`web TextField class output (characterization) > TextField Soft invalid 
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
-  "span flex font-bh-body gap-2 items-start text-bh-ink text-sm",
+  "span flex font-bh-body gap-2 items-start text-sm",
   "span bg-bh-red mt-1.5 rounded-full shrink-0 size-2",
 ]
 `;
@@ -3241,7 +3241,7 @@ exports[`web TextField class output (characterization) > TextField Soft required
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "span font-bh-body font-normal ml-1 normal-case text-bh-muted-text text-xs tracking-normal",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
@@ -3253,7 +3253,7 @@ exports[`web TextField class output (characterization) > TextField Soft type ema
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3264,7 +3264,7 @@ exports[`web TextField class output (characterization) > TextField Soft type pas
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3275,7 +3275,7 @@ exports[`web TextField class output (characterization) > TextField Soft type sea
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3286,7 +3286,7 @@ exports[`web TextField class output (characterization) > TextField Soft type tel
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3297,7 +3297,7 @@ exports[`web TextField class output (characterization) > TextField Soft type tex
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]
@@ -3308,7 +3308,7 @@ exports[`web TextField class output (characterization) > TextField Soft type url
   "body",
   "div",
   "div flex flex-col gap-2 group",
-  "label font-bh-display font-normal text-bh-charcoal text-sm",
+  "label font-bh-display font-normal text-sm",
   "div",
   "input bg-bh-sand border border-bh-charcoal data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:outline-2 data-[focus-visible]:outline-bh-ink data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-solid data-[invalid]:ring-2 data-[invalid]:ring-bh-red font-bh-body h-11 outline-hidden placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))] px-5 rounded-full text-base text-bh-ink w-full",
 ]

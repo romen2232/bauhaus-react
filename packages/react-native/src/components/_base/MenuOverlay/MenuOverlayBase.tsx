@@ -3,6 +3,7 @@ import type { MenuLink, MenuOverlayOwnProps, MenuOverlayRecipe } from "@bauhaus/
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { AccessibilityInfo, findNodeHandle, Pressable, ScrollView, View, type GestureResponderEvent } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
+import { Ground } from "../../../lib/ground";
 import { toStyle, type SlotState } from "../../../adapter/to-style";
 import { labelChildren } from "../../../lib/label-children";
 import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
@@ -106,7 +107,11 @@ export function MenuOverlayBase({ recipe, look, triggerLabel, title, links, seco
                 <LinkRow key={link.href} testID={id(`link-${link.href}`)} recipe={recipe} link={link} close={overlay.close} />
               ))}
             </View>
-            {secondary !== undefined ? <View style={secondaryStyle.container}>{labelChildren(secondary, [{ color: panel.label.color }, secondaryStyle.label])}</View> : null}
+            {secondary !== undefined ? (
+              <View style={secondaryStyle.container}>
+                <Ground color={panel.label.color}>{labelChildren(secondary, [{ color: panel.label.color }, secondaryStyle.label])}</Ground>
+              </View>
+            ) : null}
           </ScrollView>
         </View>
       </NativeOverlay>

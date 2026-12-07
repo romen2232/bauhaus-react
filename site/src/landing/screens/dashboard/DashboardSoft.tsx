@@ -6,7 +6,7 @@ import { useSections, type Panel } from "./useSections";
 /** Paper ground for cards holding controls: ink text and an ink focus ring (CardSoft defaults to paper rings for charcoal). */
 const PAPER_CONTROLS = "bg-bh-paper text-bh-ink [&_:focus-visible]:outline-bh-ink";
 
-/** Product dashboard in Soft: every card on paper (Soft controls are drawn for light grounds), a pill nav. */
+/** Product dashboard in Soft: every card on paper (neutral Soft fills are charcoal, so they need a light ground), a pill nav. */
 export function DashboardSoft() {
   const { activity, sources, schedule, settings } = DASHBOARD;
   const { panels, items } = useSections();

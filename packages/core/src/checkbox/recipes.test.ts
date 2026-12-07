@@ -28,8 +28,9 @@ describe("checkbox recipes", () => {
     }
   });
 
-  it.each(looks)("%s never styles an error message in red text", (_look, recipe) => {
-    expect(recipe().error.box.fg).toBe("ink");
+  it.each(looks)("%s never styles an error message in red text", (look, recipe) => {
+    // Soft sets no colour: the message takes the ground's.
+    expect(recipe().error.box.fg).toBe(look === "soft" ? undefined : "ink");
   });
 
   it.each(looks)("%s dims the whole control when disabled and groups its parts under the button", (_look, recipe) => {

@@ -2,6 +2,7 @@ import type { Recipe } from "@bauhaus/core";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { hexOf } from "../../../adapter/style-map";
+import { Ground } from "../../../lib/ground";
 import { toStyles } from "../../../adapter/to-style";
 import { labelChildren } from "../../../lib/label-children";
 import type { NativeViewExtras } from "../../../lib/native-extras";
@@ -33,15 +34,17 @@ export function TopBarBase({ recipe, brand, meta = [], action, style, testID }: 
   ];
   return (
     <View testID={testID} style={[s.root.container, style]}>
-      {cells.map((c, i) => (
-        <View
-          key={c.key}
-          testID={c.testID}
-          style={[s[c.slot].container, i > 0 && rule ? { borderLeftWidth: ruleWidth, borderLeftColor: rule } : null]}
-        >
-          {labelChildren(c.content, [inherit, s[c.slot].label])}
-        </View>
-      ))}
+      <Ground color={s.root.label.color}>
+        {cells.map((c, i) => (
+          <View
+            key={c.key}
+            testID={c.testID}
+            style={[s[c.slot].container, i > 0 && rule ? { borderLeftWidth: ruleWidth, borderLeftColor: rule } : null]}
+          >
+            {labelChildren(c.content, [inherit, s[c.slot].label])}
+          </View>
+        ))}
+      </Ground>
     </View>
   );
 }
