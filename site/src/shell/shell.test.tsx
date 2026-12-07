@@ -182,6 +182,11 @@ describe("remix", () => {
     expect(remix()).toBeNull();
   });
 
+  test("names itself on hover while it is only an icon", () => {
+    renderAt("/");
+    expect(remix()).toHaveAttribute("title", "Remix");
+  });
+
   test("keeps the 64px header on one row on narrow screens", () => {
     renderAt("/");
     expect(within(remix()!).getByText("Remix").className).toContain("sr-only md:not-sr-only");

@@ -5,7 +5,7 @@ import { H2, Page, P } from "./Prose";
 
 const EXAMPLE = `{/* Square pieces from two looks share a row. The yellow tag is the one accent. */}
 <div className="flex flex-wrap items-center gap-4">
-  <TagPlayful tone="yellow">New</TagPlayful>
+  <TagPlayful tone="yellow" className="self-center">New</TagPlayful>
   <ButtonSwiss>Read</ButtonSwiss>
   <ButtonSwiss variant="outline">Archive</ButtonSwiss>
 </div>
@@ -72,7 +72,7 @@ export function MixingLooks() {
         </P>
         <Pair>
           <Example id="do-corners" caption="a square Playful tag beside square Swiss buttons.">
-            <TagPlayful tone="yellow">New</TagPlayful>
+            <TagPlayful tone="yellow" className="self-center">New</TagPlayful>
             <ButtonSwiss>Read</ButtonSwiss>
             <ButtonSwiss variant="outline">Archive</ButtonSwiss>
           </Example>
@@ -119,7 +119,7 @@ export function MixingLooks() {
             <ButtonSwiss variant="outline">Save draft</ButtonSwiss>
           </Example>
           <Example id="dont-accent" caption="two accents fighting for the same glance.">
-            <TagPlayful tone="yellow">New</TagPlayful>
+            <TagPlayful tone="yellow" className="self-center">New</TagPlayful>
             <ButtonSwiss variant="color">Publish</ButtonSwiss>
           </Example>
         </Pair>

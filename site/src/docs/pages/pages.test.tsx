@@ -235,6 +235,17 @@ describe("mixing looks guide", () => {
     }
   });
 
+  test("a tag in a row is centred with its buttons, in the examples and the snippet", () => {
+    const { dos, donts } = guide();
+    const tags = [...dos, ...donts].flatMap(pieces).filter((el) => el.textContent === "New");
+    expect(tags.length).toBeGreaterThan(0);
+    for (const tag of tags) {
+      expect(tokens(tag)).toContain("self-center");
+      expect(tokens(tag)).not.toContain("self-start");
+    }
+    expect(document.querySelector("pre")!.textContent).toContain('<TagPlayful tone="yellow" className="self-center">');
+  });
+
   test("a Soft group sits in its own rounded container", () => {
     guide();
     expect(within(screen.getByTestId("do-corners-soft")).getByTestId("row").className).toContain("rounded-bh-soft");

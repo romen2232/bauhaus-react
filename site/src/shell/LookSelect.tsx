@@ -25,7 +25,7 @@ export function LookSelect() {
 export function RemixButton() {
   const remix = useRemix();
   return (
-    <ButtonSwiss variant="outline" size="sm" className="px-2 md:px-4" onClick={remix}>
+    <ButtonSwiss variant="outline" size="sm" className="px-2 md:px-4" title="Remix" onClick={remix}>
       <span aria-hidden="true">{"\u21bb"}</span>
       <span className="sr-only md:not-sr-only">Remix</span>
     </ButtonSwiss>
