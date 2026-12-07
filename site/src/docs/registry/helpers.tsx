@@ -42,16 +42,16 @@ export const nativeImports = (...names: string[]): string => `import { ${names.j
 /** React Native core components for native snippets that need a plain view or text. */
 export const rnImports = (...names: string[]): string => `import { ${names.join(", ")} } from "react-native";`;
 
-/**
- * The code sample for a package. Native falls back to the web snippet with the import switched to
- * bauhaus-react-native, which is right whenever the web code uses no DOM elements or DOM props.
- */
 /** The page copy for a platform: the native overrides replace whole fields on bauhaus-react-native. */
 export function copyFor(entry: DocEntry, platform: Platform): EntryCopy {
   const { purpose, about, dos, donts, a11y } = entry;
   return { purpose, about, dos, donts, a11y, ...(platform === "native" ? entry.native : {}) };
 }
 
+/**
+ * The code sample for a package. Native falls back to the web snippet with the import switched to
+ * bauhaus-react-native, which is right whenever the web code uses no DOM elements or DOM props.
+ */
 export function snippetFor(demo: Snippets, platform: Platform): string {
   if (platform === "web") return demo.snippet;
   return demo.nativeSnippet ?? demo.snippet.replaceAll('from "bauhaus-react";', 'from "bauhaus-react-native";');
