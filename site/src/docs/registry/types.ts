@@ -41,4 +41,9 @@ export type DocEntry = {
   dos: string[];
   donts: string[];
   a11y: string[];
+  /** Copy that replaces the fields above on the bauhaus-react-native docs, where the web wording does not hold. */
+  native?: Partial<EntryCopy>;
 };
+
+/** The written guidance of a docs page. */
+export type EntryCopy = Pick<DocEntry, "purpose" | "about" | "dos" | "donts" | "a11y">;

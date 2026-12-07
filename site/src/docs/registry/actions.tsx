@@ -39,6 +39,8 @@ export const ACTIONS: DocEntry[] = [
         </>
       ),
       (n) => `${imports(n)}\n\n<${n} variant="solid" size="md">Get started</${n}>\n<${n} href="/start" variant="outline">As a link</${n}>`,
+      // Native opens href with Linking, so it must be a URL the device can open; in-app navigation goes through onPress.
+      (n) => `${nativeImports(n)}\n\n<${n} variant="solid" size="md" onPress={start}>Get started</${n}>\n<${n} href="https://example.com/start" variant="outline">As a link</${n}>`,
     ),
     controls: [
       { prop: "label", kind: "text", initial: "Get started" },
@@ -49,6 +51,10 @@ export const ACTIONS: DocEntry[] = [
     dos: ["Use one solid button per view for the main action.", "Pass href when the action navigates, so it renders a real link."],
     donts: ["Do not place a Soft button in the same row as Playful or Swiss components.", "Do not rely on colour alone to show a disabled state."],
     a11y: ["Native button or anchor: Enter and Space activate it.", "Every look draws a visible focus ring. Disabled buttons are removed from the tab order."],
+    native: {
+      dos: ["Use one solid button per view for the main action.", "Navigate in the app from onPress; pass href only for a URL the device can open, such as https: or mailto:."],
+      a11y: ["A pressable with the button role, or the link role when it has href.", "Pressing it darkens or lightens it as the look does. A disabled button is announced as disabled and ignores presses."],
+    },
   },
   {
     slug: "icon-button",
@@ -74,6 +80,9 @@ export const ACTIONS: DocEntry[] = [
     dos: ["Always pass aria-label: the glyph alone is not a name.", "Use a familiar glyph for a familiar action."],
     donts: ["Do not use an icon button for an action that needs a text label to be understood.", "Do not shrink it below the sm size on touch screens."],
     a11y: ["aria-label is required by the type and names the button.", "Hit area follows the size prop; md and lg meet the 44px touch target."],
+    native: {
+      a11y: ["aria-label is required by the type and names the button.", "Hit area follows the size prop; md and lg meet the 44pt touch target."],
+    },
   },
   {
     slug: "text-link",
@@ -90,6 +99,7 @@ export const ACTIONS: DocEntry[] = [
         </C>
       ),
       (n) => `${imports(n)}\n\n<${n} href="/components" arrow="right">See the components</${n}>`,
+      (n) => `${nativeImports(n)}\n\n<${n} href="https://example.com/components" arrow="right">See the components</${n}>`,
     ),
     controls: [
       { prop: "label", kind: "text", initial: "See the components" },
@@ -98,6 +108,9 @@ export const ACTIONS: DocEntry[] = [
     dos: ["Use up-right for links that leave the site.", "Keep the label a verb phrase."],
     donts: ["Do not use a text link where an action needs a button.", "Do not stack several in one line without separators."],
     a11y: ["Renders an anchor; the arrow is decorative and hidden from assistive tech.", "Focus ring is drawn in every look."],
+    native: {
+      a11y: ["A pressable with the link role; the arrow is decorative and hidden from screen readers.", "It runs onPress, then opens href with Linking: route in-app screens with onPress."],
+    },
   },
   {
     slug: "chip",
@@ -121,6 +134,9 @@ export const ACTIONS: DocEntry[] = [
     dos: ["Keep chips to one or two words.", "Group related chips in one row."],
     donts: ["Do not make a chip look clickable: it is not a control.", "Do not use colour alone to carry meaning."],
     a11y: ["Plain inline text: read in order with surrounding content.", "Text contrast meets WCAG AA in every look."],
+    native: {
+      a11y: ["Plain text: read in order with surrounding content.", "Text contrast meets WCAG AA in every look."],
+    },
   },
   {
     slug: "tag",
@@ -141,5 +157,8 @@ export const ACTIONS: DocEntry[] = [
     dos: ["Pair the colour with a word, never colour alone.", "Reuse one colour per meaning across the product."],
     donts: ["Do not use yellow for text; it is a fill colour.", "Do not stack more than three tags on one item."],
     a11y: ["Rendered as a span: meaning comes from its text.", "Text colour is chosen per fill for AA contrast."],
+    native: {
+      a11y: ["Plain text: meaning comes from its words.", "Text colour is chosen per fill for AA contrast."],
+    },
   },
 ];

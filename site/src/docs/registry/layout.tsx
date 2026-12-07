@@ -24,6 +24,11 @@ export const LAYOUT: DocEntry[] = [
     dos: ["Use the as prop to render the right landmark."],
     donts: ["Do not nest containers."],
     a11y: ["With as=\"main\", \"header\" or \"footer\" it provides the matching landmark."],
+    native: {
+      purpose: "A centred, padded wrapper that keeps content to a readable width.",
+      dos: ["Wrap a screen's content once; as is accepted and ignored on native."],
+      a11y: ["Layout only: its children keep their own semantics."],
+    },
   },
   {
     slug: "grid",
@@ -77,6 +82,9 @@ export const LAYOUT: DocEntry[] = [
     dos: ["Choose the element with as so the heading fits the page outline."],
     donts: ["Do not use it for body copy."],
     a11y: ["The echo copy is decorative and hidden from assistive tech."],
+    native: {
+      dos: ["Use it once or twice per screen; as has no effect on native."],
+    },
   },
   {
     slug: "highlight-text",
@@ -116,6 +124,9 @@ export const LAYOUT: DocEntry[] = [
     dos: ["Keep markers to one or two characters."],
     donts: ["Do not use it as a heading."],
     a11y: ["A span: pair it with a real heading."],
+    native: {
+      a11y: ["Plain text: pair it with a real heading."],
+    },
   },
   {
     slug: "ruled-list",
@@ -158,5 +169,10 @@ export const LAYOUT: DocEntry[] = [
     dos: ["Use it once per page, at the very top."],
     donts: ["Do not use it where scroll-driven animation is unsupported and the page needs a fixed header."],
     a11y: ["The scroll animation applies only when motion is allowed; otherwise the word stays still."],
+    native: {
+      purpose: "A giant word sized to the screen: 0.18 times the window width.",
+      donts: ["Do not expect it to shrink or stick on scroll: on native it is static."],
+      a11y: ["Read as plain text."],
+    },
   },
 ];

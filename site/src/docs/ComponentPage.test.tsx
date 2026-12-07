@@ -234,6 +234,18 @@ describe("bauhaus-react-native docs", () => {
     );
   });
 
+  test("shows the native wording of the page copy, field by field", () => {
+    const withCopy: DocEntry = { ...entry, native: { purpose: "Runs an action when pressed.", a11y: ["A pressable with the button role."] } };
+    native(withCopy);
+    expect(screen.getByText("Runs an action when pressed.")).toBeInTheDocument();
+    expect(screen.getByText("A pressable with the button role.")).toBeInTheDocument();
+    expect(screen.queryByText("Keyboard: Enter and Space activate.")).toBeNull();
+    expect(screen.getByText("Use one primary button per view.")).toBeInTheDocument();
+    cleanup();
+    renderPage(withCopy);
+    expect(screen.getByText("Keyboard: Enter and Space activate.")).toBeInTheDocument();
+  });
+
   test("the web docs carry no such note", () => {
     renderPage(entry);
     expect(screen.queryByText(/Previews on this page render bauhaus-react/)).toBeNull();

@@ -7,7 +7,7 @@ import { PACKAGE_NAME, usePlatform, type Platform } from "../platform/PlatformCo
 import { LookRow, type RowSpec } from "./LookRow";
 import { Playground } from "./Playground";
 import { PropsTable, exportsComponent, propsFor, usePropsLoaded } from "./PropsTable";
-import { snippetFor } from "./registry/helpers";
+import { copyFor, snippetFor } from "./registry/helpers";
 import type { DocEntry, PlaygroundValues } from "./registry/types";
 
 const SINGLE_LOOKS: readonly SingleLook[] = ["playful", "swiss", "soft"];
@@ -56,6 +56,7 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
 function LoadedComponentPage({ entry }: { entry: DocEntry }) {
   const { look } = useLook();
   const { platform } = usePlatform();
+  const copy = copyFor(entry, platform);
   const soft = look === "soft";
   const [values, setValues] = useState<PlaygroundValues>(() =>
     Object.fromEntries(entry.controls.map((c) => [c.prop, c.initial])),
@@ -99,12 +100,12 @@ function LoadedComponentPage({ entry }: { entry: DocEntry }) {
   }
 
   const toc = [
-    ...(entry.about ? [{ id: "about", label: "What it shows" }] : []),
+    ...(copy.about ? [{ id: "about", label: "What it shows" }] : []),
     ...rows.map((r) => ({ id: `row-${r.id}`, label: r.label })),
     ...(entry.controls.length > 0 ? [{ id: "playground", label: "Playground" }] : []),
     ...(tables.size > 0 ? [{ id: "props", label: "Props" }] : []),
-    ...(entry.dos.length + entry.donts.length > 0 ? [{ id: "do-dont", label: "Do / Don't" }] : []),
-    ...(entry.a11y.length > 0 ? [{ id: "a11y", label: "Accessibility" }] : []),
+    ...(copy.dos.length + copy.donts.length > 0 ? [{ id: "do-dont", label: "Do / Don't" }] : []),
+    ...(copy.a11y.length > 0 ? [{ id: "a11y", label: "Accessibility" }] : []),
   ];
 
   return (
@@ -112,7 +113,7 @@ function LoadedComponentPage({ entry }: { entry: DocEntry }) {
       <article className="flex min-w-0 flex-col gap-10">
         <header className="flex flex-col gap-3">
           <h1 className="font-bh-display text-5xl font-extrabold tracking-[-0.03em] md:text-7xl">{entry.title}</h1>
-          <p className="max-w-xl text-lg text-bh-charcoal">{entry.purpose}</p>
+          <p className="max-w-xl text-lg text-bh-charcoal">{copy.purpose}</p>
           <ul className="flex flex-wrap gap-2">
             {entry.principles.map((id) => {
               const p = PRINCIPLES.find((x) => x.id === id);
@@ -142,9 +143,9 @@ function LoadedComponentPage({ entry }: { entry: DocEntry }) {
           </p>
         )}
 
-        {entry.about && (
+        {copy.about && (
           <Section id="about" title="What it shows">
-            {entry.about.map((t) => (
+            {copy.about.map((t) => (
               <p key={t} className="max-w-xl leading-relaxed text-bh-charcoal">
                 {t}
               </p>
@@ -183,16 +184,16 @@ function LoadedComponentPage({ entry }: { entry: DocEntry }) {
           </Section>
         )}
 
-        {entry.dos.length + entry.donts.length > 0 && (
+        {copy.dos.length + copy.donts.length > 0 && (
           <Section id="do-dont" title="Do / Don't">
             <div className="grid gap-6 md:grid-cols-2">
               <ul data-testid="do-list" className={`flex flex-col gap-3 ${soft ? `${SOFT_BOX} border-bh-ink` : "border-t-4 border-bh-ink pt-3"}`}>
-                {entry.dos.map((t) => (
+                {copy.dos.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
               <ul data-testid="dont-list" className={`flex flex-col gap-3 ${soft ? `${SOFT_BOX} border-bh-red` : "border-t-4 border-bh-red pt-3"}`}>
-                {entry.donts.map((t) => (
+                {copy.donts.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
@@ -200,10 +201,10 @@ function LoadedComponentPage({ entry }: { entry: DocEntry }) {
           </Section>
         )}
 
-        {entry.a11y.length > 0 && (
+        {copy.a11y.length > 0 && (
           <Section id="a11y" title="Accessibility">
             <ul className="flex list-disc flex-col gap-2 pl-5 text-bh-charcoal">
-              {entry.a11y.map((t) => (
+              {copy.a11y.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>

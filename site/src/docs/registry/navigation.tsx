@@ -81,6 +81,9 @@ export const NAVIGATION: DocEntry[] = [
     dos: ["Keep the brand short.", "Put one action on the right."],
     donts: ["Do not fill every cell: the grid works because of its empty space."],
     a11y: ["Renders a header landmark.", "Meta cells appear from the md breakpoint; do not hide essential links there."],
+    native: {
+      a11y: ["A row of cells read in order; the brand is plain text.", "Meta cells appear from a 768pt window width; do not hide essential links there."],
+    },
   },
   {
     slug: "bottom-nav",
@@ -102,6 +105,10 @@ export const NAVIGATION: DocEntry[] = [
     dos: ["Limit it to three to five destinations.", "Keep current in state and update it from onClick."],
     donts: ["Do not use icons without labels unless they are universally understood."],
     a11y: ["A nav landmark named by label; the current link has aria-current=\"page\".", "With showLabels off the text stays available to screen readers."],
+    native: {
+      dos: ["Limit it to three to five destinations.", "Keep current in state and update it from onPress."],
+      a11y: ["The bar is named by label; each item is a link named by its label, and the current one is announced as selected.", "With showLabels off the text stays available to screen readers."],
+    },
   },
   {
     slug: "footer",
@@ -123,12 +130,15 @@ export const NAVIGATION: DocEntry[] = [
         />
       ),
       (n) => `${imports(n)}\n\n<${n} columns={[<ul>…</ul>, <ul>…</ul>]} bottom="© 2026" />`,
-      (n) => `${nativeImports(n)}\n${rnImports("View")}\n\n<${n} columns={[<View>…</View>, <View>…</View>]} bottom="© 2026" />`,
+      (n) => `${nativeImports(n)}\n${rnImports("Text", "View")}\n\n<${n} columns={[<View><Text>…</Text></View>, <View><Text>…</Text></View>]} bottom="© 2026" />`,
     ),
     controls: [],
     dos: ["Group links by purpose, one column each."],
     donts: ["Do not repeat the whole header menu."],
     a11y: ["Renders a footer landmark.", "Links inside the columns are ordinary links with focus rings."],
+    native: {
+      a11y: ["Columns are read in order, then the bottom line.", "Below a 768pt window width the columns stack."],
+    },
   },
   {
     slug: "tabs",
@@ -159,6 +169,9 @@ export const NAVIGATION: DocEntry[] = [
     dos: ["Keep tab titles to one word."],
     donts: ["Do not use tabs for steps that must be done in order."],
     a11y: ["Arrow keys move between tabs; disabled tabs are skipped.", "The tab list is named by label."],
+    native: {
+      a11y: ["A tab list named by label; each tab is announced with its selected state.", "Tabs are pressed, not moved through with arrows; disabled tabs ignore presses."],
+    },
   },
   {
     slug: "carousel",
@@ -177,12 +190,15 @@ export const NAVIGATION: DocEntry[] = [
         </C>
       ),
       (n) => `${imports(n)}\n\n<${n} label="Highlights">\n  <div>One</div>\n  <div>Two</div>\n</${n}>`,
-      (n) => `${nativeImports(n)}\n${rnImports("View")}\n\n<${n} label="Highlights">\n  <View>…</View>\n  <View>…</View>\n</${n}>`,
+      (n) => `${nativeImports(n)}\n${rnImports("Text", "View")}\n\n<${n} label="Highlights">\n  <View><Text>One</Text></View>\n  <View><Text>Two</Text></View>\n</${n}>`,
     ),
     controls: [{ prop: "label", kind: "text", initial: "Highlights" }],
     dos: ["Keep slides to the same height."],
     donts: ["Do not auto-advance: let people move at their own pace."],
     a11y: ["Previous and next are buttons; the pager is announced.", "Slide changes never steal focus."],
+    native: {
+      a11y: ["Slides swipe as a paged scroll; previous and next are buttons.", "A button press announces \"Slide n of m\"; with the OS reduce-motion setting the slide jumps instead of scrolling."],
+    },
   },
   {
     slug: "stepper",
@@ -219,6 +235,7 @@ export const NAVIGATION: DocEntry[] = [
         </ArrowLink>
       ),
       snippet: `${imports("ArrowLink")}\n\n<ArrowLink href="/components" direction="up-right" size="lg">See all components</ArrowLink>`,
+      nativeSnippet: `${nativeImports("ArrowLink")}\n\n<ArrowLink href="https://example.com/components" direction="up-right" size="lg">See all components</ArrowLink>`,
     },
     controls: [
       { prop: "label", kind: "text", initial: "See all components" },
@@ -228,5 +245,8 @@ export const NAVIGATION: DocEntry[] = [
     dos: ["Use one per section."],
     donts: ["Do not use it for minor links."],
     a11y: ["A plain anchor: the arrow is decorative."],
+    native: {
+      a11y: ["A pressable with the link role: the arrow is decorative.", "It runs onPress, then opens href with Linking."],
+    },
   },
 ];
