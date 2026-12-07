@@ -1,0 +1,16 @@
+[
+  {
+    "name": "bauhaus-react",
+    "path": "packages/react/dist/index.js",
+    "ignore": ["react", "react-dom", "tailwindcss", "clsx", "react-aria", "react-stately", "tailwind-merge", "@internationalized/date"],
+    "gzip": true,
+    "limit": "42 kB"
+  },
+  {
+    "name": "bauhaus-react-native",
+    "path": "packages/react-native/dist/index.js",
+    "ignore": ["react", "react-native", "react-native-reanimated", "react-native-svg", "react-native-worklets", "react-stately", "@internationalized/date"],
+    "gzip": true,
+    "limit": "39 kB"
+  }
+]
