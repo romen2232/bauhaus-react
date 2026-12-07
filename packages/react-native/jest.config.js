@@ -7,6 +7,8 @@ const react = dirname(createRequire(import.meta.url).resolve("react/package.json
 
 export default {
   preset: "jest-expo",
+  // The first test of a file pays for the Babel transform: on a cold cache that exceeds Jest's 5 s default.
+  testTimeout: 30_000,
   moduleNameMapper: { "^react$": `${react}/index.js`, "^react/(.*)$": `${react}/$1` },
   testMatch: ["<rootDir>/src/**/*.test.{ts,tsx}"],
   // Private workspace packages are source (.ts): they are linked outside node_modules, so Babel transforms them.
