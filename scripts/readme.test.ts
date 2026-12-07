@@ -5,6 +5,25 @@ import { font } from "../packages/tokens/src/font.ts";
 
 const root = join(import.meta.dirname, "..");
 const readme = readFileSync(join(root, "README.md"), "utf8");
+const webReadme = readFileSync(join(root, "packages/react/README.md"), "utf8");
+const nativeReadme = readFileSync(join(root, "packages/react-native/README.md"), "utf8");
+const manifest = (dir: string) => JSON.parse(readFileSync(join(root, dir, "package.json"), "utf8"));
+const webPkg = manifest("packages/react");
+const nativePkg = manifest("packages/react-native");
+const rootPkg = manifest(".");
+
+const floor = (range: string) => range.match(/\d+\.\d+\.\d+/)![0];
+const matrix = (text: string): Map<string, string> => {
+  const section = text.split(/^## Support matrix$/m)[1]?.split(/^## /m)[0] ?? "";
+  return new Map(
+    section
+      .split("\n")
+      .filter((l) => l.startsWith("|") && !/^\|[\s|:-]+\|$/.test(l))
+      .map((l) => l.split("|").map((c) => c.trim()))
+      .map((cells) => [cells[1], cells[2]] as [string, string]),
+  );
+};
+const firstVersion = (cell: string) => cell.match(/\d+\.\d+\.\d+/)?.[0];
 const rootScripts: Record<string, string> = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts;
 const packageScripts = new Map<string, Record<string, string>>(
   readdirSync(join(root, "packages"))
@@ -17,7 +36,7 @@ const nativeFamilies = Object.values(font).flatMap((f) => Object.values(f.native
 
 describe("README", () => {
   it("registers exactly the token font families in the useFonts example", () => {
-    const block = readme.match(/useFonts\(\{([\s\S]*?)\}\)/)![1];
+    const block = nativeReadme.match(/useFonts\(\{([\s\S]*?)\}\)/)![1];
     const keys = [...block.matchAll(/"([\w-]+)":/g)].map((m) => m[1]).sort();
     expect(keys).toEqual(nativeFamilies);
   });
@@ -43,5 +62,48 @@ describe("README", () => {
         expect(rootScripts[words[1]], command).toBeDefined();
       }
     }
+  });
+
+  it("keeps per-package READMEs for both published packages", () => {
+    expect(webReadme).toMatch(/^# bauhaus-react$/m);
+    expect(nativeReadme).toMatch(/^# bauhaus-react-native$/m);
+  });
+});
+
+describe("support matrix", () => {
+  const web = matrix(webReadme);
+  const native = matrix(nativeReadme);
+
+  it("web README lists React, Tailwind CSS and TypeScript", () => {
+    expect([...web.keys()]).toEqual(expect.arrayContaining(["React", "Tailwind CSS", "TypeScript"]));
+  });
+
+  it("native README lists React, React Native, Expo SDK, Reanimated, react-native-svg and TypeScript", () => {
+    expect([...native.keys()]).toEqual(
+      expect.arrayContaining(["React", "React Native", "Expo SDK", "Reanimated", "react-native-svg", "TypeScript"]),
+    );
+  });
+
+  it("web versions equal the peerDependencies floors", () => {
+    expect(firstVersion(web.get("React")!)).toBe(floor(webPkg.peerDependencies.react));
+    expect(firstVersion(web.get("Tailwind CSS")!)).toBe(floor(webPkg.peerDependencies.tailwindcss));
+  });
+
+  it("native versions equal the peerDependencies floors", () => {
+    const peers = nativePkg.peerDependencies;
+    expect(firstVersion(native.get("React")!)).toBe(floor(peers.react));
+    expect(firstVersion(native.get("React Native")!)).toBe(floor(peers["react-native"]));
+    expect(firstVersion(native.get("Reanimated")!)).toBe(floor(peers["react-native-reanimated"]));
+    expect(firstVersion(native.get("react-native-svg")!)).toBe(floor(peers["react-native-svg"]));
+  });
+
+  it("Expo SDK matches the major tested by the native package", () => {
+    expect(native.get("Expo SDK")).toContain(`SDK ${floor(nativePkg.devDependencies.expo).split(".")[0]}`);
+  });
+
+  it("TypeScript floor is the older compiler the CI consumer check uses", () => {
+    const [major, minor] = floor(rootPkg.devDependencies.typescript5).split(".");
+    expect(firstVersion(web.get("TypeScript")!)?.startsWith(`${major}.${minor}.`)).toBe(true);
+    expect(firstVersion(native.get("TypeScript")!)?.startsWith(`${major}.${minor}.`)).toBe(true);
   });
 });
