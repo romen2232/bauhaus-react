@@ -8,14 +8,21 @@ export * from "react-native-web";
 type Props = Record<string, unknown> & {
   accessibilityState?: Record<string, unknown>;
   accessibilityValue?: Record<string, unknown>;
+  accessibilityElementsHidden?: boolean;
+  importantForAccessibility?: string;
 };
 
 const STATE = { checked: "aria-checked", disabled: "aria-disabled", selected: "aria-selected", expanded: "aria-expanded", busy: "aria-busy" };
 const VALUE = { min: "aria-valuemin", max: "aria-valuemax", now: "aria-valuenow", text: "aria-valuetext" };
 
-/** react-native-web reads `aria-*` but has dropped `accessibilityState` and `accessibilityValue`, which the library uses. */
-function toAria({ accessibilityState, accessibilityValue, ...props }: Props): Record<string, unknown> {
+/**
+ * react-native-web reads `aria-*` but has dropped `accessibilityState` and `accessibilityValue`, which the library
+ * uses, and ignores the iOS and Android ways of hiding a view (`accessibilityElementsHidden`,
+ * `importantForAccessibility="no-hide-descendants"`). It still maps `accessibilityLiveRegion` itself.
+ */
+function toAria({ accessibilityState, accessibilityValue, accessibilityElementsHidden, importantForAccessibility, ...props }: Props): Record<string, unknown> {
   const aria: Record<string, unknown> = {};
+  if (accessibilityElementsHidden === true || importantForAccessibility === "no-hide-descendants") aria["aria-hidden"] = true;
   for (const [key, attr] of Object.entries(STATE)) if (accessibilityState?.[key] !== undefined) aria[attr] = accessibilityState[key];
   for (const [key, attr] of Object.entries(VALUE)) if (accessibilityValue?.[key] !== undefined) aria[attr] = accessibilityValue[key];
   return { ...aria, ...props };
