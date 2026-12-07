@@ -98,7 +98,7 @@ Fill colours: `red`, `yellow`, `blue`, `navy`, `sky`, `pink`, `orange`, `ink`, `
 Other tokens:
 
 - `bh-sand`: a Soft surface colour (takes ink text).
-- `bh-accent` (red by default): the Swiss look's single accent. Against white, it fails AA for small text (3.89:1) but passes for large text (24px+); Swiss components use it only as a fill or rule, with ink text. If you override `--color-bh-accent`, keep ink text readable on it.
+- `bh-accent` (red by default): the Swiss look's single accent. Against white, it fails AA for small text (3.88:1) but passes for large text (24px+); Swiss components use it only as a fill or rule, with ink text. If you override `--color-bh-accent`, keep ink text readable on it.
 - `rounded-bh-soft` (20px): a radius for Soft panels.
 - `font-bh-grotesk`: Inter Tight.
 - `animate-bh-slide` and `animate-bh-grow`: kinetic decoration loops.
@@ -120,7 +120,7 @@ Soft components use colour only to encode meaning (status, category, step), thro
 
 ### Swiss look
 
-Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `ink` emphasis. Each component uses at most one `bh-accent`, only as a fill or rule. The default accent carries ink text (4.86:1) but not white text (3.89:1); if you override `--color-bh-accent`, keep ink text readable on it. Structural hairlines are 1px, geometry is square (the radio button is the one round control), and hover states change colour only.
+Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `ink` emphasis. Each component uses at most one `bh-accent`, only as a fill or rule. The default accent carries ink text (4.85:1) but not white text (3.88:1); if you override `--color-bh-accent`, keep ink text readable on it. Structural hairlines are 1px, geometry is square (the radio button is the one round control), and hover states change colour only.
 
 `<Grid ruled>` paints `paper` cells by default. On a Swiss ground, override them with `className="[&>*]:bg-bh-paper-white"`.
 
