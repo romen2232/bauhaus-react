@@ -316,3 +316,14 @@ describe("bauhaus-react-native getting started", () => {
     expect(code.textContent).toContain("className");
   });
 });
+
+describe("code blocks", () => {
+  test("a labelled block keeps its copy button on the code, not on the label", () => {
+    renderAt("/docs/getting-started/theme");
+    const caption = screen.getAllByText("CSS", { selector: "figcaption" })[0]!;
+    const figure = caption.closest("figure")!;
+    const copy = within(figure).getByRole("button", { name: /copy/i });
+    expect(copy.parentElement!.querySelector("pre")).not.toBeNull();
+    expect(copy.parentElement!.contains(caption)).toBe(false);
+  });
+});
