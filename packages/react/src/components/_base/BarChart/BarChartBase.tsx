@@ -1,16 +1,11 @@
 "use client";
 import { useState } from "react";
-import { barLayout } from "@bauhaus/core";
+import { barLayout, type BarChartOwnProps } from "@bauhaus/core";
 import { formatNumber } from "../../../lib/chart.js";
 import type { ChartLookClasses } from "../../../lib/chartClasses.js";
-import type { ChartDatum } from "../../../lib/chartTypes.js";
 import { ChartFrame, type ChartTooltipState, type CommonChartProps } from "../ChartFrame/ChartFrame.js";
 
-export type BarChartProps = CommonChartProps & {
-  data: ChartDatum[];
-  /** Label of the bar to highlight (the first match). Its value is always printed. */
-  highlight?: string;
-};
+export type BarChartProps = BarChartOwnProps & Pick<CommonChartProps, "className" | "ref">;
 
 export type BarChartClasses = Pick<
   ChartLookClasses,

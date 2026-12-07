@@ -1,4 +1,4 @@
-import type { BottomNavItem as CoreBottomNavItem } from "@bauhaus/core";
+import type { BottomNavItem as CoreBottomNavItem, BottomNavOwnProps } from "@bauhaus/core";
 import type { ComponentProps, MouseEvent } from "react";
 import { cn } from "../../../lib/cn.js";
 
@@ -16,15 +16,13 @@ export type BottomNavBaseClasses = {
   label: string;
 };
 
-export type BottomNavBaseProps = Omit<ComponentProps<"nav">, "children"> & {
-  /** Accessible name of the navigation landmark. */
-  label: string;
-  items: BottomNavItem[];
-  /** Show text labels; otherwise they stay available to screen readers only. */
-  showLabels?: boolean;
-  /** Style the current link with an `aria-[current=page]:` variant in `link`. */
-  classes: BottomNavBaseClasses;
-};
+export type BottomNavBaseProps = Omit<ComponentProps<"nav">, "children"> &
+  Omit<BottomNavOwnProps, "items"> & {
+    /** The destinations, left to right. Each is a `BottomNavItem`. */
+    items: BottomNavItem[];
+    /** Style the current link with an `aria-[current=page]:` variant in `link`. */
+    classes: BottomNavBaseClasses;
+  };
 
 /** Internal: icon navigation bar; each link is named by its label and the current one has `aria-current="page"`. */
 export function BottomNavBase({ label, items, showLabels = false, classes, className, ...props }: BottomNavBaseProps) {

@@ -2,10 +2,10 @@ import type { ChartMarks, SparklineMarks, SparklineOwnProps } from "@bauhaus/cor
 import { SPARKLINE_DEFAULT_HEIGHT, formatNumber, sparklineLayout } from "@bauhaus/core";
 import { Circle, Path } from "react-native-svg";
 import { toSvgProps } from "../../../adapter/to-svg-props";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { ChartFrame, type ChartFrameStyles } from "../ChartFrame/ChartFrame";
 
-export type SparklineProps = SparklineOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type SparklineProps = SparklineOwnProps & NativeViewExtras & NativeRefExtras;
 
 export type SparklineBaseProps = SparklineProps & {
   frame: ChartFrameStyles;

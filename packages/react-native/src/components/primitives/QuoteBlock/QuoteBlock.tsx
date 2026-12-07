@@ -1,13 +1,12 @@
 import type { QuoteBlockOwnProps } from "@bauhaus/core";
 import { color, font, space, text, tracking } from "@bauhaus/tokens";
-import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import type { TextStyle } from "react-native";
 import { HIDDEN } from "../../../lib/a11y";
 import { labelChildren } from "../../../lib/label-children";
-import type { NativeViewExtras } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeChildren } from "../../../lib/native-extras";
 
-export type QuoteBlockProps = QuoteBlockOwnProps & NativeViewExtras & { children?: ReactNode };
+export type QuoteBlockProps = QuoteBlockOwnProps & NativeViewExtras & NativeChildren;
 
 const quote: TextStyle = {
   fontFamily: font.display.native.normal,

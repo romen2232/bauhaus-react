@@ -1,9 +1,8 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ChipOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type ChipBaseProps = ComponentProps<"span"> & {
-  /** Optional leading icon; decorative. */
-  icon?: ReactNode;
+export type ChipBaseProps = ComponentProps<"span"> & Pick<ChipOwnProps, "icon"> & {
   classes: { root: string; icon: string };
 };
 

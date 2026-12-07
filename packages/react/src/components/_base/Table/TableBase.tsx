@@ -11,6 +11,7 @@ import type { TableBaseClasses } from "./tableTypes.js";
 export type { TableLabelProps, TableRowActions };
 
 export type TableBaseOwnProps<T> = TableOwnProps<T> & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The scroll wrapper element. */
   ref?: Ref<HTMLDivElement>;

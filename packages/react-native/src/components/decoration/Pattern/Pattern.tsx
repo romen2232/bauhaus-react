@@ -4,10 +4,10 @@ import { useId } from "react";
 import { View } from "react-native";
 import Svg, { Rect } from "react-native-svg";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { PatternFill } from "../_shared/PatternFill";
 
-export type PatternProps = PatternOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type PatternProps = PatternOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Decorative fill pattern (hatching, checker, grid paper, halftone, print grain). Fills its parent; size it with `style`. */
 export function Pattern({ kind, color = "ink", style, testID, ref }: PatternProps) {

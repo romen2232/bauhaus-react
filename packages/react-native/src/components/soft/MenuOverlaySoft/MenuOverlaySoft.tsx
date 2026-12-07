@@ -1,9 +1,9 @@
 import { menuOverlaySoftRecipe } from "@bauhaus/core";
 import type { MenuOverlayOwnProps } from "@bauhaus/core";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { MenuOverlayBase } from "../../_base/MenuOverlay/MenuOverlayBase";
 
-export type MenuOverlaySoftProps = MenuOverlayOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type MenuOverlaySoftProps = MenuOverlayOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Soft full-screen menu. */
 export function MenuOverlaySoft(props: MenuOverlaySoftProps) {

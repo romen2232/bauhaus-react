@@ -2,11 +2,11 @@ import type { BarChartOwnProps, ChartMarks, SvgMark } from "@bauhaus/core";
 import { barLayout, formatNumber } from "@bauhaus/core";
 import { Rect } from "react-native-svg";
 import { toSvgProps } from "../../../adapter/to-svg-props";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { ChartFrame, type ChartFrameStyles } from "../ChartFrame/ChartFrame";
 import { ChartLine, ChartText, useTapTooltip } from "../ChartFrame/parts";
 
-export type BarChartProps = BarChartOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type BarChartProps = BarChartOwnProps & NativeViewExtras & NativeRefExtras;
 
 export type BarChartBaseProps = BarChartProps & {
   frame: ChartFrameStyles;

@@ -15,11 +15,22 @@ export type ModalOwnProps = OverlayStateProps & {
   footer?: ModalSlot;
   /** An element that opens the dialog when pressed (web: any element that accepts press events). */
   trigger?: ReactElement;
-  /** Close on scrim press. Default `true`; never applies to `alertdialog`. */
+  /**
+   * Close on scrim press. Never applies to `alertdialog`.
+   * @default true
+   */
   isDismissable?: boolean;
+  /**
+   * Use `alertdialog` for a decision the user must make: a scrim press then never closes it.
+   * @default "dialog"
+   */
   role?: "dialog" | "alertdialog";
   /** Id of the element that describes the dialog (read after its name). Web only; native accepts it with no effect. */
   "aria-describedby"?: string;
+  /**
+   * Maximum width of the panel: 24rem, 32rem or 42rem.
+   * @default "md"
+   */
   size?: ModalSize;
 };
 

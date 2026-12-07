@@ -1,16 +1,11 @@
 "use client";
 import { useState } from "react";
-import { lineLayout, lineSeries } from "@bauhaus/core";
+import { lineLayout, lineSeries, type LineChartOwnProps } from "@bauhaus/core";
 import { formatNumber } from "../../../lib/chart.js";
 import type { ChartLookClasses } from "../../../lib/chartClasses.js";
-import type { ChartDatum, ChartSeries } from "../../../lib/chartTypes.js";
 import { ChartFrame, type ChartTooltipState, type CommonChartProps } from "../ChartFrame/ChartFrame.js";
 
-export type LineChartProps = CommonChartProps &
-  ({ data: ChartDatum[]; series?: never } | { series: ChartSeries[]; data?: never }) & {
-    /** Label of the point to highlight on the first series. Its value is always printed. */
-    highlight?: string;
-  };
+export type LineChartProps = LineChartOwnProps & Pick<CommonChartProps, "className" | "ref">;
 
 export type LineChartClasses = Pick<
   ChartLookClasses,

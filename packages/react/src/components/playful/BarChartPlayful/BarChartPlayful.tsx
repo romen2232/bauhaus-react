@@ -6,7 +6,10 @@ import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 import type { FillColor } from "../../../lib/palette.js";
 
 export type BarChartPlayfulProps = BarChartProps & {
-  /** Bar tones, cycled by position. Defaults to red for every bar. */
+  /**
+   * Bar tones, cycled by position. Defaults to red for every bar.
+   * @default ["red"]
+   */
   tones?: FillColor[];
   /** @deprecated Renamed to `tones` in 1.0. */
   colors?: never;

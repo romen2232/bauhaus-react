@@ -1,11 +1,10 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { StackCardPlayfulOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type StackCardBaseClasses = { root: string; spine: string; body: string; action: string };
 
-export type StackCardBaseProps = ComponentProps<"div"> & {
-  /** Trailing action, e.g. a `+` icon button. */
-  action?: ReactNode;
+export type StackCardBaseProps = ComponentProps<"div"> & Pick<StackCardPlayfulOwnProps, "action"> & {
   classes: StackCardBaseClasses;
 };
 

@@ -11,6 +11,7 @@ export type { TabItem };
 export type TabsBaseClasses = { root: string; list: string; tab: string; panel: string };
 
 export type TabsBaseProps = TabsOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;

@@ -1,11 +1,10 @@
 import { color, font, text } from "@bauhaus/tokens";
-import type { ReactNode } from "react";
 import { Text } from "react-native";
-import type { NativeTextExtras } from "../../../lib/native-extras";
+import type { NativeTextExtras, NativeChildren } from "../../../lib/native-extras";
 import { inlineText } from "../../../lib/inline-text";
 
-export type HighlightTextProps = NativeTextExtras & { children?: ReactNode };
-export type HighlightMarkProps = NativeTextExtras & { children?: ReactNode };
+export type HighlightTextProps = NativeTextExtras & NativeChildren;
+export type HighlightMarkProps = NativeTextExtras & NativeChildren;
 
 function Mark({ style, testID, children }: HighlightMarkProps) {
   return (

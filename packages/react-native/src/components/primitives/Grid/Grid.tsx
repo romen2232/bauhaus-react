@@ -1,15 +1,14 @@
 import type { GridCols, GridGap, GridOwnProps } from "@bauhaus/core";
 import { color, space } from "@bauhaus/tokens";
 import { Children } from "react";
-import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { chunk } from "../../../lib/chunk";
 import { labelChildren } from "../../../lib/label-children";
-import type { NativeViewExtras } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeChildren } from "../../../lib/native-extras";
 import { useIsWide } from "../../../lib/use-is-wide";
 
 export type { GridCols, GridGap };
-export type GridProps = GridOwnProps & NativeViewExtras & { children?: ReactNode };
+export type GridProps = GridOwnProps & NativeViewExtras & NativeChildren;
 
 const GAPS: Record<GridGap, number> = { none: 0, sm: space(2), md: space(6), lg: space(10) };
 

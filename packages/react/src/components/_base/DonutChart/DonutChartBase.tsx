@@ -1,20 +1,11 @@
 "use client";
 import { useState } from "react";
-import { donutLayout } from "@bauhaus/core";
+import { donutLayout, type DonutChartOwnProps } from "@bauhaus/core";
 import { formatNumber } from "../../../lib/chart.js";
 import type { ChartLookClasses } from "../../../lib/chartClasses.js";
-import type { ChartDatum } from "../../../lib/chartTypes.js";
 import { ChartFrame, type ChartTooltipState, type CommonChartProps } from "../ChartFrame/ChartFrame.js";
 
-export type DonutChartProps = CommonChartProps & {
-  data: ChartDatum[];
-  /** Label of the slice to highlight (the first match among the slices drawn). */
-  highlight?: string;
-  /** Replaces the centre numeral, which defaults to the total. */
-  centerLabel?: string;
-  /** A small line under the centre numeral. */
-  centerCaption?: string;
-};
+export type DonutChartProps = DonutChartOwnProps & Pick<CommonChartProps, "className" | "ref">;
 
 export type DonutChartClasses = Pick<
   ChartLookClasses,

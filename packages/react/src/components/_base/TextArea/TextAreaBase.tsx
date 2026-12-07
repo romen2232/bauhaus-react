@@ -8,6 +8,7 @@ import { FieldDescription, FieldLabel, FieldMessage, type FieldClassSet } from "
 export type TextAreaBaseClasses = FieldClassSet & { control: string; textarea: string };
 
 export type TextAreaBaseProps = TextAreaOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;

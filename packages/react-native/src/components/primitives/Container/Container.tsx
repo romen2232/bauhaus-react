@@ -1,13 +1,12 @@
 import type { ContainerOwnProps } from "@bauhaus/core";
 import { space } from "@bauhaus/tokens";
-import type { ReactNode } from "react";
 import { View } from "react-native";
 import { labelChildren } from "../../../lib/label-children";
-import type { NativeViewExtras } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeChildren } from "../../../lib/native-extras";
 import { useIsWide } from "../../../lib/use-is-wide";
 
 /** `as` only picks an HTML element on web; native has no equivalent, so it is accepted and ignored. */
-export type ContainerProps = ContainerOwnProps & NativeViewExtras & { children?: ReactNode };
+export type ContainerProps = ContainerOwnProps & NativeViewExtras & NativeChildren;
 
 const MAX_WIDTH = 1280; // Tailwind max-w-7xl: 80rem
 

@@ -1,16 +1,15 @@
-import type { ComponentProps, ReactNode, Ref } from "react";
+import type { CardOwnProps } from "@bauhaus/core";
+import type { ComponentProps, Ref } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type CardBaseClasses = { root: string; header: string; body: string; footer: string };
 
-export type CardBaseProps = Omit<ComponentProps<"article">, "title" | "ref"> & {
-  header?: ReactNode;
-  footer?: ReactNode;
-  /** Makes the whole card one link (the root becomes `<a>`). */
-  href?: string;
-  ref?: Ref<HTMLElement>;
-  classes: CardBaseClasses;
-};
+export type CardBaseProps = Omit<ComponentProps<"article">, "title" | "ref"> &
+  Pick<CardOwnProps, "header" | "footer" | "href"> & {
+    /** The root element: the `<article>`, or the `<a>` when `href` is given. */
+    ref?: Ref<HTMLElement>;
+    classes: CardBaseClasses;
+  };
 
 /** Internal: content panel with header, body and footer slots; an article, or one link with `href`. */
 export function CardBase({ header, footer, href, classes, className, children, ref, ...props }: CardBaseProps) {

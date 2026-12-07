@@ -1,5 +1,5 @@
 import { BUTTON_DEFAULTS, buttonSwissRecipe } from "@bauhaus/core";
-import type { ButtonSize, ButtonSwissOwnProps } from "@bauhaus/core";
+import type { ButtonOwnProps, ButtonSize, ButtonSwissOwnProps } from "@bauhaus/core";
 import type { ComponentProps } from "react";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { ButtonBase, type ButtonBaseProps } from "../../_base/Button/ButtonBase.js";
@@ -7,10 +7,13 @@ import { ButtonBase, type ButtonBaseProps } from "../../_base/Button/ButtonBase.
 export type ButtonSwissVariant = NonNullable<ButtonSwissOwnProps["variant"]>;
 export type ButtonSwissSize = ButtonSize;
 
-type BaseProps = Omit<ButtonSwissOwnProps, "href"> & { className?: string };
+type BaseProps = Omit<ButtonSwissOwnProps, "href"> & {
+  /** Extra classes for the button or link, merged after the look's own so conflicting Tailwind utilities win. */
+  className?: string;
+};
 
 type AsButton = BaseProps & Omit<ComponentProps<"button">, keyof BaseProps> & { href?: undefined };
-type AsLink = BaseProps & Omit<ComponentProps<"a">, keyof BaseProps> & { href: string };
+type AsLink = BaseProps & Omit<ComponentProps<"a">, keyof BaseProps> & Required<Pick<ButtonOwnProps, "href">>;
 
 export type ButtonSwissProps = AsButton | AsLink;
 

@@ -1,11 +1,9 @@
+import type { StackCardSwissOwnProps } from "@bauhaus/core";
 import { stackCardSwissRecipe } from "@bauhaus/core";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { StackCardBase, type StackCardBaseProps } from "../../_base/StackCard/StackCardBase.js";
 
-export type StackCardSwissProps = Omit<StackCardBaseProps, "classes"> & {
-  /** Draw the spine in the Swiss accent instead of ink. Use it for at most one card per view. */
-  accent?: boolean;
-};
+export type StackCardSwissProps = Omit<StackCardBaseProps, "classes"> & Pick<StackCardSwissOwnProps, "accent">;
 
 /** Swiss list card with a 2px ink spine; the accent spine is opt-in via `accent`. */
 export function StackCardSwiss({ accent = false, ...props }: StackCardSwissProps) {

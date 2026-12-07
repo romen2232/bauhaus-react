@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { toStyle } from "../../../adapter/to-style";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 
-export type DateStripBaseProps = DateStripOwnProps & NativeViewExtras & { recipe: DateStripRecipe; ref?: ViewRef };
+export type DateStripBaseProps = DateStripOwnProps & NativeViewExtras & NativeRefExtras & { recipe: DateStripRecipe };
 
 type DayTileProps = { recipe: DateStripRecipe; day: StripDay; checked: boolean; onPress: () => void; testID?: string };
 

@@ -6,9 +6,14 @@ export type CarouselOwnProps = {
   label: string;
   /** One child per slide. */
   children: ReactNode;
+  /** Controlled 0-based index of the visible slide, clamped to the slides that exist. */
   index?: number;
-  /** Default 0. */
+  /**
+   * 0-based slide shown first when uncontrolled.
+   * @default 0
+   */
   defaultIndex?: number;
+  /** Called with the new 0-based index when the user presses previous or next. */
   onIndexChange?: (index: number) => void;
 };
 

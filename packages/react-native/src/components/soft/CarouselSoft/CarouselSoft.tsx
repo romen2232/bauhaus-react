@@ -1,10 +1,10 @@
 import { CAROUSEL_GLYPH, carouselSoftRecipe } from "@bauhaus/core";
 import type { CarouselOwnProps } from "@bauhaus/core";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { CarouselBase } from "../../_base/Carousel/CarouselBase";
 import { IconButtonSoft } from "../IconButtonSoft/IconButtonSoft";
 
-export type CarouselSoftProps = CarouselOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type CarouselSoftProps = CarouselOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Soft slide carousel with a paged swipe, round arrows and an index + progress pager. */
 export function CarouselSoft(props: CarouselSoftProps) {

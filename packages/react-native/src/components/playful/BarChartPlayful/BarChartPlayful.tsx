@@ -4,7 +4,10 @@ import { BarChartBase, type BarChartProps } from "../../_base/BarChart/BarChartB
 import { chartFrameStyles } from "../../_base/ChartFrame/ChartFrame";
 
 export type BarChartPlayfulProps = BarChartProps & {
-  /** Bar tones, cycled by position. Defaults to red for every bar. */
+  /**
+   * Bar tones, cycled by position. Defaults to red for every bar.
+   * @default ["red"]
+   */
   tones?: FillColor[];
   /** @deprecated Renamed to `tones` in 1.0. */
   colors?: never;

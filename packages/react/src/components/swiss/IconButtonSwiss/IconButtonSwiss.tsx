@@ -10,7 +10,7 @@ type Own = Pick<IconButtonOwnProps, "aria-label" | "variant" | "size" | "childre
 
 export type IconButtonSwissProps =
   | (Own & Omit<ComponentProps<"button">, keyof Own> & { href?: undefined })
-  | (Own & Omit<ComponentProps<"a">, keyof Own> & { href: string; disabled?: boolean });
+  | (Own & Omit<ComponentProps<"a">, keyof Own> & Required<Pick<IconButtonOwnProps, "href">> & Pick<IconButtonOwnProps, "disabled">);
 
 /** Swiss square icon button, solid by default. Renders `<a>` when `href` is given. */
 export function IconButtonSwiss(props: IconButtonSwissProps) {

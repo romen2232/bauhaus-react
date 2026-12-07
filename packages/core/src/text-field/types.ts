@@ -4,13 +4,30 @@ import type { Recipe, SlotRecipe } from "../recipe/types.ts";
 export type TextFieldType = "text" | "email" | "password" | "search" | "url" | "tel";
 
 export type TextFieldOwnProps = FieldCommonProps & {
+  /**
+   * Kind of input: it picks the on-screen keyboard, browser checks and whether text is masked.
+   * @default "text"
+   */
   type?: TextFieldType;
+  /** Controlled text. Pair it with `onChange`. */
   value?: string;
+  /**
+   * Text at first when uncontrolled.
+   * @default ""
+   */
   defaultValue?: string;
+  /** Called with the new text on every edit. */
   onChange?: (v: string) => void;
+  /** Hint shown while the field is empty. It is not a label. */
   placeholder?: string;
+  /** Autofill hint, as in the HTML `autocomplete` attribute (`"email"`, `"current-password"`...). */
   autoComplete?: string;
+  /**
+   * The value can be read and focused but not changed.
+   * @default false
+   */
   isReadOnly?: boolean;
+  /** Custom check run on the text. Return an error message (or several) to mark the field invalid; `true` or nothing means valid. */
   validate?: (v: string) => ValidationError | true | null | undefined;
 };
 

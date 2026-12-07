@@ -25,6 +25,7 @@ export type CarouselBaseClasses = {
 export type CarouselBaseProps = CarouselOwnProps & {
   /** Renders the previous/next control with the look's icon button. */
   renderButton: (props: CarouselButtonProps) => ReactNode;
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The carousel region. */
   ref?: Ref<HTMLElement>;

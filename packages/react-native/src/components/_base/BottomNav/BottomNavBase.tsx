@@ -12,10 +12,16 @@ import type { NativeViewExtras } from "../../../lib/native-extras";
 import { useLinkPress } from "../../../lib/use-link-press";
 
 /** Native-only: `onPress` runs first, then `href` is opened, as with every pressable (use it for in-app navigation). */
-export type NativeBottomNavItem = BottomNavItem & { onPress?: (e: GestureResponderEvent) => void };
+export type NativeBottomNavItem = BottomNavItem & {
+  /** Runs on press, before `href` is opened. */
+  onPress?: (e: GestureResponderEvent) => void;
+};
 
 /** Skin props: core's own props with native items. */
-export type NativeBottomNavProps = Omit<BottomNavOwnProps, "items"> & { items: NativeBottomNavItem[] };
+export type NativeBottomNavProps = Omit<BottomNavOwnProps, "items"> & {
+  /** The destinations, left to right. Each is a `NativeBottomNavItem`. */
+  items: NativeBottomNavItem[];
+};
 
 type Slots = "root" | "list" | "item" | "link" | "icon" | "label";
 

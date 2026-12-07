@@ -4,11 +4,20 @@ import type { ToastQueueHandle } from "./queue.ts";
 export type ToastPlacement = "bottom-end" | "bottom" | "top-end" | "top";
 
 export type ToastRegionOwnProps = {
-  /** The queue to render. Default: the shared `toast` queue. */
+  /**
+   * The queue to render. Default: the shared `toast` queue.
+   * @default toast
+   */
   queue?: ToastQueueHandle;
-  /** Default `"bottom-end"`. */
+  /**
+   * Corner or edge of the screen where toasts stack.
+   * @default "bottom-end"
+   */
   placement?: ToastPlacement;
-  /** The region's accessible name. Default "Notifications". */
+  /**
+   * The region's accessible name.
+   * @default "Notifications"
+   */
   "aria-label"?: string;
 };
 

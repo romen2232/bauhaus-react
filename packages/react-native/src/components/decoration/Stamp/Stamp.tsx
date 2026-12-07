@@ -7,10 +7,10 @@ import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Svg, { Defs, Path, Text as SvgText, TextPath } from "react-native-svg";
 import { familyOf } from "../../../adapter/style-map";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { useLoop } from "../../../lib/use-loop";
 
-export type StampProps = StampOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type StampProps = StampOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Circular rotating text badge, 128 px by default. One image for screen readers, named by its text. */
 export function Stamp({ text, color = "yellow", spin = false, style, testID, ref }: StampProps) {

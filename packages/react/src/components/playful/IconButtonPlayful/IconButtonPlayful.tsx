@@ -10,7 +10,7 @@ type Own = Pick<IconButtonOwnProps, "aria-label" | "variant" | "size" | "childre
 
 export type IconButtonPlayfulProps =
   | (Own & Omit<ComponentProps<"button">, keyof Own> & { href?: undefined })
-  | (Own & Omit<ComponentProps<"a">, keyof Own> & { href: string; disabled?: boolean });
+  | (Own & Omit<ComponentProps<"a">, keyof Own> & Required<Pick<IconButtonOwnProps, "href">> & Pick<IconButtonOwnProps, "disabled">);
 
 /** Circular icon button (carousel arrows, menu toggles, FAB). Renders `<a>` when `href` is given. */
 export function IconButtonPlayful(props: IconButtonPlayfulProps) {
