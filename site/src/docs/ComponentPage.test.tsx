@@ -242,7 +242,7 @@ describe("bauhaus-react-native docs", () => {
     expect(screen.queryByText("Keyboard: Enter and Space activate.")).toBeNull();
     expect(screen.getByText("Use one primary button per view.")).toBeInTheDocument();
     cleanup();
-    renderPage(withCopy);
+    renderPage(withCopy, "?platform=web");
     expect(screen.getByText("Keyboard: Enter and Space activate.")).toBeInTheDocument();
   });
 
