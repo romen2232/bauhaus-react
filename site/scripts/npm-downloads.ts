@@ -42,7 +42,10 @@ async function totalFor(fetch: FetchLike, name: string, today: Date): Promise<nu
 }
 
 export async function fetchDownloadTotals(fetch: FetchLike, today: Date): Promise<DownloadTotals> {
-  const entries = await Promise.all(PACKAGES.map(async (name) => [name, await totalFor(fetch, name, today).catch(() => null)]));
+  const entries = await Promise.all(PACKAGES.map(async (name) => [name, await totalFor(fetch, name, today).catch((error: unknown) => {
+    console.warn(`npm downloads unavailable for ${name}: ${String(error)}`);
+    return null;
+  })]));
   return Object.fromEntries(entries) as DownloadTotals;
 }
 
