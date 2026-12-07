@@ -15,3 +15,4 @@ docs/superpowers/
 .vscode/
 ToDo.md
 docs/*-manual-pass.md
+packages/*/LICENSE

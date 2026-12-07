@@ -3,6 +3,17 @@
   "version": "0.8.0",
   "description": "Bauhaus-style React Native components",
   "license": "MIT",
+  "author": "Romen Medina <romenmedbel@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/romen2232/bauhaus-react.git",
+    "directory": "packages/react-native"
+  },
+  "homepage": "https://romen2232.github.io/bauhaus-react/",
+  "bugs": "https://github.com/romen2232/bauhaus-react/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -20,7 +31,8 @@
   "scripts": {
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "build": "tsdown"
+    "build": "tsdown",
+    "prepack": "cp ../../LICENSE ."
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -51,5 +63,12 @@
     "test-renderer": "^1.0.0",
     "tsdown": "^0.23.8",
     "typescript": "^7.0.2"
-  }
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "bauhaus",
+    "components",
+    "ui"
+  ]
 }

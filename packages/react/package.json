@@ -3,6 +3,17 @@
   "version": "0.8.0",
   "description": "Bauhaus-style React components for Tailwind CSS v4",
   "license": "MIT",
+  "author": "Romen Medina <romenmedbel@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/romen2232/bauhaus-react.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://romen2232.github.io/bauhaus-react/",
+  "bugs": "https://github.com/romen2232/bauhaus-react/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -27,7 +38,8 @@
     "build-storybook": "storybook build",
     "smoke": "node consumer-smoke/check.mjs",
     "smoke:storybook": "node consumer-smoke/check-storybook.mjs",
-    "theme:write": "node --experimental-strip-types scripts/write-theme-css.ts"
+    "theme:write": "node --experimental-strip-types scripts/write-theme-css.ts",
+    "prepack": "cp ../../LICENSE ."
   },
   "peerDependencies": {
     "react": "^19.0.0",

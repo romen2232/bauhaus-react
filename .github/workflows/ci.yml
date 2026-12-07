@@ -33,4 +33,7 @@ jobs:
       - run: pnpm --filter bauhaus-react smoke
       - run: pnpm --filter bauhaus-react-native build
       - run: pnpm lint:dist packages/react/dist packages/react-native/dist
+      # removed in the README task
+      - run: pnpm lint:pack
+        continue-on-error: true
       - run: pnpm --filter expo-smoke exec expo export --platform android --platform ios
