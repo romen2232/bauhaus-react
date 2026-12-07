@@ -19,7 +19,7 @@ import {
   StackCardSwiss,
 } from "bauhaus-react";
 import type { SingleLook } from "../../look/LookContext";
-import { DEMO_IMAGE, cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
+import { DEMO_CUTOUT, DEMO_IMAGE, cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
 import type { DocEntry } from "./types";
 
 const AUDIO = `${import.meta.env.BASE_URL}silence.wav`;
@@ -165,12 +165,12 @@ export const MEDIA: DocEntry[] = [
     agnostic: {
       exportNames: ["MediaBlock"],
       demo: (v) => (
-        <MediaBlock src={DEMO_IMAGE} alt="A composition of a circle, a square and a triangle" color={text(v, "color") as "red" | "blue" | "yellow"} className="w-56" />
+        <MediaBlock src={DEMO_CUTOUT} alt="A composition of a circle, a square and a triangle" color={text(v, "color") as "red" | "blue" | "yellow"} className="w-56" />
       ),
-      snippet: `${imports("MediaBlock")}\n\n<MediaBlock src="/img/building.jpg" alt="The Dessau building" color="blue" />`,
+      snippet: `${imports("MediaBlock")}\n\n<MediaBlock src="/img/building-cutout.png" alt="The Dessau building" color="blue" />`,
     },
     controls: [{ prop: "color", kind: "select", options: ["blue", "red", "yellow"], initial: "blue" }],
-    dos: ["Use photography: the image is shown in black and white so the colour block leads."],
+    dos: ["Use a cut-out photo with a transparent background: the image covers the colour block, so the colour shows only through transparent areas."],
     donts: ["Do not put text over the image."],
     a11y: ["alt is required."],
   },

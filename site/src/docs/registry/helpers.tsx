@@ -33,7 +33,10 @@ export const imports = (...names: string[]): string => `import { ${names.join(",
 
 const svg = (inner: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${inner}</svg>`)}`;
 
+const COMPOSITION = `<circle cx="46" cy="46" r="34" fill="${HEX.blue.toLowerCase()}"/><rect x="62" y="62" width="46" height="46" fill="${HEX.red.toLowerCase()}"/><polygon points="14,108 44,64 74,108" fill="${HEX.yellow.toLowerCase()}"/>`;
+
 /** A small Bauhaus composition used as demo imagery, so no image files are needed. */
-export const DEMO_IMAGE = svg(
-  `<rect width="120" height="120" fill="${HEX.paper.toLowerCase()}"/><circle cx="46" cy="46" r="34" fill="${HEX.blue.toLowerCase()}"/><rect x="62" y="62" width="46" height="46" fill="${HEX.red.toLowerCase()}"/><polygon points="14,108 44,64 74,108" fill="${HEX.yellow.toLowerCase()}"/>`,
-);
+export const DEMO_IMAGE = svg(`<rect width="120" height="120" fill="${HEX.paper.toLowerCase()}"/>${COMPOSITION}`);
+
+/** The same composition without its backdrop, for components that show a colour behind the image. */
+export const DEMO_CUTOUT = svg(COMPOSITION);
