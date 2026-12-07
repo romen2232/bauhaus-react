@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from "react-router";
 import { ComponentRoute } from "./docs/ComponentRoute";
 import { DocsLayout } from "./docs/DocsLayout";
+import { Accessibility } from "./docs/pages/Accessibility";
 import { Colour } from "./docs/pages/Colour";
 import { GettingStarted } from "./docs/pages/GettingStarted";
 import { Principles } from "./docs/pages/Principles";
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
           { path: "getting-started/:page", element: <GettingStarted /> },
           { path: "principles", element: <Principles /> },
           { path: "colour", element: <Colour /> },
+          { path: "accessibility", element: <Accessibility /> },
           { path: "components/:slug", element: <ComponentRoute /> },
           { path: "*", element: <NotFound /> },
         ],

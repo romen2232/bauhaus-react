@@ -9,7 +9,12 @@ export default defineConfig({
   root: siteDir,
   define: { __NPM_DOWNLOADS__: JSON.stringify(NO_DOWNLOADS) },
   plugins: [react()],
-  resolve: { alias: { "bauhaus-react": resolve(siteDir, "../packages/react/src/index.ts") } },
+  resolve: {
+    alias: {
+      "bauhaus-react": resolve(siteDir, "../packages/react/src/index.ts"),
+      "@bauhaus/tokens": resolve(siteDir, "../packages/tokens/src/index.ts"),
+    },
+  },
   test: {
     environment: "jsdom",
     globals: true,

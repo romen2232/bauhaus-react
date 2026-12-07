@@ -124,6 +124,10 @@ Swiss components use a `paper-white` ground, `ink` text and `muted-text` → `in
 
 `<Grid ruled>` paints `paper` cells by default. On a Swiss ground, override them with `className="[&>*]:bg-bh-paper-white"`.
 
+## Accessibility
+
+Bauhaus projects must be accessible. Read the [accessibility guide](https://romen2232.github.io/bauhaus-react/docs/accessibility): the WCAG 2.2 AA target, computed contrast ratios and the colour pairs not to use.
+
 ## Components
 
 | Component | What it is |

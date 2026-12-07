@@ -9,6 +9,7 @@ const START = [
   { label: "Mixing looks", to: "/docs/getting-started/mixing-looks" },
   { label: "Principles", to: "/docs/principles" },
   { label: "Colour", to: "/docs/colour" },
+  { label: "Accessibility", to: "/docs/accessibility" },
 ];
 
 const LINK =
