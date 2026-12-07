@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { StyleSheet } from "react-native";
 import { AudioPlayerSwiss } from "./AudioPlayerSwiss";
 
 jest.mock("react-native-reanimated", () => ({ useReducedMotion: jest.fn(() => false) }));
@@ -22,6 +23,13 @@ describe("AudioPlayerSwiss", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Play Intro" }));
     expect(onPlayingChange).toHaveBeenCalledWith(true);
     expect(screen.getByRole("button", { name: "Play Intro" })).toBeTruthy();
+  });
+
+  it("has a square play button with a 1px ink frame", async () => {
+    await render(<AudioPlayerSwiss src="a.mp3" title="Intro" />);
+    const style = StyleSheet.flatten(screen.getByRole("button", { name: "Play Intro" }).props.style);
+    expect(style).toMatchObject({ width: 44, height: 44, borderWidth: 1 });
+    expect(style.borderRadius).toBeUndefined();
   });
 
   it("describes the scrubber to screen readers", async () => {

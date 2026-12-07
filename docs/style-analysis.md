@@ -196,7 +196,7 @@ The references split:
 
 The historically accurate choice is **sharp rectangles + perfect circles/pills** (radius is either 0 or 9999, rarely in between). Mid radii are a modern softening. Suggestion: a `radius` token per theme (`0` for classic/swiss, `20px` for soft).
 
-**Resolved in 1.0:** Playful and Swiss stay sharp (0px) with perfect circles. The Soft look owns the rounded style through two tokens: `--radius-bh-soft` (20px) for panels, cards and containers, and `--radius-bh-soft-sm` (6px) for Soft elements under 32px (checkbox, bar ends), where 20px would round them into pills. One corner style per row: Soft never shares a row with sharp components.
+**Resolved in 1.0:** Playful and Swiss stay sharp (0px). Playful pairs that with perfect circles and pills; Swiss controls are fully square (the radio button is the one round control). The Soft look owns the rounded style through two tokens: `--radius-bh-soft` (20px) for panels, cards and containers, and `--radius-bh-soft-sm` (6px) for Soft elements under 32px (checkbox, bar ends), where 20px would round them into pills. One corner style per row: Soft never shares a row with sharp components.
 
 ### 5.4 Borders, elevation, motion
 
@@ -262,6 +262,6 @@ The historically accurate choice is **sharp rectangles + perfect circles/pills**
 ## 8. Open items
 
 1. **Core direction**: which sub-style (A, B or C) is the default theme?
-2. ~~**Radius policy**: sharp + circle (historical) vs soft rounded (modern product)?~~ **Resolved:** both, one per look. Playful and Swiss are sharp + circle; Soft uses `--radius-bh-soft` (20px) and `--radius-bh-soft-sm` (6px). See 5.3.
+2. ~~**Radius policy**: sharp + circle (historical) vs soft rounded (modern product)?~~ **Resolved:** both, one per look. Playful is sharp + circle; Swiss is square; Soft uses `--radius-bh-soft` (20px) and `--radius-bh-soft-sm` (6px). See 5.3.
 3. **Font licensing**: pick the free alternatives (Jost / Inter) or a licensed Futura/Neue Haas?
 4. **Kinetic decoration**: ship animated shape primitives in v1, or keep them static?

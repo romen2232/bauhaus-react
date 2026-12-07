@@ -17,7 +17,7 @@ const CLASSES = {
   pager: cn(toClassName(R.pager), "[&>span]:font-bh-grotesk [&>div]:h-px"), // web-only: style the counter and rule children
 };
 
-/** Swiss carousel with outlined round arrows and a grotesk index plus hairline progress rule. */
+/** Swiss carousel with outlined square arrows and a grotesk index plus hairline progress rule. */
 export function CarouselSwiss(props: CarouselSwissProps) {
   return (
     <CarouselBase

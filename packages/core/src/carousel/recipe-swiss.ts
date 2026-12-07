@@ -1,6 +1,6 @@
 import type { CarouselRecipe } from "./types.ts";
 
-/** Swiss carousel: outlined round arrows and a grotesk index over a hairline progress rule. */
+/** Swiss carousel: outlined square arrows and a grotesk index over a hairline progress rule. */
 export function carouselSwissRecipe(): CarouselRecipe {
   return {
     root: { box: { layout: "column", gap: 4 }, focusRing: false },

@@ -1,11 +1,11 @@
 import type { AudioPlayerRecipe } from "./types.ts";
 
-/** Swiss audio player: a round outlined play button, a hairline track and a square ink thumb. */
+/** Swiss audio player: a square outlined play button, a hairline track and a square ink thumb. */
 export function audioPlayerSwissRecipe(): AudioPlayerRecipe {
   return {
     root: { box: { layout: "row", align: "center", gap: 4, fg: "ink" }, focusRing: false },
     play: {
-      box: { layout: "inlineCenter", size: 11, shrink0: true, radius: "full", border: { width: 1, color: "ink" }, text: "sm", fg: "ink" },
+      box: { layout: "inlineCenter", size: 11, shrink0: true, border: { width: 1, color: "ink" }, text: "sm", fg: "ink" },
       hover: { bg: "ink", fg: "paperWhite" },
       motion: "colors",
       focusRing: true,

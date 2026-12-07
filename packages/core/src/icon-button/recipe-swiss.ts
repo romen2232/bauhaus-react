@@ -12,7 +12,7 @@ const VARIANT: Record<IconButtonVariant, { box: BoxStyle; hover: HoverStyle }> =
   },
 };
 
-/** Swiss icon button: a circle (the pill exception), colour-only transitions, no hover when disabled. */
+/** Swiss icon button: square geometry, colour-only transitions, no hover when disabled. */
 export function iconButtonSwissRecipe(o: Options): Recipe<"root"> {
   const { box, hover } = VARIANT[o.variant];
   return {
@@ -20,7 +20,6 @@ export function iconButtonSwissRecipe(o: Options): Recipe<"root"> {
       box: {
         layout: "inlineCenter",
         shrink0: true,
-        radius: "full",
         font: "grotesk",
         weight: "normal",
         ...ICON_BUTTON_SIZES[o.size],

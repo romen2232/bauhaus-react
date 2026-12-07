@@ -6,7 +6,7 @@ import { IconButtonSwiss } from "../IconButtonSwiss/IconButtonSwiss";
 
 export type CarouselSwissProps = CarouselOwnProps & NativeViewExtras & { ref?: ViewRef };
 
-/** Swiss slide carousel with a paged swipe, round arrows and an index + progress pager. */
+/** Swiss slide carousel with a paged swipe, square arrows and an index + progress pager. */
 export function CarouselSwiss(props: CarouselSwissProps) {
   return (
     <CarouselBase

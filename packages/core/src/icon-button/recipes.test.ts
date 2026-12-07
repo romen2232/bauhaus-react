@@ -19,11 +19,11 @@ describe("ICON_BUTTON_DEFAULTS", () => {
 });
 
 describe("icon button recipes", () => {
-  it("are round in every look (Swiss circle is the pill exception)", () => {
+  it("are round in Playful and Soft and square in Swiss", () => {
     expect(playful().box.radius).toBe("full");
     expect(soft().box.radius).toBe("full");
-    expect(swiss({ variant: "solid" }).box.radius).toBe("full");
-    expect(swiss({ variant: "outline" }).box.radius).toBe("full");
+    expect(swiss({ variant: "solid" }).box.radius).toBeUndefined();
+    expect(swiss({ variant: "outline" }).box.radius).toBeUndefined();
   });
 
   it("sizes the square 8, 11 and 14", () => {

@@ -14,7 +14,7 @@ type AsLink = BaseProps & Omit<ComponentProps<"a">, keyof BaseProps> & { href: s
 
 export type ButtonSwissProps = AsButton | AsLink;
 
-/** Swiss button with square geometry, except for the small pill. Renders an `<a>` when `href` is given. */
+/** Swiss button with square geometry at every size. Renders an `<a>` when `href` is given. */
 export function ButtonSwiss(props: ButtonSwissProps) {
   const { variant, size, ...rest } = props;
   const { root } = buttonSwissRecipe({

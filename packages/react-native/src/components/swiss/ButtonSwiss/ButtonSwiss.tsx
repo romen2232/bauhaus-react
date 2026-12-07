@@ -7,7 +7,7 @@ export type ButtonSwissVariant = NonNullable<ButtonSwissOwnProps["variant"]>;
 export type ButtonSwissSize = ButtonSize;
 export type ButtonSwissProps = ButtonSwissOwnProps & NativeButtonExtras;
 
-/** Swiss button with square geometry, except for the small pill. Pressing it shows the hover colours. */
+/** Swiss button with square geometry at every size. Pressing it shows the hover colours. */
 export function ButtonSwiss({ variant, size, ...rest }: ButtonSwissProps) {
   const { root } = buttonSwissRecipe({
     variant: variant ?? BUTTON_DEFAULTS.swiss.variant,

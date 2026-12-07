@@ -7,7 +7,7 @@ export type IconButtonSwissVariant = IconButtonVariant;
 export type IconButtonSwissSize = IconButtonSize;
 export type IconButtonSwissProps = IconButtonOwnProps & NativeButtonExtras;
 
-/** Swiss round icon button. `aria-label` is its accessible name. */
+/** Swiss square icon button. `aria-label` is its accessible name. */
 export function IconButtonSwiss({ "aria-label": ariaLabel, variant, size, accessibilityLabel, ...rest }: IconButtonSwissProps) {
   const { root } = iconButtonSwissRecipe({
     variant: variant ?? ICON_BUTTON_DEFAULTS.swiss.variant,
