@@ -17,9 +17,10 @@ describe("text field recipes", () => {
     }
   });
 
-  it.each(looks)("%s never styles an error message in red text", (_look, recipe) => {
+  it.each(looks)("%s never styles an error message in red text", (look, recipe) => {
+    // Soft sets no colour: the message takes the ground's.
     const fg = recipe().error.box.fg;
-    expect(fg).toBe("ink");
+    expect(fg).toBe(look === "soft" ? undefined : "ink");
   });
 
   it("gives Playful and Soft a red error marker and Swiss none", () => {

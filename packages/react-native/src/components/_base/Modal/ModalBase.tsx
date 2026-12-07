@@ -3,6 +3,7 @@ import type { ModalOwnProps, ModalRecipe, ModalRenderApi } from "@bauhaus/core";
 import { cloneElement, useEffect, useRef, type ComponentRef, type ReactElement } from "react";
 import { AccessibilityInfo, findNodeHandle, ScrollView, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
+import { Ground } from "../../../lib/ground";
 import { toStyle } from "../../../adapter/to-style";
 import { HIDDEN } from "../../../lib/a11y";
 import { labelChildren } from "../../../lib/label-children";
@@ -99,15 +100,17 @@ export function ModalBase({
       >
         {frame.shadow ? <View pointerEvents="none" {...HIDDEN} style={frame.shadow} /> : null}
         <View ref={ref} testID={id("frame")} style={[frameBox, style]}>
-          <View style={header.container}>
-            <Text accessibilityRole="header" style={[color, titleStyle.label]}>
-              {title}
-            </Text>
-          </View>
-          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={body.container}>
-            {labelChildren(renderSlot(children, api), [color, body.label])}
-          </ScrollView>
-          {footer !== undefined ? <View style={footerStyle.container}>{labelChildren(renderSlot(footer, api), [color, body.label])}</View> : null}
+          <Ground color={frame.label.color}>
+            <View style={header.container}>
+              <Text accessibilityRole="header" style={[color, titleStyle.label]}>
+                {title}
+              </Text>
+            </View>
+            <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={body.container}>
+              {labelChildren(renderSlot(children, api), [color, body.label])}
+            </ScrollView>
+            {footer !== undefined ? <View style={footerStyle.container}>{labelChildren(renderSlot(footer, api), [color, body.label])}</View> : null}
+          </Ground>
         </View>
       </NativeOverlay>
     </>

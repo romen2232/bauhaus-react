@@ -5,6 +5,7 @@ import { Pressable, View } from "react-native";
 import type { GestureResponderEvent } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { toStyles } from "../../../adapter/to-style";
+import { Ground } from "../../../lib/ground";
 import { labelChildren } from "../../../lib/label-children";
 import type { NativeViewExtras } from "../../../lib/native-extras";
 import { useLinkPress } from "../../../lib/use-link-press";
@@ -37,11 +38,11 @@ export function CardBase({ recipe, header, footer, href, onPress, accessibilityL
     </View>
   );
   const content = (
-    <>
+    <Ground color={s.root.label.color}>
       {header !== undefined && slot("header", header, "header")}
       {slot("body", children, "body")}
       {footer !== undefined && slot("footer", footer, "footer")}
-    </>
+    </Ground>
   );
   return (
     <View style={style}>

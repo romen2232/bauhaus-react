@@ -49,8 +49,9 @@ describe("radio group recipes", () => {
     expect(recipe().dot.lift).toBeUndefined();
   });
 
-  it.each(looks)("%s never styles an error message in red text", (_look, recipe) => {
-    expect(recipe().error.box.fg).toBe("ink");
+  it.each(looks)("%s never styles an error message in red text", (look, recipe) => {
+    // Soft sets no colour: the message takes the ground's.
+    expect(recipe().error.box.fg).toBe(look === "soft" ? undefined : "ink");
   });
 
   it("gives Playful and Soft a red error marker and Swiss none (one accent rule rides on the option list)", () => {

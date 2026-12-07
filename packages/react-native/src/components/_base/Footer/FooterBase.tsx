@@ -3,6 +3,7 @@ import type { Recipe } from "@bauhaus/core";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { hexOf } from "../../../adapter/style-map";
+import { Ground } from "../../../lib/ground";
 import { toStyles } from "../../../adapter/to-style";
 import { labelChildren } from "../../../lib/label-children";
 import type { NativeViewExtras } from "../../../lib/native-extras";
@@ -40,31 +41,33 @@ export function FooterBase({ recipe, columns, bottom, style, testID }: FooterBas
     ) : null;
   return (
     <View testID={testID} style={[s.root.container, style]}>
-      <View testID={id("grid")} style={s.grid.container}>
-        {rows.map((row, r) => (
-          <View key={r}>
-            {r > 0 && separator(`rule-${r}`, false)}
-            <View testID={id(`row-${r}`)} style={{ flexDirection: wide ? "row" : "column", gap: s.grid.container.gap }}>
-              {row.flatMap((col, c) => {
-                const index = r * perRow + c;
-                return [
-                  c > 0 && separator(`sep-${index}`, wide),
-                  <View key={`col-${index}`} testID={id(`column-${index}`)} style={[s.column.container, wide && { flexGrow: 1, flexShrink: 1, flexBasis: 0 }]}>
-                    {labelChildren(col, [inherit, s.column.label])}
-                  </View>,
-                ];
-              })}
-              {wide && row.length < perRow && r > 0 &&
-                Array.from({ length: perRow - row.length }, (_, k) => <View key={`fill-${k}`} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 0 }} />)}
+      <Ground color={s.root.label.color}>
+        <View testID={id("grid")} style={s.grid.container}>
+          {rows.map((row, r) => (
+            <View key={r}>
+              {r > 0 && separator(`rule-${r}`, false)}
+              <View testID={id(`row-${r}`)} style={{ flexDirection: wide ? "row" : "column", gap: s.grid.container.gap }}>
+                {row.flatMap((col, c) => {
+                  const index = r * perRow + c;
+                  return [
+                    c > 0 && separator(`sep-${index}`, wide),
+                    <View key={`col-${index}`} testID={id(`column-${index}`)} style={[s.column.container, wide && { flexGrow: 1, flexShrink: 1, flexBasis: 0 }]}>
+                      {labelChildren(col, [inherit, s.column.label])}
+                    </View>,
+                  ];
+                })}
+                {wide && row.length < perRow && r > 0 &&
+                  Array.from({ length: perRow - row.length }, (_, k) => <View key={`fill-${k}`} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 0 }} />)}
+              </View>
             </View>
-          </View>
-        ))}
-      </View>
-      {bottom !== undefined && (
-        <View testID={id("bottom")} style={s.bottom.container}>
-          {labelChildren(bottom, [inherit, s.bottom.label])}
+          ))}
         </View>
-      )}
+        {bottom !== undefined && (
+          <View testID={id("bottom")} style={s.bottom.container}>
+            {labelChildren(bottom, [inherit, s.bottom.label])}
+          </View>
+        )}
+      </Ground>
     </View>
   );
 }

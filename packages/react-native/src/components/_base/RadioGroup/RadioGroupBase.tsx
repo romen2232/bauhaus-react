@@ -1,6 +1,7 @@
 import { fieldHint, useRadioGroup } from "@bauhaus/core";
 import type { RadioGroupOwnProps, RadioGroupRecipe, RadioOption } from "@bauhaus/core";
 import { Platform, Pressable, Text, View } from "react-native";
+import { useGroundText } from "../../../lib/ground";
 import { toStyle } from "../../../adapter/to-style";
 import { HIDDEN } from "../../../lib/a11y";
 import type { NativeViewExtras } from "../../../lib/native-extras";
@@ -15,6 +16,7 @@ export type RadioGroupBaseProps = RadioGroupOwnProps & NativeViewExtras & { reci
  */
 export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGroupBaseProps) {
   const g = useRadioGroup(p);
+  const ground = useGroundText();
   const base = { pressed: false, reducedMotion: false, invalid: g.isInvalid, disabled: g.isDisabled };
   const style = (slot: RadioGroupRecipe[keyof RadioGroupRecipe], more: { horizontal?: boolean; checked?: boolean; disabled?: boolean } = {}) => toStyle(slot, { ...base, ...more });
   const error = g.isInvalid ? g.errorText(p.errorMessage) : undefined;
@@ -44,7 +46,7 @@ export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGrou
           {/* Text colour does not inherit across Views, so the dot takes the colour the selected circle sets. */}
           {checked ? <View testID={id("dot", o.value)} style={[style(recipe.dot).container, { backgroundColor: circle.label.color }]} /> : null}
         </View>
-        <Text style={style(recipe.optionLabel).label}>{o.label}</Text>
+        <Text style={[ground, style(recipe.optionLabel).label]}>{o.label}</Text>
       </Pressable>
     );
   };

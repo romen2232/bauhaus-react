@@ -22,8 +22,9 @@ describe("switch recipes", () => {
     }
   });
 
-  it.each(looks)("%s never styles an error message in red text and dims when disabled", (_look, recipe) => {
-    expect(recipe().error.box.fg).toBe("ink");
+  it.each(looks)("%s never styles an error message in red text and dims when disabled", (look, recipe) => {
+    // Soft sets no colour: the message takes the ground's.
+    expect(recipe().error.box.fg).toBe(look === "soft" ? undefined : "ink");
     expect(recipe().button.group).toBe(true);
     expect(recipe().button.on?.disabled?.opacity).toBe(50);
   });
