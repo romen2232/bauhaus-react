@@ -1,11 +1,13 @@
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { NO_DOWNLOADS } from "./scripts/npm-downloads.ts";
 
 const siteDir = import.meta.dirname;
 
 export default defineConfig({
   root: siteDir,
+  define: { __NPM_DOWNLOADS__: JSON.stringify(NO_DOWNLOADS) },
   plugins: [react()],
   resolve: { alias: { "bauhaus-react": resolve(siteDir, "../packages/react/src/index.ts") } },
   test: {

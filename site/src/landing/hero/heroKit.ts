@@ -6,9 +6,6 @@ import {
   CardPlayful,
   CardSoft,
   CardSwiss,
-  SparklinePlayful,
-  SparklineSoft,
-  SparklineSwiss,
   ToastRegionPlayful,
   ToastRegionSoft,
   ToastRegionSwiss,
@@ -18,7 +15,6 @@ import type { Look, SingleLook } from "../../look/LookContext";
 
 export type HeroKit = {
   Card: ComponentType<{ header?: ReactNode; children?: ReactNode; className?: string }>;
-  Sparkline: ComponentType<{ title: string; data: { label: string; value: number }[]; hideTitle?: boolean; className?: string }>;
   ToastRegion: ComponentType<{
     queue?: ToastQueueHandle;
     placement?: "bottom-end" | "bottom" | "top-end" | "top";
@@ -36,19 +32,16 @@ export function heroLook(look: Look): SingleLook {
 export const HERO_KIT: Record<SingleLook, HeroKit> = {
   playful: {
     Card: CardPlayful,
-    Sparkline: SparklinePlayful,
     ToastRegion: ToastRegionPlayful,
     Button: ButtonPlayful as HeroKit["Button"],
   },
   swiss: {
     Card: CardSwiss,
-    Sparkline: SparklineSwiss,
     ToastRegion: ToastRegionSwiss,
     Button: ButtonSwiss as HeroKit["Button"],
   },
   soft: {
     Card: CardSoft,
-    Sparkline: SparklineSoft,
     ToastRegion: ToastRegionSoft,
     Button: ButtonSoft as HeroKit["Button"],
   },
