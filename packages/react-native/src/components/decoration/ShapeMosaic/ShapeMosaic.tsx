@@ -2,10 +2,10 @@ import type { ShapeMosaicOwnProps } from "@bauhaus/core";
 import { HEX } from "@bauhaus/tokens";
 import { View } from "react-native";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { Shape } from "../Shape/Shape";
 
-export type ShapeMosaicProps = ShapeMosaicOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type ShapeMosaicProps = ShapeMosaicOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Edge-to-edge grid of shape tiles. Decorative. */
 export function ShapeMosaic({ cols, tiles, style, testID, ref }: ShapeMosaicProps) {

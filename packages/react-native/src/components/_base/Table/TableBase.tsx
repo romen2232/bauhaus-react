@@ -14,7 +14,7 @@ export type TableBaseProps<T> = TableOwnProps<T> &
   TableRowActions<T> &
   NativeViewExtras & {
     recipe: TableRecipe;
-    /** The scroll wrapper. */
+    /** The horizontal scroll wrapper. */
     ref?: ViewRef;
   };
 

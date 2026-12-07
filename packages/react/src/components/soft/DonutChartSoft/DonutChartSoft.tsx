@@ -6,7 +6,7 @@ import { CHART_CLASSES } from "../../../lib/chartClasses.js";
 import type { SoftTone } from "../../../lib/palette.js";
 
 export type DonutChartSoftProps = DonutChartProps & {
-  /** Tone of the highlighted slice. */
+  /** Tone of the highlighted slice. Without `highlight` every slice stays a charcoal tint and the tone is unused. */
   tone?: SoftTone;
 };
 

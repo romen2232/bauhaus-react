@@ -5,9 +5,9 @@ import { text } from "@bauhaus/tokens";
 import { Text, View } from "react-native";
 import { familyOf } from "../../../adapter/style-map";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 
-export type RibbonProps = RibbonOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type RibbonProps = RibbonOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Diagonal band of repeated text across its parent (Courageously, constructivist gesture). Decorative; at least 96px high, size it with `style`. */
 export function Ribbon({ text: label, angle = -12, color = "red", style, testID, ref }: RibbonProps) {

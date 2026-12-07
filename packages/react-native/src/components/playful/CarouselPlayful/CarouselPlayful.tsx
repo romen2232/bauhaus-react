@@ -1,10 +1,10 @@
 import { CAROUSEL_GLYPH, carouselPlayfulRecipe } from "@bauhaus/core";
 import type { CarouselOwnProps } from "@bauhaus/core";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { CarouselBase } from "../../_base/Carousel/CarouselBase";
 import { IconButtonPlayful } from "../IconButtonPlayful/IconButtonPlayful";
 
-export type CarouselPlayfulProps = CarouselOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type CarouselPlayfulProps = CarouselOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Playful slide carousel with a paged swipe, round arrows and an index + progress pager. */
 export function CarouselPlayful(props: CarouselPlayfulProps) {

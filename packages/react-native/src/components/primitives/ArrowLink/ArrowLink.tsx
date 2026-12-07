@@ -1,14 +1,13 @@
 import { arrowLinkRecipe } from "@bauhaus/core";
 import type { ArrowLinkDirection, ArrowLinkOwnProps, ArrowLinkSize } from "@bauhaus/core";
-import type { GestureResponderEvent } from "react-native";
 import { TextLinkBase } from "../../_base/TextLink/TextLinkBase";
 import { useIsWide } from "../../../lib/use-is-wide";
-import type { NativeTextExtras } from "../../../lib/native-extras";
+import type { NativeTextExtras, NativeLinkExtras } from "../../../lib/native-extras";
 import { inlineText } from "../../../lib/inline-text";
 
 export type { ArrowLinkDirection, ArrowLinkSize };
 export type ArrowLinkProps = ArrowLinkOwnProps &
-  NativeTextExtras & { onPress?: (e: GestureResponderEvent) => void; accessibilityLabel?: string };
+  NativeTextExtras & NativeLinkExtras;
 
 /** Inline link with a directional arrow. The hero size steps up at the `md` width. */
 export function ArrowLink({ direction = "right", size = "md", ...rest }: ArrowLinkProps) {

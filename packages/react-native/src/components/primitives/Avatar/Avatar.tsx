@@ -5,7 +5,11 @@ import { HIDDEN, imageA11y } from "../../../lib/a11y";
 import type { NativeViewExtras } from "../../../lib/native-extras";
 
 export type { AvatarRings, AvatarSize };
-export type AvatarProps = AvatarOwnProps & { src: string } & NativeViewExtras;
+export type AvatarProps = AvatarOwnProps &
+  NativeViewExtras & {
+    /** URL of the portrait image. */
+    src: string;
+  };
 
 const SIZES: Record<AvatarSize, number> = { sm: space(10), md: space(16), lg: space(32) };
 

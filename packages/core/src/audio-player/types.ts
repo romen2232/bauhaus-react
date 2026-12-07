@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Recipe } from "../recipe/types.ts";
 
 export type AudioPlayerOwnProps = {
+  /** URL of the audio file. */
   src: string;
   /** Track title; names the play/pause button ("Play {title}"). */
   title: string;

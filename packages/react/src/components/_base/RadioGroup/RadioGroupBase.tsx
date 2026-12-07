@@ -17,6 +17,7 @@ export type RadioGroupBaseClasses = FieldClassSet & {
 export type { RadioOption };
 
 export type RadioGroupBaseProps = RadioGroupOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The root element (the radio group). */
   ref?: Ref<HTMLDivElement>;

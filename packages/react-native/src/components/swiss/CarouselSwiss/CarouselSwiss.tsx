@@ -1,10 +1,10 @@
 import { CAROUSEL_GLYPH, carouselSwissRecipe } from "@bauhaus/core";
 import type { CarouselOwnProps } from "@bauhaus/core";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { CarouselBase } from "../../_base/Carousel/CarouselBase";
 import { IconButtonSwiss } from "../IconButtonSwiss/IconButtonSwiss";
 
-export type CarouselSwissProps = CarouselOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type CarouselSwissProps = CarouselOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Swiss slide carousel with a paged swipe, square arrows and an index + progress pager. */
 export function CarouselSwiss(props: CarouselSwissProps) {

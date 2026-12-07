@@ -4,7 +4,10 @@ import { LineChartBase, type LineChartProps } from "../../_base/LineChart/LineCh
 import { chartFrameStyles } from "../../_base/ChartFrame/ChartFrame";
 
 export type LineChartPlayfulProps = LineChartProps & {
-  /** Series tones, cycled by position. Defaults to red, blue, yellow. */
+  /**
+   * Series tones, cycled by position. Defaults to red, blue, yellow.
+   * @default ["red", "blue", "yellow"]
+   */
   tones?: FillColor[];
   /** @deprecated Renamed to `tones` in 1.0. */
   colors?: never;

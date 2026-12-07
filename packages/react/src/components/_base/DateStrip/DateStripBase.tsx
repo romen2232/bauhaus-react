@@ -9,6 +9,7 @@ import { cn } from "../../../lib/cn.js";
 export type DateStripBaseClasses = { root: string; day: string; weekday: string; number: string };
 
 export type DateStripBaseProps = DateStripOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The radio group element. */
   ref?: Ref<HTMLDivElement>;

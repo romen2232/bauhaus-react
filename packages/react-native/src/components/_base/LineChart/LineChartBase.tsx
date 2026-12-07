@@ -5,11 +5,11 @@ import { Text, View } from "react-native";
 import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
 import { toSvgProps } from "../../../adapter/to-svg-props";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { ChartFrame, type ChartFrameStyles } from "../ChartFrame/ChartFrame";
 import { ChartLine, ChartText, useTapTooltip } from "../ChartFrame/parts";
 
-export type LineChartProps = LineChartOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type LineChartProps = LineChartOwnProps & NativeViewExtras & NativeRefExtras;
 
 export type LineChartBaseProps = LineChartProps & {
   frame: ChartFrameStyles;

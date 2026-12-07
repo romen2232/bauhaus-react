@@ -3,7 +3,10 @@ import type { Recipe } from "../recipe/types.ts";
 import type { ToggleOwnProps } from "../toggle/types.ts";
 
 export type CheckboxOwnProps = ToggleOwnProps & {
-  /** Shows a dash; it is visual and does not change `isSelected`. */
+  /**
+   * Shows a dash; it is visual and does not change `isSelected`.
+   * @default false
+   */
   isIndeterminate?: boolean;
 };
 

@@ -2,6 +2,7 @@ import type { SvgMark } from "../svg-mark.ts";
 import type { ChartDatum, CommonChartOwnProps } from "../types.ts";
 
 export type DonutChartOwnProps = CommonChartOwnProps & {
+  /** One slice per `ChartDatum`, clockwise. Negative values count as 0; beyond the look's limit (6, Swiss 3) the smallest are grouped into "Other". */
   data: ChartDatum[];
   /** Label of the slice to highlight (the first match among the slices drawn). */
   highlight?: string;

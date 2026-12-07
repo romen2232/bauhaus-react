@@ -1,10 +1,9 @@
 import type { WordmarkOwnProps } from "@bauhaus/core";
 import { color, font, tracking } from "@bauhaus/tokens";
-import type { ReactNode } from "react";
 import { Text, useWindowDimensions } from "react-native";
-import type { NativeTextExtras } from "../../../lib/native-extras";
+import type { NativeTextExtras, NativeChildren } from "../../../lib/native-extras";
 
-export type WordmarkProps = WordmarkOwnProps & NativeTextExtras & { children?: ReactNode };
+export type WordmarkProps = WordmarkOwnProps & NativeTextExtras & NativeChildren;
 
 /** Giant word at 18% of the window width. Static on native: no scroll shrink, no sticky. */
 export function Wordmark({ as = "h1", style, testID, children }: WordmarkProps) {

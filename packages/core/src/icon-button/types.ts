@@ -6,8 +6,8 @@ export type IconButtonSize = "sm" | "md" | "lg";
 export type IconButtonOwnProps = ButtonOwnProps & {
   /** Required: icon-only buttons have no visible text. */
   "aria-label": string;
-  /** Soft renders `outline` as a sand fill: that look has no borders. */
+  /** `solid` fills the circle and `outline` is the quieter one. Soft renders `outline` as a sand fill: that look has no borders. */
   variant?: IconButtonVariant;
-  /** `lg` is the floating action button size. */
+  /** Diameter of the circle; `lg` is the floating action button size. */
   size?: IconButtonSize;
 };

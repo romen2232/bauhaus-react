@@ -1,18 +1,10 @@
 "use client";
-import { sparklineLayout } from "@bauhaus/core";
+import { sparklineLayout, type SparklineOwnProps } from "@bauhaus/core";
 import { formatNumber } from "../../../lib/chart.js";
 import type { ChartLookClasses } from "../../../lib/chartClasses.js";
-import type { ChartDatum } from "../../../lib/chartTypes.js";
 import { ChartFrame, type CommonChartProps } from "../ChartFrame/ChartFrame.js";
 
-export type SparklineProps = Pick<
-  CommonChartProps,
-  "title" | "hideTitle" | "height" | "formatValue" | "className" | "ref"
-> & {
-  data: ChartDatum[];
-  /** Label of the point that carries the dot. Defaults to the last point. */
-  highlight?: string;
-};
+export type SparklineProps = SparklineOwnProps & Pick<CommonChartProps, "className" | "ref">;
 
 export type SparklineClasses = Pick<ChartLookClasses, "root" | "caption" | "plot"> & {
   line: string;

@@ -17,6 +17,7 @@ export type CarouselBaseProps = CarouselOwnProps &
     renderButton: (props: CarouselButtonProps) => ReactNode;
     /** Style of the progress rule inside the pager (Swiss draws a hairline). */
     progressStyle?: object;
+    /** The carousel's root `View`. */
     ref?: ViewRef;
   };
 

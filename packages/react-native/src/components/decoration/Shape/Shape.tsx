@@ -6,11 +6,11 @@ import { View, type LayoutChangeEvent } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { useLoop } from "../../../lib/use-loop";
 import { PatternFill } from "../_shared/PatternFill";
 
-export type ShapeProps = ShapeOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type ShapeProps = ShapeOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** Bauhaus primitive shape. Fills its parent; size it with `style`. */
 export function Shape({ kind, color = "red", rotate = 0, spin = false, fill = "solid", pattern = "hatch-vertical", style, testID, ref }: ShapeProps) {

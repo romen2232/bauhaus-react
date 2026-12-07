@@ -4,10 +4,10 @@ import { HEX } from "@bauhaus/tokens";
 import { View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion } from "react-native-reanimated";
 import { HIDDEN } from "../../../lib/a11y";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { useLoop } from "../../../lib/use-loop";
 
-export type KineticRuleProps = KineticRuleOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type KineticRuleProps = KineticRuleOwnProps & NativeViewExtras & NativeRefExtras;
 
 /** 0 to 1 and back inside one loop, like the `bh-grow` and `bh-slide` keyframes (0% and 100% equal, 50% the far end). */
 const forthAndBack = (p: number) => {

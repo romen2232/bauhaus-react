@@ -10,6 +10,7 @@ import { FieldDescription, FieldLabel, FieldMessage, isEmpty, type FieldClassSet
 export type CheckboxBaseClasses = FieldClassSet & { button: string; box: string; indicator: string; optionLabel: string };
 
 export type CheckboxBaseProps = CheckboxOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;

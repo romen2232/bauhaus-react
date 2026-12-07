@@ -1,4 +1,5 @@
-import type { PropDoc } from "../../scripts/extract-props.ts";
+import { Fragment } from "react";
+import type { PropDoc, ShapeDoc } from "../../scripts/extract-props.ts";
 import { useLook } from "../look/LookContext";
 import propsJson from "../generated/props.json";
 
@@ -8,7 +9,47 @@ export function propsFor(exportName: string): PropDoc[] {
   return PROPS[exportName] ?? [];
 }
 
-/** Props generated from the library's TypeScript types at build time. Inherited DOM props are one line. */
+/** TSDoc marks identifiers with backticks; show those as inline code. */
+function Notes({ text }: { text: string }) {
+  return text.split("`").map((part, i) =>
+    i % 2 === 1 ? (
+      <code key={i} className="font-bh-mono text-xs">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
+/** The fields of an object type a prop accepts, listed under the prop that takes it. */
+function ShapeTable({ shape }: { shape: ShapeDoc }) {
+  return (
+    <table aria-label={`${shape.name} fields`} className="w-full border-collapse text-left">
+      <caption aria-hidden="true" className="pb-1 text-left font-bh-mono text-xs uppercase tracking-[0.1em]">
+        {shape.name} fields
+      </caption>
+      <tbody>
+        {shape.fields.map((f) => (
+          <tr key={f.name} className="border-t border-bh-rule align-top">
+            <th scope="row" className="py-1 pr-4 font-bh-mono font-normal">{f.name}</th>
+            <td className="max-w-xs break-words py-1 pr-4 font-bh-mono text-xs text-bh-charcoal">{f.type}</td>
+            <td className="py-1 pr-4 font-bh-mono text-xs">{f.defaultValue ?? "—"}</td>
+            <td className="py-1 text-bh-charcoal">
+              {f.required && <span className="mr-2 font-bh-mono text-xs uppercase">required</span>}
+              <Notes text={f.description} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/**
+ * Props generated from the library's TypeScript types at build time, with the fields of object and
+ * item types spelled out under their prop. Inherited DOM props are one line.
+ */
 export function PropsTable({ docs }: { docs: PropDoc[] }) {
   const { look } = useLook();
   const own = docs.filter((d): d is Extract<PropDoc, { inherited: false }> => !d.inherited);
@@ -26,15 +67,28 @@ export function PropsTable({ docs }: { docs: PropDoc[] }) {
         </thead>
         <tbody>
           {own.map((d) => (
-            <tr key={d.name} className="border-b border-bh-rule align-top">
-              <td className="py-2 pr-4 font-bh-mono">{d.name}</td>
-              <td className="max-w-xs break-words py-2 pr-4 font-bh-mono text-xs text-bh-charcoal">{d.type}</td>
-              <td className="py-2 pr-4 font-bh-mono text-xs">{d.defaultValue ?? "—"}</td>
-              <td className="py-2 text-bh-charcoal">
-                {d.required && <span className="mr-2 font-bh-mono text-xs uppercase">required</span>}
-                {d.description}
-              </td>
-            </tr>
+            <Fragment key={d.name}>
+              <tr className={`align-top ${d.shapes ? "" : "border-b border-bh-rule"}`}>
+                <td className="py-2 pr-4 font-bh-mono">{d.name}</td>
+                <td className="max-w-xs break-words py-2 pr-4 font-bh-mono text-xs text-bh-charcoal">{d.type}</td>
+                <td className="py-2 pr-4 font-bh-mono text-xs">{d.defaultValue ?? "—"}</td>
+                <td className="py-2 text-bh-charcoal">
+                  {d.required && <span className="mr-2 font-bh-mono text-xs uppercase">required</span>}
+                  <Notes text={d.description} />
+                </td>
+              </tr>
+              {d.shapes && (
+                <tr className="border-b border-bh-rule">
+                  <td colSpan={4} className="pb-3 pl-4">
+                    <div className="flex flex-col gap-4 border-l-2 border-bh-rule pl-4">
+                      {d.shapes.map((shape) => (
+                        <ShapeTable key={shape.name} shape={shape} />
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>

@@ -6,15 +6,25 @@ export type DateStripOwnProps = {
   label: string;
   /** First day shown. */
   start: CalendarDate;
-  /** Number of consecutive days shown. Default 7. */
+  /**
+   * Number of consecutive days shown.
+   * @default 7
+   */
   days?: number;
   /** Controlled selection; `null` means nothing selected. */
   value?: CalendarDate | null;
+  /** Day selected at first when uncontrolled. */
   defaultValue?: CalendarDate;
+  /** Called with the day the user selects. */
   onChange?: (date: CalendarDate) => void;
+  /** Earliest selectable day; days before it are shown disabled. */
   minValue?: CalendarDate;
+  /** Latest selectable day; days after it are shown disabled. */
   maxValue?: CalendarDate;
-  /** BCP 47 locale for weekday names and accessible labels. Default "en-US". */
+  /**
+   * BCP 47 locale for weekday names and accessible labels.
+   * @default "en-US"
+   */
   locale?: string;
 };
 

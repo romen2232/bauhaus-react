@@ -17,6 +17,7 @@ export type AudioPlayerBaseClasses = {
 export type AudioPlayerBaseProps = Pick<AudioPlayerOwnProps, "src" | "title" | "children" | "renderTime" | "onPlayingChange" | "onSeek" | "playing" | "currentTime" | "duration"> & {
   /** The underlying `<audio>` element. */
   ref?: Ref<HTMLAudioElement>;
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   classes: AudioPlayerBaseClasses;
 };

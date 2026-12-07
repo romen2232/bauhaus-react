@@ -8,15 +8,31 @@ import { toStyle } from "../../../adapter/to-style";
 import { HIDDEN } from "../../../lib/a11y";
 import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
 
+/** Native-only props of the toast regions. */
+export type ToastNativeExtras = {
+  /** Distance in px to keep from the screen edges, typically the safe-area insets of the notch and home indicator. */
+  insets?: {
+    /**
+     * Space above toasts placed at the top.
+     * @default 0
+     */
+    top?: number;
+    /**
+     * Space below toasts placed at the bottom.
+     * @default 0
+     */
+    bottom?: number;
+  };
+  /** The region `View` that holds the toasts. */
+  ref?: ViewRef;
+};
+
 export type ToastBaseProps = ToastRegionOwnProps &
-  NativeViewExtras & {
+  NativeViewExtras &
+  ToastNativeExtras & {
     /** The recipe for one toast: Playful reads its `color`, Soft its `tone`. */
     recipeFor: (content: ToastContentValue) => ToastRecipe;
     look: keyof typeof OVERLAY_MOTION;
-    /** Safe-area distances the app passes in: the library takes no safe-area dependency. Default `{ top: 0, bottom: 0 }`. */
-    insets?: { top?: number; bottom?: number };
-    /** The region `View`. */
-    ref?: ViewRef;
   };
 
 const rest = { pressed: false, reducedMotion: false };

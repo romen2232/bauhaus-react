@@ -1,16 +1,33 @@
 import type { FieldCommonProps, FieldSlotRecipes, ValidationError } from "../field/types.ts";
 import type { Recipe, SlotRecipe } from "../recipe/types.ts";
 
-export type SelectItem = { id: string; label: string; isDisabled?: boolean };
+export type SelectItem = {
+  /** Unique key of the option. This is what `selectedKey` and `onSelectionChange` use. */
+  id: string;
+  /** Text shown in the list and, once chosen, on the trigger. */
+  label: string;
+  /**
+   * The option is listed but cannot be chosen.
+   * @default false
+   */
+  isDisabled?: boolean;
+};
 
 export type SelectOwnProps = FieldCommonProps & {
+  /** The options, in list order. Each is a `SelectItem`. An empty array shows "No options" when opened. */
   items: SelectItem[];
   /** Controlled key. A key that matches no item shows the placeholder. */
   selectedKey?: string | null;
+  /** `id` of the option selected at first when uncontrolled. Without it the placeholder shows. */
   defaultSelectedKey?: string | null;
+  /** Called with the `id` of the option the user picks. */
   onSelectionChange?: (key: string | null) => void;
-  /** Shown while nothing is selected. Defaults to "Select an option". */
+  /**
+   * Shown while nothing is selected.
+   * @default "Select an option"
+   */
   placeholder?: string;
+  /** Custom check run on the selected `id` (`null` when nothing is selected). Return an error message to mark the field invalid. */
   validate?: (key: string | null) => ValidationError | true | null | undefined;
 };
 

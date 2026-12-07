@@ -1,3 +1,4 @@
+import type { ProjectCardSwissOwnProps } from "@bauhaus/core";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../../lib/cn.js";
 
@@ -10,21 +11,12 @@ export type ProjectCardBaseClasses = {
   arrow: string;
 };
 
-export type ProjectCardBaseProps = Omit<ComponentProps<"a">, "title" | "media"> & {
-  href: string;
-  /** Giant drop-cap letter (decorative). */
-  initial: string;
-  title: string;
-  description?: ReactNode;
-  /** A look's Tag element, rendered as given. */
-  tag?: ReactNode;
-  /** Illustration or image (decorative). */
-  media?: ReactNode;
-  headingLevel?: 2 | 3;
-  /** Derive the link name from visible content instead of the title alone. */
-  includeVisibleTextInName?: boolean;
-  classes: ProjectCardBaseClasses;
-};
+export type ProjectCardBaseProps = Omit<ComponentProps<"a">, "title" | "media"> &
+  Pick<ProjectCardSwissOwnProps, "href" | "initial" | "title" | "description" | "media" | "headingLevel" | "includeVisibleTextInName"> & {
+    /** A look's Tag element, rendered as given. */
+    tag?: ReactNode;
+    classes: ProjectCardBaseClasses;
+  };
 
 /** Internal: a card that is one link, named by its title. */
 export function ProjectCardBase({

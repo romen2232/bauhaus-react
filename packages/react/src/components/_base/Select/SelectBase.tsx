@@ -36,6 +36,7 @@ export type SelectBaseClasses = FieldClassSet & {
 export type SelectBaseItem = SelectItem;
 
 export type SelectBaseProps = SelectOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The root element. */
   ref?: Ref<HTMLDivElement>;

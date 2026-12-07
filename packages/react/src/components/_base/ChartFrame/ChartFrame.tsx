@@ -2,7 +2,7 @@
 import { useId, useRef, type ReactNode, type Ref } from "react";
 import { cn } from "../../../lib/cn.js";
 import type { ChartLookClasses } from "../../../lib/chartClasses.js";
-import type { ChartTable, ChartTooltip } from "@bauhaus/core";
+import type { ChartTable, ChartTooltip, CommonChartOwnProps } from "@bauhaus/core";
 import { useMeasuredWidth } from "./useMeasuredWidth.js";
 
 /** The first cell of each row is its row header. */
@@ -12,13 +12,8 @@ export type { ChartTable };
 export type ChartTooltipState = ChartTooltip;
 
 /** Public props every chart shares; each base narrows the `height` default. */
-export type CommonChartProps = {
-  /** Required: names the figure. Shown as a caption unless `hideTitle`. */
-  title: string;
-  hideTitle?: boolean;
-  height?: number;
-  showValues?: boolean;
-  formatValue?: (n: number) => string;
+export type CommonChartProps = CommonChartOwnProps & {
+  /** Extra classes for the `<figure>`, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The `<figure>` element. */
   ref?: Ref<HTMLElement>;

@@ -10,14 +10,19 @@ import { labelChildren } from "../../../lib/label-children";
 import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
 import { NativeOverlay } from "../Overlay";
 
+/** Native-only props of the modals. */
+export type ModalNativeExtras = {
+  /** Extra layout style of the animated panel, merged after the max width set by `size`. */
+  panelStyle?: StyleProp<ViewStyle>;
+  /** The dialog panel's visual container. */
+  ref?: ViewRef;
+};
+
 export type ModalBaseProps = ModalOwnProps &
-  NativeViewExtras & {
+  NativeViewExtras &
+  ModalNativeExtras & {
     recipe: ModalRecipe;
     look: keyof typeof OVERLAY_MOTION;
-    /** Layout of the animated panel (the max width is set here). */
-    panelStyle?: StyleProp<ViewStyle>;
-    /** The panel's visual container. */
-    ref?: ViewRef;
   };
 
 const rest = { pressed: false, reducedMotion: false };

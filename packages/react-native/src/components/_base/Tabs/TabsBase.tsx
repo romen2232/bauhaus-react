@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { toStyle } from "../../../adapter/to-style";
 import { labelChildren } from "../../../lib/label-children";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 
-export type TabsBaseProps = TabsOwnProps & NativeViewExtras & { recipe: TabsRecipe; ref?: ViewRef };
+export type TabsBaseProps = TabsOwnProps & NativeViewExtras & NativeRefExtras & { recipe: TabsRecipe };
 
 type TabButtonProps = { recipe: TabsRecipe; item: TabItem; selected: boolean; onPress: () => void; testID?: string };
 

@@ -11,14 +11,31 @@ export type ValidationError = string | string[];
 export type FieldCommonProps = {
   /** Visible label. Every field has one. */
   label: ReactNode;
-  /** Visually hides the label; it stays the accessible name. */
+  /**
+   * Visually hides the label; it stays the accessible name.
+   * @default false
+   */
   hideLabel?: boolean;
+  /** Help text under the label, linked to the control for screen readers. */
   description?: ReactNode;
+  /** Shown while the field is invalid, in place of the built-in validation message. A function receives the validation result. */
   errorMessage?: ReactNode | ((v: ValidationResult) => ReactNode);
+  /**
+   * Marks the label as required and announces it. An empty field is only reported as invalid on web with `validationBehavior="native"`; otherwise check it yourself or with `validate`.
+   * @default false
+   */
   isRequired?: boolean;
+  /** Forces the invalid state, for errors you detect yourself (a server response, say). Leave it unset to let `validate` decide. */
   isInvalid?: boolean;
+  /**
+   * Greys the field out, blocks input and removes it from the tab order.
+   * @default false
+   */
   isDisabled?: boolean;
-  /** Native accepts it and treats `"native"` like `"aria"`: there is no form to block. */
+  /**
+   * `"aria"` only marks the field invalid; `"native"` also blocks form submission on web. Native accepts it and treats `"native"` like `"aria"`: there is no form to block.
+   * @default "aria"
+   */
   validationBehavior?: "aria" | "native";
   /** Web: posted with the form. Native: accepted, no effect. */
   name?: string;

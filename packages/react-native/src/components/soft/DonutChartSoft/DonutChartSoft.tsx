@@ -4,7 +4,7 @@ import { DonutChartBase, type DonutChartProps } from "../../_base/DonutChart/Don
 import { chartFrameStyles } from "../../_base/ChartFrame/ChartFrame";
 
 export type DonutChartSoftProps = DonutChartProps & {
-  /** Tone of the highlighted slice. */
+  /** Tone of the highlighted slice. Without `highlight` every slice stays a charcoal tint and the tone is unused. */
   tone?: SoftTone;
 };
 

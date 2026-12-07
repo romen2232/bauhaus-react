@@ -6,11 +6,11 @@ import { useReducedMotion } from "react-native-reanimated";
 import { toStyle } from "../../../adapter/to-style";
 import { HIDDEN } from "../../../lib/a11y";
 import { labelChildren } from "../../../lib/label-children";
-import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeRefExtras } from "../../../lib/native-extras";
 import { Scrubber } from "./Scrubber";
 
 /** `src` and `children` are accepted so the props match web, but native has no audio engine: they have no effect. */
-export type AudioPlayerProps = AudioPlayerOwnProps & NativeViewExtras & { ref?: ViewRef };
+export type AudioPlayerProps = AudioPlayerOwnProps & NativeViewExtras & NativeRefExtras;
 
 export type AudioPlayerBaseProps = AudioPlayerProps & {
   recipe: AudioPlayerRecipe;

@@ -24,6 +24,7 @@ export type ToastBaseClasses = {
 };
 
 export type ToastBaseProps = ToastRegionOwnProps & {
+  /** Extra classes for the root element, merged after the look's own so conflicting Tailwind utilities win. */
   className?: string;
   /** The region element. */
   ref?: Ref<HTMLDivElement>;

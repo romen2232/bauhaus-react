@@ -1,12 +1,11 @@
 import type { SectionLabelOwnProps } from "@bauhaus/core";
 import { color, font, text, tracking } from "@bauhaus/tokens";
-import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import type { TextStyle } from "react-native";
 import { labelChildren } from "../../../lib/label-children";
-import type { NativeViewExtras } from "../../../lib/native-extras";
+import type { NativeViewExtras, NativeChildren } from "../../../lib/native-extras";
 
-export type SectionLabelProps = SectionLabelOwnProps & NativeViewExtras & { children?: ReactNode };
+export type SectionLabelProps = SectionLabelOwnProps & NativeViewExtras & NativeChildren;
 
 const label: TextStyle = {
   fontFamily: font.body.native.normal,

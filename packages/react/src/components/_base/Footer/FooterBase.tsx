@@ -1,11 +1,10 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { FooterOwnProps } from "@bauhaus/core";
+import type { ComponentProps } from "react";
 import { cn } from "../../../lib/cn.js";
 
 export type FooterBaseClasses = { root: string; grid: string; column: string; bottom: string };
 
-export type FooterBaseProps = ComponentProps<"footer"> & {
-  columns: ReactNode[];
-  bottom?: ReactNode;
+export type FooterBaseProps = ComponentProps<"footer"> & FooterOwnProps & {
   /** `grid` carries any column-count class; skins pick it from a static map. */
   classes: FooterBaseClasses;
 };
