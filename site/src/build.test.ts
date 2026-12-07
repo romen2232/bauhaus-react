@@ -32,4 +32,20 @@ describe("static build", () => {
     expect(assets.some((f) => f.endsWith(".css"))).toBe(true);
     expect(assets.some((f) => f.endsWith(".js"))).toBe(true);
   });
+
+  test("index.html carries the page metadata", () => {
+    const html = readFileSync(resolve(DIST, "index.html"), "utf8");
+    expect(html).toMatch(/<meta\s+name="description"\s+content="[^"]{40,}"/);
+    expect(html).toMatch(/<meta\s+name="theme-color"\s+content="#f4efe6"/i);
+    expect(html).toMatch(/<meta\s+property="og:title"\s+content="[^"]+"/);
+    expect(html).toMatch(/<meta\s+property="og:description"\s+content="[^"]{40,}"/);
+  });
+
+  test("the favicon href comes from the Vite base, not a hard-coded path", () => {
+    const source = readFileSync(resolve(REPO, "site/index.html"), "utf8");
+    expect(source).not.toContain("/bauhaus-react/");
+    expect(source).toContain("%BASE_URL%favicon.svg");
+    const html = readFileSync(resolve(DIST, "index.html"), "utf8");
+    expect(html).toContain('href="/bauhaus-react/favicon.svg"');
+  });
 });

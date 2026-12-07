@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 import { LookProvider } from "../look/LookContext";
-import { SiteHeader } from "./SiteHeader";
+import { GITHUB, SiteHeader } from "./SiteHeader";
 
 /** Root layout: look state, header, page outlet, footer. */
 export function SiteLayout() {
@@ -12,7 +12,10 @@ export function SiteLayout() {
           <Outlet />
         </main>
         <footer className="border-t border-bh-rule px-4 py-6 font-bh-grotesk text-sm text-bh-muted-text md:px-8">
-          bauhaus-react · MIT licensed
+          bauhaus-react · MIT licensed ·{" "}
+          <a href={GITHUB} className="underline underline-offset-4 hover:text-bh-ink">
+            GitHub
+          </a>
         </footer>
       </div>
     </LookProvider>

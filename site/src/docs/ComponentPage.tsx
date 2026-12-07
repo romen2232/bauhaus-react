@@ -10,6 +10,7 @@ import type { DocEntry, PlaygroundValues } from "./registry/types";
 const SINGLE_LOOKS: readonly SingleLook[] = ["playful", "swiss", "soft"];
 const LABEL: Record<SingleLook, string> = { playful: "Playful", swiss: "Swiss", soft: "Soft" };
 
+const SOFT_BOX = "rounded-bh-soft border-2 p-4";
 const H2 = "font-bh-grotesk text-2xl tracking-[-0.02em] scroll-mt-24";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -26,6 +27,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 /** One component's docs: look rows, playground, generated props, do/don't, accessibility. */
 export function ComponentPage({ entry }: { entry: DocEntry }) {
   const { look } = useLook();
+  const soft = look === "soft";
   const [values, setValues] = useState<PlaygroundValues>(() =>
     Object.fromEntries(entry.controls.map((c) => [c.prop, c.initial])),
   );
@@ -97,7 +99,7 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
           {rows.map((row) => (
             <LookRow key={row.id} row={row} large={large} />
           ))}
-          {unavailable && <p className="border border-bh-rule p-6 text-bh-muted-text">Not available in this look</p>}
+          {unavailable && <p className={`border border-bh-rule p-6 text-bh-muted-text ${look === "soft" ? "rounded-bh-soft" : ""}`}>Not available in this look</p>}
         </div>
 
         {entry.controls.length > 0 && (
@@ -120,12 +122,12 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
         {entry.dos.length + entry.donts.length > 0 && (
           <Section id="do-dont" title="Do / Don't">
             <div className="grid gap-6 md:grid-cols-2">
-              <ul className="flex flex-col gap-3 border-t-4 border-bh-ink pt-3">
+              <ul data-testid="do-list" className={`flex flex-col gap-3 ${soft ? `${SOFT_BOX} border-bh-ink` : "border-t-4 border-bh-ink pt-3"}`}>
                 {entry.dos.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <ul className="flex flex-col gap-3 border-t-4 border-bh-red pt-3">
+              <ul data-testid="dont-list" className={`flex flex-col gap-3 ${soft ? `${SOFT_BOX} border-bh-red` : "border-t-4 border-bh-red pt-3"}`}>
                 {entry.donts.map((t) => (
                   <li key={t}>{t}</li>
                 ))}

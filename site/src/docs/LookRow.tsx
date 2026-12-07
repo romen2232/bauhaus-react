@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import type { SingleLook } from "../look/LookContext";
+import { useLook, type SingleLook } from "../look/LookContext";
+import { surfaceRadius } from "../look/surfaceRadius";
 import { CopyButton } from "../shell/CopyButton";
 
 export type RowSpec = {
@@ -28,14 +29,17 @@ const MARK: Record<SingleLook | "agnostic", string> = { playful: "■", swiss: "
 
 /** One look of a component: live demo on the left, code on the right. */
 export function LookRow({ row, large }: { row: RowSpec; large: boolean }) {
+  const { look } = useLook();
   const key = row.look ?? "agnostic";
+  // The look-agnostic preview follows the view's corner style; looked rows own theirs.
+  const corners = row.look === null ? surfaceRadius(look) : "";
   return (
     <section
       data-testid="look-row"
       aria-label={row.label}
       data-size={large ? "large" : "normal"}
       id={`row-${row.id}`}
-      className={`scroll-mt-24 ${ROOT[key]}`}
+      className={`scroll-mt-24 ${ROOT[key]} ${corners}`}
     >
       <header className="flex items-baseline justify-between gap-4 px-4 py-2 font-bh-mono text-xs uppercase tracking-[0.1em]">
         <span>

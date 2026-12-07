@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { LookProvider } from "../look/LookContext";
@@ -142,4 +142,49 @@ test("on this page follows the selected look", () => {
     "Do / Don't",
     "Accessibility",
   ]);
+});
+
+describe("soft view follows the soft corner rule", () => {
+  const rounded = (el: Element | null) => expect(el?.className).toContain("rounded-bh-soft");
+  const sharp = (el: Element | null) => expect(el?.className).not.toMatch(/rounded-(?!none)/);
+
+  test("playground, props table and do / don't boxes are rounded", () => {
+    renderPage(entry, "?look=soft");
+    rounded(screen.getByTestId("playground"));
+    for (const t of screen.getAllByTestId("props-table")) rounded(t);
+    rounded(screen.getByTestId("do-list"));
+    rounded(screen.getByTestId("dont-list"));
+  });
+
+  test("playground controls render the Soft components in Soft and Swiss ones elsewhere", () => {
+    renderPage(entry, "?look=soft");
+    expect(screen.getByTestId("playground").querySelector(".rounded-bh-soft-sm")).not.toBeNull();
+    cleanup();
+    renderPage(entry, "?look=swiss");
+    expect(screen.getByTestId("playground").querySelector(".rounded-bh-soft-sm")).toBeNull();
+  });
+
+  test("the not-available box is rounded", () => {
+    const { soft: _soft, ...withoutSoft } = entry.looks!;
+    renderPage({ ...entry, looks: withoutSoft }, "?look=soft");
+    rounded(screen.getByText("Not available in this look"));
+  });
+
+  test("the agnostic preview row is rounded", () => {
+    renderPage(agnostic, "?look=soft");
+    rounded(screen.getByTestId("look-row"));
+  });
+
+  test.each(["", "?look=swiss", "?look=playful"])("stays sharp in %s", (search) => {
+    renderPage(entry, search);
+    sharp(screen.getByTestId("playground"));
+    for (const t of screen.getAllByTestId("props-table")) sharp(t);
+    sharp(screen.getByTestId("do-list"));
+    sharp(screen.getByTestId("dont-list"));
+  });
+
+  test("the agnostic preview stays sharp outside Soft", () => {
+    renderPage(agnostic, "?look=swiss");
+    sharp(screen.getByTestId("look-row"));
+  });
 });

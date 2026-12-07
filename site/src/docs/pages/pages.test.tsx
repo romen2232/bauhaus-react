@@ -115,3 +115,86 @@ describe("principles anchors", () => {
     expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById("p5"));
   });
 });
+
+describe("batch-2 docs", () => {
+  test("install step 2 notes the fonts and links to the theme page", () => {
+    renderAt("/docs/getting-started/install");
+    const step2 = screen.getByRole("heading", { name: "2. Add the theme" });
+    const step3 = screen.getByRole("heading", { name: "3. Use a component" });
+    const note = screen.getByText(/fonts/i, { selector: "p" });
+    expect(step2.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(note.compareDocumentPosition(step3) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(note).getByRole("link", { name: /Theme & fonts/ })).toHaveAttribute("href", "/docs/getting-started/theme");
+  });
+
+  test("theme page documents both soft radii and never lists teal or khaki", () => {
+    renderAt("/docs/getting-started/theme");
+    const text = document.body.textContent ?? "";
+    expect(text).toContain("rounded-bh-soft-sm");
+    expect(text).toContain("6px");
+    expect(text).not.toMatch(/teal|khaki/i);
+  });
+
+  test("getting started states the tone / color rule", () => {
+    renderAt("/docs/getting-started/install");
+    expect(document.body.textContent).toMatch(/look components.*tone.*accent.*look-agnostic primitives.*color.*paint/s);
+  });
+});
+
+describe("colour page 1.0 wording", () => {
+  test("pairing is used in Playful and Mix, not everywhere", () => {
+    renderAt("/docs/colour");
+    const text = document.body.textContent ?? "";
+    expect(text).toContain("Playful and Mix");
+    expect(text).toMatch(/Soft and Swiss mosaics are deliberately neutral/);
+    expect(text).not.toContain("on purpose, everywhere");
+  });
+
+  test("extended swatches are a separate group labelled opt-in and Playful only", async () => {
+    renderAt("/docs/colour");
+    const values = (name: string) =>
+      within(screen.getByRole("radiogroup", { name })).getAllByRole("radio").map((r) => (r as HTMLInputElement).value);
+    expect(values("Swatch colour")).toEqual(["red", "yellow", "blue"]);
+    expect(values("Extended — opt-in, Playful only")).toEqual(["pink", "orange", "navy", "sky"]);
+    await userEvent.click(screen.getByRole("radio", { name: "Pink" }));
+    expect(screen.getAllByTestId("swatch").map((x) => x.getAttribute("data-color")!.toLowerCase())).toEqual(Array(4).fill("#ff77a8"));
+    expect(screen.getByRole("radio", { name: "Red" })).not.toBeChecked();
+  });
+
+  test("hex values display in lowercase and the table omits teal and khaki", () => {
+    renderAt("/docs/colour");
+    const table = screen.getByRole("table", { name: "Colour tokens" });
+    for (const cell of within(table).getAllByRole("cell")) {
+      const t = cell.textContent ?? "";
+      if (/^#/.test(t)) expect(t).toBe(t.toLowerCase());
+    }
+    expect(table.textContent).not.toMatch(/teal|khaki/i);
+  });
+
+  test("documents the soft radius tokens", () => {
+    renderAt("/docs/colour");
+    expect(document.body.textContent).toContain("--radius-bh-soft-sm");
+  });
+});
+
+describe("soft view follows the soft corner rule on doc pages", () => {
+  test("code blocks are rounded in Soft and sharp elsewhere", () => {
+    renderAt("/docs/getting-started/install?look=soft");
+    for (const pre of document.querySelectorAll("pre")) expect(pre.className).toContain("rounded-bh-soft");
+  });
+
+  test("code blocks stay sharp in Swiss", () => {
+    renderAt("/docs/getting-started/install?look=swiss");
+    for (const pre of document.querySelectorAll("pre")) expect(pre.className).not.toContain("rounded-bh-soft");
+  });
+
+  test("colour grounds grid and swatches are rounded in Soft, sharp in Swiss", () => {
+    const { unmount } = render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: ["/docs/colour?look=soft"] })} />);
+    expect(screen.getAllByTestId("ground")[0]!.closest("[data-testid='grounds']")?.className).toContain("rounded-bh-soft");
+    for (const s of screen.getAllByTestId("swatch")) expect(s.className).toContain("rounded-bh-soft");
+    unmount();
+    renderAt("/docs/colour?look=swiss");
+    expect(screen.getAllByTestId("ground")[0]!.closest("[data-testid='grounds']")?.className).not.toContain("rounded-bh-soft");
+    for (const s of screen.getAllByTestId("swatch")) expect(s.className).not.toContain("rounded-bh-soft");
+  });
+});

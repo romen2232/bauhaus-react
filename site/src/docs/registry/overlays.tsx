@@ -15,7 +15,7 @@ import {
   type ToastQueueHandle,
 } from "bauhaus-react";
 import type { SingleLook } from "../../look/LookContext";
-import { flag, imports, skins, text, type AnyComponent } from "./helpers";
+import { cap, flag, imports, skins, text, type AnyComponent } from "./helpers";
 import type { DocEntry } from "./types";
 
 const BUTTON: Record<SingleLook, AnyComponent> = { playful: ButtonPlayful, swiss: ButtonSwiss, soft: ButtonSoft };
@@ -51,8 +51,10 @@ export const OVERLAYS: DocEntry[] = [
           </C>
         );
       },
-      (n) =>
-        `${imports(n, "ButtonPlayful")}\n\n<${n}\n  title="Publish project"\n  trigger={<ButtonPlayful>Open modal</ButtonPlayful>}\n  footer={({ close }) => <ButtonPlayful onClick={close}>Close</ButtonPlayful>}\n>\n  Publishing makes the project visible to everyone with the link.\n</${n}>`,
+      (n, look) => {
+        const button = `Button${cap(look)}`;
+        return `${imports(n, button)}\n\n<${n}\n  title="Publish project"\n  trigger={<${button}>Open modal</${button}>}\n  footer={({ close }) => <${button} onClick={close}>Close</${button}>}\n>\n  Publishing makes the project visible to everyone with the link.\n</${n}>`;
+      },
     ),
     controls: [
       { prop: "size", kind: "select", options: ["sm", "md", "lg"], initial: "md" },
@@ -60,7 +62,7 @@ export const OVERLAYS: DocEntry[] = [
     ],
     dos: ["Name the dialog with a short title.", "Put the primary action in the footer."],
     donts: ["Do not open a modal on page load.", "Do not stack modals."],
-    a11y: ["Focus moves in on open, is trapped, and returns to the trigger on close.", "Escape closes it when isDismissable is true. Use role alertdialog for destructive confirmations."],
+    a11y: ["Focus moves in on open, is trapped, and returns to the trigger on close.", "Escape always closes it; isDismissable only controls closing on a scrim click (alertdialog never closes on scrim click).", "Use role alertdialog for destructive confirmations."],
   },
   {
     slug: "toast",
@@ -87,7 +89,7 @@ export const OVERLAYS: DocEntry[] = [
         `${imports(n, "toast")}\n\n// Once, near the root of your app:\n<${n} />\n\n// Anywhere:\ntoast({ title: "Saved", description: "Your draft is safe." });`,
     ),
     controls: [{ prop: "title", kind: "text", initial: "Saved" }],
-    dos: ["Keep the title to a few words.", "Use an action for anything the person might want to undo."],
+    dos: ["Keep the title to a few words.", "Use an action for anything the person might want to undo.", "Pass tone to colour a toast; a tone the look does not know falls back to that look's default."],
     donts: ["Do not put essential information only in a toast: it disappears.", "A toast with an action never auto-dismisses, so do not add one casually."],
     a11y: ["The region is a live region named Notifications; each toast is announced.", "Timers pause on hover and focus."],
   },
