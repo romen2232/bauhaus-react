@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "site:dev": "vite --config site/vite.config.ts",
+    "site:dev": "pnpm site:props && vite --config site/vite.config.ts",
     "site:build": "pnpm site:props && vite build --config site/vite.config.ts",
     "site:preview": "vite preview --config site/vite.config.ts",
     "site:test": "pnpm site:props && vitest run --config site/vitest.config.ts",

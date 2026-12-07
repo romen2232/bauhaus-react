@@ -74,7 +74,7 @@ Fonts are not bundled: see [font setup](packages/react/README.md#fonts).
 With Expo:
 
 ```sh
-npx expo install bauhaus-react-native react-native-svg react-native-reanimated react-native-worklets
+npx expo install bauhaus-react-native react-native-svg react-native-reanimated react-native-worklets expo-font
 ```
 
 In a bare React Native app, install the same packages with your package manager and follow the [Reanimated setup](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/).
