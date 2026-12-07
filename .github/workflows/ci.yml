@@ -4,7 +4,7 @@ on:
   pull_request:
   workflow_call:
   push:
-    branches: ["feat/**", main]
+    branches: ["feat/**"]
 
 permissions:
   contents: read
