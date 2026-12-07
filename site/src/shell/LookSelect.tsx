@@ -16,7 +16,7 @@ export function LookSelect() {
       onSelectionChange={(key) => {
         if (key) setLook(key as Look);
       }}
-      className="w-24 sm:w-36"
+      className="w-[5.25rem] sm:w-36"
     />
   );
 }

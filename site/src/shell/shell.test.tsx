@@ -111,11 +111,66 @@ describe("header and footer", () => {
     );
   });
 
-  test("the wordmark text collapses below sm but keeps the link named", () => {
+  test("the logo link stays named while the package switch shows the package names", () => {
     renderAt("/");
     const home = within(screen.getAllByRole("banner")[0]!).getByRole("link", { name: "bauhaus-react" });
     expect(home).toHaveAttribute("href", "/");
-    expect(within(home).getByText("bauhaus-react").className).toContain("sr-only");
+    expect(within(home).getByText("bauhaus-react").className).toBe("sr-only");
+  });
+
+  test("the Colour link leaves the header below sm and stays in the docs menu", () => {
+    renderAt("/docs/getting-started/install");
+    const inHeader = within(screen.getAllByRole("banner")[0]!).getByRole("link", { name: "Colour" });
+    expect(inHeader.className).toContain("hidden sm:inline");
+    const docsNav = screen.getByRole("navigation", { name: "Documentation" });
+    expect(within(docsNav).getByRole("link", { name: "Colour" })).toHaveAttribute("href", "/docs/colour");
+  });
+});
+
+describe("package switch", () => {
+  const header = () => screen.getAllByRole("banner")[0]!;
+  const group = () => within(header()).getByRole("group", { name: "Package" });
+  const web = () => within(group()).getByRole("button", { name: /^Web/ });
+  const native = () => within(group()).getByRole("button", { name: /^Native/ });
+
+  test("sits right after the logo and starts on bauhaus-react", () => {
+    renderAt("/");
+    const home = within(header()).getByRole("link", { name: "bauhaus-react" });
+    expect(home.nextElementSibling).toBe(group());
+    expect(web()).toHaveAttribute("aria-pressed", "true");
+    expect(native()).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("names both packages in full on wide screens and shortly below lg", () => {
+    renderAt("/");
+    expect(within(web()).getByText("bauhaus-react").className).toContain("hidden lg:inline");
+    expect(within(native()).getByText("bauhaus-react-native").className).toContain("hidden lg:inline");
+    expect(within(native()).getByText("Native").className).toContain("lg:hidden");
+    expect(native()).toHaveAttribute("title", "bauhaus-react-native");
+  });
+
+  test("switches the docs without leaving the page, and remembers the choice", async () => {
+    const router = renderAt("/docs/components/button?look=swiss");
+    await userEvent.click(native());
+    expect(native()).toHaveAttribute("aria-pressed", "true");
+    expect(web()).toHaveAttribute("aria-pressed", "false");
+    expect(router.state.location.pathname).toBe("/docs/components/button");
+    expect(router.state.location.search).toBe("?look=swiss");
+    expect(window.localStorage.getItem("bauhaus-react:platform")).toBe("native");
+  });
+
+  test("opens on the remembered package", () => {
+    window.localStorage.setItem("bauhaus-react:platform", "native");
+    renderAt("/docs/getting-started/install");
+    expect(native()).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("works from the keyboard", async () => {
+    renderAt("/");
+    for (let i = 0; i < 12 && document.activeElement !== native(); i++) await userEvent.tab();
+    expect(native()).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(native()).toHaveAttribute("aria-pressed", "true");
   });
 });
 
