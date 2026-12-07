@@ -46,14 +46,14 @@ describe("README", () => {
   });
 
   it("lists only dev commands that exist", () => {
-    const section = readme.split(/^## Development$/m)[1];
+    const section = readme.split(/^## Contributing$/m)[1];
     const block = section.match(/```sh\n([\s\S]*?)```/)![1];
     const commands = block.split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean);
     expect(commands.length).toBeGreaterThan(0);
     for (const command of commands) {
       const words = command.split(/\s+/);
       expect(words[0], command).toBe("pnpm");
-      if (words[1] === "vitest") continue; // a binary, not a script
+      if (words[1] === "install" || words[1] === "vitest") continue; // a pnpm builtin or a binary, not a script
       if (words[1] === "-r") {
         expect([...packageScripts.values()].some((s) => words[2] in s), command).toBe(true);
       } else if (words[1] === "--filter") {
