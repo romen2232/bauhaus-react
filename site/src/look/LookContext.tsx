@@ -25,7 +25,7 @@ export function resolveInitialLook(search: string, storage: Pick<Storage, "getIt
   return "mix";
 }
 
-function safeStorage(): Storage | null {
+export function safeStorage(): Storage | null {
   try {
     return window.localStorage;
   } catch {
