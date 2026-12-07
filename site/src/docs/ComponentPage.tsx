@@ -64,6 +64,7 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
   }
 
   const toc = [
+    ...(entry.about ? [{ id: "about", label: "What it shows" }] : []),
     ...rows.map((r) => ({ id: `row-${r.id}`, label: r.label })),
     ...(entry.controls.length > 0 ? [{ id: "playground", label: "Playground" }] : []),
     { id: "props", label: "Props" },
@@ -94,6 +95,16 @@ export function ComponentPage({ entry }: { entry: DocEntry }) {
             })}
           </ul>
         </header>
+
+        {entry.about && (
+          <Section id="about" title="What it shows">
+            {entry.about.map((t) => (
+              <p key={t} className="max-w-xl leading-relaxed text-bh-charcoal">
+                {t}
+              </p>
+            ))}
+          </Section>
+        )}
 
         <div className="flex flex-col gap-6">
           {rows.map((row) => (

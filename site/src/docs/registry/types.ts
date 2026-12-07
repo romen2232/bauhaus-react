@@ -30,6 +30,8 @@ export type DocEntry = {
   title: string;
   group: Group;
   purpose: string;
+  /** Plain-language paragraphs for a component whose purpose is not obvious from its preview. */
+  about?: string[];
   principles: PrincipleId[];
   looks?: Partial<Record<SingleLook, LookDemo>>;
   agnostic?: { exportNames: string[]; demo: Demo; snippet: string };

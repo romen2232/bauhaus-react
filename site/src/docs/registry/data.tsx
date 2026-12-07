@@ -209,20 +209,49 @@ export const DATA: DocEntry[] = [
     slug: "progress-rule",
     title: "ProgressRule",
     group: "Data & charts",
-    purpose: "A thin track with a filled segment.",
+    purpose: "A thin line that shows how far along one thing is.",
+    about: [
+      "A 2px grey track with a coloured part. The coloured part is the share already done: half filled means half way.",
+      "value is a fraction from 0 to 1, not a percentage, and there is no max prop. For a count, divide it yourself: value={done / total}. Values outside the range are clamped.",
+      "With a label it is a progressbar with that name, announced as a percentage. Without one it is decoration, hidden from assistive tech: use that only when the same information is already written next to it, as Carousel does with its slide counter.",
+      "Use a Stepper when the steps have names and the reader needs to know which one is current. Use a chart to compare several values. ProgressRule shows one amount and draws no number.",
+    ],
     principles: ["p9", "p4"],
     agnostic: {
-      exportNames: ["ProgressRule"],
-      demo: (v) => <ProgressRule value={Number(text(v, "value")) || 0} label="Upload progress" color={text(v, "color") as "red" | "blue" | "yellow"} />,
-      snippet: `${imports("ProgressRule")}\n\n<ProgressRule value={40} label="Upload progress" color="blue" />`,
+      exportNames: ["IndexCounter", "ProgressRule"],
+      demo: (v) => {
+        const value = Number(text(v, "value"));
+        const color = text(v, "color") as "blue" | "ink" | "red";
+        return (
+          <div className="flex w-full max-w-sm flex-col gap-8">
+            <div className="flex flex-col gap-2">
+              <p className="text-sm">Labelled: uploading, {Math.round(value * 100)}%</p>
+              <ProgressRule value={value} label="Upload progress" color={color} />
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-sm">Decorative: the counter already says it</p>
+              <IndexCounter current={3} total={5} />
+              <ProgressRule value={3 / 5} color={color} />
+            </div>
+          </div>
+        );
+      },
+      snippet: `${imports("IndexCounter", "ProgressRule")}
+
+{/* Labelled: a progressbar named "Upload progress", announced as 40% */}
+<ProgressRule value={0.4} label="Upload progress" />
+
+{/* Decorative: the counter already says 3 of 5 */}
+<IndexCounter current={3} total={5} />
+<ProgressRule value={3 / 5} color="ink" />`,
     },
     controls: [
-      { prop: "value", kind: "text", initial: "40" },
-      { prop: "color", kind: "select", options: ["blue", "red", "yellow"], initial: "blue" },
+      { prop: "value", kind: "select", options: ["0", "0.25", "0.4", "0.75", "1"], initial: "0.4" },
+      { prop: "color", kind: "select", options: ["blue", "ink", "red"], initial: "blue" },
     ],
-    dos: ["Give it a label that says what is progressing."],
-    donts: ["Do not use it for indeterminate waiting."],
-    a11y: ["Exposes the value to assistive tech through its label."],
+    dos: ["Give it a label that says what is progressing.", "Fill with blue, ink, navy or red: they reach 3:1 against the grey track."],
+    donts: ["Do not use it for indeterminate waiting.", "Do not fill with yellow, pink, sky, orange or paper when the amount matters: they are below 3:1 against the track."],
+    a11y: ["With a label: role progressbar with a value from 0 to 100. Without a label: hidden from assistive tech."],
   },
   {
     slug: "index-counter",
