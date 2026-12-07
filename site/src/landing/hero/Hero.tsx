@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { DisplayHeading, createToastQueue } from "bauhaus-react";
+import { DisplayHeading, Shape, createToastQueue, type ShapeProps } from "bauhaus-react";
 import { LOOKS, useLook, type SingleLook } from "../../look/LookContext";
 import { useReducedMotion } from "../../look/useReducedMotion";
 import { HERO_KIT, heroLook } from "./heroKit";
@@ -30,6 +30,13 @@ const CODE: Record<SingleLook, string> = {
   swiss: "border border-bh-ink bg-bh-paper-white",
   soft: "rounded-bh-soft bg-bh-charcoal text-bh-paper",
 };
+
+// Colour follows the Kandinsky pairing; Swiss keeps to ink and one red accent.
+const SHAPES: readonly { kind: "square" | "circle" | "triangle"; color: ShapeProps["color"]; swiss: ShapeProps["color"] }[] = [
+  { kind: "square", color: "red", swiss: "red" },
+  { kind: "circle", color: "blue", swiss: "ink" },
+  { kind: "triangle", color: "yellow", swiss: "ink" },
+];
 
 const label = (look: SingleLook) => look[0]!.toUpperCase() + look.slice(1);
 
@@ -118,8 +125,12 @@ export function Hero() {
             <p className="font-bh-display text-4xl font-bold">2,376</p>
             <kit.Sparkline title="Visits per day" hideTitle data={VISITS} className="w-full" />
           </kit.Card>
-          <kit.Card>
-            <kit.AudioPlayer src={`${import.meta.env.BASE_URL}silence.wav`} title="Demo track" />
+          <kit.Card className={STAT_CARD[shown]}>
+            <div data-testid="hero-shapes" aria-hidden="true" className="flex items-center justify-around gap-4 py-2">
+              {SHAPES.map((shape) => (
+                <Shape key={shape.kind} kind={shape.kind} color={shown === "swiss" ? shape.swiss : shape.color} className="size-16 md:size-20" />
+              ))}
+            </div>
           </kit.Card>
         </div>
         <kit.ToastRegion queue={queue} placement="bottom" className="absolute" />
