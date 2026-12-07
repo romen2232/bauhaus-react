@@ -14,9 +14,10 @@ const CLASSES = {
   play: toClassName(r.play),
   scrubber: toClassName(r.scrubber),
   track: cn(toClassName(r.track), "before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-bh-ink"),
+  // The thumb (16px) sits at top-1 in the 24px track, so both centre on the bar.
   thumb: cn(
     toClassName(r.thumb),
-    "top-1/2 data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
+    "top-1 data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
   ),
   time: toClassName(r.time),
 };

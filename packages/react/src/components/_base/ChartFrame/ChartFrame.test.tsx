@@ -40,7 +40,7 @@ it("exposes a visually hidden data table to assistive tech", () => {
     table: { headers: ["Label", "Value"], rows: [["Jan", "12"], ["Feb", "40"]], footer: ["Total", "52"] },
   });
   const tbl = screen.getByRole("table", { name: "Visits" });
-  expect(tbl).toHaveClass("sr-only");
+  expect(tbl.parentElement).toHaveClass("sr-only");
   expect(tbl).not.toHaveAttribute("aria-hidden");
   expect(
     within(tbl)

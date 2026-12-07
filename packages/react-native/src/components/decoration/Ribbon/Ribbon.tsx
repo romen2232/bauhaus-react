@@ -9,10 +9,10 @@ import type { NativeViewExtras, ViewRef } from "../../../lib/native-extras";
 
 export type RibbonProps = RibbonOwnProps & NativeViewExtras & { ref?: ViewRef };
 
-/** Diagonal band of repeated text across its parent (Courageously, constructivist gesture). Decorative; size it with `style`. */
+/** Diagonal band of repeated text across its parent (Courageously, constructivist gesture). Decorative; at least 96px high, size it with `style`. */
 export function Ribbon({ text: label, angle = -12, color = "red", style, testID, ref }: RibbonProps) {
   return (
-    <View ref={ref} testID={testID} style={[{ width: "100%", height: "100%", overflow: "hidden", justifyContent: "center", alignItems: "center" }, style]} {...HIDDEN}>
+    <View ref={ref} testID={testID} style={[{ width: "100%", height: "100%", minHeight: 96, overflow: "hidden", justifyContent: "center", alignItems: "center" }, style]} {...HIDDEN}>
       <View
         testID={testID ? `${testID}-band` : undefined}
         style={{ width: "200%", paddingVertical: 12, backgroundColor: HEX[color], transform: [{ rotate: `${RIBBON_DEG[angle]}deg` }] }}
