@@ -118,3 +118,72 @@ describe("header and footer", () => {
     expect(within(home).getByText("bauhaus-react").className).toContain("sr-only");
   });
 });
+
+describe("remix", () => {
+  const header = () => screen.getAllByRole("banner")[0]!;
+  const remix = () => within(header()).queryByRole("button", { name: "Remix" });
+  const arrangement = () =>
+    within(screen.getByTestId("look-screens"))
+      .getAllByRole("region")
+      .map((r) => r.getAttribute("data-look"))
+      .join(",");
+
+  test("sits left of the look select while the look is Mix", () => {
+    renderAt("/");
+    const select = within(header()).getByRole("button", { name: /Look/ });
+    expect(remix()!.compareDocumentPosition(select) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test.each(["playful", "swiss", "soft"])("is hidden for %s", (look) => {
+    renderAt(`/?look=${look}`);
+    expect(remix()).toBeNull();
+  });
+
+  test("hides and returns as the select changes", async () => {
+    renderAt("/");
+    const choose = async (name: string) => {
+      await userEvent.click(within(header()).getByRole("button", { name: /Look/ }));
+      await userEvent.click(screen.getByRole("option", { name }));
+    };
+    await choose("Swiss");
+    expect(remix()).toBeNull();
+    await choose("Mix");
+    expect(remix()).not.toBeNull();
+  });
+
+  test("every click gives a different arrangement of the three looks", async () => {
+    renderAt("/");
+    let previous = arrangement();
+    for (let i = 0; i < 12; i++) {
+      await userEvent.click(remix()!);
+      const next = arrangement();
+      expect(next).not.toBe(previous);
+      expect(next.split(",").sort()).toEqual(["playful", "soft", "swiss"]);
+      previous = next;
+    }
+    expect(window.localStorage.getItem("bauhaus-react:mix")).toBe(previous);
+  });
+
+  test("works from the keyboard", async () => {
+    renderAt("/");
+    for (let i = 0; i < 12 && document.activeElement !== remix(); i++) await userEvent.tab();
+    expect(remix()).toHaveFocus();
+    const first = arrangement();
+    await userEvent.keyboard("{Enter}");
+    const second = arrangement();
+    expect(second).not.toBe(first);
+    await userEvent.keyboard(" ");
+    expect(arrangement()).not.toBe(second);
+    expect(remix()).toHaveFocus();
+  });
+
+  test("is only offered where there are screens to remix", () => {
+    renderAt("/docs/getting-started/install");
+    expect(remix()).toBeNull();
+  });
+
+  test("keeps the 64px header on one row on narrow screens", () => {
+    renderAt("/");
+    expect(within(remix()!).getByText("Remix").className).toContain("sr-only md:not-sr-only");
+  });
+});

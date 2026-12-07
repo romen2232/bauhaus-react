@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { safeStorage } from "./LookContext";
 import { parseMix, pickMix, serializeMix, type Mix } from "./mix";
 
@@ -6,7 +6,9 @@ export const MIX_STORAGE_KEY = "bauhaus-react:mix";
 
 type MixStorage = Pick<Storage, "getItem" | "setItem">;
 
-const MixContext = createContext<Mix | null>(null);
+type MixValue = { mix: Mix; remix: () => void };
+
+const MixContext = createContext<MixValue | null>(null);
 
 function readPrevious(storage: MixStorage | null): Mix | null {
   try {
@@ -27,13 +29,13 @@ export type MixProviderProps = {
 };
 
 /**
- * Chooses the Mix look order once per page load and keeps it for the app's lifetime, so it survives
- * look switching and navigation. Mount it above the router's pages. The pick is a pure function of
- * the stored previous mix and `random`; the only side effect is an idempotent write after mount.
+ * Chooses the Mix look order once per page load and keeps it, until a remix, for the app's lifetime,
+ * so it survives look switching and navigation. Mount it above the router's pages. A pick is a pure
+ * function of the previous mix and `random`; the only side effect is an idempotent write.
  */
 export function MixProvider({ children, initial, random = Math.random, storage }: MixProviderProps) {
   const [store] = useState<MixStorage | null>(() => (storage === undefined ? safeStorage() : storage));
-  const [mix] = useState<Mix>(() => initial ?? pickMix(readPrevious(store), random));
+  const [mix, setMix] = useState<Mix>(() => initial ?? pickMix(readPrevious(store), random));
 
   useEffect(() => {
     try {
@@ -43,11 +45,23 @@ export function MixProvider({ children, initial, random = Math.random, storage }
     }
   }, [store, mix]);
 
-  return <MixContext.Provider value={mix}>{children}</MixContext.Provider>;
+  const remix = useCallback(() => setMix((previous) => pickMix(previous, random)), [random]);
+  const value = useMemo(() => ({ mix, remix }), [mix, remix]);
+
+  return <MixContext.Provider value={value}>{children}</MixContext.Provider>;
+}
+
+function useMixValue(): MixValue {
+  const value = useContext(MixContext);
+  if (!value) throw new Error("useMix must be used inside <MixProvider>");
+  return value;
 }
 
 export function useMix(): Mix {
-  const mix = useContext(MixContext);
-  if (!mix) throw new Error("useMix must be used inside <MixProvider>");
-  return mix;
+  return useMixValue().mix;
+}
+
+/** Re-picks the Mix order; the new one always differs from the current one. */
+export function useRemix(): () => void {
+  return useMixValue().remix;
 }
