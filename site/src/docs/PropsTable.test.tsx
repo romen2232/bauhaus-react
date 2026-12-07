@@ -1,7 +1,9 @@
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { LookProvider } from "../look/LookContext";
-import { PropsTable, propsFor } from "./PropsTable";
+import { PropsTable, loadProps, propsFor } from "./PropsTable";
+
+beforeAll(() => loadProps("native"));
 
 const renderTable = (name: string) =>
   render(
@@ -49,4 +51,15 @@ describe("propsFor", () => {
     expect(native).toContain("accessibilityLabel");
     expect(native).not.toContain("className");
   });
+});
+
+test("loads the native prop tables on demand", async () => {
+  vi.resetModules();
+  const fresh = await import("./PropsTable");
+  expect(fresh.propsLoaded("web")).toBe(true);
+  expect(fresh.propsLoaded("native")).toBe(false);
+  expect(() => fresh.propsFor("ButtonPlayful", "native")).toThrow("native props are not loaded");
+  await fresh.loadProps("native");
+  expect(fresh.propsLoaded("native")).toBe(true);
+  expect(fresh.exportsComponent("ButtonPlayful", "native")).toBe(true);
 });

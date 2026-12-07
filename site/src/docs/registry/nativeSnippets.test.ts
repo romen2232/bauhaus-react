@@ -1,9 +1,11 @@
-import { propsFor } from "../PropsTable";
+import { loadProps, propsFor } from "../PropsTable";
 import { REGISTRY } from "./index";
 import { snippetFor } from "./helpers";
 
 /** React Native core components a native snippet may use alongside the library. */
 const CORE = new Set(["View", "Text", "Image", "ScrollView", "Pressable"]);
+
+beforeAll(() => loadProps("native"));
 
 type Tag = { name: string; attributes: string[] };
 

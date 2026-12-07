@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router";
 import { LookProvider } from "../../look/LookContext";
 import { PlatformProvider } from "../../platform/PlatformContext";
 import { ComponentPage } from "../ComponentPage";
+import { loadProps } from "../PropsTable";
 import { REGISTRY } from "./index";
 import { GROUPS, type Group } from "./types";
 
@@ -17,6 +18,8 @@ const EXPECTED: Record<Group, number> = {
   "Layout & type": 7,
   Decoration: 8,
 };
+
+beforeAll(() => loadProps("native"));
 
 const SEARCHES = ["", "?look=playful", "?look=swiss", "?look=soft", "?platform=native", "?platform=native&look=soft"];
 

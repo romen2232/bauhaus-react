@@ -1,23 +1,56 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type { PropDoc, ShapeDoc } from "../../scripts/extract-props.ts";
 import { useLook } from "../look/LookContext";
-import nativePropsJson from "../generated/props.native.json";
 import propsJson from "../generated/props.json";
 import type { Platform } from "../platform/PlatformContext";
 
-const PROPS: Record<Platform, Record<string, PropDoc[]>> = {
-  web: propsJson as unknown as Record<string, PropDoc[]>,
-  native: nativePropsJson as unknown as Record<string, PropDoc[]>,
+type Tables = Record<string, PropDoc[]>;
+
+// The web tables ship with the page. The native ones are a separate chunk, fetched the first time
+// the docs show bauhaus-react-native, so web readers never download them.
+const LOADED: Partial<Record<Platform, Tables>> = { web: propsJson as unknown as Tables };
+const LOADERS: Record<Platform, () => Promise<Tables>> = {
+  web: async () => LOADED.web!,
+  native: async () => (await import("../generated/props.native.json")).default as unknown as Tables,
 };
+
+export function propsLoaded(platform: Platform): boolean {
+  return LOADED[platform] !== undefined;
+}
+
+export async function loadProps(platform: Platform): Promise<void> {
+  LOADED[platform] ??= await LOADERS[platform]();
+}
+
+/** Loads a package's prop tables if needed; true once they are there. */
+export function usePropsLoaded(platform: Platform): boolean {
+  const [, rerender] = useState(0);
+  const loaded = propsLoaded(platform);
+  useEffect(() => {
+    if (loaded) return;
+    let live = true;
+    loadProps(platform).then(() => live && rerender((n) => n + 1));
+    return () => {
+      live = false;
+    };
+  }, [loaded, platform]);
+  return loaded;
+}
+
+function tables(platform: Platform): Tables {
+  const found = LOADED[platform];
+  if (!found) throw new Error(`${platform} props are not loaded: await loadProps("${platform}") or use usePropsLoaded`);
+  return found;
+}
 
 /** The generated props of one export in one package. Empty when that package does not export it. */
 export function propsFor(exportName: string, platform: Platform = "web"): PropDoc[] {
-  return PROPS[platform][exportName] ?? [];
+  return tables(platform)[exportName] ?? [];
 }
 
 /** Whether a package exports a component of this name. */
 export function exportsComponent(exportName: string, platform: Platform): boolean {
-  return exportName in PROPS[platform];
+  return exportName in tables(platform);
 }
 
 /** TSDoc marks identifiers with backticks; show those as inline code. */

@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { LookProvider } from "../look/LookContext";
 import { PlatformProvider } from "../platform/PlatformContext";
 import { ComponentPage } from "./ComponentPage";
+import { loadProps } from "./PropsTable";
 import type { DocEntry } from "./registry/types";
 
 vi.mock("../../../packages/core/src/manifest.ts", async (load) => ({
@@ -198,6 +199,8 @@ describe("soft view follows the soft corner rule", () => {
 });
 
 describe("bauhaus-react-native docs", () => {
+  beforeAll(() => loadProps("native"));
+
   const native = (e: DocEntry = entry, look = "") => renderPage(e, `?platform=native${look}`);
   const nativeEntry: DocEntry = {
     ...entry,
