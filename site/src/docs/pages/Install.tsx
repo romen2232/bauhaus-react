@@ -105,8 +105,11 @@ function InstallWeb() {
         <li>Tailwind CSS 4 in your app</li>
       </ul>
       <P>
-        Interactive widgets (tabs, menus, date strips, the audio player) are built on React Aria Components and install
-        automatically. They are marked <code>"use client"</code>; everything else is safe in server components.
+        Interactive components are built on the <code>react-aria</code> hooks and <code>react-stately</code>, which
+        install automatically. These are marked <code>"use client"</code>, in every look: Tabs, MenuOverlay, Modal,
+        ToastRegion (and the toast function), Carousel, DateStrip, AudioPlayer, Table, the forms (TextField, TextArea,
+        Select, Checkbox, RadioGroup, Switch) and the charts (BarChart, LineChart, DonutChart, Sparkline). Everything
+        else is safe in server components.
       </P>
 
       <H2>1. Add the package</H2>
