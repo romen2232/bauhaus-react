@@ -57,17 +57,6 @@ describe("getting started", () => {
     }
   });
 
-  test("mixing looks explains the corner rule with a live example", () => {
-    renderAt("/docs/getting-started/mixing-looks");
-    expect(screen.getByRole("heading", { name: "The corner rule" })).toBeInTheDocument();
-    const sharp = screen.getByTestId("sharp-example");
-    const soft = screen.getByTestId("soft-example");
-    expect(within(sharp).getAllByRole("button").length).toBeGreaterThan(1);
-    expect(sharp.querySelector(".rounded-bh-soft")).toBeNull();
-    expect(soft.className).toContain("rounded-bh-soft");
-    expect(within(soft).getAllByRole("button").length).toBeGreaterThan(0);
-  });
-
   test("an unknown getting-started page is not found", () => {
     renderAt("/docs/getting-started/zzz");
     expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
@@ -196,5 +185,71 @@ describe("soft view follows the soft corner rule on doc pages", () => {
     renderAt("/docs/colour?look=swiss");
     expect(screen.getAllByTestId("ground")[0]!.closest("[data-testid='grounds']")?.className).not.toContain("rounded-bh-soft");
     for (const s of screen.getAllByTestId("swatch")) expect(s.className).not.toContain("rounded-bh-soft");
+  });
+});
+
+describe("mixing looks guide", () => {
+  const tokens = (el: Element) => (el.getAttribute("class") ?? "").split(/\s+/);
+  const every = (el: Element) => [el, ...el.querySelectorAll("*")];
+  const pieces = (example: HTMLElement) => [...within(example).getByTestId("row").children];
+
+  /** What each rule looks at in a rendered example: one value is a pass, two is a break. */
+  const RULES = {
+    corners: (row: Element[]) => new Set(row.map((el) => tokens(el).some((t) => /^rounded-(?!none)/.test(t)))),
+    shadows: (row: Element[]) => new Set(row.map((el) => tokens(el).includes("shadow-bh-hard"))),
+    type: (row: Element[]) => new Set(row.flatMap(every).flatMap((el) => tokens(el).filter((t) => /^font-bh-(display|grotesk)$/.test(t)))),
+  };
+  const accents = (row: Element[]) => row.flatMap(every).filter((el) => tokens(el).some((t) => /^bg-bh-(accent|red|blue|yellow)$/.test(t))).length;
+
+  const guide = () => {
+    renderAt("/docs/getting-started/mixing-looks");
+    return { dos: screen.getAllByTestId(/^do-/), donts: screen.getAllByTestId(/^dont-/) };
+  };
+
+  test.each(["The corner rule", "Shadows", "One accent", "Headings"])("has a section on %s with a Do and a Don't", (name) => {
+    guide();
+    const section = screen.getByRole("heading", { level: 2, name }).closest("section")!;
+    expect(within(section).getAllByTestId(/^do-/).length).toBeGreaterThan(0);
+    expect(within(section).getAllByTestId(/^dont-/).length).toBeGreaterThan(0);
+  });
+
+  test("every Do example obeys every rule", () => {
+    for (const example of guide().dos) {
+      const id = example.getAttribute("data-testid")!;
+      const row = pieces(example);
+      expect(row.length, id).toBeGreaterThan(0);
+      expect(RULES.corners(row).size, `${id} corners`).toBe(1);
+      expect(RULES.shadows(row).size, `${id} shadows`).toBe(1);
+      expect(RULES.type(row).size, `${id} type`).toBeLessThanOrEqual(1);
+      expect(accents(row), `${id} accent`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test("every Don't example really breaks the rule it illustrates", () => {
+    for (const example of guide().donts) {
+      const id = example.getAttribute("data-testid")!;
+      const rule = id.split("-")[1] as keyof typeof RULES | "accent";
+      const row = pieces(example);
+      if (rule === "accent") expect(accents(row), id).toBeGreaterThan(1);
+      else expect(RULES[rule](row).size, id).toBe(2);
+    }
+  });
+
+  test("a Soft group sits in its own rounded container", () => {
+    guide();
+    expect(within(screen.getByTestId("do-corners-soft")).getByTestId("row").className).toContain("rounded-bh-soft");
+  });
+
+  test("says Swiss is square and Playful buttons are pills, and drops the old claim", () => {
+    guide();
+    const text = document.body.textContent ?? "";
+    expect(text).toMatch(/Swiss is square/);
+    expect(text).toMatch(/Playful buttons[^.]*pills/);
+    expect(text).not.toContain("share sharp corners");
+  });
+
+  test("the snippet never puts a Playful button in a Swiss row", () => {
+    guide();
+    for (const pre of document.querySelectorAll("pre")) expect(pre.textContent).not.toContain("ButtonPlayful");
   });
 });
