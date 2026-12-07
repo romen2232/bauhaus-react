@@ -17,11 +17,22 @@ describe("RadioGroupSwiss", () => {
     expect(StyleSheet.flatten(screen.getByTestId("rg-dot-a", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color.paperWhite);
   });
 
-  it("selects on press and shows the error with an accent square marker", async () => {
+  it("draws one accent rule on the option list while invalid, with no marker and the circles unchanged", async () => {
+    await render(<RadioGroupSwiss label="Plan" options={options} testID="rg" />);
+    const list = () => StyleSheet.flatten(screen.getByTestId("rg-options", { includeHiddenElements: true }).props.style);
+    const valid = circle("a");
+    expect(list()).toMatchObject({ borderLeftWidth: 1, borderLeftColor: "transparent", paddingLeft: 12 });
+    await screen.unmount();
+    await render(<RadioGroupSwiss label="Plan" options={options} isInvalid errorMessage="Pick one" testID="rg" />);
+    expect(list()).toMatchObject({ borderLeftWidth: 1, borderLeftColor: color[accent.ref], paddingLeft: 12 });
+    expect(circle("a")).toEqual(valid);
+    expect(screen.queryByTestId("field-error-marker", { includeHiddenElements: true })).toBeNull();
+  });
+
+  it("selects on press and reports the choice while invalid", async () => {
     const onChange = jest.fn();
     await render(<RadioGroupSwiss label="Plan" options={options} onChange={onChange} isInvalid errorMessage="Pick one" testID="rg" />);
     await fireEvent.press(screen.getByRole("radio", { name: "Pro" }));
     expect(onChange).toHaveBeenCalledWith("c");
-    expect(StyleSheet.flatten(screen.getByTestId("field-error-marker", { includeHiddenElements: true }).props.style).backgroundColor).toBe(color[accent.ref]);
   });
 });

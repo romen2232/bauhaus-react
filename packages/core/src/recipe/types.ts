@@ -37,6 +37,8 @@ export type BoxStyle = {
   grayscale?: boolean;
   position?: "relative" | { absolute: { top?: number; right?: number; bottom?: number; left?: number } };
   overflowHidden?: boolean;
+  /** A 2px rule on the top edge, over the other sides' `border` (web: `border-t-2 border-t-bh-*`; native: `borderTopWidth` / `borderTopColor`). */
+  ruleTop?: { width: 2; color: ColorToken };
   /** With `border`, draws only that side. `notTop` is left, right and bottom (web: `border-x border-b`). */
   borderSide?: "top" | "bottom" | "left" | "notTop";
   underline?: Underline;
@@ -90,6 +92,12 @@ export type FieldState = "checked" | "invalid" | "disabled" | "focused" | "place
 /** Token overrides applied while a `FieldState` is on. */
 export type StateStyle = Partial<Pick<BoxStyle, "bg" | "fg" | "border" | "opacity" | "translateX">> & {
   outline?: { width: 1 | 2; color: ColorToken };
+  /** A ring drawn outside the box, so it never shifts layout (web: `ring-2 ring-bh-*`; native: an outline). */
+  ring?: { width: 2; color: ColorToken };
+  /** Overrides `fg` with a mixed colour. `softPlaceholder` is charcoal 85% over sand (4.5:1 on sand; `mutedText` is not). */
+  fgMix?: "softPlaceholder";
+  /** A 1px rule on the leading edge that appears without shifting layout (web: a `before:` pseudo-element; native: a transparent-to-colour left border). */
+  ruleLeft?: ColorToken;
   /** Switches the slot to a row (`horizontal` state: a radio group's options). */
   layout?: "row";
   /** Lets a row wrap onto the next line. */

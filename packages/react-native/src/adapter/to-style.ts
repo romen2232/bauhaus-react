@@ -96,6 +96,9 @@ export function toStyle(
   } else if (box.radius) container.borderRadius = RADIUS_PX[box.radius];
   if (box.bg) container.backgroundColor = box.bg === "transparent" ? "transparent" : box.alpha !== undefined ? withAlpha(hexOf(box.bg), box.alpha) : hexOf(box.bg);
   if (box.border) applyBorder(container, box.border, box.borderSide);
+  if (box.ruleTop) Object.assign(container, { borderTopWidth: box.ruleTop.width, borderTopColor: hexOf(box.ruleTop.color) });
+  // A leading-edge rule that appears on a state keeps its width reserved, so the state change shifts nothing.
+  if (Object.values(slot.on ?? {}).some((s) => s?.ruleLeft)) Object.assign(container, { borderLeftWidth: 1, borderLeftColor: "transparent" });
   if (box.fg) label.color = hexOf(box.fg);
 
   if (box.font) {
@@ -195,6 +198,8 @@ function applyBorder(
 function applyStateStyle(container: Mutable<ViewStyle>, label: Mutable<TextStyle>, on: StateStyle, side: BoxStyle["borderSide"]) {
   if (on.bg) container.backgroundColor = on.bg === "transparent" ? "transparent" : hexOf(on.bg);
   if (on.fg) label.color = hexOf(on.fg);
+  if (on.fgMix) label.color = mixHex(hexOf("charcoal"), hexOf("sand"), 0.85);
+  if (on.ruleLeft) container.borderLeftColor = hexOf(on.ruleLeft);
   if (on.border) applyBorder(container, on.border, side);
   if (on.opacity !== undefined) container.opacity = on.opacity / 100;
   if (on.translateX !== undefined) container.transform = [{ translateX: on.translateX }];
@@ -202,4 +207,5 @@ function applyStateStyle(container: Mutable<ViewStyle>, label: Mutable<TextStyle
   if (on.wrap) container.flexWrap = "wrap";
   if (on.gapX !== undefined) container.columnGap = space(on.gapX);
   if (on.outline) Object.assign(container, { outlineWidth: on.outline.width, outlineColor: hexOf(on.outline.color) });
+  if (on.ring) Object.assign(container, { outlineWidth: on.ring.width, outlineColor: hexOf(on.ring.color) });
 }

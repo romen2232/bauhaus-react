@@ -27,9 +27,9 @@ describe("radioGroupClasses", () => {
     expect(tokens(radioGroupClasses(radioGroupSwissRecipe()).circle)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-ink", "data-[checked]:text-bh-paper-white"]));
   });
 
-  it("keeps the Swiss error marker an accent square and the option label in the look font", () => {
+  it("draws no Swiss error marker (the accent rides on the option list) and keeps the option label in the look font", () => {
     const c = radioGroupClasses(radioGroupSwissRecipe());
-    expect(c.errorMarker).toContain("bg-bh-accent");
+    expect(c.errorMarker).toBe("");
     expect(c.optionLabel).toContain("font-bh-grotesk");
   });
 });

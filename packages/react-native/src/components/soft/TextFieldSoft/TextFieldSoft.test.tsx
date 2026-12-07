@@ -1,3 +1,4 @@
+import { mixHex } from "@bauhaus/core";
 import { color, text } from "@bauhaus/tokens";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
@@ -72,7 +73,7 @@ describe("TextFieldSoft", () => {
   it("colours the placeholder from the recipe", async () => {
     await render(<TextFieldSoft label="Name" placeholder="Jane" testID="tf" />);
     expect(input().props.placeholder).toBe("Jane");
-    expect(input().props.placeholderTextColor).toBe(color.charcoal);
+    expect(input().props.placeholderTextColor).toBe(mixHex(color.charcoal, color.sand, 0.85));
   });
 
   it("runs validate on change and shows its message", async () => {

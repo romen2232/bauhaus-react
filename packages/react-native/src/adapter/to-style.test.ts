@@ -1,5 +1,6 @@
 import type { SlotRecipe } from "@bauhaus/core";
-import { color, radius } from "@bauhaus/tokens";
+import { mixHex } from "@bauhaus/core";
+import { accent, color, radius } from "@bauhaus/tokens";
 import { toStyle, toStyles } from "./to-style";
 
 const rest = { pressed: false, reducedMotion: false };
@@ -367,5 +368,17 @@ describe("toStyle: overlay and table vocabulary", () => {
   it("uses a doubled lift offset for the large hard shadow", () => {
     const { shadow } = toStyle({ box: {}, shadow: "hardLg", focusRing: false }, rest);
     expect(shadow).toMatchObject({ left: 8, top: 8 });
+  });
+  it("draws a ring as an outline, a mixed placeholder colour and a leading rule that keeps its width", () => {
+    const ring: SlotRecipe = { box: {}, on: { invalid: { ring: { width: 2, color: "red" } } }, focusRing: false };
+    expect(toStyle(ring, { ...rest, invalid: true }).container).toMatchObject({ outlineWidth: 2, outlineColor: color.red });
+    expect(toStyle(ring, rest).container.outlineWidth).toBeUndefined();
+    const mix: SlotRecipe = { box: {}, on: { placeholder: { fg: "charcoal", fgMix: "softPlaceholder" } }, focusRing: false };
+    expect(toStyle(mix, { ...rest, placeholder: true }).label.color).toBe(mixHex(color.charcoal, color.sand, 0.85));
+    const rule: SlotRecipe = { box: {}, on: { invalid: { ruleLeft: "accent" } }, focusRing: false };
+    expect(toStyle(rule, rest).container).toMatchObject({ borderLeftWidth: 1, borderLeftColor: "transparent" });
+    expect(toStyle(rule, { ...rest, invalid: true }).container).toMatchObject({ borderLeftWidth: 1, borderLeftColor: color[accent.ref] });
+    const top: SlotRecipe = { box: { ruleTop: { width: 2, color: "ink" } }, focusRing: false };
+    expect(toStyle(top, rest).container).toMatchObject({ borderTopWidth: 2, borderTopColor: color.ink });
   });
 });

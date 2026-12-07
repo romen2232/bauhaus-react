@@ -117,11 +117,11 @@ describe("donut marks", () => {
       expect(accents(n, h)).toBeLessThanOrEqual(1);
     });
 
-    it("follows ink, charcoal, accent without a highlight; the highlight takes the accent", () => {
-      expect([0, 1, 2].map((i) => m.slice(i, false, -1).fill)).toEqual(["ink", "charcoal", "accent"]);
+    it("follows ink, muted-text, muted without a highlight; the highlight takes the accent", () => {
+      expect([0, 1, 2].map((i) => m.slice(i, false, -1).fill)).toEqual(["ink", "mutedText", "muted"]);
       expect(m.slice(0, true, 0).fill).toBe("accent");
       expect(m.slice(1, false, 0).fill).toBe("ink");
-      expect(m.slice(2, false, 0).fill).toBe("charcoal");
+      expect(m.slice(2, false, 0).fill).toBe("muted");
     });
 
     it("splits slices with 1px white hairlines and draws the accent swatch as an ink-outlined paper square", () => {

@@ -17,9 +17,9 @@ describe("checkboxClasses", () => {
     expect(tokens(checkboxClasses(checkboxSwissRecipe()).box)).toEqual(expect.arrayContaining(["data-[checked]:bg-bh-ink", "data-[checked]:text-bh-paper-white"]));
   });
 
-  it("gives the root no group and Swiss an accent marker", () => {
+  it("gives the root no group and Swiss no error marker (the accent rides on the box)", () => {
     expect(tokens(checkboxClasses(checkboxSwissRecipe()).root)).not.toContain("group");
-    expect(checkboxClasses(checkboxSwissRecipe()).errorMarker).toContain("bg-bh-accent");
+    expect(checkboxClasses(checkboxSwissRecipe()).errorMarker).toBe("");
   });
 });
 

@@ -2,6 +2,7 @@
 import { dateStripSoftRecipe } from "@bauhaus/core";
 import { toClassName, withoutHover } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
+import { RAC_FOCUS } from "../../../lib/styles.js";
 import { DateStripBase, type DateStripBaseProps } from "../../_base/DateStrip/DateStripBase.js";
 
 export type DateStripSoftProps = Omit<DateStripBaseProps, "classes">;
@@ -15,7 +16,7 @@ const CLASSES = {
     toClassName(withoutHover(R.day)),
     "cursor-pointer data-[disabled]:cursor-not-allowed motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-out",
     "not-data-[selected]:data-[hovered]:bg-[color-mix(in_srgb,var(--color-bh-sand)_90%,var(--color-bh-ink))]",
-    "data-[focus-visible]:outline-solid data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-bh-ink",
+    RAC_FOCUS,
   ),
   weekday: toClassName(R.weekday),
   number: toClassName(R.number),

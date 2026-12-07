@@ -10,13 +10,13 @@ const setup = (props: Partial<Parameters<typeof ToastRegionSwiss>[0]> = {}) => {
 };
 const toastEl = () => screen.getByRole("alertdialog");
 
-it("shows a paper-white toast with a 2px ink top rule", () => {
+it("shows a paper-white toast with a 2px ink top rule and a 1px rule frame", () => {
   const q = setup();
   act(() => {
     q({ title: "Saved" });
   });
   expect(screen.getByRole("region", { name: "Notifications" })).toBeInTheDocument();
-  expect(toastEl()).toHaveClass("bg-bh-paper-white", "text-bh-ink", "border-t-2", "border-bh-ink");
+  expect(toastEl()).toHaveClass("bg-bh-paper-white", "text-bh-ink", "border-t-2", "border-t-bh-ink", "border-x", "border-b", "border-bh-rule");
 });
 
 it("the action is underlined text, not a filled button", () => {

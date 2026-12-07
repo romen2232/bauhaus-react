@@ -6,6 +6,7 @@ import { SwitchBase } from "./SwitchBase";
 const t = {
   root: "r",
   label: "",
+  optionLabel: "",
   required: "",
   description: "",
   error: "",

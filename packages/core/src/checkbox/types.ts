@@ -8,4 +8,4 @@ export type CheckboxOwnProps = ToggleOwnProps & {
 };
 
 /** What a checkbox recipe returns. */
-export type CheckboxRecipe = FieldSlotRecipes & Recipe<"button" | "box" | "indicator">;
+export type CheckboxRecipe = FieldSlotRecipes & Recipe<"button" | "box" | "indicator" | "optionLabel">;

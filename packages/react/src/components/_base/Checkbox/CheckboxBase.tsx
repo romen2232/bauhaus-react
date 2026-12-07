@@ -7,7 +7,7 @@ import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
 import { FieldDescription, FieldLabel, FieldMessage, isEmpty, type FieldClassSet } from "../Field/FieldSlots.js";
 
-export type CheckboxBaseClasses = FieldClassSet & { button: string; box: string; indicator: string };
+export type CheckboxBaseClasses = FieldClassSet & { button: string; box: string; indicator: string; optionLabel: string };
 
 export type CheckboxBaseProps = CheckboxOwnProps & {
   className?: string;
@@ -64,7 +64,7 @@ export function CheckboxBase({
         <span aria-hidden="true" data-checked={on || undefined} className={classes.box}>
           <span className={classes.indicator}>{isIndeterminate ? CHECKBOX_GLYPH.indeterminate : isSelected ? CHECKBOX_GLYPH.selected : null}</span>
         </span>
-        <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired}>
+        <FieldLabel elementType="span" classes={{ label: classes.optionLabel, required: classes.required }} hideLabel={hideLabel} isRequired={rest.isRequired}>
           {label}
         </FieldLabel>
       </label>

@@ -16,9 +16,11 @@ export function radioGroupSlots(look: Look, circle: SlotRecipe, optionLabel: Slo
   return {
     ...toggleFieldPartsRecipe(look),
     root: textFieldPartsRecipe(look).root,
+    // Swiss keeps one accent per field: instead of tinting every circle, the option list gets a 1px accent
+    // rule on its leading edge. Its padding is the same in both states, so nothing shifts.
     options: {
-      box: { layout: "column", gap: 3 },
-      on: { horizontal: { layout: "row", wrap: true, gapX: 6 } },
+      box: { layout: "column", gap: 3, ...(look === "swiss" ? { position: "relative" as const, pl: 3 } : {}) },
+      on: { horizontal: { layout: "row", wrap: true, gapX: 6 }, ...(look === "swiss" ? { invalid: { ruleLeft: "accent" as const } } : {}) },
       onFrom: "group",
       focusRing: false,
     },

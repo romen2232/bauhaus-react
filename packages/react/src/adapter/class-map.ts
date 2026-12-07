@@ -1,4 +1,4 @@
-import type { BoxStyle, FieldState } from "@bauhaus/core";
+import type { BoxStyle, FieldState, StateStyle } from "@bauhaus/core";
 import type { ColorToken, FontToken, TextToken, TrackingToken } from "@bauhaus/tokens";
 
 // Every Tailwind class is a string literal in this file, so a consumer's Tailwind can read it whole.
@@ -121,7 +121,7 @@ export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2", 11: "w-11
 export const GAP: Record<number, string> = { 0.5: "gap-0.5", 1: "gap-1", 2: "gap-2", 3: "gap-3", 4: "gap-4", 6: "gap-6" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
 export const HEIGHT: Record<number, string> = { 6: "h-6", 7: "h-7", 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
-export const SIZE: Record<number, string> = { 2: "size-2", 2.5: "size-2.5", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
+export const SIZE: Record<number, string> = { 2: "size-2", 2.5: "size-2.5", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 5: "size-5", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 2: "py-2", 3: "py-3", 4: "py-4" };
 export const PADDING: Record<number, string> = { 1: "p-1", 1.5: "p-1.5", 2: "p-2", 4: "p-4", 6: "p-6" }
@@ -136,13 +136,30 @@ export const PLACEHOLDER_FG: Partial<Record<ColorToken, string>> = {
   mutedText: "placeholder:text-bh-muted-text",
   charcoal: "placeholder:text-bh-charcoal",
 };
+/** Charcoal 85% over sand. Written out in full: Tailwind only generates classes it finds as static literals. */
+export const PLACEHOLDER_FG_MIX: Record<NonNullable<StateStyle["fgMix"]>, string> = {
+  softPlaceholder: "placeholder:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
+};
+/** `fgMix` per field state; only `placeholder` has one. */
+export const ON_FG_MIX: Partial<Record<FieldState, Record<NonNullable<StateStyle["fgMix"]>, string>>> = {
+  placeholder: { softPlaceholder: "data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]" },
+};
+/** The invalid ring, read from the slot's own state or from its `group`. */
+export const ON_RING: Partial<Record<FieldState, Partial<Record<ColorToken, string>>>> = {
+  invalid: { red: "data-[invalid]:ring-2 data-[invalid]:ring-bh-red" },
+};
+export const GROUP_ON_RING: Partial<Record<FieldState, Partial<Record<ColorToken, string>>>> = {
+  invalid: { red: "group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red" },
+};
+/** The 2px top rule over a 1px frame. */
+export const RULE_TOP: Partial<Record<ColorToken, string>> = { ink: "border-t-2 border-t-bh-ink" };
 export const MT_AUTO = "mt-auto";
 export const ML_AUTO = "ml-auto";
 export const MT_NEG_PX = "-mt-px";
 export const GRAYSCALE = "grayscale";
 export const PADDING_TOP: Record<number, string> = { 2: "pt-2", 3: "pt-3", 4: "pt-4", 6: "pt-6" };
 export const PADDING_BOTTOM: Record<number, string> = { 2: "pb-2", 3: "pb-3", 6: "pb-6" };
-export const PADDING_LEFT: Record<number, string> = { 6: "pl-6" };
+export const PADDING_LEFT: Record<number, string> = { 3: "pl-3", 6: "pl-6" };
 export const PADDING_RIGHT: Record<number, string> = { 4: "pr-4" };
 export const PADDING_X: Record<number, string> = { 0: "px-0", 2: "px-2", 3: "px-3", 4: "px-4", 5: "px-5", 6: "px-6", 8: "px-8" };
 
@@ -936,6 +953,7 @@ export const SVG_FILL: Partial<Record<ColorToken, string>> = {
   paperWhite: "fill-bh-paper-white",
   charcoal: "fill-bh-charcoal",
   rule: "fill-bh-rule",
+  muted: "fill-bh-muted",
   mutedText: "fill-bh-muted-text",
   accent: "fill-bh-accent",
 };

@@ -56,3 +56,11 @@ it("forwards className and ref", () => {
   expect(screen.getByRole("figure")).toHaveClass("extra");
   expect(ref.current?.tagName).toBe("FIGURE");
 });
+
+it("points follow the line tones: ink, charcoal, muted-text", () => {
+  const { container } = render(<LineChartSwiss title="Visits" series={series(["A", "B", "C"])} />);
+  const m = [...container.querySelectorAll("[data-chart-mark]")];
+  expect(m[0]).toHaveClass("fill-bh-ink");
+  expect(m[1 * 3]).toHaveClass("fill-bh-charcoal");
+  expect(m[2 * 3]).toHaveClass("fill-bh-muted-text");
+});

@@ -19,24 +19,24 @@ it("is a figure named by its title with a Total footer", () => {
   expect(rows[rows.length - 1]).toHaveTextContent("Total60");
 });
 
-it("limits to three slices and uses ink, charcoal and the accent only", () => {
+it("limits to three slices and uses ink, muted-text and muted neutrals without a highlight", () => {
   const { container } = render(<DonutChartSwiss title="Spend" data={five} />);
   const m = marks(container);
   expect(m).toHaveLength(3);
   expect(m[0]).toHaveClass("fill-bh-ink");
-  expect(m[1]).toHaveClass("fill-bh-charcoal");
-  expect(m[2]).toHaveClass("fill-bh-accent");
+  expect(m[1]).toHaveClass("fill-bh-muted-text");
+  expect(m[2]).toHaveClass("fill-bh-muted");
   const rows = within(screen.getByRole("table")).getAllByRole("row");
   expect(rows[rows.length - 2]).toHaveTextContent("Other");
   for (const slice of m) expect(slice).toHaveClass("stroke-bh-paper-white");
 });
 
-it("gives the accent to the highlighted slice and ink then charcoal to the others", () => {
+it("gives the accent to the highlighted slice and ink then muted to the others", () => {
   const { container } = render(<DonutChartSwiss title="Spend" data={data} highlight="A" />);
   const m = marks(container);
   expect(m[0]).toHaveClass("fill-bh-accent");
   expect(m[1]).toHaveClass("fill-bh-ink");
-  expect(m[2]).toHaveClass("fill-bh-charcoal");
+  expect(m[2]).toHaveClass("fill-bh-muted");
 });
 
 it("never has more than one accent element", () => {

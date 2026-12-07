@@ -16,9 +16,11 @@ describe("toast recipes", () => {
     expect(toastSoftRecipe({ tone: "neutral" }).marker.box.bg).toBe("paper");
     expect(toastSoftRecipe({ tone: "blue" }).toast.box).toMatchObject({ bg: "charcoal", radius: "full" });
   });
-  it("Swiss has a top rule only and an underlined action", () => {
+  it("Swiss has a 2px ink top rule over a 1px rule frame and an underlined action", () => {
     const r = toastSwissRecipe();
-    expect(r.toast.box.borderSide).toBe("top");
+    expect(r.toast.box.ruleTop).toEqual({ width: 2, color: "ink" });
+    expect(r.toast.box.border).toEqual({ width: 1, color: "rule" });
+    expect(r.toast.box.borderSide).toBe("notTop");
     expect(r.action.box.underline).toEqual({ thickness: 1, offset: 4 });
   });
 });

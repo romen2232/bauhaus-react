@@ -58,8 +58,11 @@ describe("switch recipes", () => {
     expect(switchSoftRecipe({ tone: "neutral" }).track.on?.checked?.bg).toBe("charcoal");
   });
 
-  it("gives Swiss an accent error marker and Playful and Soft a red one", () => {
-    expect(switchSwissRecipe().errorMarker.box.bg).toBe("accent");
+  it("gives Playful and Soft a red error marker and Swiss none (its accent rides on the invalid track)", () => {
+    expect(switchSwissRecipe().errorMarker.box.bg).toBeUndefined();
+    expect(switchSwissRecipe().track.on?.invalid?.border).toEqual({ width: 1, color: "accent" });
+    expect(switchSwissRecipe().track.box).toMatchObject({ h: 7, w: 12 });
+    expect(switchSwissRecipe().thumb.box.size).toBe(5);
     expect(switchPlayfulRecipe(SWITCH_DEFAULTS.playful).errorMarker.box.bg).toBe("red");
     expect(switchSoftRecipe(SWITCH_DEFAULTS.soft).errorMarker.box.bg).toBe("red");
   });

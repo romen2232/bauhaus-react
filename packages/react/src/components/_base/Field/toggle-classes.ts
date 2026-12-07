@@ -1,5 +1,5 @@
 import type { CheckboxRecipe, FieldSlotRecipes, SwitchRecipe } from "@bauhaus/core";
-import { toClassName } from "../../../adapter/to-class-name.js";
+import { groupInvalid, toClassName, withoutInvalid } from "../../../adapter/to-class-name.js";
 import { BOX_FOCUS } from "../../../lib/styles.js";
 import type { CheckboxBaseClasses } from "../Checkbox/CheckboxBase.js";
 import type { SwitchBaseClasses } from "../Switch/SwitchBase.js";
@@ -26,7 +26,13 @@ const partClasses = (r: FieldSlotRecipes) => ({
 
 /** Class strings for a checkbox skin: every recipe slot through `toClassName`, plus the web-only literals. */
 export function checkboxClasses(r: CheckboxRecipe): CheckboxBaseClasses {
-  return { ...partClasses(r), button: join(toClassName(r.button), CURSOR), box: join(toClassName(r.box), BOX_FOCUS), indicator: toClassName(r.indicator) };
+  return {
+    ...partClasses(r),
+    optionLabel: toClassName(r.optionLabel),
+    button: join(toClassName(r.button), CURSOR),
+    box: join(toClassName(withoutInvalid(r.box)), groupInvalid(r.box), BOX_FOCUS),
+    indicator: toClassName(r.indicator),
+  };
 }
 
 /** Class strings for a switch skin. */
@@ -35,8 +41,9 @@ export function switchClasses(look: Look, r: SwitchRecipe): SwitchBaseClasses {
   const thumb = look === "playful" ? toClassName(r.thumb) : toClassName({ ...r.thumb, on: { ...r.thumb.on, checked } });
   return {
     ...partClasses(r),
+    optionLabel: toClassName(r.optionLabel),
     button: join(toClassName(r.button), CURSOR),
-    track: join(toClassName(r.track), BOX_FOCUS),
+    track: join(toClassName(withoutInvalid(r.track)), groupInvalid(r.track), BOX_FOCUS),
     thumb: join(thumb, look === "playful" ? THUMB_MOTION : THUMB_MARGINS),
   };
 }

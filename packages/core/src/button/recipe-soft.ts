@@ -17,10 +17,7 @@ const look = (o: Options): { box: BoxStyle; hover: HoverStyle } => {
   return { box: { bg: TONE_BG[o.tone], fg: SOFT_TONE_TEXT_ON[o.tone] }, hover: { darken: o.tone } };
 };
 
-/**
- * Soft pill: tonal fills, no borders, no movement. The hover step is kept when disabled, which
- * matches the 0.7 web output (flagged for 0.9).
- */
+/** Soft pill: tonal fills, no borders, no movement. A disabled button takes no hover step. */
 export function buttonSoftRecipe(o: Options): { root: SlotRecipe } {
   const { box, hover } = look(o);
   return {
@@ -34,7 +31,7 @@ export function buttonSoftRecipe(o: Options): { root: SlotRecipe } {
         weight: "normal",
         ...box,
       },
-      hover,
+      ...(o.disabled ? {} : { hover }),
       motion: "colors",
       dim: o.disabled,
       focusRing: true,

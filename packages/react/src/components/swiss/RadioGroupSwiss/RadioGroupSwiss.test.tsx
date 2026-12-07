@@ -13,7 +13,7 @@ it("is a named, required radio group", () => {
   expect(screen.getByRole("radiogroup", { name: /Contact by/ })).toHaveAttribute("aria-required", "true");
 });
 
-it("shows an invalid message in non-red text with a marker, and the circles do not change", () => {
+it("shows an invalid message in non-red text without a marker (one accent rule rides on the option list via group-data-[invalid])", () => {
   const valid = render(<RadioGroupSwiss label="Via" options={options} />);
   const validCircle = circle(valid.container).className;
   valid.unmount();
@@ -22,7 +22,10 @@ it("shows an invalid message in non-red text with a marker, and the circles do n
   expect(msg.closest("[class]")!.className).not.toMatch(/text-bh-(red|accent)/);
   const marks = container.querySelectorAll("[aria-hidden]");
   expect(marks[0]!.className).toBe(validCircle);
-  expect(marks[marks.length - 1]!).toHaveClass("bg-bh-accent");
+  for (const m of marks) expect(m.className).not.toContain("bh-accent");
+  const list = container.querySelector(".relative.pl-3")!;
+  expect(list.className).toContain("group-data-[invalid]:before:bg-bh-accent");
+  expect(list.className).not.toMatch(/(^|\s)-m[lx]-|border-l/);
 });
 
 it("has the look circle: 1px ink border, round (flagged pill), ink when on", () => {

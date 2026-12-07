@@ -42,7 +42,7 @@ describe("icon button recipes", () => {
     expect(r.box).toMatchObject({ bg: "sand", fg: "ink" });
     expect(r.box.border).toBeUndefined();
     expect(r.hover).toEqual({ darken: "sand" });
-    expect(soft({ disabled: true }).hover).toEqual({ darken: "neutral" });
+    expect(soft({ disabled: true }).hover).toBeUndefined();
   });
 
   it("Swiss drops hover when disabled and keeps the colour motion", () => {

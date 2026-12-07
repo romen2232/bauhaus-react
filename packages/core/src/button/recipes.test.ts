@@ -40,9 +40,9 @@ describe("buttonPlayfulRecipe", () => {
 });
 
 describe("buttonSoftRecipe", () => {
-  it("darkens the tone on hover and keeps it when disabled (0.7 web output)", () => {
+  it("darkens the tone on hover and drops the hover step when disabled", () => {
     expect(soft({ variant: "color", tone: "red" }).hover).toEqual({ darken: "red" });
-    expect(soft({ variant: "color", tone: "red", disabled: true }).hover).toEqual({ darken: "red" });
+    expect(soft({ variant: "color", tone: "red", disabled: true }).hover).toBeUndefined();
     expect(soft({ disabled: true }).dim).toBe(true);
   });
 

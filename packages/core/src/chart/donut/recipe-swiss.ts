@@ -1,10 +1,11 @@
 import type { SvgMark } from "../svg-mark.ts";
 import type { DonutMarks, SliceMark } from "./types.ts";
 
-const PALETTE = ["ink", "charcoal", "accent"] as const;
-const OTHERS = ["ink", "charcoal"] as const;
+// Neutral steps (ink to muted-text 3.5:1, muted-text to muted 2.6:1) so neighbouring slices read apart; charcoal sat too close to ink.
+const PALETTE = ["ink", "mutedText", "muted"] as const;
+const OTHERS = ["ink", "muted"] as const;
 
-/** Without a highlight the slices follow the palette; with one, it takes the accent. */
+/** Without a highlight the slices follow the neutral palette; with one, it takes the accent. */
 const fillOf = (index: number, isHighlighted: boolean, highlightIndex: number) => {
   if (highlightIndex < 0) return PALETTE[index % PALETTE.length]!;
   if (isHighlighted) return "accent";
@@ -12,7 +13,7 @@ const fillOf = (index: number, isHighlighted: boolean, highlightIndex: number) =
   return OTHERS[rank % OTHERS.length]!;
 };
 
-/** Swiss donut: ink, charcoal and one accent, split by 1px white hairlines. */
+/** Swiss donut: neutral steps and, when highlighted, one accent, split by 1px white hairlines. */
 export function donutMarksSwiss(): DonutMarks {
   const slice: SliceMark = (index, isHighlighted, highlightIndex) => ({
     fill: fillOf(index, isHighlighted, highlightIndex),

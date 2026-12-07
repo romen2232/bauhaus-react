@@ -1,5 +1,5 @@
 import type { SelectRecipe } from "@bauhaus/core";
-import { toClassName } from "../../../adapter/to-class-name.js";
+import { groupInvalid, toClassName, withoutInvalid } from "../../../adapter/to-class-name.js";
 import { RAC_FOCUS } from "../../../lib/styles.js";
 import type { SelectBaseClasses } from "../Select/SelectBase.js";
 import { CONTROL_LITERALS, inputClass } from "./text-field-classes.js";
@@ -17,15 +17,13 @@ const POPOVER_MOTION: Record<Look, string> = {
 };
 const LISTBOX = `max-h-64 overflow-auto ${RAC_FOCUS}`;
 const OPTION_LITERALS = `data-[disabled]:cursor-not-allowed ${RAC_FOCUS}`;
-// The trigger never emits `data-invalid`; the root group does. The recipe's Swiss invalid rule is applied
-// here as a `group-data-[invalid]:` literal, so its other states keep reading the trigger's own attributes.
-const SWISS_INVALID = "group-data-[invalid]:border-bh-accent";
+// The trigger never emits `data-invalid`; the root group does. The recipe's invalid style is applied
+// here through `groupInvalid`, so its other states keep reading the trigger's own attributes.
 
 const join = (...parts: (string | undefined | false)[]) => parts.filter(Boolean).join(" ");
 
 /** Class strings for a select skin: every recipe slot through `toClassName`, plus the web-only literals. */
 export function selectClasses(look: Look, r: SelectRecipe): SelectBaseClasses {
-  const { invalid, ...on } = r.trigger.on ?? {};
   return {
     root: toClassName(r.root),
     label: toClassName(r.label),
@@ -34,7 +32,7 @@ export function selectClasses(look: Look, r: SelectRecipe): SelectBaseClasses {
     error: toClassName(r.error),
     errorMarker: toClassName(r.errorMarker),
     control: join(toClassName(r.control), CONTROL_LITERALS[look]),
-    trigger: join(inputClass(look, { ...r.trigger, on }, "text-left"), invalid?.border?.color === "accent" && SWISS_INVALID),
+    trigger: join(inputClass(look, withoutInvalid(r.trigger), "text-left"), groupInvalid(r.trigger)),
     value: toClassName(r.value),
     chevron: toClassName(r.chevron),
     popover: join(toClassName(r.popover), POPOVER, POPOVER_MOTION[look]),

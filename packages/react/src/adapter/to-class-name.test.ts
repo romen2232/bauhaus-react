@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FOCUS_RING } from "../lib/styles.js";
-import { toClassName } from "./to-class-name.js";
+import type { SlotRecipe } from "@bauhaus/core";
+import { groupInvalid, toClassName, withoutInvalid } from "./to-class-name.js";
 
 describe("class-map.ts", () => {
   it("builds no class from a template string (Tailwind must read literals)", () => {
@@ -316,5 +317,20 @@ describe("toClassName: overlay and table vocabulary", () => {
   it("maps positional states", () => {
     expect(toClassName({ box: {}, at: { odd: { bg: "paper", alpha: 50 } }, focusRing: false })).toContain("odd:bg-bh-paper/50");
     expect(toClassName({ box: {}, at: { last: { border: { width: 0 } } }, focusRing: false })).toContain("last:border-b-0");
+  });
+  it("maps a ring, a mixed placeholder colour and a 2px top rule", () => {
+    expect(toClassName({ box: {}, on: { invalid: { ring: { width: 2, color: "red" } } }, focusRing: false })).toBe("data-[invalid]:ring-2 data-[invalid]:ring-bh-red");
+    expect(toClassName({ box: {}, on: { invalid: { ring: { width: 2, color: "red" } } }, onFrom: "group", focusRing: false })).toBe("group-data-[invalid]:ring-2 group-data-[invalid]:ring-bh-red");
+    expect(toClassName({ box: {}, on: { placeholder: { fg: "charcoal", fgMix: "softPlaceholder" } }, focusRing: false })).toBe(
+      "data-[placeholder]:text-[color-mix(in_srgb,var(--color-bh-charcoal)_85%,var(--color-bh-sand))]",
+    );
+    expect(toClassName({ box: { border: { width: 1, color: "rule" }, borderSide: "notTop", ruleTop: { width: 2, color: "ink" } }, focusRing: false }).split(" ")).toEqual(
+      expect.arrayContaining(["border-x", "border-b", "border-bh-rule", "border-t-2", "border-t-bh-ink"]),
+    );
+  });
+  it("splits the invalid style off a slot for group-read skins", () => {
+    const slot: SlotRecipe = { box: {}, on: { checked: { bg: "ink" }, invalid: { border: { width: 1, color: "accent" } } }, focusRing: false };
+    expect(toClassName(withoutInvalid(slot))).toBe("data-[checked]:bg-bh-ink");
+    expect(groupInvalid(slot)).toBe("group-data-[invalid]:border-bh-accent");
   });
 });
