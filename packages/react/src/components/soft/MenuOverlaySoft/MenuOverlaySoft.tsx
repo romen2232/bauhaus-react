@@ -21,7 +21,7 @@ const CLASSES = {
   secondary: toClassName(R.secondary),
 };
 
-/** Fullscreen paper menu with a rounded sand sheet; links separated by space, not rules (OffMenu, Soft look). */
+/** Fullscreen paper menu with a rounded sand sheet; links separated by space, not rules (Soft look). */
 export function MenuOverlaySoft(props: MenuOverlaySoftProps) {
   return <MenuOverlayBase {...props} classes={CLASSES} />;
 }

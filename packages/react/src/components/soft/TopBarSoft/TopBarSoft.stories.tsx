@@ -11,5 +11,5 @@ export default meta;
 type Story = StoryObj<typeof TopBarSoft>;
 
 export const Default: Story = {
-  args: { brand: "Rooms", meta: ["Monday 16 November", "3 bookings"], action: <ButtonSoft size="sm">Book</ButtonSoft> },
+  args: { brand: "bauhaus-react", meta: ["Monday 16 November", "3 bookings"], action: <ButtonSoft size="sm">Book</ButtonSoft> },
 };

@@ -10,5 +10,5 @@ export default meta;
 type Story = StoryObj<typeof FooterSoft>;
 
 export const Default: Story = {
-  args: { columns: ["About the studio", "Help and support", "Opening hours"], bottom: "© 2026 Rooms" },
+  args: { columns: ["About the library", "Help and support", "Opening hours"], bottom: "© 2026 bauhaus-react" },
 };

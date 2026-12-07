@@ -45,7 +45,7 @@ export const FORMS: DocEntry[] = [
       (C, v) => (
         <C
           label={text(v, "label")}
-          placeholder="you@studio.com"
+          placeholder="you@example.com"
           description="We never share it."
           isDisabled={flag(v, "disabled")}
           isInvalid={flag(v, "invalid")}
@@ -72,7 +72,7 @@ export const FORMS: DocEntry[] = [
     looks: skins(
       "TextArea",
       { playful: TextAreaPlayful, swiss: TextAreaSwiss, soft: TextAreaSoft },
-      (C, v) => <C label={text(v, "label")} rows={3} placeholder="Tell us about the project" isDisabled={flag(v, "disabled")} />,
+      (C, v) => <C label={text(v, "label")} rows={3} placeholder="What are you building?" isDisabled={flag(v, "disabled")} />,
       (n) => `${imports(n)}\n\n<${n} label="Message" rows={4} />`,
     ),
     controls: [

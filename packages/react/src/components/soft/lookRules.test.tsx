@@ -66,7 +66,7 @@ const cases: LookCase[] = [
   ["CardSoft link", <CardSoft href="#" header="Head">Body</CardSoft>],
   ["StackCardSoft", <StackCardSoft action="+">Room</StackCardSoft>],
   ["ProjectCardSoft", <ProjectCardSoft href="#" initial="A" title="Room" tag={{ label: "Free" }} media="img" />],
-  ["TopBarSoft", <TopBarSoft brand="Rooms" meta={["Mon"]} action="Menu" />],
+  ["TopBarSoft", <TopBarSoft brand="bauhaus-react" meta={["Mon"]} action="Menu" />],
   ["FooterSoft", <FooterSoft columns={["About", "Help"]} bottom="©" />],
   ["BottomNavSoft", <BottomNavSoft label="Main" items={[{ href: "/", label: "Home", icon: "⌂", current: true }]} />],
   ["MenuOverlaySoft", <MenuOverlaySoft triggerLabel="Menu" title="Menu" links={[{ href: "#", label: "A", current: true }]} secondary="IG" defaultOpen />],

@@ -6,7 +6,7 @@ import { FILL_CLASSES } from "../../../lib/palette.js";
 export type { StepperStep };
 export type StepperProps = ComponentProps<"ol"> & StepperOwnProps;
 
-/** Vertical numbered dots joined by a dashed line; colours can encode meaning (Mobile). */
+/** Vertical numbered dots joined by a dashed line; colours can encode meaning. */
 export function Stepper({ steps, current, className, ...props }: StepperProps) {
   return (
     <ol className={cn("flex flex-col", className)} {...props}>

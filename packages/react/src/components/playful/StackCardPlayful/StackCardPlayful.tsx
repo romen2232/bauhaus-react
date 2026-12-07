@@ -10,7 +10,7 @@ export type StackCardPlayfulProps = Omit<StackCardBaseProps, "classes"> & {
   color?: never;
 };
 
-/** List card with a coloured spine along its left edge (Mobile stacked cards). */
+/** List card with a coloured spine along its left edge. */
 export function StackCardPlayful({ tone = STACK_CARD_DEFAULTS.playful.tone, ...props }: StackCardPlayfulProps) {
   const { root, spine, body, action } = stackCardPlayfulRecipe({ tone });
   return (

@@ -14,7 +14,7 @@ export function Hero() {
       <DisplayHeading as="h1" size="4xl" echo>Lorem ipsum</DisplayHeading>
       <ButtonPlayful href="/start">Get started</ButtonPlayful>
       <Grid cols={3} gap="sm">
-        <ProjectCardPlayful href="/alpha" initial="A" title="Alpha" tone="pink" />
+        <ProjectCardPlayful href="/components" initial="C" title="Components" tone="pink" />
       </Grid>
     </>
   );

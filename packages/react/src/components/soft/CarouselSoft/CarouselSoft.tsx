@@ -16,7 +16,7 @@ const CLASSES = {
   pager: toClassName(R.pager),
 };
 
-/** Soft slide carousel: rounded slides, charcoal round arrows, index + progress pager (Mobile). */
+/** Soft slide carousel: rounded slides, charcoal round arrows, index + progress pager. */
 export function CarouselSoft(props: CarouselSoftProps) {
   return (
     <CarouselBase

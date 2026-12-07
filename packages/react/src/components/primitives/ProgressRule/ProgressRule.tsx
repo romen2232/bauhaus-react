@@ -6,7 +6,7 @@ import { BG_CLASSES } from "../../../lib/palette.js";
 
 export type ProgressRuleProps = Omit<ComponentProps<"div">, "color"> & ProgressRuleOwnProps;
 
-/** Thin track with a filled segment (aboutUs). */
+/** Thin track with a filled segment. */
 export function ProgressRule({ value, label, color = "blue", className, ...props }: ProgressRuleProps) {
   const v = clampProgress(value);
   const a11y =

@@ -5,7 +5,7 @@ import type { NativeViewExtras } from "../../../lib/native-extras";
 
 export type ChipPlayfulProps = ChipOwnProps & NativeViewExtras;
 
-/** Ink metadata pill (Mobile "Double Room", "1 Day"). */
+/** Ink metadata pill for short facts. */
 export function ChipPlayful(props: ChipPlayfulProps) {
   return <ChipBase {...props} recipe={chipPlayfulRecipe()} />;
 }

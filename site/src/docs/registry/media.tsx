@@ -87,11 +87,11 @@ export const MEDIA: DocEntry[] = [
       },
       (n, look) => {
         const iconButton = `IconButton${cap(look)}`;
-        return `${imports(n, iconButton)}\n\n<${n} action={<${iconButton} aria-label="Add" size="sm">+</${iconButton}>}>Double room</${n}>`;
+        return `${imports(n, iconButton)}\n\n<${n} action={<${iconButton} aria-label="Add" size="sm">+</${iconButton}>}>Install the package</${n}>`;
       },
     ),
     controls: [
-      { prop: "text", kind: "text", initial: "Double room" },
+      { prop: "text", kind: "text", initial: "Install the package" },
       { prop: "action", kind: "boolean", initial: true },
     ],
     dos: ["Stack them in a list to build a booking or order summary.", "Swiss: set accent on at most one card per view to draw its spine in the accent colour; the default spine is ink."],
@@ -102,7 +102,7 @@ export const MEDIA: DocEntry[] = [
     slug: "project-card",
     title: "ProjectCard",
     group: "Media & cards",
-    purpose: "A link card for a project: a giant initial, a title, a short description and a tag.",
+    purpose: "A link card for one destination: a giant initial, a title, a short description and a tag.",
     principles: ["p4", "p6"],
     looks: skins(
       "ProjectCard",
@@ -110,20 +110,20 @@ export const MEDIA: DocEntry[] = [
       (C, v, look) => (
         <C
           href="#"
-          initial={text(v, "title").slice(0, 1).toUpperCase() || "M"}
+          initial={text(v, "title").slice(0, 1).toUpperCase() || "C"}
           title={text(v, "title")}
-          description="Identity for a modular furniture maker."
-          tag={{ label: "Brand" }}
+          description="Buttons, forms and charts in three looks."
+          tag={{ label: "Web" }}
           headingLevel={3}
           {...(look === "playful" ? { tone: v.tone } : {})}
           className="w-full max-w-xs"
         />
       ),
       (n, look) =>
-        `${imports(n)}\n\n<${n} href="/work/modulo" initial="M" title="Modulo" description="Identity for a modular furniture maker." tag={{ label: "Brand" }}${look === "playful" ? ' tone="red"' : ""} />`,
+        `${imports(n)}\n\n<${n} href="/components" initial="C" title="Components" description="Buttons, forms and charts in three looks." tag={{ label: "Web" }}${look === "playful" ? ' tone="red"' : ""} />`,
     ),
     controls: [
-      { prop: "title", kind: "text", initial: "Modulo" },
+      { prop: "title", kind: "text", initial: "Components" },
       { prop: "tone", kind: "select", options: ["red", "blue", "yellow"], initial: "red" },
     ],
     dos: ["Set headingLevel so the title fits the page outline."],
@@ -141,12 +141,12 @@ export const MEDIA: DocEntry[] = [
       demo: (v) => (
         <Avatar
           src={DEMO_IMAGE}
-          alt="Portrait of a member of the studio"
+          alt="Avatar made of a circle, a square and a triangle"
           rings={Number(text(v, "rings")) as 0 | 1 | 2 | 3}
           size={text(v, "size") as "sm" | "md" | "lg"}
         />
       ),
-      snippet: `${imports("Avatar")}\n\n<Avatar src="/people/ana.jpg" alt="Ana, studio lead" rings={2} size="lg" />`,
+      snippet: `${imports("Avatar")}\n\n<Avatar src="/img/avatar.jpg" alt="Profile picture" rings={2} size="lg" />`,
     },
     controls: [
       { prop: "rings", kind: "select", options: ["0", "1", "2", "3"], initial: "2" },

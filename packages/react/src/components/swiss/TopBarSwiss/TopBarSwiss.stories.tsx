@@ -13,7 +13,7 @@ type Story = StoryObj<typeof TopBarSwiss>;
 
 export const Default: Story = {
   args: {
-    brand: "Konto",
+    brand: "bauhaus-react",
     meta: ["Personal account", "CHF 12,480"],
     action: <ButtonSwiss size="sm">Menu</ButtonSwiss>,
   },

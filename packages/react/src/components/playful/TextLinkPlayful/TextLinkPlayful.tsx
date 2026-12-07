@@ -4,7 +4,7 @@ import { TextLinkBase, type TextLinkBaseProps } from "../../_base/TextLink/TextL
 
 export type TextLinkPlayfulProps = Omit<TextLinkBaseProps, "classes">;
 
-/** Text link with a thick offset underline (Modulo "See the courses"). */
+/** Text link with a thick offset underline. */
 export function TextLinkPlayful(props: TextLinkPlayfulProps) {
   const { root, arrow: arrowSlot } = textLinkPlayfulRecipe();
   return <TextLinkBase {...props} classes={{ root: toClassName(root), arrow: toClassName(arrowSlot) }} />;
