@@ -1,5 +1,6 @@
-import { SelectSwiss } from "bauhaus-react";
+import { ButtonSwiss, SelectSwiss } from "bauhaus-react";
 import { LOOKS, useLook, type Look } from "../look/LookContext";
+import { useRemix } from "../look/MixContext";
 
 const ITEMS = LOOKS.map((id) => ({ id, label: id[0]!.toUpperCase() + id.slice(1) }));
 
@@ -15,7 +16,18 @@ export function LookSelect() {
       onSelectionChange={(key) => {
         if (key) setLook(key as Look);
       }}
-      className="w-36"
+      className="w-24 sm:w-36"
     />
+  );
+}
+
+/** Header button that deals the landing screens a new arrangement of looks. Icon only below md. */
+export function RemixButton() {
+  const remix = useRemix();
+  return (
+    <ButtonSwiss variant="outline" size="sm" className="px-2 md:px-4" onClick={remix}>
+      <span aria-hidden="true">{"\u21bb"}</span>
+      <span className="sr-only md:not-sr-only">Remix</span>
+    </ButtonSwiss>
   );
 }
