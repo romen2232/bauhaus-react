@@ -13,7 +13,9 @@ Bauhaus-style components for **React Native**, with every component of the web p
 | react-native-svg | `15.16.0` | |
 | TypeScript | `5.9.0` | Type declarations are checked in CI against TypeScript 5.9 and 7 |
 
-The sections below cover install, fonts and requirements. After them, the platform divergences from the web package.
+The sections below cover install, fonts, usage and tokens. After them, the platform divergences from the web package.
+
+**Showcase and docs:** <https://romen2232.github.io/bauhaus-react/>. Switch the header to bauhaus-react-native for native install steps, code samples and prop tables.
 
 ## Install
 
@@ -52,6 +54,41 @@ const [loaded] = useFonts({
 
 Keep the splash screen up (`expo-splash-screen`) until `loaded` is true.
 
+## Usage
+
+Components have the same names as on web: a look suffix (`*Playful`, `*Soft`, `*Swiss`) for the components that come in each look, and no suffix for layout, type and decoration. Mix looks by choosing which component to import.
+
+```tsx
+import { View } from "react-native";
+import { ButtonPlayful, DisplayHeading, TagPlayful } from "bauhaus-react-native";
+
+export function Welcome({ start }: { start: () => void }) {
+  return (
+    <View style={{ padding: 16, gap: 16 }}>
+      <TagPlayful tone="yellow">New</TagPlayful>
+      <DisplayHeading size="2xl">Lorem ipsum</DisplayHeading>
+      <ButtonPlayful onPress={start}>Get started</ButtonPlayful>
+    </View>
+  );
+}
+```
+
+- Pressables take `onPress`. With `href` they also open the URL through `Linking` after `onPress` runs; a relative `href` opens nothing, so route in-app screens with `onPress`.
+- There is no `className`. Every component takes `style`, applied after its own styles.
+
+## Tokens
+
+Colours, type sizes and spacing are the web theme's tokens, compiled into every component: there is no stylesheet to load and no CSS variable to override. To colour your own views to match, import the palettes: `HEX` (the fills), `SOFT_HEX` and `SWISS_HEX`. `TEXT_ON` and `SOFT_TONE_TEXT_ON` name the text colour (`ink` or `paper`) that passes WCAG AA on each fill.
+
+```tsx
+import { Text, View } from "react-native";
+import { HEX, TEXT_ON } from "bauhaus-react-native";
+
+<View style={{ backgroundColor: HEX.blue }}>
+  <Text style={{ color: HEX[TEXT_ON.blue] }}>On blue</Text>
+</View>
+```
+
 ## Accessibility
 
 Bauhaus projects must be accessible. Read the [accessibility guide](https://romen2232.github.io/bauhaus-react/docs/accessibility): the WCAG 2.2 AA target, computed contrast ratios and the colour pairs not to use.
@@ -74,7 +111,6 @@ Divergences from the web package:
 - **TextArea height** is `rows` x line height plus vertical padding, used as a minimum height.
 - **Required fields** show the "(required)" marker next to the label, and it is part of the accessible name.
 - **iOS RadioGroup:** the group is not an accessible element on iOS (it would hide the radios from VoiceOver) and iOS has no radiogroup trait, so the group label is not announced there; each radio carries the description and error as its hint instead. Android (TalkBack) reads "radio group" and the hint on the group.
-
 - **ToastRegion mounts at the app root and takes `insets`.** It is an absolutely positioned layer, so render it once near the root. Pass `insets={{ top, bottom }}` from your safe-area values to keep it clear of the notch and home indicator (the library has no safe-area dependency). `toast()` and `createToastQueue()` work the same as on web, including before a region has mounted.
 - **Toast timers pause under a screen reader and on press.** While VoiceOver or TalkBack is on, auto-dismiss is paused (WCAG 2.2.1); a finger held on a toast pauses every timer until release. A new toast is announced.
 - **Modal and MenuOverlay run on one native overlay.** Android back always closes them (as Escape does on web), including an `alertdialog`; a scrim press closes only a dismissable `dialog`. After closing, the screen reader is asked to focus the trigger again. `aria-describedby` is accepted with no effect.

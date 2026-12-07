@@ -4,11 +4,11 @@ Bauhaus-style components for **Tailwind CSS v4**: flat colour blocks, primitive 
 
 The library mixes several Bauhaus-derived looks. Each look has its own components, and you mix looks by choosing which component to import:
 
-| Look | Status | Suffix |
-|---|---|---|
-| Playful geometric | ✅ v0.2 | `*Playful` |
-| Swiss editorial | ✅ v0.4 | `*Swiss` |
-| Warm soft | ✅ v0.3 | `*Soft` |
+| Look | Suffix |
+|---|---|
+| Playful geometric | `*Playful` |
+| Warm soft | `*Soft` |
+| Swiss editorial | `*Swiss` |
 
 Look-agnostic pieces (layout, type, decoration) have no suffix.
 
@@ -22,7 +22,9 @@ Look-agnostic pieces (layout, type, decoration) have no suffix.
 | Tailwind CSS | `4.0.0` | v4 only; the theme uses `@theme` |
 | TypeScript | `5.9.0` | Type declarations are checked in CI against TypeScript 5.9 and 7 |
 
-Interactive widgets (`Tabs*`, `MenuOverlay*`, `DateStrip*`, `AudioPlayer*`) are built on the [`react-aria`](https://react-spectrum.adobe.com/react-aria/) hooks and `react-stately`, and use `@internationalized/date` for dates. All of them install automatically as dependencies. These components are marked `"use client"`; everything else is server-component safe.
+Interactive components are built on the [`react-aria`](https://react-spectrum.adobe.com/react-aria/) hooks and `react-stately`, and use `@internationalized/date` for dates. All of them install automatically as dependencies.
+
+These components are marked `"use client"`, in every look: `Tabs*`, `MenuOverlay*`, `Modal*`, `ToastRegion*` (and the `toast` function), `Carousel*`, `DateStrip*`, `AudioPlayer*`, `Table*`, the forms (`TextField*`, `TextArea*`, `Select*`, `Checkbox*`, `RadioGroup*`, `Switch*`) and the charts (`BarChart*`, `LineChart*`, `DonutChart*`, `Sparkline*`). Everything else is server-component safe.
 
 ## Install
 
@@ -104,6 +106,8 @@ Other tokens:
 - `animate-bh-slide` and `animate-bh-grow`: kinetic decoration loops.
 
 Hard shadows take any colour: `shadow-bh-hard shadow-bh-red`.
+
+From TypeScript, the package exports the palette too: `FILL_CLASSES` (fill plus readable text), `BG_CLASSES` (fill only), `TEXT_ON` (`ink` or `paper` per fill), `HEX`, `SOFT_HEX` and `SWISS_HEX` (raw values), and `cn`, the class merger the components use, which knows the `bh-*` tokens.
 
 ### Soft tones
 
@@ -278,7 +282,31 @@ const columns: TableColumn<Row>[] = [
 - Wide tables scroll horizontally inside their wrapper.
 - Status cells go through `render`, using `Tag`/`Chip` or plain text.
 
-### Charts (0.7)
+### Overlays
+
+`Modal` and `ToastRegion` come in each look (6 components), next to `MenuOverlay`.
+
+| Component | What it is |
+|---|---|
+| `ModalPlayful` | Ink-framed paper dialog on the large hard shadow, over an ink scrim |
+| `ModalSoft` | Rounded paper dialog with no borders, over a charcoal scrim |
+| `ModalSwiss` | Paper-white dialog with a 2px ink top rule and hairline dividers |
+| `ToastRegionPlayful` | Stack of toasts with a solid `tone` fill, ink frame and hard shadow |
+| `ToastRegionSoft` | Stack of charcoal pill toasts with a `tone` dot |
+| `ToastRegionSwiss` | Stack of paper-white toasts with an ink top rule; the action is underlined text |
+
+- `Modal` takes a required `title` (its accessible name), the body as children and an optional `footer`; both can be a function that receives `close`. It opens from a `trigger`, or is controlled with `isOpen`/`onOpenChange`. Focus is trapped inside and returns to the trigger on close. Escape always closes it. `isDismissable` controls closing on a scrim click, `role="alertdialog"` is for destructive confirmations (it never closes on a scrim click), and `size` is `sm`, `md` or `lg`.
+- Render one `ToastRegion` near the root of the app, then call `toast({ title, description, tone, action, timeout })` from anywhere. The region is a live region named "Notifications"; timers pause on hover and focus. `createToastQueue` makes a separate queue, passed to a region with `queue`.
+
+```tsx
+import { ToastRegionSwiss, toast } from "bauhaus-react";
+
+<ToastRegionSwiss />
+
+toast({ title: "Saved", description: "Your draft is safe." });
+```
+
+### Charts
 
 Four charts in each look: `BarChart`, `LineChart`, `DonutChart` and `Sparkline` (12 components). They are hand-drawn SVG with no extra dependency.
 
