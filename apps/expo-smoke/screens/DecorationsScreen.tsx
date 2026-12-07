@@ -79,4 +79,4 @@ export function DecorationsScreen() {
   );
 }
 
-const styles = StyleSheet.create({ ribbon: { width: "100%", height: 64 } });
+const styles = StyleSheet.create({ ribbon: { width: "100%", height: 96 } });
