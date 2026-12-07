@@ -6,7 +6,7 @@ import { useLook, type SingleLook } from "../look/LookContext";
 import { PACKAGE_NAME, usePlatform, type Platform } from "../platform/PlatformContext";
 import { LookRow, type RowSpec } from "./LookRow";
 import { Playground } from "./Playground";
-import { PropsTable, exportsComponent, propsFor } from "./PropsTable";
+import { PropsTable, exportsComponent, propsFor, usePropsLoaded } from "./PropsTable";
 import { snippetFor } from "./registry/helpers";
 import type { DocEntry, PlaygroundValues } from "./registry/types";
 
@@ -35,8 +35,25 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-/** One component's docs: look rows, playground, generated props, do/don't, accessibility. */
+/** One component's docs. Waits for the chosen package's prop tables, which decide what it documents. */
 export function ComponentPage({ entry }: { entry: DocEntry }) {
+  const { platform } = usePlatform();
+  const loaded = usePropsLoaded(platform);
+  if (!loaded) {
+    return (
+      <div className="px-4 py-8 md:px-8">
+        <h1 className="font-bh-display text-5xl font-extrabold tracking-[-0.03em] md:text-7xl">{entry.title}</h1>
+        <p role="status" className="mt-6 font-bh-mono text-xs uppercase tracking-[0.1em] text-bh-muted-text">
+          Loading the {PACKAGE_NAME[platform]} docs
+        </p>
+      </div>
+    );
+  }
+  return <LoadedComponentPage entry={entry} />;
+}
+
+/** One component's docs: look rows, playground, generated props, do/don't, accessibility. */
+function LoadedComponentPage({ entry }: { entry: DocEntry }) {
   const { look } = useLook();
   const { platform } = usePlatform();
   const soft = look === "soft";
