@@ -8,6 +8,6 @@ export type NativeButtonExtras = {
   style?: StyleProp<ViewStyle>;
   /** Id for tests. */
   testID?: string;
-  /** Overrides what screen readers announce for the button. */
+  /** Overrides what screen readers announce for the button. Icon buttons announce `aria-label` when it is omitted. */
   accessibilityLabel?: string;
 };

@@ -10,7 +10,8 @@ export type AudioPlayerOwnProps = {
   children?: ReactNode;
   /**
    * Custom time readout; receives formatted strings (`"1:05"`, `"--:--"` before metadata loads).
-   * Defaults to `"elapsed / total"`.
+   * The default shows both times; Soft sets the elapsed one as a big numeral.
+   * @default "elapsed / total"
    */
   renderTime?: (t: { elapsed: string; total: string }) => ReactNode;
   /** New in 0.8: controlled play state. Web ignores it: the `<audio>` element is the source of truth. */

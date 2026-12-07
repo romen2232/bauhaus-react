@@ -27,7 +27,7 @@ export type SelectOwnProps = FieldCommonProps & {
    * @default "Select an option"
    */
   placeholder?: string;
-  /** Custom check run on the selected `id` (`null` when nothing is selected). Return an error message to mark the field invalid. */
+  /** Custom check run on the selected `id`. It is not called while nothing is selected, so it cannot require a choice: use `isInvalid` for that. Return an error message to mark the field invalid. */
   validate?: (key: string | null) => ValidationError | true | null | undefined;
 };
 

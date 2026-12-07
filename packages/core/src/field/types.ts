@@ -21,7 +21,7 @@ export type FieldCommonProps = {
   /** Shown while the field is invalid, in place of the built-in validation message. A function receives the validation result. */
   errorMessage?: ReactNode | ((v: ValidationResult) => ReactNode);
   /**
-   * Marks the label as required and announces it. An empty field is only reported as invalid on web with `validationBehavior="native"`; otherwise check it yourself or with `validate`.
+   * Marks the label as required and announces it. An empty field is only reported as invalid on web with `validationBehavior="native"`. Otherwise check it yourself: with `validate` on text fields and toggles, or with `isInvalid` on a radio group or select, whose `validate` is not called while nothing is selected.
    * @default false
    */
   isRequired?: boolean;

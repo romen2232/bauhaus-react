@@ -89,6 +89,12 @@ describe("defaults", () => {
     expect(defaultOf("DateStripSoft", "days")).toBe("7");
   }, 60_000);
 
+  test("reports no default for a fallback that is a code expression", () => {
+    const native = resolve(import.meta.dirname, "../../packages/react-native/src/index.ts");
+    const docs = own(extractProps(native, ["IconButtonSoft"]).IconButtonSoft!);
+    expect(docs.find((d) => d.name === "accessibilityLabel")!.defaultValue).toBeNull();
+  }, 60_000);
+
   test("omits the removed props that only exist to reject old names", () => {
     const names = own(extractProps(ENTRY, ["ButtonPlayful"]).ButtonPlayful!).map((d) => d.name);
     expect(names).not.toContain("color");

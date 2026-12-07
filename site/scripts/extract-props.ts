@@ -56,15 +56,16 @@ export function componentNames(entry: string): string[] {
 const isOwnFile = (node: ts.Node) => OWN_ROOTS.some((root) => node.getSourceFile().fileName.startsWith(root));
 const isOwn = (s: ts.Symbol) => (s.declarations ?? []).some(isOwnFile);
 
-type Default = { text: string; literal: boolean };
-
-/** A default as written, or the literal behind a shared constant such as `TAG_DEFAULTS.soft.tone`. */
-function readDefault(checker: ts.TypeChecker, expr: ts.Expression): Default {
+/**
+ * A default worth printing: a literal as written, or the literal behind a shared constant such as
+ * `TAG_DEFAULTS.soft.tone`. Code expressions are not; those props state theirs with `@default`.
+ */
+function readDefault(checker: ts.TypeChecker, expr: ts.Expression): string | undefined {
   const type = checker.getTypeAtLocation(expr);
-  if (type.isStringLiteral()) return { text: JSON.stringify(type.value), literal: true };
-  if (type.isNumberLiteral()) return { text: String(type.value), literal: true };
-  if (type.flags & ts.TypeFlags.BooleanLiteral) return { text: checker.typeToString(type), literal: true };
-  return { text: expr.getText(), literal: false };
+  if (type.isStringLiteral()) return JSON.stringify(type.value);
+  if (type.isNumberLiteral()) return String(type.value);
+  if (type.flags & ts.TypeFlags.BooleanLiteral) return checker.typeToString(type);
+  return ts.isArrayLiteralExpression(expr) && expr.elements.length === 0 ? "[]" : undefined;
 }
 
 /** The function behind a JSX tag, when it is one of the libraries' own components. */
@@ -84,8 +85,8 @@ const propKey = (el: ts.BindingElement) => {
  * The defaults a component applies: destructuring initializers, `prop ?? value` fallbacks, and the
  * same again in every library component it spreads its props into (the `_base` behind a skin).
  */
-function defaultsOf(checker: ts.TypeChecker, decl: ts.Declaration | undefined, seen = new Set<ts.Node>()): Map<string, Default> {
-  const defaults = new Map<string, Default>();
+function defaultsOf(checker: ts.TypeChecker, decl: ts.Declaration | undefined, seen = new Set<ts.Node>()): Map<string, string> {
+  const defaults = new Map<string, string>();
   if (!decl || !ts.isFunctionDeclaration(decl) || seen.has(decl)) return defaults;
   seen.add(decl);
 
@@ -95,9 +96,10 @@ function defaultsOf(checker: ts.TypeChecker, decl: ts.Declaration | undefined, s
   const locals = new Set<string>();
   const nested: ts.FunctionDeclaration[] = [];
   const add = (key: string, expr: ts.Expression) => {
-    // Computed messages and blank fillers are rendering fallbacks, not defaults a caller can rely on.
-    if (ts.isCallExpression(expr) || (ts.isStringLiteral(expr) && expr.text !== "" && expr.text.trim() === "")) return;
-    if (!defaults.has(key)) defaults.set(key, readDefault(checker, expr));
+    // A blank filler is a rendering fallback, not a default a caller can rely on.
+    if (ts.isStringLiteral(expr) && expr.text !== "" && expr.text.trim() === "") return;
+    const value = readDefault(checker, expr);
+    if (value !== undefined && !defaults.has(key)) defaults.set(key, value);
   };
   const bind = (pattern: ts.ObjectBindingPattern) => {
     for (const el of pattern.elements) {
@@ -238,14 +240,12 @@ export function extractProps(entry: string, names: string[]): Record<string, Pro
       }
       // `never` in every member: a removed name kept only so that using it fails to compile.
       if (info.types.size === 0) continue;
-      const code = defaults.get(propName);
-      const tag = defaultTag(checker, info.symbols);
       const shapes = shapesOf(checker, propName, info.values, decl);
       docs.push({
         name: propName,
         type: [...info.types].join(" | "),
         required: info.required,
-        defaultValue: code?.literal ? code.text : (tag ?? code?.text ?? null),
+        defaultValue: defaults.get(propName) ?? defaultTag(checker, info.symbols),
         description: describeSymbols(checker, info.symbols),
         inherited: false,
         ...(shapes.length > 0 && { shapes }),

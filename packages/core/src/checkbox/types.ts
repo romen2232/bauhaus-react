@@ -4,7 +4,7 @@ import type { ToggleOwnProps } from "../toggle/types.ts";
 
 export type CheckboxOwnProps = ToggleOwnProps & {
   /**
-   * Shows a dash; it is visual and does not change `isSelected`.
+   * Shows a dash and is announced as "mixed". It does not change `isSelected`, which a press still toggles.
    * @default false
    */
   isIndeterminate?: boolean;
