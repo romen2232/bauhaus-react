@@ -48,7 +48,7 @@ jobs:
       - run: pnpm --filter next-smoke exec next build
       - run: pnpm --filter bauhaus-react-native build
       - run: pnpm lint:dist packages/react/dist packages/react-native/dist
-      # TODO(Task 12): remove continue-on-error once CHANGELOG.md exists (the first release adds it)
+      # TODO: remove continue-on-error once the first CHANGELOG.md files exist (the first `version-packages` run writes them)
       - run: pnpm lint:pack
         continue-on-error: true
       - run: pnpm size
