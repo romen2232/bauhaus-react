@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import type { PropDoc, ShapeDoc } from "../../scripts/extract-props.ts";
 import { useLook } from "../look/LookContext";
 import propsJson from "../generated/props.json";
@@ -22,19 +22,28 @@ export async function loadProps(platform: Platform): Promise<void> {
   LOADED[platform] ??= await LOADERS[platform]();
 }
 
-/** Loads a package's prop tables if needed; true once they are there. */
-export function usePropsLoaded(platform: Platform): boolean {
+export type PropsStatus = { state: "loading" | "loaded" | "failed"; retry: () => void };
+
+/** Loads a package's prop tables if needed. A failed load (a chunk lost to a deploy, a dropped connection) can be retried. */
+export function usePropsLoaded(platform: Platform): PropsStatus {
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState<{ platform: Platform; attempt: number } | null>(null);
   const [, rerender] = useState(0);
   const loaded = propsLoaded(platform);
   useEffect(() => {
     if (loaded) return;
     let live = true;
-    loadProps(platform).then(() => live && rerender((n) => n + 1));
+    loadProps(platform).then(
+      () => live && rerender((n) => n + 1),
+      () => live && setFailed({ platform, attempt }),
+    );
     return () => {
       live = false;
     };
-  }, [loaded, platform]);
-  return loaded;
+  }, [loaded, platform, attempt]);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  const state = loaded ? "loaded" : failed?.platform === platform && failed.attempt === attempt ? "failed" : "loading";
+  return { state, retry };
 }
 
 function tables(platform: Platform): Tables {

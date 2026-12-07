@@ -38,14 +38,23 @@ function Section({ id, title, children }: { id: string; title: string; children:
 /** One component's docs. Waits for the chosen package's prop tables, which decide what it documents. */
 export function ComponentPage({ entry }: { entry: DocEntry }) {
   const { platform } = usePlatform();
-  const loaded = usePropsLoaded(platform);
-  if (!loaded) {
+  const { state, retry } = usePropsLoaded(platform);
+  if (state !== "loaded") {
     return (
       <div className="px-4 py-8 md:px-8">
         <h1 className="font-bh-display text-5xl font-extrabold tracking-[-0.03em] md:text-7xl">{entry.title}</h1>
-        <p role="status" className="mt-6 font-bh-mono text-xs uppercase tracking-[0.1em] text-bh-muted-text">
-          Loading the {PACKAGE_NAME[platform]} docs
-        </p>
+        {state === "loading" ? (
+          <p role="status" className="mt-6 font-bh-mono text-xs uppercase tracking-[0.1em] text-bh-muted-text">
+            Loading the {PACKAGE_NAME[platform]} docs
+          </p>
+        ) : (
+          <div role="alert" className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <p>Could not load the {PACKAGE_NAME[platform]} docs. Check the connection, then try again.</p>
+            <button type="button" onClick={retry} className="font-bh-display font-bold underline underline-offset-4">
+              Try again
+            </button>
+          </div>
+        )}
       </div>
     );
   }
