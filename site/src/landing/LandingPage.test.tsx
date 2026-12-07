@@ -34,6 +34,23 @@ test("sections appear in the planned order", () => {
   }
 });
 
+test.each(["", "?look=playful", "?look=swiss", "?look=soft"])("ends with a contact email link and no form (%s)", (search) => {
+  const { container } = renderLanding(search);
+  const contact = screen.getByRole("link", { name: "romenmedbel@gmail.com" });
+  expect(contact).toHaveAttribute("href", "mailto:romenmedbel@gmail.com");
+  const docs = screen.getByRole("link", { name: "Read the docs" });
+  expect(docs.compareDocumentPosition(contact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(container.querySelector("form, textarea")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Contact" })).toBeNull();
+});
+
+test("the Playful band presents the library itself", () => {
+  renderLanding("?look=playful");
+  const band = screen.getByRole("region", { name: "Playful" });
+  expect(within(band).getByText("bauhaus-react")).toBeInTheDocument();
+  expect(within(band).getByRole("link", { name: "Install" })).toHaveAttribute("href", "/docs/getting-started/install");
+});
+
 test("mix shows three bands", () => {
   renderLanding();
   const bands = screen.getByTestId("look-bands");

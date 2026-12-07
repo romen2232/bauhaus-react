@@ -21,7 +21,7 @@ const CLASSES = {
   secondary: toClassName(R.secondary),
 };
 
-/** Fullscreen paper menu with huge ruled links (OffMenu, Playful look). */
+/** Fullscreen paper menu with huge ruled links (Playful look). */
 export function MenuOverlayPlayful(props: MenuOverlayPlayfulProps) {
   return <MenuOverlayBase {...props} classes={CLASSES} />;
 }

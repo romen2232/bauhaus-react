@@ -5,7 +5,7 @@ import { StackCardBase, type StackCardBaseProps } from "../../_base/StackCard/St
 
 export type StackCardSoftProps = Omit<StackCardBaseProps, "classes"> & { tone?: SoftTone };
 
-/** Soft list card with a tone spine along its left edge (Mobile stacked cards). */
+/** Soft list card with a tone spine along its left edge. */
 export function StackCardSoft({ tone = STACK_CARD_DEFAULTS.soft.tone, ...props }: StackCardSoftProps) {
   const { root, spine, body, action } = stackCardSoftRecipe({ tone });
   return (

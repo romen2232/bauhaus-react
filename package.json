@@ -18,6 +18,7 @@
     "check:parity": "node --experimental-strip-types scripts/check-parity.ts",
     "lint:pins": "node --experimental-strip-types scripts/check-private-pins.ts",
     "lint:versions": "node --experimental-strip-types scripts/check-versions.ts",
+    "lint:placeholders": "node --experimental-strip-types scripts/check-placeholders.ts",
     "lint:dist": "node --experimental-strip-types scripts/check-dist-imports.ts",
     "lint:pack": "node --experimental-strip-types scripts/check-pack.ts packages/react packages/react-native",
     "lint:changeset": "node --experimental-strip-types scripts/check-changeset.ts",

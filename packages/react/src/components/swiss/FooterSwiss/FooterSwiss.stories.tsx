@@ -13,6 +13,6 @@ type Story = StoryObj<typeof FooterSwiss>;
 export const Default: Story = {
   args: {
     columns: ["Accounts and cards", "Help and security", "Legal information"],
-    bottom: "© 2026 Konto",
+    bottom: "© 2026 bauhaus-react",
   },
 };

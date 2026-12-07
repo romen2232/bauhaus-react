@@ -136,10 +136,10 @@ export const DECORATION: DocEntry[] = [
           <Ribbon text={text(v, "text")} angle={Number(text(v, "angle")) as 6 | 12 | -6 | -12} color={text(v, "color") as Color} />
         </div>
       ),
-      snippet: `${imports("Ribbon")}\n\n<Ribbon text="Open for projects" angle={-6} color="yellow" />`,
+      snippet: `${imports("Ribbon")}\n\n<Ribbon text="Three looks, one library" angle={-6} color="yellow" />`,
     },
     controls: [
-      { prop: "text", kind: "text", initial: "Open for projects" },
+      { prop: "text", kind: "text", initial: "Three looks, one library" },
       { prop: "angle", kind: "select", options: ["-12", "-6", "6", "12"], initial: "-6" },
       { prop: "color", kind: "select", options: ["yellow", "red", "blue"], initial: "yellow" },
     ],

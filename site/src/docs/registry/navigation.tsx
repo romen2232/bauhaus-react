@@ -23,7 +23,7 @@ import type { DocEntry } from "./types";
 
 const SLIDE = "grid min-h-32 place-items-center bg-bh-paper font-bh-display text-2xl font-bold";
 
-const STEPS = ["Brief", "Sketch", "Build", "Ship"];
+const STEPS = ["Install", "Theme", "Compose", "Ship"];
 
 /** Colour is the step state, never a shape: blue is done, yellow is current, ink is still to come. */
 function stepColor(i: number, current: number) {
@@ -63,15 +63,15 @@ export const NAVIGATION: DocEntry[] = [
       (C, v) => (
         <C
           brand={text(v, "brand")}
-          meta={flag(v, "meta") ? ["Portfolio", "Est. 2019"] : undefined}
-          action={<a href="#" className="underline underline-offset-4">Contact</a>}
+          meta={flag(v, "meta") ? ["Web", "React Native"] : undefined}
+          action={<a href="#" className="underline underline-offset-4">Docs</a>}
           className="w-full"
         />
       ),
-      (n) => `${imports(n)}\n\n<${n} brand="Studio Modulo" meta={["Portfolio", "Est. 2019"]} action={<a href="/contact">Contact</a>} />`,
+      (n) => `${imports(n)}\n\n<${n} brand="bauhaus-react" meta={["Web", "React Native"]} action={<a href="/docs">Docs</a>} />`,
     ),
     controls: [
-      { prop: "brand", kind: "text", initial: "Studio Modulo" },
+      { prop: "brand", kind: "text", initial: "bauhaus-react" },
       { prop: "meta", kind: "boolean", initial: true },
     ],
     dos: ["Keep the brand short.", "Put one action on the right."],
@@ -110,7 +110,7 @@ export const NAVIGATION: DocEntry[] = [
         <C
           className="w-full"
           columns={[
-            <ul key="a"><li>Work</li><li>About</li></ul>,
+            <ul key="a"><li>Components</li><li>Principles</li></ul>,
             <ul key="b"><li>Docs</li><li>GitHub</li></ul>,
           ]}
           bottom="© 2026 bauhaus-react"
@@ -136,13 +136,13 @@ export const NAVIGATION: DocEntry[] = [
         <C
           label={text(v, "label")}
           items={[
-            { id: "work", title: "Work", content: <p className="py-4">Selected projects.</p> },
-            { id: "play", title: "Play", content: <p className="py-4">Experiments and sketches.</p> },
-            { id: "rest", title: "Rest", content: <p className="py-4">Writing and notes.</p>, disabled: flag(v, "lastDisabled") },
+            { id: "web", title: "Web", content: <p className="py-4">Components for React and Tailwind.</p> },
+            { id: "native", title: "Native", content: <p className="py-4">The same looks in bauhaus-react-native.</p> },
+            { id: "theme", title: "Theme", content: <p className="py-4">Colour and type tokens you can override.</p>, disabled: flag(v, "lastDisabled") },
           ]}
         />
       ),
-      (n) => `${imports(n)}\n\n<${n} label="Sections" items={[{ id: "work", title: "Work", content: <p>…</p> }]} />`,
+      (n) => `${imports(n)}\n\n<${n} label="Sections" items={[{ id: "web", title: "Web", content: <p>…</p> }]} />`,
     ),
     controls: [
       { prop: "label", kind: "text", initial: "Sections" },
@@ -168,9 +168,9 @@ export const NAVIGATION: DocEntry[] = [
           <div className={SLIDE}>Three</div>
         </C>
       ),
-      (n) => `${imports(n)}\n\n<${n} label="Selected work">\n  <div>One</div>\n  <div>Two</div>\n</${n}>`,
+      (n) => `${imports(n)}\n\n<${n} label="Highlights">\n  <div>One</div>\n  <div>Two</div>\n</${n}>`,
     ),
-    controls: [{ prop: "label", kind: "text", initial: "Selected work" }],
+    controls: [{ prop: "label", kind: "text", initial: "Highlights" }],
     dos: ["Keep slides to the same height."],
     donts: ["Do not auto-advance: let people move at their own pace."],
     a11y: ["Previous and next are buttons; the pager is announced.", "Slide changes never steal focus."],
@@ -189,7 +189,7 @@ export const NAVIGATION: DocEntry[] = [
           steps={STEPS.map((label, i) => ({ label, ...stepColor(i, Number(text(v, "current")) || 0) }))}
         />
       ),
-      snippet: `${imports("Stepper")}\n\n<Stepper current={1} steps={[{ label: "Brief", color: "blue" }, { label: "Sketch", color: "yellow" }, { label: "Build" }]} />`,
+      snippet: `${imports("Stepper")}\n\n<Stepper current={1} steps={[{ label: "Install", color: "blue" }, { label: "Theme", color: "yellow" }, { label: "Compose" }]} />`,
     },
     controls: [{ prop: "current", kind: "select", options: ["0", "1", "2", "3"], initial: "1" }],
     dos: ["Colour encodes step state, not shape: the dots are always circles. Keep one colour per state, for example blue for done and yellow for current."],
@@ -209,10 +209,10 @@ export const NAVIGATION: DocEntry[] = [
           {text(v, "label")}
         </ArrowLink>
       ),
-      snippet: `${imports("ArrowLink")}\n\n<ArrowLink href="/work" direction="up-right" size="lg">See all work</ArrowLink>`,
+      snippet: `${imports("ArrowLink")}\n\n<ArrowLink href="/components" direction="up-right" size="lg">See all components</ArrowLink>`,
     },
     controls: [
-      { prop: "label", kind: "text", initial: "See all work" },
+      { prop: "label", kind: "text", initial: "See all components" },
       { prop: "direction", kind: "select", options: ["right", "up-right"], initial: "right" },
       { prop: "size", kind: "select", options: ["sm", "md", "lg"], initial: "md" },
     ],

@@ -8,7 +8,7 @@ export type BottomNavPlayfulProps = Omit<BottomNavBaseProps, "classes">;
 // Web-only: the ink focus ring is invisible on the ink bar, so the ring is paper.
 const LINK_FOCUS = "focus-visible:outline-bh-paper";
 
-/** Ink bottom bar; the current destination gets a yellow pill (Mobile). */
+/** Ink bottom bar; the current destination gets a yellow pill. */
 export function BottomNavPlayful(props: BottomNavPlayfulProps) {
   const r = bottomNavPlayfulRecipe();
   const classes = {

@@ -41,19 +41,19 @@ export const OVERLAYS: DocEntry[] = [
         const Button = BUTTON[look];
         return (
           <C
-            title="Publish project"
+            title="Publish release"
             size={text(v, "size")}
             isDismissable={flag(v, "dismissable")}
             trigger={<Button>Open modal</Button>}
             footer={({ close }: { close: () => void }) => <Button onClick={close}>Close</Button>}
           >
-            <p>Publishing makes the project visible to everyone with the link.</p>
+            <p>Publishing makes the release visible to everyone with the link.</p>
           </C>
         );
       },
       (n, look) => {
         const button = `Button${cap(look)}`;
-        return `${imports(n, button)}\n\n<${n}\n  title="Publish project"\n  trigger={<${button}>Open modal</${button}>}\n  footer={({ close }) => <${button} onClick={close}>Close</${button}>}\n>\n  Publishing makes the project visible to everyone with the link.\n</${n}>`;
+        return `${imports(n, button)}\n\n<${n}\n  title="Publish release"\n  trigger={<${button}>Open modal</${button}>}\n  footer={({ close }) => <${button} onClick={close}>Close</${button}>}\n>\n  Publishing makes the release visible to everyone with the link.\n</${n}>`;
       },
     ),
     controls: [
@@ -107,14 +107,14 @@ export const OVERLAYS: DocEntry[] = [
           title="Menu"
           triggerLabel={text(v, "label")}
           links={[
-            { href: "#", label: "Work", current: true },
-            { href: "#", label: "About" },
-            { href: "#", label: "Contact" },
+            { href: "#", label: "Components", current: true },
+            { href: "#", label: "Principles" },
+            { href: "#", label: "Install" },
           ]}
         />
       ),
       (n) =>
-        `${imports(n)}\n\n<${n}\n  title="Menu"\n  triggerLabel="Open menu"\n  links={[{ href: "/work", label: "Work", current: true }, { href: "/about", label: "About" }]}\n/>`,
+        `${imports(n)}\n\n<${n}\n  title="Menu"\n  triggerLabel="Open menu"\n  links={[{ href: "/components", label: "Components", current: true }, { href: "/principles", label: "Principles" }]}\n/>`,
     ),
     controls: [{ prop: "label", kind: "text", initial: "Open menu" }],
     dos: ["Mark the current page with current: true."],

@@ -11,7 +11,7 @@ const DOT =
   "after:absolute after:inset-x-0 after:bottom-1 after:mx-auto after:hidden after:size-1.5 after:rounded-full after:content-[''] aria-[current=page]:after:block aria-[current=page]:after:bg-bh-yellow";
 const LINK_FOCUS = "focus-visible:outline-bh-paper";
 
-/** Soft bottom bar: rounded charcoal, the current destination in paper with a yellow dot (Mobile). */
+/** Soft bottom bar: rounded charcoal, the current destination in paper with a yellow dot. */
 export function BottomNavSoft(props: BottomNavSoftProps) {
   const r = bottomNavSoftRecipe();
   const classes = {

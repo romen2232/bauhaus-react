@@ -38,10 +38,10 @@ const SOURCES = [
   { label: "Search", value: 32 },
   { label: "Social", value: 20 },
 ];
-const PROJECTS = [
-  { id: "modulo", name: "Modulo", visits: 1204, status: "Live" },
-  { id: "mijonju", name: "Mijonju", visits: 860, status: "Draft" },
-  { id: "offmenu", name: "OffMenu", visits: 312, status: "Down" },
+const GROUPS = [
+  { id: "actions", name: "Actions", components: 5, example: "Button" },
+  { id: "navigation", name: "Navigation", components: 7, example: "TopBar" },
+  { id: "media", name: "Media & cards", components: 7, example: "Card" },
 ];
 
 const highlight = (v: Record<string, unknown>) => (text(v, "highlight") === "none" ? undefined : text(v, "highlight"));
@@ -59,19 +59,19 @@ export const DATA: DocEntry[] = [
       { playful: TablePlayful, swiss: TableSwiss, soft: TableSoft },
       (C, v) => (
         <C
-          aria-label="Projects"
+          aria-label="Component groups"
           columns={[
-            { id: "name", label: "Project", isRowHeader: true, allowsSorting: flag(v, "sortable") },
-            { id: "visits", label: "Visits", align: "end", allowsSorting: flag(v, "sortable") },
-            { id: "status", label: "Status" },
+            { id: "name", label: "Group", isRowHeader: true, allowsSorting: flag(v, "sortable") },
+            { id: "components", label: "Components", align: "end", allowsSorting: flag(v, "sortable") },
+            { id: "example", label: "Example" },
           ]}
-          rows={flag(v, "empty") ? [] : PROJECTS}
+          rows={flag(v, "empty") ? [] : GROUPS}
           getRowId={(row: { id: string }) => row.id}
-          emptyState="No projects yet."
+          emptyState="No groups yet."
         />
       ),
       (n) =>
-        `${imports(n)}\n\n<${n}\n  aria-label="Projects"\n  columns={[{ id: "name", label: "Project", isRowHeader: true, allowsSorting: true }]}\n  rows={projects}\n  getRowId={(row) => row.id}\n/>`,
+        `${imports(n)}\n\n<${n}\n  aria-label="Component groups"\n  columns={[{ id: "name", label: "Group", isRowHeader: true, allowsSorting: true }]}\n  rows={groups}\n  getRowId={(row) => row.id}\n/>`,
     ),
     controls: [
       { prop: "sortable", kind: "boolean", initial: true },
@@ -192,13 +192,13 @@ export const DATA: DocEntry[] = [
         <StatColumns
           className="w-full"
           items={[
-            { label: "Projects", value: "48", title: "Shipped" },
-            { label: "Years", value: "12", list: ["Brand", "Product", "Print"] },
-            { label: "Awards", value: "9" },
+            { label: "Looks", value: "3", title: "Skins" },
+            { label: "Packages", value: "2", list: ["Web", "React Native"] },
+            { label: "Principles", value: "11" },
           ]}
         />
       ),
-      snippet: `${imports("StatColumns")}\n\n<StatColumns items={[{ label: "Projects", value: "48", title: "Shipped" }]} />`,
+      snippet: `${imports("StatColumns")}\n\n<StatColumns items={[{ label: "Looks", value: "3", title: "Skins" }]} />`,
     },
     controls: [],
     dos: ["Use two to four columns."],

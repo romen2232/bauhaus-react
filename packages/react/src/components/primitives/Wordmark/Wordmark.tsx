@@ -17,7 +17,7 @@ const SCROLL_SHRINK = [
   "motion-safe:supports-[animation-timeline:scroll()]:[animation-range:0_40vh]",
 ].join(" ");
 
-/** Giant word that shrinks to header size on scroll (OffMenu). Pure CSS, no client code. */
+/** Giant word that shrinks to header size on scroll. Pure CSS, no client code. */
 export function Wordmark({ as: Tag = "h1", className, ...props }: WordmarkProps) {
   return (
     <Tag

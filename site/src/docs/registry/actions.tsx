@@ -89,10 +89,10 @@ export const ACTIONS: DocEntry[] = [
           {text(v, "label")}
         </C>
       ),
-      (n) => `${imports(n)}\n\n<${n} href="/work" arrow="right">See the work</${n}>`,
+      (n) => `${imports(n)}\n\n<${n} href="/components" arrow="right">See the components</${n}>`,
     ),
     controls: [
-      { prop: "label", kind: "text", initial: "See the work" },
+      { prop: "label", kind: "text", initial: "See the components" },
       { prop: "arrow", kind: "select", options: ["right", "up-right", "down"], initial: "right" },
     ],
     dos: ["Use up-right for links that leave the site.", "Keep the label a verb phrase."],
@@ -114,9 +114,9 @@ export const ACTIONS: DocEntry[] = [
           <C icon={<span aria-hidden="true">●</span>}>With icon</C>
         </>
       ),
-      (n) => `${imports(n)}\n\n<${n}>1 Day</${n}>\n<${n} icon={<span aria-hidden="true">●</span>}>Double room</${n}>`,
+      (n) => `${imports(n)}\n\n<${n}>Web</${n}>\n<${n} icon={<span aria-hidden="true">●</span>}>React Native</${n}>`,
     ),
-    controls: [{ prop: "label", kind: "text", initial: "1 Day" }],
+    controls: [{ prop: "label", kind: "text", initial: "Web" }],
     dos: ["Keep chips to one or two words.", "Group related chips in one row."],
     donts: ["Do not make a chip look clickable: it is not a control.", "Do not use colour alone to carry meaning."],
     a11y: ["Plain inline text: read in order with surrounding content.", "Text contrast meets WCAG AA in every look."],

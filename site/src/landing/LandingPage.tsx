@@ -23,6 +23,12 @@ export function LandingPage() {
         <Link to="/docs/getting-started/install" className="font-bh-grotesk text-4xl tracking-[-0.03em] text-bh-paper underline underline-offset-8 md:text-6xl">
           Read the docs
         </Link>
+        <p className="mt-10 font-bh-body text-bh-paper">
+          Contact:{" "}
+          <a href="mailto:romenmedbel@gmail.com" className="underline underline-offset-4">
+            romenmedbel@gmail.com
+          </a>
+        </p>
       </div>
     </>
   );

@@ -16,7 +16,7 @@ const CLASSES = {
   pager: toClassName(R.pager),
 };
 
-/** Slide carousel with round outline arrows and an index + progress pager (aboutUs, Mijonju). */
+/** Slide carousel with round outline arrows and an index + progress pager. */
 export function CarouselPlayful(props: CarouselPlayfulProps) {
   return (
     <CarouselBase

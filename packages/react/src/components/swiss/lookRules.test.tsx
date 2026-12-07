@@ -79,7 +79,7 @@ const cases: LookCase[] = [
     "ProjectCardSwiss",
     <ProjectCardSwiss href="#" initial="A" title="Account" tag={{ label: "New" }} media="Chart" />,
   ],
-  ["TopBarSwiss", <TopBarSwiss brand="Konto" meta={["CHF"]} action="Menu" />],
+  ["TopBarSwiss", <TopBarSwiss brand="bauhaus-react" meta={["CHF"]} action="Menu" />],
   ["FooterSwiss", <FooterSwiss columns={["Accounts", "Support"]} bottom="©" />],
   [
     "BottomNavSwiss",

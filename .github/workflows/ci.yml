@@ -36,6 +36,7 @@ jobs:
       - run: pnpm check:parity
       - run: pnpm lint:pins
       - run: pnpm lint:versions
+      - run: pnpm lint:placeholders
       - run: pnpm lint:changeset
         if: github.event_name == 'pull_request'
       - run: pnpm --filter bauhaus-react smoke

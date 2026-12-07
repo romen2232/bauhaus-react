@@ -86,7 +86,7 @@ export const AllComponents: StoryObj = {
   render: () => (
     <div className="flex flex-col gap-12 bg-bh-paper-white p-8 text-bh-ink">
       <TopBarSwiss
-        brand="Konto"
+        brand="bauhaus-react"
         meta={["Personal account", "v0.4"]}
         action={
           <MenuOverlaySwiss
@@ -220,7 +220,7 @@ export const AllComponents: StoryObj = {
           </div>
         </div>
       </Section>
-      <FooterSwiss columns={["Accounts", "Support", "Legal"]} bottom="© 2026 Konto" />
+      <FooterSwiss columns={["Accounts", "Support", "Legal"]} bottom="© 2026 bauhaus-react" />
     </div>
   ),
 };
