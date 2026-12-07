@@ -34,3 +34,19 @@ test("renders backticked names in descriptions as inline code", () => {
   expect(container.querySelector("td code")).toHaveTextContent(/\S/);
   expect(container.textContent).not.toContain("`");
 });
+
+describe("propsFor", () => {
+  const names = (docs: ReturnType<typeof propsFor>) => docs.flatMap((d) => (d.inherited ? [] : [d.name]));
+
+  test("reads the web package's props by default", () => {
+    expect(names(propsFor("ButtonPlayful"))).not.toContain("onPress");
+    expect(names(propsFor("ButtonPlayful", "web"))).toEqual(names(propsFor("ButtonPlayful")));
+  });
+
+  test("reads the native package's props for native", () => {
+    const native = names(propsFor("ButtonPlayful", "native"));
+    expect(native).toContain("onPress");
+    expect(native).toContain("accessibilityLabel");
+    expect(native).not.toContain("className");
+  });
+});

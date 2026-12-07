@@ -294,11 +294,19 @@ export function undocumentedDefaults(entry: string, docs: Record<string, PropDoc
   return missing;
 }
 
+/** The prop tables the site reads: one file per package. */
+const OUTPUTS = [
+  { entry: "packages/react/src/index.ts", file: "props.json" },
+  { entry: "packages/react-native/src/index.ts", file: "props.native.json" },
+];
+
 function main() {
-  const entry = resolve(REPO, "packages/react/src/index.ts");
-  const out = resolve(import.meta.dirname, "../src/generated/props.json");
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, `${JSON.stringify(extractProps(entry, componentNames(entry)), null, 2)}\n`);
+  for (const { entry: relative, file } of OUTPUTS) {
+    const entry = resolve(REPO, relative);
+    const out = resolve(import.meta.dirname, "../src/generated", file);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, `${JSON.stringify(extractProps(entry, componentNames(entry)), null, 2)}\n`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
