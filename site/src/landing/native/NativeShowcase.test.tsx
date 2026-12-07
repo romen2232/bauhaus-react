@@ -80,32 +80,35 @@ test("the link to the native docs switches the docs to bauhaus-react-native", as
 });
 
 describe("the real native previews", () => {
+  // The first load transforms the React Native libraries, which is slow on a cold cache.
+  const LOAD_TIMEOUT = 30_000;
+  const TEST_TIMEOUT = 40_000;
   const phones = () => screen.getAllByTestId("native-phone");
 
   test("render bauhaus-react-native components, one phone per look in Mix", async () => {
     const { reveal } = stubIntersection();
     renderShowcase();
     reveal();
-    await waitFor(() => expect(phones()).toHaveLength(3), { timeout: 10_000 });
+    await waitFor(() => expect(phones()).toHaveLength(3), { timeout: LOAD_TIMEOUT });
     expect(phones().map((p) => p.getAttribute("data-look"))).toEqual(["playful", "swiss", "soft"]);
     expect(within(phones()[0]!).getByText("Book a table")).toBeInTheDocument();
-  }, 20_000);
+  }, TEST_TIMEOUT);
 
   test("a single look shows one phone in that look", async () => {
     const { reveal } = stubIntersection();
     renderShowcase("?look=soft");
     reveal();
-    await waitFor(() => expect(phones()).toHaveLength(1), { timeout: 10_000 });
+    await waitFor(() => expect(phones()).toHaveLength(1), { timeout: LOAD_TIMEOUT });
     expect(phones()[0]).toHaveAttribute("data-look", "soft");
-  }, 20_000);
+  }, TEST_TIMEOUT);
 
   test("the native switch responds to a press", async () => {
     const { reveal } = stubIntersection();
     renderShowcase("?look=swiss");
     reveal();
-    const toggle = await screen.findByRole("switch", { name: "Notifications" }, { timeout: 10_000 });
+    const toggle = await screen.findByRole("switch", { name: "Notifications" }, { timeout: LOAD_TIMEOUT });
     const before = toggle.getAttribute("aria-checked");
     await userEvent.click(toggle);
     await waitFor(() => expect(toggle.getAttribute("aria-checked")).not.toBe(before));
-  }, 20_000);
+  }, TEST_TIMEOUT);
 });
