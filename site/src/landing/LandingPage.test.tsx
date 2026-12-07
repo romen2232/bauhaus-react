@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { LOOKS, LookProvider, useLook } from "../look/LookContext";
 import { MixProvider } from "../look/MixContext";
 import { MIXES, type Mix } from "../look/mix";
+import { PlatformProvider } from "../platform/PlatformContext";
 import { LandingPage } from "./LandingPage";
 import { PRINCIPLES } from "./PrinciplesStrip";
 
@@ -14,7 +15,9 @@ function renderLanding(search = "", mix: Mix = DEFAULT_MIX) {
     <MemoryRouter initialEntries={[`/${search}`]}>
       <MixProvider initial={mix}>
         <LookProvider>
-          <LandingPage />
+          <PlatformProvider>
+            <LandingPage />
+          </PlatformProvider>
         </LookProvider>
       </MixProvider>
     </MemoryRouter>,
@@ -42,6 +45,7 @@ test("sections appear in the planned order", () => {
     screen.getByRole("heading", { level: 1 }),
     container.querySelector('[data-testid="mosaic-band"]'), // mosaic band
     screen.getByTestId("look-screens"),
+    screen.getByRole("region", { name: "On React Native" }),
     screen.getByRole("region", { name: "Principles" }),
     screen.getByRole("region", { name: "Install in 3 steps" }),
     screen.getByRole("link", { name: "Read the docs" }),
@@ -81,8 +85,10 @@ describe("three screens in every mode", () => {
       <MemoryRouter initialEntries={["/"]}>
         <MixProvider initial={["soft", "playful", "swiss"]}>
           <LookProvider>
-            <LookSwitcher />
-            <LandingPage />
+            <PlatformProvider>
+              <LookSwitcher />
+              <LandingPage />
+            </PlatformProvider>
           </LookProvider>
         </MixProvider>
       </MemoryRouter>,
@@ -199,14 +205,29 @@ test("principles strip links to all eleven principles", () => {
   expect(PRINCIPLES.map((p) => p.id)).toEqual(Array.from({ length: 11 }, (_, i) => `p${i + 1}`));
 });
 
-test("install steps show the three commands", () => {
-  renderLanding();
-  const install = screen.getByRole("region", { name: "Install in 3 steps" });
-  const text = install.textContent ?? "";
-  expect(text).toContain("pnpm add bauhaus-react");
-  expect(text).toContain('@import "bauhaus-react/theme.css";');
-  expect(text).toContain('import { ButtonPlayful } from "bauhaus-react"');
-  expect(within(install).getAllByRole("button", { name: /copy/i })).toHaveLength(3);
+describe("install steps", () => {
+  const install = () => screen.getByRole("region", { name: "Install in 3 steps" });
+  const lists = () => within(install()).getAllByRole("list");
+
+  test("show three steps for each package", () => {
+    renderLanding();
+    expect(lists().map((l) => l.getAttribute("aria-label"))).toEqual(["bauhaus-react", "bauhaus-react-native"]);
+    const [web, native] = lists().map((l) => l.textContent ?? "");
+    expect(web).toContain("pnpm add bauhaus-react");
+    expect(web).toContain('@import "bauhaus-react/theme.css";');
+    expect(web).toContain('import { ButtonPlayful } from "bauhaus-react"');
+    expect(native).toContain("npm install bauhaus-react-native");
+    expect(native).toContain("npx expo install react-native-svg react-native-reanimated react-native-worklets expo-font");
+    expect(native).toContain('import { useFonts } from "expo-font";');
+    expect(native).toContain('import { ButtonPlayful } from "bauhaus-react-native"');
+    for (const list of lists()) expect(within(list).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(install()).getAllByRole("button", { name: /copy/i })).toHaveLength(6);
+  });
+
+  test("lead with the package the docs are set to", () => {
+    renderLanding("?platform=native");
+    expect(lists().map((l) => l.getAttribute("aria-label"))).toEqual(["bauhaus-react-native", "bauhaus-react"]);
+  });
 });
 
 const WARNING_CASES = [
