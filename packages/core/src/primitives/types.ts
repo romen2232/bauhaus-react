@@ -6,7 +6,7 @@ export type DisplayHeadingSize = "xl" | "2xl" | "3xl" | "4xl";
 export type DisplayHeadingOwnProps = {
   /** Heading level to render. Pick it for the document outline; `size` controls the look. Native has no heading levels and ignores it. */
   as?: "h1" | "h2" | "h3";
-  /** Type size, from `xl` to the poster-sized `4xl`. On web each size grows from the md breakpoint. */
+  /** Type size, from `xl` to the poster-sized `4xl`. Each size grows from the md breakpoint. */
   size?: DisplayHeadingSize;
   /**
    * Draw an offset copy behind the text. Decorative only.

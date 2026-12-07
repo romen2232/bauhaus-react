@@ -22,6 +22,14 @@ describe.each(Object.entries(ENTRIES))("%s prop documentation", (_platform, entr
     expect(Object.keys(docs)).toHaveLength(names.length);
   });
 
+  // Without these floors the checks below would pass on an extraction that found nothing.
+  test("extracts the props and item shapes it is meant to check", () => {
+    const shapes = own.flatMap(({ prop }) => prop.shapes ?? []);
+    expect(own.length).toBeGreaterThan(800);
+    expect(shapes.length).toBeGreaterThan(50);
+    expect(shapes.flatMap((s) => s.fields).length).toBeGreaterThan(100);
+  });
+
   test("describes every prop", () => {
     expect(own.filter(({ prop }) => !prop.description).map(({ component, prop }) => `${component}.${prop.name}`)).toEqual([]);
   });

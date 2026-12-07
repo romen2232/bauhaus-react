@@ -13,7 +13,7 @@ export type CarouselOwnProps = {
    * @default 0
    */
   defaultIndex?: number;
-  /** Called with the new 0-based index when the user presses previous or next. */
+  /** Called with the new 0-based index when the user presses previous or next, or swipes to another slide on native. */
   onIndexChange?: (index: number) => void;
 };
 

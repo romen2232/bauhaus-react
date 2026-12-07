@@ -33,7 +33,7 @@ export type RadioGroupOwnProps = FieldCommonProps & {
    * @default false
    */
   isReadOnly?: boolean;
-  /** Custom check run on the selected `value` (`null` when nothing is selected). Return an error message to mark the group invalid. */
+  /** Custom check run on the selected `value`. It is not called while nothing is selected, so it cannot require a choice: use `isInvalid` for that. Return an error message to mark the group invalid. */
   validate?: (value: string | null) => ValidationError | true | null | undefined;
 };
 
