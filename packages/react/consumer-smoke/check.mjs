@@ -27,6 +27,8 @@ assertNoPrivateImports();
 run("pnpm exec tailwindcss -i consumer-smoke/input.css -o consumer-smoke/out.css");
 // Types must resolve for consumers on strict Node ESM resolution, not only bundlers.
 run("pnpm exec tsc -p consumer-smoke/types/tsconfig.json");
+// Consumers still on TypeScript 5 must compile the declarations emitted by TS 7 too.
+run("node node_modules/typescript5/bin/tsc -p consumer-smoke/types/tsconfig.json");
 
 const css = readFileSync(join(root, "consumer-smoke/out.css"), "utf8");
 const expected = [
