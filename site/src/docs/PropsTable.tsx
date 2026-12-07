@@ -1,4 +1,5 @@
 import type { PropDoc } from "../../scripts/extract-props.ts";
+import { useLook } from "../look/LookContext";
 import propsJson from "../generated/props.json";
 
 const PROPS = propsJson as unknown as Record<string, PropDoc[]>;
@@ -9,10 +10,11 @@ export function propsFor(exportName: string): PropDoc[] {
 
 /** Props generated from the library's TypeScript types at build time. Inherited DOM props are one line. */
 export function PropsTable({ docs }: { docs: PropDoc[] }) {
+  const { look } = useLook();
   const own = docs.filter((d): d is Extract<PropDoc, { inherited: false }> => !d.inherited);
   const inherited = docs.find((d): d is Extract<PropDoc, { inherited: true }> => d.inherited);
   return (
-    <div className="overflow-x-auto">
+    <div data-testid="props-table" className={`overflow-x-auto ${look === "soft" ? "rounded-bh-soft border border-bh-rule px-4" : ""}`}>
       <table className="w-full border-collapse text-left font-bh-body text-sm">
         <thead>
           <tr className="border-b border-bh-ink font-bh-mono text-xs uppercase tracking-[0.1em]">

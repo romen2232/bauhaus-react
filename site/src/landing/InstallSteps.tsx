@@ -1,3 +1,4 @@
+import { useLook } from "../look/LookContext";
 import { CopyButton } from "../shell/CopyButton";
 
 const STEPS = [
@@ -10,6 +11,7 @@ const STEPS = [
 ] as const;
 
 export function InstallSteps() {
+  const { look } = useLook();
   return (
     <section aria-label="Install in 3 steps" className="border-t border-bh-ink bg-bh-paper px-4 py-12 md:px-8">
       <h2 className="font-bh-grotesk text-4xl tracking-[-0.03em] md:text-6xl">Install in 3 steps</h2>
@@ -23,7 +25,7 @@ export function InstallSteps() {
               </span>
               <CopyButton text={step.code} />
             </span>
-            <pre className="grow overflow-x-auto border-2 border-bh-ink bg-bh-ink p-4 font-bh-mono text-xs leading-relaxed text-bh-paper">
+            <pre className={`grow overflow-x-auto border-2 border-bh-ink bg-bh-ink p-4 font-bh-mono text-xs leading-relaxed text-bh-paper ${look === "soft" ? "rounded-bh-soft" : ""}`}>
               <code>{step.code}</code>
             </pre>
           </li>

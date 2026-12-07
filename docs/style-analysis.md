@@ -166,9 +166,9 @@ navy         #1A2340
 sky          #00A8FC
 pink         #FF77A8
 orange       #F06030
-teal         #0C3C54
-khaki        #B4A890
 ```
+
+Note: teal (`#0C3C54`) and khaki (`#B4A890`) were observed in the references but no component used them. The reserved `--color-bh-teal` and `--color-bh-khaki` tokens were removed in 1.0.
 
 Recommendation: ship **`classic`** (paper + triad + ink) as the default theme, with **`swiss`** (white + ink + a single accent) and **`playful`** (Modulo/Mijonju extended palette) as alternate themes.
 
@@ -187,7 +187,7 @@ Recommendation: ship **`classic`** (paper + triad + ink) as the default theme, w
 Scale (ratio about 1.333 with jumps for display): `12, 14, 16, 20, 24, 32, 48, 72, 96, 144`.
 Labels: uppercase, letter-spacing `0.08–0.12em`, 11–12px.
 
-### 5.3 Shape / radius — ⚠️ DECISION NEEDED
+### 5.3 Shape / radius — resolved
 
 The references split:
 - **Sharp (0px)**: `aboutUs`, `Mijonju`, `Manifesto`, `Courageously`, the art pieces.
@@ -195,6 +195,8 @@ The references split:
 - **Full (pill/circle)**: buttons and chips in Modulo, Mobile.webm, Mijonju.
 
 The historically accurate choice is **sharp rectangles + perfect circles/pills** (radius is either 0 or 9999, rarely in between). Mid radii are a modern softening. Suggestion: a `radius` token per theme (`0` for classic/swiss, `20px` for soft).
+
+**Resolved in 1.0:** Playful and Swiss stay sharp (0px) with perfect circles. The Soft look owns the rounded style through two tokens: `--radius-bh-soft` (20px) for panels, cards and containers, and `--radius-bh-soft-sm` (6px) for Soft elements under 32px (checkbox, bar ends), where 20px would round them into pills. One corner style per row: Soft never shares a row with sharp components.
 
 ### 5.4 Borders, elevation, motion
 
@@ -260,6 +262,6 @@ The historically accurate choice is **sharp rectangles + perfect circles/pills**
 ## 8. Open items
 
 1. **Core direction**: which sub-style (A, B or C) is the default theme?
-2. **Radius policy**: sharp + circle (historical) vs soft rounded (modern product)?
+2. ~~**Radius policy**: sharp + circle (historical) vs soft rounded (modern product)?~~ **Resolved:** both, one per look. Playful and Swiss are sharp + circle; Soft uses `--radius-bh-soft` (20px) and `--radius-bh-soft-sm` (6px). See 5.3.
 3. **Font licensing**: pick the free alternatives (Jost / Inter) or a licensed Futura/Neue Haas?
 4. **Kinetic decoration**: ship animated shape primitives in v1, or keep them static?

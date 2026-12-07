@@ -101,3 +101,33 @@ test("quick repeated clicks always end on the selected look", () => {
   expect(screen.queryByTestId("shape-wipe")).toBeNull();
   expect(app()).toHaveAttribute("data-look", "playful");
 });
+
+describe("look toast", () => {
+  test("does not announce on mount", async () => {
+    mockMatchMedia({ [REDUCED]: true });
+    renderHero("?look=playful");
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByText("Playful look")).toBeNull();
+    expect(screen.queryByText("Same components, new skin.")).toBeNull();
+  });
+
+  test("announces once per user-initiated look change", async () => {
+    mockMatchMedia({ [REDUCED]: true });
+    renderHero("?look=playful");
+    await userEvent.click(tryIt());
+    expect(await screen.findByText("Swiss look")).toBeInTheDocument();
+    expect(screen.getAllByText("Swiss look")).toHaveLength(1);
+  });
+});
+
+describe("headline wrapping", () => {
+  test("never breaks mid-word and only splits into two columns from lg", () => {
+    renderHero();
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.className).not.toContain("break-words");
+    expect(h1.className).toContain("hyphens-none");
+    const section = screen.getByRole("region", { name: "Introduction" });
+    expect(section.className).toContain("lg:grid-cols-2");
+    expect(section.className).not.toMatch(/(^|\s)md:grid-cols-2/);
+  });
+});

@@ -40,6 +40,7 @@ export function Theme() {
       <ul className="list-disc pl-5 text-bh-charcoal">
         <li><code>bh-sand</code>: a Soft surface colour (takes ink text).</li>
         <li><code>rounded-bh-soft</code>: the 20px radius of Soft panels.</li>
+        <li><code>rounded-bh-soft-sm</code>: the 6px radius for Soft elements under 32px (a checkbox, bar ends), so they never round into pills.</li>
         <li><code>font-bh-grotesk</code>: Inter Tight, the Swiss look's type.</li>
         <li>
           <code>bh-accent</code>: the Swiss look's single accent, red by default. It fails AA for small text on white, so Swiss
