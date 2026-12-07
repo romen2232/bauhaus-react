@@ -121,3 +121,22 @@ it("forwards className and ref", () => {
   expect(screen.getByRole("figure")).toHaveClass("extra");
   expect(ref.current?.tagName).toBe("FIGURE");
 });
+
+// Firefox does not clip a <caption> through `sr-only` on its table, so the title was painted over the line.
+it("hides the data table with a non-table wrapper, so its caption is never painted over the plot", () => {
+  renderSpark({ hideTitle: true });
+  const table = screen.getByRole("table");
+  expect(table).not.toHaveClass("sr-only");
+  expect(table.parentElement!.tagName).toBe("DIV");
+  expect(table.parentElement).toHaveClass("sr-only");
+});
+
+it.each([1e9, -1e9])("keeps an extreme final value (%d) and its dot inside the plot", (value) => {
+  const { container } = renderSpark({ data: [...data, { label: "Apr", value }] });
+  const mark = q(container, "[data-chart-mark]")[0]!;
+  const [, , width, height] = container.querySelector("svg")!.getAttribute("viewBox")!.split(" ").map(Number);
+  const r = Number(mark.getAttribute("r"));
+  expect(Number(mark.getAttribute("cy"))).toBeGreaterThanOrEqual(r);
+  expect(Number(mark.getAttribute("cy"))).toBeLessThanOrEqual(height! - r);
+  expect(Number(mark.getAttribute("cx"))).toBeLessThanOrEqual(Math.max(width! - r, r + 1));
+});

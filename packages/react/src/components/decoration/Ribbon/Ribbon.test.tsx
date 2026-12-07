@@ -15,3 +15,9 @@ it("rotates by the angle (default -12) and fills with the colour", () => {
   rerender(<Ribbon text="Lorem" angle={6} color="blue" />);
   expect(band()).toHaveClass("rotate-6", "bg-bh-blue");
 });
+
+// The band is absolutely positioned, so without a height of its own the clipping root collapses to 0.
+it("has a minimum height of its own, so it shows in an unsized container", () => {
+  const { container } = render(<Ribbon text="Lorem" />);
+  expect(container.firstElementChild).toHaveClass("min-h-24");
+});

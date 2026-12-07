@@ -26,4 +26,9 @@ describe("Ribbon", () => {
     expect(band.transform).toEqual([{ rotate: "-12deg" }]);
     expect(band.backgroundColor).toBe(HEX.red);
   });
+
+  it("has a minimum height of its own, so it shows in an unsized parent", async () => {
+    await render(<Ribbon testID="r" text="Go" />);
+    expect(StyleSheet.flatten(screen.getByTestId("r", HID).props.style).minHeight).toBe(96);
+  });
 });
