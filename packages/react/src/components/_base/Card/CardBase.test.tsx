@@ -33,3 +33,25 @@ it("merges className after the root slot", () => {
   );
   expect(screen.getByRole("article")).toHaveClass("r", "x");
 });
+
+it.each([
+  ["null", null],
+  ["false", false],
+  ["an empty string", ""],
+] as const)("renders no header or footer slot for %s, only the header-less cap", (_, empty) => {
+  render(
+    <CardBase classes={{ ...classes, cap: "c" }} header={empty} footer={empty}>
+      Body
+    </CardBase>,
+  );
+  expect(Array.from(screen.getByRole("article").children).map((c) => c.className)).toEqual(["c", "b"]);
+});
+
+it("keeps a zero header and footer", () => {
+  render(
+    <CardBase classes={classes} header={0} footer={0}>
+      Body
+    </CardBase>,
+  );
+  expect(Array.from(screen.getByRole("article").children).map((c) => c.textContent)).toEqual(["0", "Body", "0"]);
+});

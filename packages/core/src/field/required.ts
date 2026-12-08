@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState, type ReactNode } from "react";
+import { rendersNothing } from "../render/renders-nothing.ts";
 import type { FieldCommonProps, ValidationError, ValidationResult } from "./types.ts";
 
 /** Shown under a required field left empty, unless `errorMessage` or `validate` gives a message. */
@@ -82,8 +83,6 @@ export function resolveFieldValidation<T>(o: {
   if (o.isRequired && o.isEmpty) return { isInvalid: true, validationErrors: [FIELD_REQUIRED_TEXT], validationDetails: VALUE_MISSING };
   return { ...v, validationErrors: [FIELD_INVALID_TEXT] };
 }
-
-const rendersNothing = (n: ReactNode) => n === undefined || n === null || n === false || n === "";
 
 /** The error text to show: `errorMessage` (a node, or a function of the result) wins; otherwise the result's messages. */
 export function fieldErrorText(m: FieldCommonProps["errorMessage"], validation: ValidationResult): ReactNode {
