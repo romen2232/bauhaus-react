@@ -5,7 +5,9 @@ import type { ToggleOwnProps } from "./types.ts";
 
 /**
  * The on/off state of a checkbox or switch plus its live validation. A thin wrapper over `useToggleState`.
- * Turning a required toggle back off marks it invalid (there is no blur to wait for on native).
+ * Turning a required toggle back off marks it invalid (there is no blur to wait for on native). A controlled app may
+ * commit that turn-off later (a transition, an async confirm): the press is remembered until the value goes off or the
+ * next press. So an app that rejects a turn-off and later sets the value off on its own is marked too.
  */
 export function useToggle(
   o: Pick<ToggleOwnProps, "isSelected" | "defaultSelected" | "onChange" | "isReadOnly" | "isDisabled" | "isInvalid" | "isRequired" | "validate">,
@@ -20,16 +22,17 @@ export function useToggle(
     validate: o.validate,
     validationBehavior: "aria",
   });
-  // `reveal` only counts on an empty toggle, so it runs once the user's own turn-off has rendered.
-  const turnedOff = useRef(false);
+  // `reveal` only counts on an empty, editable toggle, so it waits until the user's own turn-off has rendered as one.
+  const turningOff = useRef(false);
+  const locked = o.isDisabled === true || o.isReadOnly === true;
   const { reveal } = validation;
   useEffect(() => {
-    if (!turnedOff.current) return;
-    turnedOff.current = false;
-    if (!state.isSelected) reveal();
+    if (!turningOff.current || state.isSelected || locked) return;
+    turningOff.current = false;
+    reveal();
   });
   const toggle = () => {
-    if (state.isSelected) turnedOff.current = true;
+    turningOff.current = state.isSelected && !locked;
     state.toggle();
   };
   return {

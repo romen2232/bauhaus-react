@@ -22,7 +22,7 @@ export type ToggleFieldProps = ToggleOwnProps &
  * Internal: the label, control, help text and error shared by Checkbox and Switch.
  * The whole row is one `Pressable`; RN has no `aria-describedby`, so the description and error go into its
  * `accessibilityHint`. `name`, `value` and `validationBehavior` are accepted and ignored (there is no form).
- * A required toggle turns invalid when it is turned back off.
+ * A required toggle turns invalid when a press turns it back off, also if a controlled app commits that later.
  */
 export function ToggleField(p: ToggleFieldProps) {
   const { recipe, role, isIndeterminate = false } = p;

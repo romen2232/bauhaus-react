@@ -111,6 +111,14 @@ describe("required fields (native)", () => {
     expect(screen.queryByText(REQUIRED)).toBeNull();
   });
 
+  it("shows the required text when the app commits a pressed turn-off later", async () => {
+    const { rerender } = await render(<CheckboxSoft label="Agree" isRequired isSelected testID="t" />);
+    await fireEvent.press(screen.getByTestId("t"));
+    await rerender(<CheckboxSoft label="Agree" isRequired isSelected description="Saving" testID="t" />);
+    await rerender(<CheckboxSoft label="Agree" isRequired isSelected={false} testID="t" />);
+    expect(screen.getByText(REQUIRED)).toBeTruthy();
+  });
+
   it("does not mark a toggle the app turns off", async () => {
     const { rerender } = await render(<CheckboxSoft label="Agree" isRequired isSelected testID="t" />);
     await rerender(<CheckboxSoft label="Agree" isRequired isSelected={false} testID="t" />);
