@@ -18,14 +18,23 @@ export type FieldCommonProps = {
   hideLabel?: boolean;
   /** Help text under the label, linked to the control for screen readers. */
   description?: ReactNode;
-  /** Shown while the field is invalid, in place of the built-in validation message. A function receives the validation result. */
+  /**
+   * Shown while the field is invalid, in place of the built-in message. A function receives the validation result.
+   * Without it an invalid field still shows text: the `validate` message, "This field is required." for an empty
+   * required field, or "This value is not valid."
+   */
   errorMessage?: ReactNode | ((v: ValidationResult) => ReactNode);
   /**
-   * Marks the label as required and announces it. An empty field is only reported as invalid on web with `validationBehavior="native"`. Otherwise check it yourself: with `validate` on text fields and toggles, or with `isInvalid` on a radio group or select, whose `validate` is not called while nothing is selected.
+   * Marks the label as required and announces it. A field left empty (blank or whitespace-only text, no selection, or
+   * unchecked) is marked invalid with the text "This field is required." once the user leaves it, never on first render.
+   * Web also marks it when its form is submitted and clears it on form reset. Native has no blur on every control:
+   * it marks a select closed without a choice and a toggle turned back off; set `isInvalid` after your own submit to
+   * mark the rest, and the required text appears by itself. It clears as soon as the field has a value.
+   * Disabled fields are never marked.
    * @default false
    */
   isRequired?: boolean;
-  /** Forces the invalid state, for errors you detect yourself (a server response, say). Leave it unset to let `validate` decide. */
+  /** Forces the invalid state (`true`) or the valid state (`false`), for errors you detect yourself (a server response, say). It wins over `validate` and the required check. Leave it unset to let them decide. */
   isInvalid?: boolean;
   /**
    * Greys the field out, blocks input and removes it from the tab order.
@@ -33,7 +42,7 @@ export type FieldCommonProps = {
    */
   isDisabled?: boolean;
   /**
-   * `"aria"` only marks the field invalid; `"native"` also blocks form submission on web. Native accepts it and treats `"native"` like `"aria"`: there is no form to block.
+   * `"aria"` only marks the field invalid; `"native"` also blocks form submission on web. Both show the error text under the field, never a browser bubble. Native accepts it and treats `"native"` like `"aria"`: there is no form to block.
    * @default "aria"
    */
   validationBehavior?: "aria" | "native";

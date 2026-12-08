@@ -1,5 +1,7 @@
 import { renderHook } from "@testing-library/react";
+import { act, renderHook as render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { FIELD_INVALID_TEXT, FIELD_REQUIRED_TEXT } from "./required.ts";
 import { useFieldValidation } from "./use-field-validation.ts";
 
 describe("useFieldValidation", () => {
@@ -32,5 +34,29 @@ describe("useFieldValidation", () => {
     expect(fn).toHaveBeenCalledWith(result.current.validation);
     expect(result.current.errorText("Node")).toBe("Node");
     expect(result.current.errorText(undefined)).toBe("A B");
+  });
+
+  it("marks a required empty field only once revealed, with the required text", () => {
+    const { result } = render(() => useFieldValidation({ value: " ", isRequired: true }));
+    expect(result.current.isInvalid).toBe(false);
+    act(() => result.current.reveal());
+    expect(result.current.isInvalid).toBe(true);
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
+  });
+
+  it("never marks a disabled required field", () => {
+    const { result } = render(() => useFieldValidation({ value: "", isRequired: true, isDisabled: true }));
+    act(() => result.current.reveal());
+    expect(result.current.isInvalid).toBe(false);
+  });
+
+  it("shows the required text when the app forces isInvalid on an empty required field", () => {
+    const { result } = render(() => useFieldValidation({ value: "", isRequired: true, isInvalid: true }));
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
+  });
+
+  it("shows the generic text for any other invalid field without a message", () => {
+    const { result } = render(() => useFieldValidation({ value: "x", isInvalid: true }));
+    expect(result.current.errorText(undefined)).toBe(FIELD_INVALID_TEXT);
   });
 });
