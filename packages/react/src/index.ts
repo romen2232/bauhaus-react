@@ -1,4 +1,4 @@
-export const VERSION = "0.8.0";
+export const VERSION = "1.0.0-rc.0";
 
 // Utilities and tokens
 export { cn } from "./lib/cn.js";

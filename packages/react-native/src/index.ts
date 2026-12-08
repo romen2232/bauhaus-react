@@ -1,4 +1,4 @@
-export const VERSION = "0.8.0";
+export const VERSION = "1.0.0-rc.0";
 
 export type { FillColor, SoftTone } from "@bauhaus/tokens";
 export { HEX, SOFT_HEX, SOFT_TONE_TEXT_ON, SWISS_HEX, TEXT_ON } from "@bauhaus/tokens";

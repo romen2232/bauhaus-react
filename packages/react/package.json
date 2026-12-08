@@ -1,6 +1,6 @@
 {
   "name": "bauhaus-react",
-  "version": "0.8.0",
+  "version": "1.0.0-rc.0",
   "description": "Bauhaus-style React components for Tailwind CSS v4",
   "license": "MIT",
   "author": "Romen Medina <romenmedbel@gmail.com>",
