@@ -30,7 +30,7 @@ export function CardsScreen() {
         <CardPlayful href="https://example.com" accessibilityLabel="Linked playful card">
           <Text>Playful linked</Text>
         </CardPlayful>
-        <CardSoft header={<Text>Header</Text>} footer={<Text>Footer</Text>}>
+        <CardSoft header="Header" footer={<Text>Footer</Text>}>
           <Text>Soft card</Text>
         </CardSoft>
         <CardSoft href="https://example.com" accessibilityLabel="Linked soft card">
