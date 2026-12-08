@@ -45,14 +45,14 @@ export function CardsScreen() {
       </Stack>
 
       <Stack title="ProjectCard Playful">
-        {FILLS.map((color) => (
+        {FILLS.map((tone) => (
           <ProjectCardPlayful
-            key={color}
+            key={tone}
             href="https://example.com"
-            initial={color[0]!.toUpperCase()}
-            title={`Project ${color}`}
+            initial={tone[0]!.toUpperCase()}
+            title={`Project ${tone}`}
             description="Short description of the project."
-            color={color}
+            tone={tone}
             tag={{ label: "Tag" }}
             media={<MediaBlock src={PLACEHOLDER_IMAGE} alt="" />}
           />
@@ -87,9 +87,9 @@ export function CardsScreen() {
       </Stack>
 
       <Stack title="StackCard Playful">
-        {FILLS.map((color) => (
-          <StackCardPlayful key={color} color={color} action={<IconButtonPlayful aria-label={`Add ${color}`}>+</IconButtonPlayful>}>
-            <Text>{color}</Text>
+        {FILLS.map((tone) => (
+          <StackCardPlayful key={tone} tone={tone} action={<IconButtonPlayful aria-label={`Add ${tone}`}>+</IconButtonPlayful>}>
+            <Text>{tone}</Text>
           </StackCardPlayful>
         ))}
         <StackCardPlayful>

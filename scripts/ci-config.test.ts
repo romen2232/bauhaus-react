@@ -14,6 +14,16 @@ describe("workflows", () => {
     expect(manifest("packages/react").devDependencies.playwright).toBeDefined();
   });
 
+  // The Expo app reads the built types of bauhaus-react-native, so its check must run after that build.
+  it("type-checks the Expo smoke app after the native build", () => {
+    const ci = read(".github/workflows/ci.yml");
+    const build = ci.indexOf("- run: pnpm --filter bauhaus-react-native build");
+    const check = ci.indexOf("- run: pnpm --filter expo-smoke typecheck:app");
+    expect(manifest("apps/expo-smoke").scripts["typecheck:app"]).toBe("tsc --noEmit");
+    expect(build).toBeGreaterThan(-1);
+    expect(check).toBeGreaterThan(build);
+  });
+
   // action-setup rejects a `version` input that is not identical to packageManager.
   it.each(workflows)("%s leaves the pnpm version to packageManager", (_file, yaml) => {
     expect(manifest(".").packageManager).toMatch(/^pnpm@/);

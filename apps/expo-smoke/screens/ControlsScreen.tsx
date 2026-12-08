@@ -33,7 +33,7 @@ export function ControlsScreen() {
     <>
       <Section title="Button Playful">
         {VARIANTS.map((variant) => (
-          <ButtonPlayful key={variant} variant={variant} color="blue">
+          <ButtonPlayful key={variant} variant={variant} tone="blue">
             {variant}
           </ButtonPlayful>
         ))}
@@ -109,9 +109,9 @@ export function ControlsScreen() {
       </Section>
 
       <Section title="Tag Playful">
-        {FILLS.map((color) => (
-          <TagPlayful key={color} color={color}>
-            {color}
+        {FILLS.map((tone) => (
+          <TagPlayful key={tone} tone={tone}>
+            {tone}
           </TagPlayful>
         ))}
       </Section>
