@@ -120,7 +120,7 @@ Soft components use colour only to encode meaning (status, category, step), thro
 | `blue` | `bh-blue` | `bh-paper` |
 | `neutral` | `bh-charcoal` | `bh-paper` |
 
-`SOFT_TONE_CLASSES` gives each pair as classes. Soft surfaces that are `charcoal` (`CardSoft`, `FooterSoft`) switch nested focus rings to paper; put paper-text content inside them, since ink text is not readable on charcoal. Soft hover is a 10% tonal step (`SOFT_HOVER_CLASSES`): every fill gets darker except `red`, which gets lighter, because a darker red drops ink text below AA contrast.
+`SOFT_TONE_CLASSES` gives each pair as classes. Soft surfaces that are `charcoal` (the `CardSoft` header, `FooterSoft`) switch nested focus rings to paper; put paper-text content inside them, since ink text is not readable on charcoal. The `CardSoft` body is paper, so any component works there unchanged. Soft hover is a 10% tonal step (`SOFT_HOVER_CLASSES`): every fill gets darker except `red`, which gets lighter, because a darker red drops ink text below AA contrast.
 
 ### Swiss look
 
@@ -176,7 +176,7 @@ Bauhaus projects must be accessible. Read the [accessibility guide](https://rome
 | `TagSoft` | Pill label with a `tone` |
 | `ChipSoft` | Ink metadata pill |
 | `ProjectCardSoft` | Rounded card with a `tone` header block and black-and-white media; the whole card is a link |
-| `CardSoft` | Rounded charcoal content panel; a link with `href` |
+| `CardSoft` | Rounded paper content panel with a charcoal outline and a charcoal header block; a link with `href` |
 | `StackCardSoft` | Rounded list card with a `tone` spine |
 | `TopBarSoft` | Sand header bar with a rounded bottom |
 | `FooterSoft` | Rounded charcoal footer |

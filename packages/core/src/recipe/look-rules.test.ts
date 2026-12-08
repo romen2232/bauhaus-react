@@ -101,6 +101,9 @@ const SOFT_OUTLINE_SLOTS: Record<string, string[]> = {
   "SwitchSoft": ["track", "thumb"],
   "RadioGroupSoft": ["circle"],
   "SelectSoft": ["trigger"],
+  // The card outline lets the light surface read on paper, sand and white grounds; the footer rule matches it.
+  "CardSoft linked=false": ["root", "footer"],
+  "CardSoft linked=true": ["root", "footer"],
 };
 
 /** Every family task appends its recipes here. */

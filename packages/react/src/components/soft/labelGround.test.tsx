@@ -28,7 +28,7 @@ it("labels of Soft controls inherit the card's foreground", () => {
     </CardSoft>,
   );
   const card = screen.getByTestId("card");
-  expect(card).toHaveClass("text-bh-paper");
+  expect(card).toHaveClass("text-bh-ink");
   for (const text of ["Digest", "Terms", "Plan", "Monthly", "Name", "Message", "Room"]) {
     const el = screen.getAllByText(text).find((e) => e.tagName !== "OPTION")!;
     expect(coloursUpTo(el, card), text).toEqual([]);

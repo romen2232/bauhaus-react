@@ -41,9 +41,14 @@ describe("Soft labels take the colour of the ground they sit on", () => {
     for (const text of LABELS) expect([text, colorOf(text)]).toEqual([text, color.ink]);
   });
 
-  it("is paper inside a charcoal CardSoft", async () => {
+  it("is ink in the body of a CardSoft", async () => {
     await render(<CardSoft>{controls}</CardSoft>);
-    for (const text of LABELS) expect([text, colorOf(text)]).toEqual([text, color.paper]);
+    for (const text of LABELS) expect([text, colorOf(text)]).toEqual([text, color.ink]);
+  });
+
+  it("is paper in the charcoal header of a CardSoft", async () => {
+    await render(<CardSoft header={<SwitchSoft label="Digest" />}>Body</CardSoft>);
+    expect(colorOf("Digest")).toBe(color.paper);
   });
 
   it("is ink again on a light ground nested in the card", async () => {

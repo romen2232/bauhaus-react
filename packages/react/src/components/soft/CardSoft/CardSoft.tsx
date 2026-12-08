@@ -5,16 +5,27 @@ import { CardBase, type CardBaseProps } from "../../_base/Card/CardBase.js";
 
 export type CardSoftProps = Omit<CardBaseProps, "classes">;
 
-// Web-only selector: nested controls default to an ink focus ring, invisible on charcoal, so switch them to paper.
-const NESTED_FOCUS = "[&_:focus-visible]:outline-bh-paper";
+// Web-only selector: header controls default to an ink focus ring, invisible on charcoal, so switch them to paper.
+const HEADER_FOCUS = "[&_:focus-visible]:outline-bh-paper";
 
-/** Soft content panel: rounded charcoal surface with paper text. */
+/**
+ * Soft content panel: a rounded paper surface with a charcoal outline, so nested controls keep their light-ground
+ * colours. The header is a charcoal block with paper text and a decorative red circle; without a header the card
+ * shows a thin charcoal band. With `href` it is one link that turns white with an ink outline on hover.
+ */
 export function CardSoft(props: CardSoftProps) {
-  const { root, header, body, footer } = cardSoftRecipe({ linked: props.href !== undefined });
+  const r = cardSoftRecipe({ linked: props.href !== undefined });
   return (
     <CardBase
       {...props}
-      classes={{ root: cn(toClassName(root), NESTED_FOCUS), header: toClassName(header), body: toClassName(body), footer: toClassName(footer) }}
+      classes={{
+        root: toClassName(r.root),
+        header: cn(toClassName(r.header), HEADER_FOCUS),
+        body: toClassName(r.body),
+        footer: toClassName(r.footer),
+        decor: toClassName(r.decor),
+        cap: toClassName(r.cap),
+      }}
     />
   );
 }

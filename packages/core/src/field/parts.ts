@@ -48,7 +48,7 @@ export function toggleFieldPartsRecipe(look: Look): FieldSlotRecipes {
 /**
  * The option text of a checkbox, switch or radio: body size, the same in every control of a look.
  * Soft sets no colour (nor on its field label and error): they take the ground's, so they stay readable
- * on a charcoal card as well as on sand or paper.
+ * on a charcoal surface (such as a CardSoft header) as well as on sand or paper.
  */
 export function optionLabelRecipe(look: Look): SlotRecipe {
   return { box: { font: look === "swiss" ? "grotesk" : "body", text: "base", ...(look === "soft" ? {} : { fg: "ink" as const }) }, focusRing: false };

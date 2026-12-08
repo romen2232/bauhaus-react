@@ -107,16 +107,17 @@ export const OVERFLOW_HIDDEN = "overflow-hidden";
 export const RELATIVE = "relative";
 export const ABSOLUTE = "absolute";
 export const ABSOLUTE_Y_0 = "inset-y-0";
-export const ABSOLUTE_TOP: Record<number, string> = { 0: "top-0", 4: "top-4" };
+export const ABSOLUTE_TOP: Record<number, string> = { [-8]: "-top-8", 0: "top-0", 4: "top-4" };
 export const ABSOLUTE_BOTTOM: Record<number, string> = { 0: "bottom-0" };
 export const ABSOLUTE_LEFT: Record<number, string> = { 0: "left-0", 4: "left-4" };
 export const ABSOLUTE_RIGHT: Record<number, string> = { 0: "right-0" };
+export const ABSOLUTE_END: Record<number, string> = { [-8]: "-end-8" };
 export const WIDTH: Record<number, string> = { 0.5: "w-0.5", 2: "w-2", 11: "w-11", 12: "w-12" };
 
 export const GAP: Record<number, string> = { 0.5: "gap-0.5", 1: "gap-1", 2: "gap-2", 3: "gap-3", 4: "gap-4", 6: "gap-6" };
 export const GAP_EM: Record<0.25, string> = { 0.25: "gap-[0.25em]" };
-export const HEIGHT: Record<number, string> = { 6: "h-6", 7: "h-7", 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
-export const SIZE: Record<number, string> = { 2: "size-2", 2.5: "size-2.5", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 5: "size-5", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14" };
+export const HEIGHT: Record<number, string> = { 3: "h-3", 6: "h-6", 7: "h-7", 8: "h-8", 11: "h-11", 14: "h-14", 40: "h-40" };
+export const SIZE: Record<number, string> = { 2: "size-2", 2.5: "size-2.5", 3: "size-3", 3.5: "size-3.5", 4: "size-4", 5: "size-5", 6: "size-6", 8: "size-8", 11: "size-11", 14: "size-14", 20: "size-20" };
 export const SHRINK0 = "shrink-0";
 export const PADDING_Y: Record<number, string> = { 1: "py-1", 2: "py-2", 3: "py-3", 4: "py-4" };
 export const PADDING: Record<number, string> = { 1: "p-1", 1.5: "p-1.5", 2: "p-2", 4: "p-4", 6: "p-6" }
@@ -156,7 +157,7 @@ export const PADDING_TOP: Record<number, string> = { 2: "pt-2", 3: "pt-3", 4: "p
 export const PADDING_BOTTOM: Record<number, string> = { 2: "pb-2", 3: "pb-3", 6: "pb-6" };
 export const PADDING_LEFT: Record<number, string> = { 3: "pl-3", 6: "pl-6" };
 export const PADDING_RIGHT: Record<number, string> = { 4: "pr-4" };
-export const PADDING_END: Record<number, string> = { 5: "pe-5", 6: "pe-6" };
+export const PADDING_END: Record<number, string> = { 5: "pe-5", 6: "pe-6", 16: "pe-16" };
 export const PADDING_X: Record<number, string> = { 0: "px-0", 2: "px-2", 3: "px-3", 4: "px-4", 5: "px-5", 6: "px-6", 8: "px-8" };
 
 export const FONT: Record<FontToken, string> = {
@@ -211,6 +212,7 @@ export const HOVER_BG: Partial<Record<ColorToken, string>> = {
   yellow: "hover:bg-bh-yellow",
   ink: "hover:bg-bh-ink",
   charcoal: "hover:bg-bh-charcoal",
+  paperWhite: "hover:bg-bh-paper-white",
 };
 export const HOVER_TEXT: Partial<Record<ColorToken, string>> = {
   ink: "hover:text-bh-ink",
