@@ -199,8 +199,8 @@ exports[`web Card class output (characterization) > CardPlayful without header/w
 exports[`web Card class output (characterization) > CardSoft with header/with footer/article 1`] = `
 [
   "div",
-  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&_:focus-visible]:outline-bh-paper bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
+  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
   "div font-bh-body p-6 text-sm",
@@ -211,8 +211,8 @@ exports[`web Card class output (characterization) > CardSoft with header/with fo
 exports[`web Card class output (characterization) > CardSoft with header/with footer/link 1`] = `
 [
   "div",
-  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&_:focus-visible]:outline-bh-paper bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
+  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
   "div font-bh-body p-6 text-sm",
@@ -223,8 +223,8 @@ exports[`web Card class output (characterization) > CardSoft with header/with fo
 exports[`web Card class output (characterization) > CardSoft with header/without footer/article 1`] = `
 [
   "div",
-  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&_:focus-visible]:outline-bh-paper bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
+  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
   "div font-bh-body p-6 text-sm",
@@ -234,8 +234,8 @@ exports[`web Card class output (characterization) > CardSoft with header/without
 exports[`web Card class output (characterization) > CardSoft with header/without footer/link 1`] = `
 [
   "div",
-  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&_:focus-visible]:outline-bh-paper bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
+  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
   "div font-bh-body p-6 text-sm",
@@ -245,7 +245,7 @@ exports[`web Card class output (characterization) > CardSoft with header/without
 exports[`web Card class output (characterization) > CardSoft without header/with footer/article 1`] = `
 [
   "div",
-  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
   "div font-bh-body p-6 text-sm",
   "div border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
@@ -255,7 +255,7 @@ exports[`web Card class output (characterization) > CardSoft without header/with
 exports[`web Card class output (characterization) > CardSoft without header/with footer/link 1`] = `
 [
   "div",
-  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
   "div font-bh-body p-6 text-sm",
   "div border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
@@ -265,7 +265,7 @@ exports[`web Card class output (characterization) > CardSoft without header/with
 exports[`web Card class output (characterization) > CardSoft without header/without footer/article 1`] = `
 [
   "div",
-  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
   "div font-bh-body p-6 text-sm",
 ]
@@ -274,7 +274,7 @@ exports[`web Card class output (characterization) > CardSoft without header/with
 exports[`web Card class output (characterization) > CardSoft without header/without footer/link 1`] = `
 [
   "div",
-  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
   "div font-bh-body p-6 text-sm",
 ]
@@ -511,7 +511,7 @@ exports[`web Footer class output (characterization) > FooterPlayful 8 columns/wi
 exports[`web Footer class output (characterization) > FooterSoft 1 columns/with bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-1 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body pb-6 px-6 text-bh-muted text-xs",
@@ -521,7 +521,7 @@ exports[`web Footer class output (characterization) > FooterSoft 1 columns/with 
 exports[`web Footer class output (characterization) > FooterSoft 1 columns/without bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-1 p-6",
   "div font-bh-body text-sm",
 ]
@@ -530,7 +530,7 @@ exports[`web Footer class output (characterization) > FooterSoft 1 columns/witho
 exports[`web Footer class output (characterization) > FooterSoft 3 columns/with bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-3 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body text-sm",
@@ -542,7 +542,7 @@ exports[`web Footer class output (characterization) > FooterSoft 3 columns/with 
 exports[`web Footer class output (characterization) > FooterSoft 3 columns/without bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-3 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body text-sm",
@@ -553,7 +553,7 @@ exports[`web Footer class output (characterization) > FooterSoft 3 columns/witho
 exports[`web Footer class output (characterization) > FooterSoft 6 columns/with bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body text-sm",
@@ -568,7 +568,7 @@ exports[`web Footer class output (characterization) > FooterSoft 6 columns/with 
 exports[`web Footer class output (characterization) > FooterSoft 6 columns/without bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body text-sm",
@@ -582,7 +582,7 @@ exports[`web Footer class output (characterization) > FooterSoft 6 columns/witho
 exports[`web Footer class output (characterization) > FooterSoft 8 columns/with bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body text-sm",
@@ -599,7 +599,7 @@ exports[`web Footer class output (characterization) > FooterSoft 8 columns/with 
 exports[`web Footer class output (characterization) > FooterSoft 8 columns/without bottom 1`] = `
 [
   "div",
-  "footer [&_:focus-visible]:outline-bh-paper bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
+  "footer [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal rounded-t-bh-soft text-bh-paper",
   "div gap-6 grid grid-cols-1 md:grid-cols-6 p-6",
   "div font-bh-body text-sm",
   "div font-bh-body text-sm",

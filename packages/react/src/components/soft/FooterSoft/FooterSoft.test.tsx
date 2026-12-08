@@ -16,7 +16,7 @@ it("forwards className and ref", () => {
   expect(ref.current).toBe(screen.getByRole("contentinfo"));
 });
 
-it("turns focus rings of nested links paper, since ink is invisible on charcoal", () => {
+it("makes itself a dark ring surface, since ink is invisible on charcoal (resolution: surfaceRing.test)", () => {
   render(<FooterSoft columns={["About"]} />);
-  expect(screen.getByRole("contentinfo")).toHaveClass("[&_:focus-visible]:outline-bh-paper");
+  expect(screen.getByRole("contentinfo")).toHaveClass("[--bh-ring:var(--color-bh-paper)]");
 });

@@ -10,7 +10,7 @@ it("is a rounded paper article with ink text and a charcoal outline without href
 it("draws the header as a charcoal block with paper text and paper focus rings", () => {
   render(<CardSoft header={<h3>Today</h3>}>Two rooms free</CardSoft>);
   const header = screen.getByRole("heading").parentElement!;
-  expect(header).toHaveClass("bg-bh-charcoal", "text-bh-paper", "[&_:focus-visible]:outline-bh-paper");
+  expect(header).toHaveClass("bg-bh-charcoal", "text-bh-paper", "[--bh-ring:var(--color-bh-paper)]");
 });
 
 it("puts one decorative circle in the header, hidden from assistive technology", () => {
@@ -32,7 +32,7 @@ it("caps a header-less card with a hidden charcoal band and no circle", () => {
 
 it("keeps the default ink focus ring for content in the body", () => {
   render(<CardSoft>Body</CardSoft>);
-  expect(screen.getByRole("article")).not.toHaveClass("[&_:focus-visible]:outline-bh-paper");
+  expect(screen.getByRole("article")).toHaveClass("[--bh-ring:var(--color-bh-ink)]");
 });
 
 it("becomes one link with href that turns white with an ink outline on hover", () => {

@@ -46,5 +46,20 @@ export const RAC_FOCUS = SWISS_RAC_FOCUS;
 export const BOX_FOCUS =
   "group-data-[focus-visible]:outline-solid group-data-[focus-visible]:outline-2 group-data-[focus-visible]:outline-offset-2 group-data-[focus-visible]:outline-bh-ink";
 
+/**
+ * Focus rings on a surface. Each surface sets `--bh-ring` to its ring colour; a dark surface also points every
+ * ring below it at that variable: elements that are `:focus-visible`, React Aria `[data-focus-visible]`
+ * elements, and toggle boxes and tracks that draw their group's ring. Because the colour is an inherited
+ * variable, the nearest surface wins, so a light surface nested in a dark one keeps ink rings. `&&` doubles the
+ * surface class so these selectors outrank a component's own `focus-visible:outline-bh-ink` by specificity
+ * rather than by where the consumer's Tailwind build happens to emit them.
+ * Web-only: native has no focus-visible.
+ */
+export const DARK_SURFACE_RING =
+  "[--bh-ring:var(--color-bh-paper)] [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)]";
+
+/** A light surface's ring colour, for when it sits inside a dark surface. See `DARK_SURFACE_RING`. */
+export const LIGHT_SURFACE_RING = "[--bh-ring:var(--color-bh-ink)]";
+
 /** Soft small-corner radius in px, mirroring `--radius-bh-soft-sm` in theme.css (for SVG `rx`, which cannot read a token). */
 export const SOFT_RADIUS_SM: number = radius.softSm;
