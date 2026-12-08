@@ -41,6 +41,7 @@ export { cardPlayfulRecipe } from "./card/recipe-playful.ts";
 export { cardSoftRecipe } from "./card/recipe-soft.ts";
 export { cardSwissRecipe } from "./card/recipe-swiss.ts";
 export type { CardOwnProps, CardRecipeOptions } from "./card/types.ts";
+export { rendersNothing } from "./render/renders-nothing.ts";
 export { STACK_CARD_DEFAULTS } from "./stack-card/defaults.ts";
 export { stackCardPlayfulRecipe } from "./stack-card/recipe-playful.ts";
 export { stackCardSoftRecipe } from "./stack-card/recipe-soft.ts";

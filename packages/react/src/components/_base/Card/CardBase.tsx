@@ -1,4 +1,4 @@
-import type { CardOwnProps } from "@bauhaus/core";
+import { rendersNothing, type CardOwnProps } from "@bauhaus/core";
 import type { ComponentProps, Ref } from "react";
 import { cn } from "../../../lib/cn.js";
 
@@ -24,7 +24,7 @@ export type CardBaseProps = Omit<ComponentProps<"article">, "title" | "ref"> &
 export function CardBase({ header, footer, href, classes, className, children, ref, ...props }: CardBaseProps) {
   const content = (
     <>
-      {header !== undefined ? (
+      {!rendersNothing(header) ? (
         <div className={classes.header}>
           {classes.decor !== undefined && <span aria-hidden="true" className={classes.decor} />}
           {header}
@@ -33,7 +33,7 @@ export function CardBase({ header, footer, href, classes, className, children, r
         classes.cap !== undefined && <div aria-hidden="true" className={classes.cap} />
       )}
       <div className={classes.body}>{children}</div>
-      {footer !== undefined && <div className={classes.footer}>{footer}</div>}
+      {!rendersNothing(footer) && <div className={classes.footer}>{footer}</div>}
     </>
   );
   const root = cn(classes.root, className);

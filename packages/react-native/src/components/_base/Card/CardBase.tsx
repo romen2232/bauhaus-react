@@ -1,4 +1,4 @@
-import type { Recipe } from "@bauhaus/core";
+import { rendersNothing, type Recipe } from "@bauhaus/core";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
@@ -59,9 +59,9 @@ export function CardBase({ recipe, header, footer, href, onPress, accessibilityL
   };
   const content = (
     <Ground color={s.root.label.color}>
-      {header !== undefined ? slot("header", header, "header") : ornament("cap")}
+      {!rendersNothing(header) ? slot("header", header, "header") : ornament("cap")}
       {slot("body", children, "body")}
-      {footer !== undefined && slot("footer", footer, "footer")}
+      {!rendersNothing(footer) && slot("footer", footer, "footer")}
     </Ground>
   );
   return (

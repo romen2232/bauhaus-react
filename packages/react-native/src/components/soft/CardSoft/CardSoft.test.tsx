@@ -54,6 +54,23 @@ describe("CardSoft", () => {
     expect(cap.props.accessibilityElementsHidden).toBe(true);
   });
 
+  it.each([
+    ["null", null],
+    ["false", false],
+    ["an empty string", ""],
+  ] as const)("renders no header or footer wrapper for %s, only the cap", async (_, empty) => {
+    await render(<CardSoft testID="card" header={empty} footer={empty}>Body</CardSoft>);
+    expect(screen.queryByTestId("card-header")).toBeNull();
+    expect(screen.queryByTestId("card-footer")).toBeNull();
+    expect(screen.getByTestId("card-cap", { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it("keeps a zero header and footer", async () => {
+    await render(<CardSoft testID="card" header={0} footer={0}>Body</CardSoft>);
+    expect(screen.getByTestId("card-header")).toBeTruthy();
+    expect(screen.getByTestId("card-footer")).toBeTruthy();
+  });
+
   it("keeps element headers as they are", async () => {
     await render(<CardSoft header={<></>} testID="card">Body</CardSoft>);
     expect(screen.getByTestId("card-header")).toBeTruthy();
