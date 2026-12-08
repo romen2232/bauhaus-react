@@ -6,21 +6,42 @@ import { CardSoft } from "./CardSoft";
 jest.mock("react-native-reanimated", () => ({ useReducedMotion: jest.fn(() => false) }));
 
 describe("CardSoft", () => {
-  it("renders string and number header, footer and body as Text with the card text colour (Review Focus 1)", async () => {
+  it("renders string and number header, footer and body as Text in the colour of their ground", async () => {
     await render(<CardSoft header="Q3" footer={2024}>Body</CardSoft>);
-    for (const t of ["Q3", "2024", "Body"]) {
+    const expected = { Q3: color.paper, "2024": color.charcoal, Body: color.ink };
+    for (const [t, c] of Object.entries(expected)) {
       const node = screen.getByText(t);
       expect(node.type).toBe("Text");
-      expect(StyleSheet.flatten(node.props.style).color).toBe(color.paper);
+      expect([t, StyleSheet.flatten(node.props.style).color]).toEqual([t, c]);
     }
   });
 
-  it("has no role and no header or footer wrapper without them", async () => {
+  it("is a paper surface with a charcoal outline and a charcoal header block", async () => {
+    await render(<CardSoft testID="card" header="Q3">Body</CardSoft>);
+    expect(StyleSheet.flatten(screen.getByTestId("card").props.style)).toMatchObject({ backgroundColor: color.paper, borderColor: color.charcoal, borderWidth: 1 });
+    expect(StyleSheet.flatten(screen.getByTestId("card-header").props.style)).toMatchObject({ backgroundColor: color.charcoal });
+  });
+
+  it("puts one red circle in the header, hidden from assistive technology", async () => {
+    await render(<CardSoft testID="card" header="Q3">Body</CardSoft>);
+    const decor = screen.getByTestId("card-decor", { includeHiddenElements: true });
+    expect(StyleSheet.flatten(decor.props.style)).toMatchObject({ backgroundColor: color.red, position: "absolute" });
+    expect(decor.props.accessibilityElementsHidden).toBe(true);
+    expect(decor.props.importantForAccessibility).toBe("no-hide-descendants");
+    expect(decor.props.pointerEvents).toBe("none");
+    expect(screen.queryByTestId("card-cap", { includeHiddenElements: true })).toBeNull();
+  });
+
+  it("has no role and no header or footer wrapper without them, only a hidden charcoal cap", async () => {
     await render(<CardSoft testID="card">Body</CardSoft>);
     expect(screen.getByTestId("card").props.accessibilityRole).toBeUndefined();
     expect(screen.queryByRole("link")).toBeNull();
     expect(screen.queryByTestId("card-header")).toBeNull();
     expect(screen.queryByTestId("card-footer")).toBeNull();
+    expect(screen.queryByTestId("card-decor", { includeHiddenElements: true })).toBeNull();
+    const cap = screen.getByTestId("card-cap", { includeHiddenElements: true });
+    expect(StyleSheet.flatten(cap.props.style)).toMatchObject({ backgroundColor: color.charcoal });
+    expect(cap.props.accessibilityElementsHidden).toBe(true);
   });
 
   it("keeps element headers as they are", async () => {
@@ -39,12 +60,11 @@ describe("CardSoft", () => {
     expect(screen.getByText("Body")).toBeTruthy();
   });
 
-  it("darkens the charcoal surface while a link is pressed", async () => {
+  it("turns white with an ink outline while a link is pressed", async () => {
     await render(<CardSoft href="/x">Body</CardSoft>);
-    const bg = () => StyleSheet.flatten(screen.getByRole("link").props.style).backgroundColor;
-    const before = bg();
-    expect(before).toBe(color.charcoal);
+    const style = () => StyleSheet.flatten(screen.getByRole("link").props.style);
+    expect(style()).toMatchObject({ backgroundColor: color.paper, borderColor: color.charcoal });
     await fireEvent(screen.getByRole("link"), "pressIn");
-    expect(bg()).not.toBe(before);
+    expect(style()).toMatchObject({ backgroundColor: color.paperWhite, borderColor: color.ink });
   });
 });

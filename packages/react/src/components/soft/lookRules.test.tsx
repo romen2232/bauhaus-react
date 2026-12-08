@@ -43,7 +43,7 @@ const chartSeries = ["A", "B", "C"].map((id) => ({ id, label: id, data: chartDat
 
 const donutMany = Array.from({ length: 8 }, (_, i) => ({ label: `Item ${i + 1}`, value: i + 1 }));
 
-type LookCase = [string, ReactElement, { outline?: boolean }?];
+type LookCase = [string, ReactElement, { outline?: boolean; rule?: boolean }?];
 
 const radioOptions = [
   { value: "a", label: "Email" },
@@ -62,8 +62,9 @@ const cases: LookCase[] = [
   ["TagSoft blue", <TagSoft tone="blue">Tag</TagSoft>],
   ["TagSoft neutral", <TagSoft tone="neutral">Tag</TagSoft>],
   ["ChipSoft", <ChipSoft icon="★">Chip</ChipSoft>],
-  ["CardSoft", <CardSoft header="Head" footer="Foot">Body</CardSoft>],
-  ["CardSoft link", <CardSoft href="#" header="Head">Body</CardSoft>],
+  // The card outline and its footer rule are the same 1px charcoal line as a field outline.
+  ["CardSoft", <CardSoft header="Head" footer="Foot">Body</CardSoft>, { outline: true, rule: true }],
+  ["CardSoft link", <CardSoft href="#" header="Head">Body</CardSoft>, { outline: true }],
   ["StackCardSoft", <StackCardSoft action="+">Room</StackCardSoft>],
   ["ProjectCardSoft", <ProjectCardSoft href="#" initial="A" title="Room" tag={{ label: "Free" }} media="img" />],
   ["TopBarSoft", <TopBarSoft brand="bauhaus-react" meta={["Mon"]} action="Menu" />],
@@ -110,7 +111,7 @@ it.each(cases)("%s follows the Soft look rules", (_name, element, options) => {
   // Fields carry the 1px charcoal outline (plan decision A) so the boundary reaches 3:1 (WCAG 1.4.11).
   const offending = tokens.filter((t) => {
     const bare = t.split(":").pop()!;
-    return FORBIDDEN.test(bare) && !(options?.outline && bare === "border");
+    return FORBIDDEN.test(bare) && !(options?.outline && bare === "border") && !(options?.rule && bare === "border-t");
   });
   expect(offending).toEqual([]);
 });

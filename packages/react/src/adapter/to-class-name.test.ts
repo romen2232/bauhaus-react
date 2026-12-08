@@ -338,3 +338,15 @@ describe("toClassName: overlay and table vocabulary", () => {
 it("maps inline-end padding to pe-*", () => {
   expect(toClassName({ box: { pe: 5 }, focusRing: false })).toBe("pe-5");
 });
+
+const sorted = (c: string) => c.split(" ").sort();
+
+it("maps a decoration bleeding off the trailing top corner to logical, negative offsets", () => {
+  expect(sorted(toClassName({ box: { position: { absolute: { top: -8, end: -8 } }, size: 20, radius: "full" }, focusRing: false }))).toEqual(
+    ["-end-8", "-top-8", "absolute", "rounded-full", "size-20"].sort(),
+  );
+});
+
+it("maps the card padding and cap height", () => {
+  expect(sorted(toClassName({ box: { p: 6, pe: 16, h: 3 }, focusRing: false }))).toEqual(["h-3", "p-6", "pe-16"]);
+});

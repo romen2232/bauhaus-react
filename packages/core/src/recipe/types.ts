@@ -43,7 +43,8 @@ export type BoxStyle = {
   mtNegPx?: boolean;
   /** Black-and-white filter (web: `grayscale`; native: `filter: grayscale`). */
   grayscale?: boolean;
-  position?: "relative" | { absolute: { top?: number; right?: number; bottom?: number; left?: number } };
+  /** `absolute` offsets are spacing units and may be negative to bleed past an edge. `end` is the inline end (web: `end-*`; native: `end`). */
+  position?: "relative" | { absolute: { top?: number; right?: number; bottom?: number; left?: number; end?: number } };
   overflowHidden?: boolean;
   /** A 2px rule on the top edge, over the other sides' `border` (web: `border-t-2 border-t-bh-*`; native: `borderTopWidth` / `borderTopColor`). */
   ruleTop?: { width: 2; color: ColorToken };

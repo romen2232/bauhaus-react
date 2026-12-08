@@ -2,7 +2,16 @@ import type { CardOwnProps } from "@bauhaus/core";
 import type { ComponentProps, Ref } from "react";
 import { cn } from "../../../lib/cn.js";
 
-export type CardBaseClasses = { root: string; header: string; body: string; footer: string };
+export type CardBaseClasses = {
+  root: string;
+  header: string;
+  body: string;
+  footer: string;
+  /** A decorative shape drawn first inside the header, hidden from assistive technology. */
+  decor?: string;
+  /** A decorative band drawn in place of a missing header, hidden from assistive technology. */
+  cap?: string;
+};
 
 export type CardBaseProps = Omit<ComponentProps<"article">, "title" | "ref"> &
   Pick<CardOwnProps, "header" | "footer" | "href"> & {
@@ -15,7 +24,14 @@ export type CardBaseProps = Omit<ComponentProps<"article">, "title" | "ref"> &
 export function CardBase({ header, footer, href, classes, className, children, ref, ...props }: CardBaseProps) {
   const content = (
     <>
-      {header !== undefined && <div className={classes.header}>{header}</div>}
+      {header !== undefined ? (
+        <div className={classes.header}>
+          {classes.decor !== undefined && <span aria-hidden="true" className={classes.decor} />}
+          {header}
+        </div>
+      ) : (
+        classes.cap !== undefined && <div aria-hidden="true" className={classes.cap} />
+      )}
       <div className={classes.body}>{children}</div>
       {footer !== undefined && <div className={classes.footer}>{footer}</div>}
     </>

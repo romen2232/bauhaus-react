@@ -5,6 +5,7 @@ import { FOCUS_RING, HOVER_LIFT, PRESS, SWISS_MOTION } from "../lib/styles.js";
 import {
   ABSOLUTE,
   ABSOLUTE_BOTTOM,
+  ABSOLUTE_END,
   ABSOLUTE_LEFT,
   ABSOLUTE_RIGHT,
   ABSOLUTE_TOP,
@@ -113,12 +114,13 @@ const underlineClasses = (u: Underline) =>
     u.color && u.alpha !== undefined && DECORATION_ALPHA[u.color]?.[u.alpha],
   );
 
-const absoluteClasses = (p: { top?: number; right?: number; bottom?: number; left?: number }) =>
+const absoluteClasses = (p: { top?: number; right?: number; bottom?: number; left?: number; end?: number }) =>
   cn(
     ABSOLUTE,
     p.top === 0 && p.bottom === 0 ? ABSOLUTE_Y_0 : cn(p.top !== undefined && ABSOLUTE_TOP[p.top], p.bottom !== undefined && ABSOLUTE_BOTTOM[p.bottom]),
     p.left !== undefined && ABSOLUTE_LEFT[p.left],
     p.right !== undefined && ABSOLUTE_RIGHT[p.right],
+    p.end !== undefined && ABSOLUTE_END[p.end],
   );
 
 const hoverClasses = (hover: NonNullable<SlotRecipe["hover"]>, fromGroup: boolean) =>

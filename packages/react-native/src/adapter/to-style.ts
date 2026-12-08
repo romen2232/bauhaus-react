@@ -82,12 +82,13 @@ export function toStyle(
   if (box.grayscale) container.filter = [{ grayscale: 1 }];
   if (box.position === "relative") container.position = "relative";
   else if (box.position) {
-    const { top, right, bottom, left } = box.position.absolute;
+    const { top, right, bottom, left, end } = box.position.absolute;
     Object.assign(container, { position: "absolute" });
     if (top !== undefined) container.top = space(top);
     if (right !== undefined) container.right = space(right);
     if (bottom !== undefined) container.bottom = space(bottom);
     if (left !== undefined) container.left = space(left);
+    if (end !== undefined) container.end = space(end);
   }
   if (box.overflowHidden) container.overflow = "hidden";
   if (box.radius && box.radius === "soft" && box.radiusSide) {

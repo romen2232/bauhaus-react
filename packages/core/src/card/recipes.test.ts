@@ -6,7 +6,7 @@ import { cardSwissRecipe } from "./recipe-swiss.ts";
 describe("card recipes", () => {
   it("return root, header, body and footer in every look", () => {
     for (const r of [cardPlayfulRecipe({ linked: false }), cardSoftRecipe({ linked: false }), cardSwissRecipe({ linked: false })]) {
-      expect(Object.keys(r).sort()).toEqual(["body", "footer", "header", "root"]);
+      expect(Object.keys(r)).toEqual(expect.arrayContaining(["body", "footer", "header", "root"]));
     }
   });
 
@@ -16,8 +16,9 @@ describe("card recipes", () => {
     expect(cardPlayfulRecipe({ linked: true }).root).toMatchObject({ shadow: "hard", lift: true, focusRing: true });
   });
 
-  it("darkens Soft when linked, and never otherwise", () => {
-    expect(cardSoftRecipe({ linked: true }).root.hover).toEqual({ darken: "neutral" });
+  it("lightens Soft to white with an ink outline when linked, and never otherwise", () => {
+    expect(cardSoftRecipe({ linked: true }).root.hover).toEqual({ bg: "paperWhite", border: "ink" });
+    expect(cardSoftRecipe({ linked: true }).root).toMatchObject({ motion: "colors", focusRing: true });
     expect(cardSoftRecipe({ linked: false }).root.hover).toBeUndefined();
   });
 

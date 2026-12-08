@@ -386,3 +386,8 @@ describe("toStyle: overlay and table vocabulary", () => {
 it("maps inline-end padding to paddingEnd", () => {
   expect(toStyle({ box: { pe: 5 }, focusRing: false }, { pressed: false, reducedMotion: false }).container.paddingEnd).toBe(20);
 });
+
+it("maps a negative inline-end offset to end, in pixels", () => {
+  const { container } = toStyle({ box: { position: { absolute: { top: -8, end: -8 } } }, focusRing: false }, { pressed: false, reducedMotion: false });
+  expect(container).toEqual({ position: "absolute", top: -32, end: -32 });
+});

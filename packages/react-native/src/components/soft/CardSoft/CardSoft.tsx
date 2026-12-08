@@ -6,7 +6,11 @@ import type { NativeViewExtras, NativeLinkExtras } from "../../../lib/native-ext
 export type CardSoftProps = CardOwnProps &
   NativeViewExtras & NativeLinkExtras;
 
-/** Soft content panel; with `href` it is one link that darkens while pressed. */
+/**
+ * Soft content panel: a rounded paper surface with a charcoal outline, so nested controls keep their light-ground
+ * colours. The header is a charcoal block with paper text and a decorative red circle; without a header the card
+ * shows a thin charcoal band. With `href` it is one link that turns white with an ink outline while pressed.
+ */
 export function CardSoft(props: CardSoftProps) {
   return <CardBase {...props} recipe={cardSoftRecipe({ linked: props.href !== undefined })} />;
 }
