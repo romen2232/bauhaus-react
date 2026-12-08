@@ -37,7 +37,7 @@ export function TextAreaBase({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   // The text is held here so the required rule can read it before react-aria computes validation.
   const [value, setValue] = useTextValue({ value: valueProp, defaultValue, onChange });
-  const required = useRequired({ ref: inputRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isInvalid: rest.isInvalid, validate: rest.validate });
+  const required = useRequired({ ref: inputRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isReadOnly: rest.isReadOnly, isInvalid: rest.isInvalid, validate: rest.validate });
   const field = useTextField(
     {
       ...rest,

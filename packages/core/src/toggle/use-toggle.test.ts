@@ -64,4 +64,16 @@ describe("useToggle", () => {
     act(() => result.current.toggle());
     expect(result.current.isInvalid).toBe(false);
   });
+
+  it("does not mark a required toggle the app turns off", () => {
+    const { result, rerender } = renderHook((p: { isSelected: boolean }) => useToggle({ isRequired: true, isSelected: p.isSelected }), { initialProps: { isSelected: true } });
+    rerender({ isSelected: false });
+    expect(result.current.isInvalid).toBe(false);
+  });
+
+  it("never marks a read-only required toggle", () => {
+    const { result } = renderHook(() => useToggle({ isRequired: true, isReadOnly: true }));
+    act(() => result.current.reveal());
+    expect(result.current.isInvalid).toBe(false);
+  });
 });

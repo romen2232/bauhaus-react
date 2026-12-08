@@ -29,7 +29,7 @@ export function useRadioGroup(o: Options): {
     if (v !== null) o.onChange?.(v);
   });
   const isEmpty = isEmptyFieldValue(value);
-  const required = useRequiredField({ isRequired: o.isRequired, isDisabled: o.isDisabled, isInvalid: o.isInvalid, isEmpty });
+  const required = useRequiredField({ isRequired: o.isRequired, isDisabled: o.isDisabled, isReadOnly: o.isReadOnly, isInvalid: o.isInvalid, isEmpty });
   const state = useRadioGroupState({ ...o, value, onChange: setValue, isInvalid: required.isInvalid, validationBehavior: "aria" });
   const validation = resolveFieldValidation({ validation: state.displayValidation, value, validate: o.validate, isRequired: o.isRequired, isEmpty });
   const errorText = (m: FieldCommonProps["errorMessage"]): ReactNode => fieldErrorText(m, validation);

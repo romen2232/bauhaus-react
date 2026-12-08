@@ -29,8 +29,9 @@ export type FieldCommonProps = {
    * unchecked) is marked invalid with the text "This field is required." once the user leaves it, never on first render.
    * Web also marks it when its form is submitted and clears it on form reset. Native has no blur on every control:
    * it marks a select closed without a choice and a toggle turned back off; set `isInvalid` after your own submit to
-   * mark the rest, and the required text appears by itself. It clears as soon as the field has a value.
-   * Disabled fields are never marked.
+   * mark the rest, and the required text appears by itself. It clears as soon as the field has a value, and a later
+   * empty value needs a new blur or submit, so values your app clears (after a submit, say) show no error.
+   * Disabled and read-only fields are never marked.
    * @default false
    */
   isRequired?: boolean;

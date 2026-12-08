@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CheckboxPlayful } from "../../playful/CheckboxPlayful/CheckboxPlayful";
@@ -185,5 +186,76 @@ describe("required fields in a form (web)", () => {
     expect(within(form).queryByText(/Constraints not satisfied|Please fill/)).toBeNull();
     await userEvent.type(screen.getByRole("textbox", { name: /Name/ }), "Ada");
     expect(screen.getAllByText(REQUIRED)).toHaveLength(4);
+  });
+});
+
+describe("app-driven changes (web)", () => {
+  it("does not mark fields the app clears in its submit handler", async () => {
+    function App() {
+      const [name, setName] = useState("Ada");
+      const [agree, setAgree] = useState(true);
+      return (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setName("");
+            setAgree(false);
+          }}
+        >
+          <TextFieldPlayful label="Name" isRequired value={name} onChange={setName} />
+          <CheckboxPlayful label="Agree" isRequired isSelected={agree} onChange={setAgree} />
+          <button type="submit">Send</button>
+        </form>
+      );
+    }
+    render(<App />);
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByRole("textbox", { name: /Name/ })).toHaveValue("");
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+  });
+
+  it("does not mark a field a Clear button empties after the user left it filled", async () => {
+    function App() {
+      const [name, setName] = useState("");
+      return (
+        <>
+          <TextFieldPlayful label="Name" isRequired value={name} onChange={setName} />
+          <button type="button" onClick={() => setName("")}>
+            Clear
+          </button>
+        </>
+      );
+    }
+    render(<App />);
+    await userEvent.type(screen.getByRole("textbox", { name: /Name/ }), "Ada");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+  });
+
+  it("never marks a read-only required field", async () => {
+    render(<TextFieldPlayful label="Name" isRequired isReadOnly />);
+    await userEvent.tab();
+    expect(screen.getByRole("textbox", { name: /Name/ })).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+  });
+
+  it("does not mark a field disabled at submit once it is enabled", async () => {
+    function App() {
+      const [disabled, setDisabled] = useState(true);
+      return (
+        <form onSubmit={(e) => e.preventDefault()}>
+          <TextFieldPlayful label="Name" isRequired isDisabled={disabled} />
+          <button type="submit">Send</button>
+          <button type="button" onClick={() => setDisabled(false)}>
+            Enable
+          </button>
+        </form>
+      );
+    }
+    render(<App />);
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(screen.getByRole("button", { name: "Enable" }));
+    expect(screen.queryByText(REQUIRED)).toBeNull();
   });
 });

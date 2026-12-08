@@ -14,6 +14,7 @@ export function useFieldValidation<T>(o: {
   isInvalid?: boolean;
   isRequired?: boolean;
   isDisabled?: boolean;
+  isReadOnly?: boolean;
   validate?: (v: T) => ValidationError | true | null | undefined;
   validationBehavior?: "aria" | "native";
 }): {
@@ -24,7 +25,7 @@ export function useFieldValidation<T>(o: {
   reset: () => void;
 } {
   const isEmpty = isEmptyFieldValue(o.value);
-  const required = useRequiredField({ isRequired: o.isRequired, isDisabled: o.isDisabled, isInvalid: o.isInvalid, isEmpty });
+  const required = useRequiredField({ isRequired: o.isRequired, isDisabled: o.isDisabled, isReadOnly: o.isReadOnly, isInvalid: o.isInvalid, isEmpty });
   const state = useFormValidationState<T>({
     value: o.value,
     isInvalid: required.isInvalid,

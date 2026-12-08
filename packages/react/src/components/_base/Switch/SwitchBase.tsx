@@ -34,7 +34,7 @@ export function SwitchBase({
   const descriptionId = useId();
   const errorId = useId();
   const state = useToggleState({ isSelected: rest.isSelected, defaultSelected: rest.defaultSelected, onChange: rest.onChange, isReadOnly: rest.isReadOnly });
-  const required = useRequired({ ref: inputRef, value: state.isSelected, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isInvalid: rest.isInvalid, validate: rest.validate });
+  const required = useRequired({ ref: inputRef, value: state.isSelected, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isReadOnly: rest.isReadOnly, isInvalid: rest.isInvalid, validate: rest.validate });
   const field = useSwitch({ ...rest, isInvalid: required.isInvalid, onBlur: required.reveal, children: label, validationBehavior }, state, inputRef);
   const { isFocused, isFocusVisible, focusProps } = useFocusRing();
   const { isDisabled, isSelected } = field;

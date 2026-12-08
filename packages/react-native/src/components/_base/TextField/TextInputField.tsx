@@ -37,6 +37,7 @@ export function TextInputField(p: TextInputFieldProps) {
     isInvalid: p.isInvalid,
     isRequired: p.isRequired,
     isDisabled,
+    isReadOnly,
     validate: p.validate,
     validationBehavior: "aria",
   });
