@@ -61,9 +61,17 @@ export const FORMS: DocEntry[] = [
     ],
     dos: ["Always give a visible label; use hideLabel only when context names the field.", "Say what is wrong and how to fix it in errorMessage."],
     donts: ["Do not use placeholder text as the label.", "Do not mark a field invalid before the person has had a chance to type."],
-    a11y: ["Label, description and error are associated with the input through React Aria.", "Invalid state is conveyed by text and a state attribute, not colour alone."],
+    a11y: [
+      "Label, description and error are associated with the input through React Aria.",
+      "Invalid state is conveyed by text and a state attribute, not colour alone. Without errorMessage the field still says what is wrong.",
+      "A required field left empty says \"This field is required.\" once focus leaves it or its form is submitted, not before.",
+    ],
     native: {
-      a11y: ["The label names the input; the description and the error message reach screen readers as its hint.", "Invalid state is conveyed by text, not colour alone."],
+      a11y: [
+        "The label names the input; the description and the error message reach screen readers as its hint.",
+        "Invalid state is conveyed by text, not colour alone. Without errorMessage the field still says what is wrong.",
+        "A required field left empty says \"This field is required.\" once it loses focus, not before.",
+      ],
     },
   },
   {

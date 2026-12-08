@@ -187,7 +187,8 @@ export function Accessibility() {
         Every control needs a name. Form fields require <code>label</code> (<code>hideLabel</code> hides it visually and keeps the
         name), icon buttons require <code>aria-label</code>, charts require <code>title</code>, tables require{" "}
         <code>aria-label</code> or <code>aria-labelledby</code>, and Avatar requires <code>alt</code>. A required field says "(required)" in words, not with a red
-        asterisk. A ProgressRule without <code>label</code> is hidden from assistive tech.
+        asterisk. Left empty, it says "This field is required." once the person leaves it or submits the form, and any invalid field
+        shows text, linked to the control, never colour alone. A ProgressRule without <code>label</code> is hidden from assistive tech.
       </P>
     </Page>
   );

@@ -1,0 +1,6 @@
+---
+"bauhaus-react": minor
+"bauhaus-react-native": minor
+---
+
+An empty `isRequired` field (TextField, TextArea, Select, RadioGroup, Checkbox, Switch) is now marked invalid with the text "This field is required." once the user leaves it, not on first render. Web also marks it on form submit and clears it on form reset; native marks a text field on blur, a select closed without a choice and a toggle turned back off. Every invalid field now shows text, never colour alone: `errorMessage`, then the `validate` message, then the required text, then "This value is not valid.". An explicit `isInvalid` (`true` or `false`) still wins, and disabled fields are never marked.
