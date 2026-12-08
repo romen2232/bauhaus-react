@@ -15,8 +15,6 @@ const PANEL: Record<SingleLook, string> = {
   swiss: "border border-bh-ink bg-bh-paper-white",
   soft: "rounded-bh-soft bg-bh-sand",
 };
-// Soft's default charcoal card is too heavy on the sand panel: keep the hero cards on paper.
-const STAT_CARD: Record<SingleLook, string> = { playful: "", swiss: "", soft: "bg-bh-paper text-bh-ink" };
 const CODE: Record<SingleLook, string> = {
   playful: "border-2 border-bh-ink bg-bh-paper-white",
   swiss: "border border-bh-ink bg-bh-paper-white",
@@ -120,7 +118,7 @@ export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
 
       <div data-testid="hero-app" data-look={shown} className={`relative min-w-0 overflow-hidden p-6 md:p-8 ${PANEL[shown]}`}>
         <div className="flex flex-col gap-5">
-          <kit.Card header="Total npm downloads" className={STAT_CARD[shown]}>
+          <kit.Card header="Total npm downloads">
             <dl className="flex flex-wrap gap-x-10 gap-y-4">
               {PACKAGES.map((name) => (
                 <div key={name} className="flex flex-col-reverse">
@@ -137,7 +135,7 @@ export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
               ))}
             </dl>
           </kit.Card>
-          <kit.Card className={STAT_CARD[shown]}>
+          <kit.Card>
             <div data-testid="hero-shapes" aria-hidden="true" className="flex items-center justify-around gap-4 py-2">
               {SHAPES.map((shape) => (
                 <Shape key={shape.kind} kind={shape.kind} color={shown === "swiss" ? shape.swiss : shape.color} className="size-16 md:size-20" />

@@ -71,14 +71,14 @@ describe("pairs not to use", () => {
   });
 });
 
-test("warns about neutral controls and muted text on a charcoal CardSoft", () => {
+test("warns about neutral controls and muted text on charcoal, and points to the CardSoft body", () => {
   for (const p of SOFT_CHARCOAL) {
     expect(p.bg).toBe("charcoal");
     expect(ratio(p.fg, p.bg), p.what).toBeLessThan(3);
   }
   renderPage();
-  const section = screen.getByRole("heading", { name: "Avoid: neutral Soft controls on a charcoal card" }).closest("section")!;
-  for (const text of [/switch/i, /selected date/i, /description/i]) expect(section).toHaveTextContent(text);
+  const section = screen.getByRole("heading", { name: "Avoid: neutral Soft controls on charcoal" }).closest("section")!;
+  for (const text of [/switch/i, /selected date/i, /description/i, /CardSoft header/, /paper body/]) expect(section).toHaveTextContent(text);
   for (const p of SOFT_CHARCOAL) expect(section).toHaveTextContent(formatRatio(ratio(p.fg, p.bg)));
 });
 
@@ -110,4 +110,9 @@ test.each(["Reduced motion", "Focus rings", "Required labels"])("has a %s sectio
 test.each(["react", "react-native"])("the %s README links to the page", (pkg) => {
   const readme = readFileSync(resolve(import.meta.dirname, `../../../../packages/${pkg}/README.md`), "utf8");
   expect(readme).toContain("https://romen2232.github.io/bauhaus-react/docs/accessibility");
+});
+
+test("names the CardSoft header, not the whole card, as a paper focus-ring surface", () => {
+  renderPage();
+  expect(document.body).toHaveTextContent("paper on dark surfaces such as the CardSoft header and FooterSoft");
 });

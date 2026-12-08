@@ -27,10 +27,10 @@ export const AVOID: readonly (Pair & { largeTextPasses: boolean })[] = [
   { fg: "blue", bg: "ink", what: "Small blue text on ink", largeTextPasses: true },
 ];
 
-/** What a default (charcoal) CardSoft does to neutral Soft controls and secondary text. */
+/** What a charcoal surface (a CardSoft header, FooterSoft, your own) does to neutral Soft controls and secondary text. */
 export const SOFT_CHARCOAL: readonly Pair[] = [
-  { fg: "charcoal", bg: "charcoal", what: "The \"on\" track of a neutral SwitchSoft, against the card" },
-  { fg: "charcoal", bg: "charcoal", what: "The selected date tile of a DateStripSoft, against the card" },
+  { fg: "charcoal", bg: "charcoal", what: "The \"on\" track of a neutral SwitchSoft, against the surface" },
+  { fg: "charcoal", bg: "charcoal", what: "The selected date tile of a DateStripSoft, against the surface" },
   { fg: "mutedText", bg: "charcoal", what: "Description text and the \"(required)\" marker of a Soft field" },
 ];
 
@@ -133,12 +133,12 @@ export function Accessibility() {
 
       <section aria-labelledby="soft-charcoal" className="flex flex-col gap-4">
         <h2 id="soft-charcoal" className="mt-6 font-bh-grotesk text-2xl tracking-[-0.02em]">
-          Avoid: neutral Soft controls on a charcoal card
+          Avoid: neutral Soft controls on charcoal
         </h2>
         <P>
-          Soft control labels and errors take the colour of their ground, but control fills and secondary text do not. On a default
-          CardSoft these are still hard or impossible to see. Put these controls and any description on a paper surface instead. A
-          switch can stay on the card with <code>tone="yellow"</code> ({formatRatio(ratio("yellow", "charcoal"))}); its red and blue
+          Soft control labels and errors take the colour of their ground, but control fills and secondary text do not. On charcoal (a
+          CardSoft header, FooterSoft or your own surface) these are hard or impossible to see. Put controls and any description in the
+          paper body of a CardSoft, or on another light surface, instead. A switch can stay on charcoal with <code>tone="yellow"</code> ({formatRatio(ratio("yellow", "charcoal"))}); its red and blue
           tracks are below 3:1 on charcoal too.
         </P>
         <Table label="Neutral Soft controls on charcoal" columns={["What you lose", "Pair", "Ratio"]}>
@@ -177,7 +177,7 @@ export function Accessibility() {
 
       <H2>Focus rings</H2>
       <P>
-        On web, interactive components draw a 2px ring on keyboard focus. It is ink, and paper on dark surfaces such as CardSoft and FooterSoft. Do
+        On web, interactive components draw a 2px ring on keyboard focus. It is ink, and paper on dark surfaces such as the CardSoft header and FooterSoft. Do
         not remove it. On your own ink, navy or charcoal surfaces, set the ring to paper (for example{" "}
         <code>focus-visible:outline-bh-paper</code>).
       </P>

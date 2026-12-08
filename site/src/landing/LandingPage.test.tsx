@@ -282,14 +282,14 @@ describe.each(["playful", "swiss", "soft"] as const)("dashboard grounds in %s", 
   });
 });
 
-test("soft Schedule and Settings cards are paper with ink text and an ink focus ring", () => {
+test("soft Schedule and Settings cards keep their controls on CardSoft's paper body, with ink text and the default ink focus ring", () => {
   renderLanding("?look=soft");
   const dashboard = screen.getByRole("region", { name: "Dashboard" });
   for (const header of ["Schedule", "Settings"]) {
     const card = tokens(cardOf(dashboard, header));
     expect(card.has("bg-bh-paper"), header).toBe(true);
     expect(card.has("text-bh-ink"), header).toBe(true);
-    expect(card.has("[&_:focus-visible]:outline-bh-ink"), header).toBe(true);
+    expect(card.has("[&_:focus-visible]:outline-bh-paper"), header).toBe(false);
   }
 });
 

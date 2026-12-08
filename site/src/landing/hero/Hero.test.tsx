@@ -121,7 +121,7 @@ test("shows a dash, announced as not available, when there is no total", () => {
   expect(screen.getAllByText("\u2014")[0]).toHaveAttribute("aria-hidden", "true");
 });
 
-test("the soft stat card sits on paper instead of the default charcoal", () => {
+test("the soft stat card is CardSoft's paper surface, with no override", () => {
   renderHero("?look=soft");
   const card = screen.getByText("Total npm downloads").closest("article");
   expect(card).toHaveClass("bg-bh-paper");
