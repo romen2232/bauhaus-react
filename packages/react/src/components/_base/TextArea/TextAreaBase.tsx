@@ -1,9 +1,11 @@
 "use client";
+import { fieldErrorText, useTextValue } from "@bauhaus/core";
 import type { TextAreaOwnProps } from "@bauhaus/core";
 import { useRef, type Ref } from "react";
 import { mergeProps, useFocusRing, useTextField } from "react-aria";
 import { cn } from "../../../lib/cn.js";
 import { FieldDescription, FieldLabel, FieldMessage, type FieldClassSet } from "../Field/FieldSlots.js";
+import { useRequired } from "../Field/use-required.js";
 
 export type TextAreaBaseClasses = FieldClassSet & { control: string; textarea: string };
 
@@ -24,16 +26,38 @@ export function TextAreaBase({
   placeholder,
   rows = 3,
   validationBehavior = "aria",
+  value: valueProp,
+  defaultValue,
+  onChange,
   className,
   ref,
   classes,
   ...rest
 }: TextAreaBaseProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const field = useTextField({ ...rest, label, description, errorMessage, placeholder, validationBehavior, inputElementType: "textarea" }, inputRef);
+  // The text is held here so the required rule can read it before react-aria computes validation.
+  const [value, setValue] = useTextValue({ value: valueProp, defaultValue, onChange });
+  const required = useRequired({ ref: inputRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isInvalid: rest.isInvalid, validate: rest.validate });
+  const field = useTextField(
+    {
+      ...rest,
+      value,
+      onChange: setValue,
+      isInvalid: required.isInvalid,
+      onBlur: required.reveal,
+      label,
+      description,
+      errorMessage,
+      placeholder,
+      validationBehavior,
+      inputElementType: "textarea",
+    },
+    inputRef,
+  );
   const { isFocused, isFocusVisible, focusProps } = useFocusRing({ isTextInput: true });
-  const { isInvalid, validationErrors, validationDetails } = field;
-  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  const validation = required.resolve(field);
+  const { isInvalid } = validation;
+  const message = fieldErrorText(errorMessage, validation);
   // The data attributes below are what the class literals (`data-[focused]:`, `group-data-[invalid]:`) read.
   return (
     <div
@@ -58,6 +82,8 @@ export function TextAreaBase({
           data-focus-visible={isFocusVisible || undefined}
           data-disabled={rest.isDisabled || undefined}
           data-invalid={isInvalid || undefined}
+          // react-aria keeps a browser valueMissing until the next change event; the resolved state is current.
+          aria-invalid={isInvalid || undefined}
         />
       </div>
       <FieldDescription classes={classes} descriptionProps={field.descriptionProps}>

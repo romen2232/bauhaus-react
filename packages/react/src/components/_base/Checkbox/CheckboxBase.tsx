@@ -1,11 +1,12 @@
 "use client";
-import { CHECKBOX_GLYPH } from "@bauhaus/core";
+import { CHECKBOX_GLYPH, fieldErrorText } from "@bauhaus/core";
 import type { CheckboxOwnProps } from "@bauhaus/core";
 import { useRef, type Ref } from "react";
 import { mergeProps, useCheckbox, useFocusRing, useId, VisuallyHidden } from "react-aria";
 import { useToggleState } from "react-stately";
 import { cn } from "../../../lib/cn.js";
 import { FieldDescription, FieldLabel, FieldMessage, isEmpty, type FieldClassSet } from "../Field/FieldSlots.js";
+import { useRequired } from "../Field/use-required.js";
 
 export type CheckboxBaseClasses = FieldClassSet & { button: string; box: string; indicator: string; optionLabel: string };
 
@@ -33,10 +34,13 @@ export function CheckboxBase({
   const descriptionId = useId();
   const errorId = useId();
   const state = useToggleState({ isSelected: rest.isSelected, defaultSelected: rest.defaultSelected, onChange: rest.onChange, isReadOnly: rest.isReadOnly });
-  const field = useCheckbox({ ...rest, children: label, validationBehavior }, state, inputRef);
+  const required = useRequired({ ref: inputRef, value: state.isSelected, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isInvalid: rest.isInvalid, validate: rest.validate });
+  const field = useCheckbox({ ...rest, isInvalid: required.isInvalid, onBlur: required.reveal, children: label, validationBehavior }, state, inputRef);
   const { isFocused, isFocusVisible, focusProps } = useFocusRing();
-  const { isInvalid, isDisabled, isSelected, validationErrors, validationDetails } = field;
-  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  const { isDisabled, isSelected } = field;
+  const validation = required.resolve(field);
+  const { isInvalid } = validation;
+  const message = fieldErrorText(errorMessage, validation);
   const describedBy = [!isEmpty(description) && descriptionId, isInvalid && errorId].filter(Boolean).join(" ") || undefined;
   const isIndeterminate = rest.isIndeterminate === true;
   const on = isSelected || isIndeterminate;
@@ -60,7 +64,7 @@ export function CheckboxBase({
         data-focus-visible={isFocusVisible || undefined}
       >
         <VisuallyHidden elementType="span">
-          <input {...mergeProps(field.inputProps, focusProps)} ref={inputRef} aria-describedby={describedBy} />
+          <input {...mergeProps(field.inputProps, focusProps)} ref={inputRef} aria-describedby={describedBy} aria-invalid={isInvalid || undefined} />
         </VisuallyHidden>
         <span aria-hidden="true" data-checked={on || undefined} className={classes.box}>
           <span className={classes.indicator}>{isIndeterminate ? CHECKBOX_GLYPH.indeterminate : isSelected ? CHECKBOX_GLYPH.selected : null}</span>

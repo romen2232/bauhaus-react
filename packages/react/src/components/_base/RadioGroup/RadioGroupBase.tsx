@@ -1,10 +1,13 @@
 "use client";
+import { fieldErrorText } from "@bauhaus/core";
 import type { RadioGroupOwnProps, RadioOption } from "@bauhaus/core";
 import { useRef, type Ref } from "react";
 import { mergeProps, useFocusRing, useRadio, useRadioGroup, VisuallyHidden } from "react-aria";
 import { useRadioGroupState, type RadioGroupState } from "react-stately";
+import { useControlledState } from "react-stately/useControlledState";
 import { cn } from "../../../lib/cn.js";
 import { FieldDescription, FieldLabel, FieldMessage, type FieldClassSet } from "../Field/FieldSlots.js";
+import { useRequired } from "../Field/use-required.js";
 
 export type RadioGroupBaseClasses = FieldClassSet & {
   options: string;
@@ -61,16 +64,38 @@ export function RadioGroupBase({
   options,
   orientation = "vertical",
   validationBehavior = "aria",
+  value: valueProp,
+  defaultValue,
+  onChange,
   className,
   ref,
   classes,
   ...rest
 }: RadioGroupBaseProps) {
-  const props = { ...rest, label, description, errorMessage, orientation, validationBehavior };
+  const optionsRef = useRef<HTMLDivElement>(null);
+  // The value is held here so the required rule can read it before react-stately computes validation.
+  const [value, setValue] = useControlledState<string | null>(valueProp, defaultValue ?? null, (v) => {
+    if (v !== null) onChange?.(v);
+  });
+  const required = useRequired({ ref: optionsRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isInvalid: rest.isInvalid, validate: rest.validate });
+  const props = {
+    ...rest,
+    value,
+    onChange: setValue,
+    isInvalid: required.isInvalid,
+    // Fires once focus leaves the whole group, not when it moves between options.
+    onBlur: required.reveal,
+    label,
+    description,
+    errorMessage,
+    orientation,
+    validationBehavior,
+  };
   const state = useRadioGroupState(props);
   const group = useRadioGroup(props, state);
-  const { isInvalid, validationErrors, validationDetails } = group;
-  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  const validation = required.resolve(group);
+  const { isInvalid } = validation;
+  const message = fieldErrorText(errorMessage, validation);
   // The data attributes below are what the class literals (`group-data-[orientation=horizontal]:`) read.
   return (
     <div
@@ -80,13 +105,14 @@ export function RadioGroupBase({
       data-orientation={orientation}
       data-disabled={state.isDisabled || undefined}
       data-invalid={isInvalid || undefined}
+      aria-invalid={isInvalid || undefined}
       data-readonly={state.isReadOnly || undefined}
       data-required={state.isRequired || undefined}
     >
       <FieldLabel elementType="span" classes={classes} hideLabel={hideLabel} isRequired={rest.isRequired} labelProps={group.labelProps}>
         {label}
       </FieldLabel>
-      <div className={classes.options}>
+      <div ref={optionsRef} className={classes.options}>
         {options.map((option) => (
           <RadioItem key={option.value} option={option} state={state} classes={classes} />
         ))}

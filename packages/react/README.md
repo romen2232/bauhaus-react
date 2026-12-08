@@ -245,14 +245,14 @@ Shared props:
 
 - `label` (required): every field has a visible label. Use `hideLabel` to hide it visually; it stays the accessible name. There is no other way to drop the label.
 - `description`: help text linked with `aria-describedby`. Known quirk: set it when the field mounts. React Aria resolves the description slot once on mount, so adding a `description` to an already mounted field does not link it.
-- `errorMessage`: a node, or a function receiving React Aria's `ValidationResult`. It shows only while the field is invalid.
-- `isRequired` adds the word "(required)" after the label in muted text. There is no red asterisk.
-- `isInvalid`, `isDisabled`, `isReadOnly` (not on `Select`), `name`, `className`, `ref` (on the field root).
+- `errorMessage`: a node, or a function receiving React Aria's `ValidationResult`. It shows only while the field is invalid. Without it an invalid field still shows text: the `validate` message, "This field is required." for an empty required field, or "This value is not valid." An error is never shown by colour alone.
+- `isRequired` adds the word "(required)" after the label in muted text. There is no red asterisk. A required field left empty (blank text, no selection or unchecked) is not invalid on first render: it turns invalid, with "This field is required.", once focus leaves it (the whole radio group, or the select and its list) or its form is submitted, and clears once it has a value or the form resets. Disabled fields are never marked.
+- `isInvalid` (`true` or `false`) wins over `validate` and the required check. `isDisabled`, `isReadOnly` (not on `Select`), `name`, `className`, `ref` (on the field root).
 - Sizes: `md` only.
 - Per component: `TextField` takes `type`, `value`/`defaultValue`/`onChange`, `placeholder`, `autoComplete`; `TextArea` adds `rows`; `Checkbox` and `Switch` take `isSelected`/`defaultSelected`/`onChange` (`Checkbox` also `isIndeterminate`); `RadioGroup` takes `options` (`{ value, label, isDisabled? }`), `value`/`defaultValue`/`onChange` and `orientation`; `Select` takes `items` (`{ id, label, isDisabled? }`), `selectedKey`/`defaultSelectedKey`/`onSelectionChange` and `placeholder`.
 - Colour: Playful and Soft `tone` set the checked fill of `Checkbox`, `RadioGroup` and `Switch`. Swiss has no colour prop.
 
-Validation uses React Aria's native validation plus `validate` (return a message, an array of messages, or `true`/`null` for valid) and `errorMessage`. `validationBehavior` defaults to `"aria"`: errors are announced and shown while the user edits, with no browser tooltips. Pass `"native"` to defer to the browser on form submit. There is no form-state library.
+Validation uses React Aria's native validation plus `validate` (return a message, an array of messages, or `true`/`null` for valid) and `errorMessage`. `validationBehavior` defaults to `"aria"`: errors are announced and shown while the user edits, with no browser tooltips, and submission is not blocked. Pass `"native"` to defer to the browser on form submit: an invalid field blocks it and shows its text under the field, still with no browser tooltip. There is no form-state library.
 
 Invalid state never uses small red text (red on paper is about 3.3:1). Invalid text fields and selects show the message in `ink` and mark the field with a red bar or, in Swiss, a `bh-accent` rule. `Checkbox`, `RadioGroup` and `Switch` do not change; the `ink` message sits under the control with a marker before it: a red square (Playful), a red tone dot (Soft) or a small accent square (Swiss).
 
