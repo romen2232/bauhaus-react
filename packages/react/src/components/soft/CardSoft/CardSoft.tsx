@@ -1,12 +1,10 @@
 import { cardSoftRecipe } from "@bauhaus/core";
 import { toClassName } from "../../../adapter/to-class-name.js";
 import { cn } from "../../../lib/cn.js";
+import { DARK_SURFACE_RING, LIGHT_SURFACE_RING } from "../../../lib/styles.js";
 import { CardBase, type CardBaseProps } from "../../_base/Card/CardBase.js";
 
 export type CardSoftProps = Omit<CardBaseProps, "classes">;
-
-// Web-only selector: header controls default to an ink focus ring, invisible on charcoal, so switch them to paper.
-const HEADER_FOCUS = "[&_:focus-visible]:outline-bh-paper";
 
 /**
  * Soft content panel: a rounded paper surface with a charcoal outline, so nested controls keep their light-ground
@@ -19,8 +17,9 @@ export function CardSoft(props: CardSoftProps) {
     <CardBase
       {...props}
       classes={{
-        root: toClassName(r.root),
-        header: cn(toClassName(r.header), HEADER_FOCUS),
+        // Rings: paper in the charcoal header, ink in the paper body and footer, even inside a dark surface.
+        root: cn(toClassName(r.root), LIGHT_SURFACE_RING),
+        header: cn(toClassName(r.header), DARK_SURFACE_RING),
         body: toClassName(r.body),
         footer: toClassName(r.footer),
         decor: toClassName(r.decor),
