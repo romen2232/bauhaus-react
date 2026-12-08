@@ -52,6 +52,10 @@ describe("CardSoft shape", () => {
     expect(card.header.box.pe).toBeGreaterThan(visible);
   });
 
+  it("lets header text wrap anywhere, so one unbreakable word or URL never runs under the circle", () => {
+    expect(card.header.box.wrapAnywhere).toBe(true);
+  });
+
   it("caps a header-less card with a hidden charcoal band", () => {
     expect(card.cap.box).toMatchObject({ bg: "charcoal", hidden: true });
     expect(card.cap.box.h).toBeGreaterThan(0);

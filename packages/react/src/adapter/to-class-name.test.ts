@@ -350,3 +350,7 @@ it("maps a decoration bleeding off the trailing top corner to logical, negative 
 it("maps the card padding and cap height", () => {
   expect(sorted(toClassName({ box: { p: 6, pe: 16, h: 3 }, focusRing: false }))).toEqual(["h-3", "p-6", "pe-16"]);
 });
+
+it("maps wrapAnywhere to overflow-wrap: anywhere", () => {
+  expect(sorted(toClassName({ box: { wrapAnywhere: true }, focusRing: false }))).toEqual(["wrap-anywhere"]);
+});

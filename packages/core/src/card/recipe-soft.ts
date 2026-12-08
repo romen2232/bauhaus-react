@@ -18,7 +18,7 @@ export function cardSoftRecipe({ linked }: CardRecipeOptions): Recipe<Slots> {
     },
     // pe (64px) keeps header text clear of the 48px of the circle that shows inside the header.
     header: {
-      box: { position: "relative", overflowHidden: true, p: 6, pe: 16, bg: "charcoal", fg: "paper", font: "display", text: "xl", weight: "normal" },
+      box: { position: "relative", overflowHidden: true, wrapAnywhere: true, p: 6, pe: 16, bg: "charcoal", fg: "paper", font: "display", text: "xl", weight: "normal" },
       focusRing: false,
     },
     decor: { box: { position: { absolute: { top: -8, end: -8 } }, size: 20, radius: "full", bg: "red", hidden: true }, focusRing: false },

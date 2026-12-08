@@ -105,6 +105,7 @@ import {
   TABULAR,
   TEXT_ALIGN,
   WRAP,
+  WRAP_ANYWHERE,
 } from "./class-map.js";
 
 const underlineClasses = (u: Underline) =>
@@ -198,6 +199,7 @@ export function toClassName(slot: SlotRecipe): string {
     box.grayscale && GRAYSCALE,
     box.maxW && MAX_W[box.maxW],
     box.wrap && WRAP,
+    box.wrapAnywhere && WRAP_ANYWHERE,
     box.textAlign && TEXT_ALIGN[box.textAlign],
     box.tabular && TABULAR,
     box.gap !== undefined && GAP[box.gap],

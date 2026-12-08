@@ -124,6 +124,7 @@ export const PADDING: Record<number, string> = { 1: "p-1", 1.5: "p-1.5", 2: "p-2
 export const MIN_HEIGHT: Record<number, string> = { 24: "min-h-24", 96: "min-h-96" }
 export const MIN_WIDTH: Record<number, string> = { 11: "min-w-11", 14: "min-w-14", 16: "min-w-16" };
 export const WIDTH_FULL = "w-full";
+export const WRAP_ANYWHERE = "wrap-anywhere";
 export const NORMAL_CASE = "normal-case";
 export const MARGIN_LEFT: Record<number, string> = { 0.5: "ml-0.5", 1: "ml-1", 2: "ml-2" };
 export const MARGIN_TOP: Record<number, string> = { 8: "mt-8", 0.5: "mt-0.5", 1: "mt-1", 1.5: "mt-1.5" };

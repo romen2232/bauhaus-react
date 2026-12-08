@@ -79,6 +79,11 @@ export type BoxStyle = {
   translateX?: number;
   /** Max width (web: `max-w-*`; native: 384 / 512 / 672 px). */
   maxW?: "sm" | "lg" | "2xl";
+  /**
+   * Breaks a word that does not fit its line, such as a long URL (web: `wrap-anywhere`). Native: no style needed,
+   * since RN Text already breaks a word that is wider than its line.
+   */
+  wrapAnywhere?: true;
   /** Lets a row wrap onto the next line (web: `flex-wrap`). */
   wrap?: true;
   textAlign?: "start" | "center" | "end";
