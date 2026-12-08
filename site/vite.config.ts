@@ -5,7 +5,6 @@ import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
 import { nativeDefines, nativeWorklets, siteResolve } from "./resolve.ts";
-import { loadDownloadTotals } from "./scripts/npm-downloads.ts";
 
 const siteDir = import.meta.dirname;
 
@@ -17,11 +16,8 @@ const copy404 = (): Plugin => ({
   },
 });
 
-export default defineConfig(async ({ command }) => ({
-  define: {
-    ...nativeDefines(command === "serve"),
-    __NPM_DOWNLOADS__: JSON.stringify(await loadDownloadTotals({ command, env: process.env, fetch, today: new Date() })),
-  },
+export default defineConfig(({ command }) => ({
+  define: nativeDefines(command === "serve"),
   root: siteDir,
   base: "/bauhaus-react/",
   plugins: [nativeWorklets(), react(), tailwindcss(), copy404()],

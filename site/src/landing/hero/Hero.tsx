@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { DisplayHeading, Shape, createToastQueue, type ShapeProps } from "bauhaus-react";
-import { PACKAGES, type DownloadTotals } from "../../../scripts/npm-downloads";
 import { LOOKS, useLook, type SingleLook } from "../../look/LookContext";
 import { useReducedMotion } from "../../look/useReducedMotion";
 import { usePlatform, type Platform } from "../../platform/PlatformContext";
+import { DownloadStats } from "./DownloadStats";
 import { HERO_KIT, heroLook } from "./heroKit";
 import { ShapeWipe, WIPE_MS, type WipeKind } from "./ShapeWipe";
+import { useDownloadHistory } from "./useDownloadHistory";
 
 const INSTALL: Record<Platform, string> = { web: "pnpm add bauhaus-react", native: "npm install bauhaus-react-native" };
 const CYCLE: readonly SingleLook[] = LOOKS.filter((l): l is SingleLook => l !== "mix");
@@ -30,13 +31,10 @@ const SHAPES: readonly { kind: "square" | "circle" | "triangle"; color: ShapePro
 
 const label = (look: SingleLook) => look[0]!.toUpperCase() + look.slice(1);
 
-export type HeroProps = {
-  /** npm download totals; defaults to the numbers read when the site was built. */
-  downloads?: DownloadTotals;
-};
-
 /** Landing hero: giant type on one side, a live mini-app that re-skins with the selected look on the other. */
-export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
+export function Hero() {
+  // Read here, above the look's Card, so changing the look does not ask npm again.
+  const downloads = useDownloadHistory();
   const { look, setLook } = useLook();
   const { platform } = usePlatform();
   const install = INSTALL[platform];
@@ -119,21 +117,7 @@ export function Hero({ downloads = __NPM_DOWNLOADS__ }: HeroProps) {
       <div data-testid="hero-app" data-look={shown} className={`relative min-w-0 overflow-hidden p-6 md:p-8 ${PANEL[shown]}`}>
         <div className="flex flex-col gap-5">
           <kit.Card header="Total npm downloads">
-            <dl className="flex flex-wrap gap-x-10 gap-y-4">
-              {PACKAGES.map((name) => (
-                <div key={name} className="flex flex-col-reverse">
-                  <dt className="font-bh-mono text-sm">{name}</dt>
-                  <dd className="font-bh-display text-4xl font-bold">
-                    {downloads[name]?.toLocaleString("en-US") ?? (
-                      <>
-                        <span aria-hidden="true">{"\u2014"}</span>
-                        <span className="sr-only">Not available</span>
-                      </>
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <DownloadStats history={downloads} Chart={kit.Chart} />
           </kit.Card>
           <kit.Card>
             <div data-testid="hero-shapes" aria-hidden="true" className="flex items-center justify-around gap-4 py-2">

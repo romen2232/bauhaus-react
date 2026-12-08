@@ -1,13 +1,12 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 import { nativeDefines, nativeWorklets, siteResolve } from "./resolve.ts";
-import { NO_DOWNLOADS } from "./scripts/npm-downloads.ts";
 
 const siteDir = import.meta.dirname;
 
 export default defineConfig({
   root: siteDir,
-  define: { ...nativeDefines(true), __NPM_DOWNLOADS__: JSON.stringify(NO_DOWNLOADS) },
+  define: nativeDefines(true),
   plugins: [nativeWorklets(), react()],
   resolve: siteResolve,
   test: {
