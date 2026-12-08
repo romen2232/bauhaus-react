@@ -117,6 +117,15 @@ describe("required fields (native)", () => {
     expect(screen.queryByText(REQUIRED)).toBeNull();
   });
 
+  it("keeps the error when the app disables the field and enables it again", async () => {
+    const { rerender } = await render(<TextFieldPlayful label="Name" isRequired testID="f" />);
+    await fireEvent(screen.getByTestId("f-input"), "blur");
+    await rerender(<TextFieldPlayful label="Name" isRequired isDisabled testID="f" />);
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+    await rerender(<TextFieldPlayful label="Name" isRequired testID="f" />);
+    expect(screen.getByText(REQUIRED)).toBeTruthy();
+  });
+
   it("never marks a read-only required field", async () => {
     await render(<TextFieldPlayful label="Name" isRequired isReadOnly testID="f" />);
     await fireEvent(screen.getByTestId("f-input"), "blur");
