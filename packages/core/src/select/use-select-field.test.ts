@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SELECT_CHEVRON, SELECT_EMPTY_TEXT, SELECT_PLACEHOLDER } from "./constants.ts";
+import { FIELD_REQUIRED_TEXT } from "../field/required.ts";
 import { useSelectField } from "./use-select-field.ts";
 
 const items = [
@@ -93,5 +94,21 @@ describe("useSelectField", () => {
     const { result } = renderHook(() => useSelectField({ items, isInvalid: true }));
     expect(result.current.isInvalid).toBe(true);
     expect(result.current.errorText((v) => `invalid=${String(v.isInvalid)}`)).toBe("invalid=true");
+  });
+
+  it("marks a required select invalid when it closes without a choice, with the required text", () => {
+    const { result } = renderHook(() => useSelectField({ items, isRequired: true }));
+    act(() => result.current.state.open());
+    expect(result.current.isInvalid).toBe(false);
+    act(() => result.current.state.close());
+    expect(result.current.isInvalid).toBe(true);
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
+    act(() => result.current.select("a"));
+    expect(result.current.isInvalid).toBe(false);
+  });
+
+  it("shows the required text when the app forces isInvalid with no choice", () => {
+    const { result } = renderHook(() => useSelectField({ items, isRequired: true, isInvalid: true }));
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
   });
 });

@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { FIELD_REQUIRED_TEXT } from "../field/required.ts";
 import { useToggle } from "./use-toggle.ts";
 
 describe("useToggle", () => {
@@ -50,5 +51,17 @@ describe("useToggle", () => {
     const { result } = renderHook(() => useToggle({ isInvalid: true }));
     expect(result.current.isInvalid).toBe(true);
     expect(result.current.errorText((v) => `invalid=${String(v.isInvalid)}`)).toBe("invalid=true");
+  });
+
+  it("marks a required toggle invalid once it is turned back off, with the required text", () => {
+    const { result } = renderHook(() => useToggle({ isRequired: true }));
+    expect(result.current.isInvalid).toBe(false);
+    act(() => result.current.toggle());
+    expect(result.current.isInvalid).toBe(false);
+    act(() => result.current.toggle());
+    expect(result.current.isInvalid).toBe(true);
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
+    act(() => result.current.toggle());
+    expect(result.current.isInvalid).toBe(false);
   });
 });

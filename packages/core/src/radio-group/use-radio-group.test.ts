@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { FIELD_REQUIRED_TEXT } from "../field/required.ts";
 import { useRadioGroup } from "./use-radio-group.ts";
 
 describe("useRadioGroup", () => {
@@ -55,5 +56,20 @@ describe("useRadioGroup", () => {
     const { result } = renderHook(() => useRadioGroup({ isInvalid: true }));
     expect(result.current.isInvalid).toBe(true);
     expect(result.current.errorText((v) => `invalid=${String(v.isInvalid)}`)).toBe("invalid=true");
+  });
+
+  it("marks a required group with no choice once revealed, and clears it on a choice", () => {
+    const { result } = renderHook(() => useRadioGroup({ isRequired: true }));
+    expect(result.current.isInvalid).toBe(false);
+    act(() => result.current.reveal());
+    expect(result.current.isInvalid).toBe(true);
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
+    act(() => result.current.select("a"));
+    expect(result.current.isInvalid).toBe(false);
+  });
+
+  it("shows the required text when the app forces isInvalid with no choice", () => {
+    const { result } = renderHook(() => useRadioGroup({ isRequired: true, isInvalid: true }));
+    expect(result.current.errorText(undefined)).toBe(FIELD_REQUIRED_TEXT);
   });
 });

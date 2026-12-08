@@ -98,6 +98,7 @@ export type {
 export { clampProgress } from "./primitives/clamp-progress.ts";
 export { fieldHint } from "./field/a11y-text.ts";
 export { useFieldValidation } from "./field/use-field-validation.ts";
+export { FIELD_INVALID_TEXT, FIELD_REQUIRED_TEXT, fieldErrorText, isEmptyFieldValue, resolveFieldValidation, useRequiredField } from "./field/required.ts";
 export type { FieldCommonProps, FieldSlotRecipes, ValidationError, ValidationResult } from "./field/types.ts";
 export { textFieldPartsRecipe } from "./field/parts.ts";
 export { textFieldPlayfulRecipe } from "./text-field/recipe-playful.ts";
