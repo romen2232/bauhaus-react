@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode, Ref } from "react";
+import { createElement, type ComponentType, type ReactNode, type Ref } from "react";
 import {
   ButtonPlayful,
   ButtonSoft,
@@ -13,6 +13,7 @@ import {
   ToastRegionSoft,
   ToastRegionSwiss,
   type ChartSeries,
+  type LineChartPlayfulProps,
   type ToastQueueHandle,
 } from "bauhaus-react";
 import type { Look, SingleLook } from "../../look/LookContext";
@@ -26,8 +27,18 @@ export type HeroKit = {
     ref?: Ref<HTMLDivElement>;
   }>;
   Button: ComponentType<{ children: ReactNode; onClick?: () => void; "aria-label"?: string }>;
-  Chart: ComponentType<{ title: string; series: ChartSeries[]; height?: number; formatValue?: (n: number) => string }>;
+  Chart: ComponentType<{
+    title: string;
+    series: ChartSeries[];
+    height?: number;
+    formatValue?: (n: number) => string;
+    className?: string;
+  }>;
 };
+
+// Playful lines sit on an ink casing: yellow dashes stand out against it where the default blue nearly merges.
+const PlayfulChart: HeroKit["Chart"] = (props) =>
+  createElement(LineChartPlayful, { ...(props as LineChartPlayfulProps), tones: ["red", "yellow"] });
 
 /** Mix shows the Playful kit: sharp corners, so the hero row never mixes corner styles. */
 export function heroLook(look: Look): SingleLook {
@@ -39,7 +50,7 @@ export const HERO_KIT: Record<SingleLook, HeroKit> = {
     Card: CardPlayful,
     ToastRegion: ToastRegionPlayful,
     Button: ButtonPlayful as HeroKit["Button"],
-    Chart: LineChartPlayful as HeroKit["Chart"],
+    Chart: PlayfulChart,
   },
   swiss: {
     Card: CardSwiss,
