@@ -54,7 +54,7 @@ export function OverlaysScreen() {
               <Menu triggerLabel="Menu" title="Site menu" links={LINKS} secondary={<Text>hello@example.com</Text>} />
             </Section>
             <Section title="Toasts">
-              <Button onPress={() => queue({ title: "Message sent", description: "Delivered", color: "blue", tone: "blue" })}>Toast</Button>
+              <Button onPress={() => queue({ title: "Message sent", description: "Delivered", tone: "blue" })}>Toast</Button>
               <Button onPress={() => queue({ title: "Item deleted", action: { label: "Undo", onAction: () => {} } })}>Action toast</Button>
               <Button onPress={() => ["One", "Two", "Three", "Four"].forEach((title) => queue({ title, timeout: 8000 }))}>Burst of 4</Button>
             </Section>

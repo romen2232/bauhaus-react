@@ -47,6 +47,8 @@ jobs:
       - run: pnpm --filter bauhaus-react build
       - run: pnpm --filter next-smoke exec next build
       - run: pnpm --filter bauhaus-react-native build
+      # Not named `typecheck`: it reads the built native types, and `pnpm -r typecheck` runs before any build.
+      - run: pnpm --filter expo-smoke typecheck:app
       - run: pnpm lint:dist packages/react/dist packages/react-native/dist
       # TODO: remove continue-on-error once the first CHANGELOG.md files exist (the first `version-packages` run writes them)
       - run: pnpm lint:pack
