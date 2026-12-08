@@ -103,4 +103,23 @@ describe("required fields (native)", () => {
     await render(<Group label="Contact" options={options} isRequired isInvalid />);
     expect(screen.getByText(REQUIRED)).toBeTruthy();
   });
+
+  it("does not mark a field the app clears after the user left it filled", async () => {
+    const { rerender } = await render(<TextFieldPlayful label="Name" isRequired value="Ada" testID="f" />);
+    await fireEvent(screen.getByTestId("f-input"), "blur");
+    await rerender(<TextFieldPlayful label="Name" isRequired value="" testID="f" />);
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+  });
+
+  it("does not mark a toggle the app turns off", async () => {
+    const { rerender } = await render(<CheckboxSoft label="Agree" isRequired isSelected testID="t" />);
+    await rerender(<CheckboxSoft label="Agree" isRequired isSelected={false} testID="t" />);
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+  });
+
+  it("never marks a read-only required field", async () => {
+    await render(<TextFieldPlayful label="Name" isRequired isReadOnly testID="f" />);
+    await fireEvent(screen.getByTestId("f-input"), "blur");
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+  });
 });

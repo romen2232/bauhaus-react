@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import type { FieldCommonProps, ValidationError, ValidationResult } from "./types.ts";
 
 /** Shown under a required field left empty, unless `errorMessage` or `validate` gives a message. */
@@ -14,19 +14,28 @@ export function isEmptyFieldValue(value: unknown): boolean {
 
 /**
  * When a required field left empty is shown as invalid. It is not on first render: `reveal` it when the user leaves
- * the field (or submits its form), `reset` it when the form resets. It clears by itself once the field has a value.
- * Disabled and optional fields are never marked. Pass the result as the validation hook's `isInvalid`:
- * an explicit `isInvalid` (true or false) is returned as is and wins over the automatic state.
+ * the field (or submits its form), `reset` it when the form resets. `reveal` only counts while the field is empty and
+ * editable at that moment, so an app that clears a value later (after a submit, a Clear button, a controlled toggle
+ * set back to off) shows nothing. Once the field has a value the state clears, and a later empty value needs a new
+ * `reveal`. Optional, disabled and read-only fields are never marked. Pass the result as the validation hook's
+ * `isInvalid`: an explicit `isInvalid` (true or false) is returned as is and wins over the automatic state.
  */
-export function useRequiredField(o: { isRequired?: boolean; isDisabled?: boolean; isInvalid?: boolean; isEmpty: boolean }): {
+export function useRequiredField(o: { isRequired?: boolean; isDisabled?: boolean; isReadOnly?: boolean; isInvalid?: boolean; isEmpty: boolean }): {
   isInvalid: boolean | undefined;
   reveal: () => void;
   reset: () => void;
 } {
   const [revealed, setRevealed] = useState(false);
-  const reveal = useCallback(() => setRevealed(true), []);
+  const locked = o.isDisabled === true || o.isReadOnly === true;
+  // Read by `reveal`, which stays stable for event listeners: it judges the field as last rendered.
+  const latest = useRef({ isEmpty: o.isEmpty, locked });
+  latest.current = { isEmpty: o.isEmpty, locked };
+  if (revealed && (!o.isEmpty || locked)) setRevealed(false);
+  const reveal = useCallback(() => {
+    if (latest.current.isEmpty && !latest.current.locked) setRevealed(true);
+  }, []);
   const reset = useCallback(() => setRevealed(false), []);
-  const isMissing = revealed && o.isRequired === true && o.isDisabled !== true && o.isEmpty;
+  const isMissing = revealed && o.isRequired === true && !locked && o.isEmpty;
   return { isInvalid: o.isInvalid ?? (isMissing ? true : undefined), reveal, reset };
 }
 

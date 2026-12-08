@@ -30,7 +30,7 @@ describe("isEmptyFieldValue", () => {
 });
 
 describe("useRequiredField", () => {
-  const setup = (o: { isRequired?: boolean; isDisabled?: boolean; isInvalid?: boolean; isEmpty: boolean }) =>
+  const setup = (o: { isRequired?: boolean; isDisabled?: boolean; isReadOnly?: boolean; isInvalid?: boolean; isEmpty: boolean }) =>
     renderHook((p: typeof o) => useRequiredField(p), { initialProps: o });
 
   it("is not invalid on first render", () => {
@@ -73,6 +73,38 @@ describe("useRequiredField", () => {
     expect(off.result.current.isInvalid).toBe(false);
     const on = setup({ isRequired: true, isEmpty: false, isInvalid: true });
     expect(on.result.current.isInvalid).toBe(true);
+  });
+
+  it("ignores a reveal while the field has a value, so an app clearing it later shows nothing", () => {
+    const { result, rerender } = setup({ isRequired: true, isEmpty: false });
+    act(() => result.current.reveal());
+    rerender({ isRequired: true, isEmpty: true });
+    expect(result.current.isInvalid).toBeUndefined();
+  });
+
+  it("needs a new reveal once the field has had a value", () => {
+    const { result, rerender } = setup({ isRequired: true, isEmpty: true });
+    act(() => result.current.reveal());
+    rerender({ isRequired: true, isEmpty: false });
+    rerender({ isRequired: true, isEmpty: true });
+    expect(result.current.isInvalid).toBeUndefined();
+    act(() => result.current.reveal());
+    expect(result.current.isInvalid).toBe(true);
+  });
+
+  it("never marks a read-only field", () => {
+    const { result } = setup({ isRequired: true, isReadOnly: true, isEmpty: true });
+    act(() => result.current.reveal());
+    expect(result.current.isInvalid).toBeUndefined();
+  });
+
+  it("ignores a reveal while disabled or read-only, so enabling the field shows nothing", () => {
+    for (const lock of [{ isDisabled: true }, { isReadOnly: true }]) {
+      const { result, rerender } = setup({ isRequired: true, isEmpty: true, ...lock });
+      act(() => result.current.reveal());
+      rerender({ isRequired: true, isEmpty: true });
+      expect(result.current.isInvalid).toBeUndefined();
+    }
   });
 
   it("keeps reveal and reset stable across renders", () => {

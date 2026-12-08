@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useToggleState } from "react-stately/useToggleState";
 import { useFieldValidation } from "../field/use-field-validation.ts";
 import type { ToggleOwnProps } from "./types.ts";
@@ -15,11 +16,20 @@ export function useToggle(
     isInvalid: o.isInvalid,
     isRequired: o.isRequired,
     isDisabled: o.isDisabled,
+    isReadOnly: o.isReadOnly,
     validate: o.validate,
     validationBehavior: "aria",
   });
+  // `reveal` only counts on an empty toggle, so it runs once the user's own turn-off has rendered.
+  const turnedOff = useRef(false);
+  const { reveal } = validation;
+  useEffect(() => {
+    if (!turnedOff.current) return;
+    turnedOff.current = false;
+    if (!state.isSelected) reveal();
+  });
   const toggle = () => {
-    if (state.isSelected) validation.reveal();
+    if (state.isSelected) turnedOff.current = true;
     state.toggle();
   };
   return {

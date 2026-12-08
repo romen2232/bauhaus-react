@@ -77,7 +77,7 @@ export function RadioGroupBase({
   const [value, setValue] = useControlledState<string | null>(valueProp, defaultValue ?? null, (v) => {
     if (v !== null) onChange?.(v);
   });
-  const required = useRequired({ ref: optionsRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isInvalid: rest.isInvalid, validate: rest.validate });
+  const required = useRequired({ ref: optionsRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isReadOnly: rest.isReadOnly, isInvalid: rest.isInvalid, validate: rest.validate });
   const props = {
     ...rest,
     value,
