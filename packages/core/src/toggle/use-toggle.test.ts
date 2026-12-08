@@ -71,6 +71,48 @@ describe("useToggle", () => {
     expect(result.current.isInvalid).toBe(false);
   });
 
+  type Props = { isSelected: boolean; isReadOnly?: boolean; isDisabled?: boolean };
+  const controlled = () =>
+    renderHook((p: Props) => useToggle({ isRequired: true, ...p }), { initialProps: { isSelected: true } as Props });
+
+  it("marks a turn-off the app commits after another render (a transition or an async confirm)", () => {
+    const { result, rerender } = controlled();
+    act(() => result.current.toggle());
+    rerender({ isSelected: true });
+    expect(result.current.isInvalid).toBe(false);
+    rerender({ isSelected: false });
+    expect(result.current.isInvalid).toBe(true);
+  });
+
+  it("marks a turn-off committed while the app still has the toggle disabled, once it is enabled", () => {
+    const { result, rerender } = controlled();
+    act(() => result.current.toggle());
+    rerender({ isSelected: true, isDisabled: true });
+    rerender({ isSelected: false, isDisabled: true });
+    expect(result.current.isInvalid).toBe(false);
+    rerender({ isSelected: false });
+    expect(result.current.isInvalid).toBe(true);
+  });
+
+  it.each(["isReadOnly", "isDisabled"] as const)("forgets a rejected turn-off at the next press that turns nothing off (%s)", (lock) => {
+    const { result, rerender } = controlled();
+    act(() => result.current.toggle());
+    rerender({ isSelected: true, [lock]: true });
+    act(() => result.current.toggle());
+    rerender({ isSelected: true });
+    rerender({ isSelected: false });
+    expect(result.current.isInvalid).toBe(false);
+  });
+
+  it("marks a user turn-off only once, so a later app turn-off stays unmarked", () => {
+    const { result, rerender } = controlled();
+    act(() => result.current.toggle());
+    rerender({ isSelected: false });
+    rerender({ isSelected: true });
+    rerender({ isSelected: false });
+    expect(result.current.isInvalid).toBe(false);
+  });
+
   it("never marks a read-only required toggle", () => {
     const { result } = renderHook(() => useToggle({ isRequired: true, isReadOnly: true }));
     act(() => result.current.reveal());
