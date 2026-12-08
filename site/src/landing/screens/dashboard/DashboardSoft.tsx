@@ -3,33 +3,30 @@ import { BarChartSoft, BottomNavSoft, CardSoft, DateStripSoft, DonutChartSoft, S
 import { DASHBOARD } from "../content";
 import { useSections, type Panel } from "./useSections";
 
-/** Paper ground for cards holding controls: ink text and an ink focus ring (CardSoft defaults to paper rings for charcoal). */
-const PAPER_CONTROLS = "bg-bh-paper text-bh-ink [&_:focus-visible]:outline-bh-ink";
-
-/** Product dashboard in Soft: every card on paper (neutral Soft fills are charcoal, so they need a light ground), a pill nav. */
+/** Product dashboard in Soft: charts and controls on CardSoft's paper body, a pill nav. */
 export function DashboardSoft() {
   const { activity, sources, schedule, settings } = DASHBOARD;
   const { panels, items } = useSections();
   const cards: Record<Panel, ReactNode> = {
     activity: (
-      <CardSoft key="activity" header={activity.header} className="bg-bh-paper text-bh-ink lg:col-span-2">
+      <CardSoft key="activity" header={activity.header} className="lg:col-span-2">
         <BarChartSoft title={activity.title} data={[...DASHBOARD.week]} height={180} />
       </CardSoft>
     ),
     sources: (
-      <CardSoft key="sources" header={sources.header} className="bg-bh-paper text-bh-ink">
+      <CardSoft key="sources" header={sources.header}>
         <DonutChartSoft title={sources.title} data={[...DASHBOARD.traffic]} />
       </CardSoft>
     ),
     schedule: (
-      <CardSoft key="schedule" header={schedule.header} className={`${PAPER_CONTROLS} lg:col-span-2`}>
+      <CardSoft key="schedule" header={schedule.header} className="lg:col-span-2">
         <div className="relative overflow-x-auto">
           <DateStripSoft label={schedule.label} start={schedule.start} days={schedule.days} defaultValue={schedule.selected} />
         </div>
       </CardSoft>
     ),
     settings: (
-      <CardSoft key="settings" header={settings.header} className={PAPER_CONTROLS}>
+      <CardSoft key="settings" header={settings.header}>
         <SwitchSoft label={settings.label} defaultSelected />
       </CardSoft>
     ),
