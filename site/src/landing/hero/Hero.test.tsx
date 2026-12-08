@@ -1,20 +1,21 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { mockMatchMedia } from "../../../vitest.setup";
 import { LookProvider } from "../../look/LookContext";
 import { PlatformProvider } from "../../platform/PlatformContext";
-import { Hero, type HeroProps } from "./Hero";
+import { fakeNpm, type FakePackage } from "../../test/fakeNpm";
+import { Hero } from "./Hero";
 import { heroLook } from "./heroKit";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
-function renderHero(search = "", props: HeroProps = {}) {
+function renderHero(search = "") {
   return render(
     <MemoryRouter initialEntries={[`/${search}`]}>
       <LookProvider>
         <PlatformProvider>
-          <Hero {...props} />
+          <Hero />
         </PlatformProvider>
       </LookProvider>
     </MemoryRouter>,
@@ -103,22 +104,162 @@ test("introduces both packages", () => {
 
 const totals = () => screen.getAllByRole("term").map((term) => [term.textContent, term.nextElementSibling?.textContent]);
 
-test.each(["playful", "swiss", "soft"])("%s hero shows the npm downloads of each package", (look) => {
-  renderHero(`?look=${look}`, { downloads: { "bauhaus-react": 12345, "bauhaus-react-native": 0 } });
-  expect(screen.getByText("Total npm downloads")).toBeInTheDocument();
-  expect(totals()).toEqual([
-    ["bauhaus-react", "12,345"],
-    ["bauhaus-react-native", "0"],
-  ]);
-});
+describe("npm downloads", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
-test("shows a dash, announced as not available, when there is no total", () => {
-  renderHero();
-  expect(totals()).toEqual([
-    ["bauhaus-react", "\u2014Not available"],
-    ["bauhaus-react-native", "\u2014Not available"],
-  ]);
-  expect(screen.getAllByText("\u2014")[0]).toHaveAttribute("aria-hidden", "true");
+  function serve(packages: Record<string, FakePackage>) {
+    const npm = fakeNpm(packages);
+    vi.stubGlobal("fetch", npm.fetch);
+    return npm;
+  }
+  const published = () => serve({ "bauhaus-react": { perDay: 4115 }, "bauhaus-react-native": { perDay: 0 } });
+
+  const chartSlot = () => screen.getByTestId("hero-downloads-chart");
+  const chart = () => screen.findByRole("figure", { name: /Downloads per day/ });
+  const cells = (figure: HTMLElement) =>
+    within(figure)
+      .getAllByRole("row")
+      .map((row) => Array.from(row.children, (cell) => cell.textContent));
+
+  test("shows a placeholder in each total and reserves the chart's space while loading", () => {
+    renderHero();
+    expect(totals()).toEqual([
+      ["bauhaus-react", "\u2026Loading"],
+      ["bauhaus-react-native", "\u2026Loading"],
+    ]);
+    expect(screen.getByText("Total npm downloads")).toBeInTheDocument();
+    expect(chartSlot()).toHaveClass("min-h-60");
+    expect(screen.queryByRole("figure")).toBeNull();
+  });
+
+  test.each(["playful", "swiss", "soft"])("%s hero shows the total of each package and their history", async (look) => {
+    published();
+    renderHero(`?look=${look}`);
+    const figure = await chart();
+    expect(totals()).toEqual([
+      ["bauhaus-react", "12,345"],
+      ["bauhaus-react-native", "0"],
+    ]);
+    expect(chartSlot()).toContainElement(figure);
+    expect(chartSlot()).toHaveClass("min-h-60");
+    expect(cells(figure)).toEqual([
+      ["Label", "bauhaus-react", "bauhaus-react-native"],
+      ["Dec 1", "4,115", "0"],
+      ["Dec 2", "4,115", "0"],
+      ["Dec 3", "4,115", "0"],
+    ]);
+  });
+
+  test.each([
+    ["playful", { paths: 4, grid: false }],
+    ["swiss", { paths: 2, grid: true }],
+    ["soft", { paths: 2, grid: false }],
+  ])("%s hero draws the chart with that look's line chart", async (look, expected) => {
+    published();
+    renderHero(`?look=${look}`);
+    const figure = await chart();
+    expect(figure.querySelectorAll("[data-chart-line]")).toHaveLength(expected.paths);
+    expect(figure.querySelector("[data-chart-grid]") !== null).toBe(expected.grid);
+  });
+
+  test.each(["playful", "swiss", "soft"])("%s chart tells the packages apart by dash pattern, not only colour", async (look) => {
+    published();
+    renderHero(`?look=${look}`);
+    const keys = (await chart()).querySelectorAll("[data-chart-legend]");
+    expect(Array.from(keys, (key) => key.textContent)).toEqual(["bauhaus-react", "bauhaus-react-native"]);
+    const dashed = Array.from(keys, (key) => key.querySelector("line:last-of-type")!.getAttribute("class")!.includes("dasharray"));
+    expect(dashed).toEqual([false, true]);
+  });
+
+  test("a published package with no downloads shows a real zero and its flat history", async () => {
+    serve({ "bauhaus-react": { perDay: 0 }, "bauhaus-react-native": { perDay: 0 } });
+    renderHero();
+    const figure = await chart();
+    expect(totals()).toEqual([
+      ["bauhaus-react", "0"],
+      ["bauhaus-react-native", "0"],
+    ]);
+    // The two newest days are not counted by npm yet.
+    expect(cells(figure)).toContainEqual(["Dec 1", "0", "0"]);
+  });
+
+  test("shows a dash, announced as not available, and no chart for unpublished packages", async () => {
+    serve({});
+    renderHero();
+    expect(await screen.findByText("No download history to chart.")).toHaveClass("min-h-60", "justify-center");
+    expect(totals()).toEqual([
+      ["bauhaus-react", "\u2014Not available"],
+      ["bauhaus-react-native", "\u2014Not available"],
+    ]);
+    expect(screen.getAllByText("\u2014")[0]).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("figure")).toBeNull();
+    expect(chartSlot()).toHaveClass("min-h-60");
+  });
+
+  test("charts only the package that has data", async () => {
+    serve({ "bauhaus-react": { perDay: 1 } });
+    renderHero();
+    const figure = await screen.findByRole("figure", { name: "Downloads per day of bauhaus-react" });
+    expect(totals()).toEqual([
+      ["bauhaus-react", "3"],
+      ["bauhaus-react-native", "\u2014Not available"],
+    ]);
+    expect(cells(figure)[0]).toEqual(["Label", "bauhaus-react"]);
+  });
+
+  test("changing the look re-skins the chart without asking npm again", async () => {
+    mockMatchMedia({ [REDUCED]: true });
+    const npm = published();
+    renderHero("?look=playful");
+    await chart();
+    const requests = npm.urls.length;
+    window.localStorage.clear();
+    await userEvent.click(tryIt());
+    expect((await chart()).querySelector("[data-chart-grid]")).not.toBeNull();
+    expect(npm.urls).toHaveLength(requests);
+  });
+
+  test("a second visit is served from the cache", async () => {
+    published();
+    const first = renderHero();
+    await chart();
+    first.unmount();
+    const npm = published();
+    renderHero();
+    await chart();
+    expect(npm.urls).toEqual([]);
+  });
+
+  test("aborts the requests when it leaves the page", () => {
+    const signals: AbortSignal[] = [];
+    vi.stubGlobal("fetch", (_url: string, init: RequestInit) => {
+      signals.push(init.signal!);
+      return new Promise<Response>(() => {});
+    });
+    const view = renderHero();
+    expect(signals.map((s) => s.aborted)).toEqual([false, false]);
+    view.unmount();
+    expect(signals.map((s) => s.aborted)).toEqual([true, true]);
+  });
+
+  test("gives up on a request that never answers", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
+    vi.stubGlobal(
+      "fetch",
+      (_url: string, init: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => init.signal!.addEventListener("abort", () => reject(new Error("aborted")))),
+    );
+    renderHero();
+    await act(() => vi.advanceTimersByTimeAsync(10_000));
+    expect(totals()[0]).toEqual(["bauhaus-react", "\u2014Not available"]);
+  });
 });
 
 test("the soft stat card is CardSoft's paper surface, with no override", () => {

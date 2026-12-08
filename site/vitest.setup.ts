@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { beforeEach } from "vitest";
+import { beforeEach, vi } from "vitest";
 
 /** Stub window.matchMedia; queries not listed resolve to `false`. */
 export function mockMatchMedia(matches: Record<string, boolean>): void {
@@ -32,6 +32,8 @@ class InertIntersectionObserver {
 beforeEach(() => {
   // Node-environment tests (the build test) have no window.
   if (typeof window === "undefined") return;
+  // No test reaches the network: requests stay pending unless a test stubs its own fetch.
+  vi.stubGlobal("fetch", () => new Promise<Response>(() => {}));
   mockMatchMedia({});
   Object.defineProperty(window, "IntersectionObserver", { configurable: true, writable: true, value: InertIntersectionObserver });
 });

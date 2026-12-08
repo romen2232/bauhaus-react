@@ -6,9 +6,13 @@ import {
   CardPlayful,
   CardSoft,
   CardSwiss,
+  LineChartPlayful,
+  LineChartSoft,
+  LineChartSwiss,
   ToastRegionPlayful,
   ToastRegionSoft,
   ToastRegionSwiss,
+  type ChartSeries,
   type ToastQueueHandle,
 } from "bauhaus-react";
 import type { Look, SingleLook } from "../../look/LookContext";
@@ -22,6 +26,7 @@ export type HeroKit = {
     ref?: Ref<HTMLDivElement>;
   }>;
   Button: ComponentType<{ children: ReactNode; onClick?: () => void; "aria-label"?: string }>;
+  Chart: ComponentType<{ title: string; series: ChartSeries[]; height?: number; formatValue?: (n: number) => string }>;
 };
 
 /** Mix shows the Playful kit: sharp corners, so the hero row never mixes corner styles. */
@@ -34,15 +39,18 @@ export const HERO_KIT: Record<SingleLook, HeroKit> = {
     Card: CardPlayful,
     ToastRegion: ToastRegionPlayful,
     Button: ButtonPlayful as HeroKit["Button"],
+    Chart: LineChartPlayful as HeroKit["Chart"],
   },
   swiss: {
     Card: CardSwiss,
     ToastRegion: ToastRegionSwiss,
     Button: ButtonSwiss as HeroKit["Button"],
+    Chart: LineChartSwiss as HeroKit["Chart"],
   },
   soft: {
     Card: CardSoft,
     ToastRegion: ToastRegionSoft,
     Button: ButtonSoft as HeroKit["Button"],
+    Chart: LineChartSoft as HeroKit["Chart"],
   },
 };
