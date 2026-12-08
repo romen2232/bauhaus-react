@@ -1,5 +1,5 @@
 "use client";
-import { SELECT_CHEVRON, SELECT_EMPTY_TEXT, SELECT_PLACEHOLDER } from "@bauhaus/core";
+import { fieldErrorText, SELECT_CHEVRON, SELECT_EMPTY_TEXT, SELECT_PLACEHOLDER } from "@bauhaus/core";
 import type { SelectItem, SelectOwnProps } from "@bauhaus/core";
 import { useLayoutEffect, useRef, useState, type Key, type Ref } from "react";
 import {
@@ -11,6 +11,7 @@ import {
   useButton,
   useFocusRing,
   useListBox,
+  useObjectRef,
   useOption,
   usePopover,
   useSelect,
@@ -18,8 +19,10 @@ import {
 // Private path: exact `react-aria` pin required (package.json); a caret range could move or rename it. Enforced by `pnpm lint:pins`.
 import { useEnterAnimation, useExitAnimation } from "react-aria/private/utils/animation";
 import { Item, useSelectState, type Node, type SelectState } from "react-stately";
+import { useControlledState } from "react-stately/useControlledState";
 import { cn } from "../../../lib/cn.js";
 import { FieldDescription, FieldLabel, FieldMessage, type FieldClassSet } from "../Field/FieldSlots.js";
+import { useRequired } from "../Field/use-required.js";
 
 export type SelectBaseClasses = FieldClassSet & {
   control: string;
@@ -174,6 +177,20 @@ export function SelectBase({
   ...rest
 }: SelectBaseProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useObjectRef(ref);
+  // The key is held here so the required rule can read it before react-stately computes validation.
+  const [key, setKey] = useControlledState<string | null>(selectedKey, defaultSelectedKey ?? null);
+  // A key that matches no item reads as no selection.
+  const selectedItem = items.find((item) => item.id === key) ?? null;
+  const required = useRequired({
+    ref: rootRef,
+    value: key,
+    isEmpty: selectedItem === null,
+    isRequired: rest.isRequired,
+    isDisabled: rest.isDisabled,
+    isInvalid: rest.isInvalid,
+    validate,
+  });
   const props = {
     ...rest,
     label,
@@ -182,25 +199,34 @@ export function SelectBase({
     validationBehavior,
     items,
     children: (item: SelectItem) => <Item key={item.id}>{item.label}</Item>,
-    selectedKey,
+    selectedKey: key,
     defaultSelectedKey,
-    onSelectionChange: (key: Key | null) => onSelectionChange?.(key === null ? null : String(key)),
+    onSelectionChange: (k: Key | null) => {
+      const next = k === null ? null : String(k);
+      setKey(next);
+      onSelectionChange?.(next);
+    },
+    isInvalid: required.isInvalid,
+    // react-aria skips the trigger's blur while the list is open; a blur into the trigger or the field is not leaving it.
+    onBlur: (e: React.FocusEvent) => {
+      const next = e.relatedTarget;
+      if (next instanceof Node && (rootRef.current?.contains(next) || triggerRef.current === next)) return;
+      required.reveal();
+    },
     disabledKeys: items.filter((item) => item.isDisabled).map((item) => item.id),
     // Without this React Aria never opens an empty select, so the "No options" state would be unreachable.
     allowsEmptyCollection: true,
-    validate: validate ? (key: Key | Key[] | null) => validate(key === null ? null : String(Array.isArray(key) ? key[0] : key)) : undefined,
+    validate: validate ? (k: Key | Key[] | null) => validate(k === null ? null : String(Array.isArray(k) ? k[0] : k)) : undefined,
   };
   const state = useSelectState<SelectItem>(props);
   const select = useSelect(props, state as unknown as AriaSelectState, triggerRef);
-  const isInvalid = select.isInvalid;
-  // A key that matches no item reads as no selection.
-  const selectedItem = items.find((item) => item.id === String(state.selectedItem?.key)) ?? null;
+  const validation = required.resolve(select);
+  const { isInvalid } = validation;
   const isPlaceholder = selectedItem === null;
   const { buttonProps } = useButton(select.triggerProps, triggerRef);
   const { isFocused, isFocusVisible, focusProps } = useFocusRing();
   const root = useFocusRing({ within: true });
-  const { validationErrors, validationDetails } = select;
-  const message = typeof errorMessage === "function" ? errorMessage({ isInvalid, validationErrors, validationDetails }) : (errorMessage ?? validationErrors.join(" "));
+  const message = fieldErrorText(errorMessage, validation);
   // The data attributes below are what the class literals (`data-[focused]:`, `data-[placeholder]:`, `group-data-[invalid]:`) read.
   return (
     <>
@@ -208,7 +234,7 @@ export function SelectBase({
       <template />
       <div
         {...root.focusProps}
-        ref={ref}
+        ref={rootRef}
         className={cn(classes.root, className)}
         data-focused={state.isFocused || undefined}
         data-focus-visible={root.isFocusVisible || undefined}
