@@ -27,11 +27,19 @@ export type TextInputFieldProps = Omit<TextFieldOwnProps, "type"> &
  * Internal: the label, input, help text and error shared by TextField and TextArea.
  * RN has no `aria-describedby`, so the description and error also go into the input's `accessibilityHint`.
  * `name` and `validationBehavior` are accepted and ignored (there is no form); validation is always live.
+ * A required field left empty turns invalid when it loses focus.
  */
 export function TextInputField(p: TextInputFieldProps) {
   const { recipe, inputProps, rows, isDisabled = false, isReadOnly = false } = p;
   const [value, setValue] = useTextValue({ value: p.value, defaultValue: p.defaultValue, onChange: p.onChange });
-  const { isInvalid, errorText } = useFieldValidation({ value, isInvalid: p.isInvalid, validate: p.validate, validationBehavior: "aria" });
+  const { isInvalid, errorText, reveal } = useFieldValidation({
+    value,
+    isInvalid: p.isInvalid,
+    isRequired: p.isRequired,
+    isDisabled,
+    validate: p.validate,
+    validationBehavior: "aria",
+  });
   const [focused, setFocused] = useState(false);
   const state = { pressed: false, reducedMotion: false, focused, invalid: isInvalid, disabled: isDisabled };
   const s = (slot: SlotRecipe, extra?: { placeholder: true }) => toStyle(slot, { ...state, ...extra });
@@ -61,7 +69,10 @@ export function TextInputField(p: TextInputFieldProps) {
           accessibilityHint={fieldHint({ description: p.description, error, isInvalid })}
           accessibilityState={{ disabled: isDisabled }}
           onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onBlur={() => {
+            setFocused(false);
+            reveal();
+          }}
           style={[input.container, input.label, rowsStyle, p.inputStyle]}
         />
       </View>

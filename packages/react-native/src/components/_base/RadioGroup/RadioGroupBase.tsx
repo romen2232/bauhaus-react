@@ -13,6 +13,7 @@ export type RadioGroupBaseProps = RadioGroupOwnProps & NativeViewExtras & { reci
  * Internal: a radio group. The root carries the `radiogroup` role and, because RN has no `aria-describedby`,
  * the description and error go into its `accessibilityHint` on Android; on iOS, where the group is not an accessibility element, every option carries the hint instead. Each option is a `Pressable` with the `radio` role;
  * its circle and dot are hidden from screen readers. `name` and `validationBehavior` are accepted and ignored.
+ * A group has no blur on native, so a required group with no choice turns invalid only when the app sets `isInvalid`.
  */
 export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGroupBaseProps) {
   const g = useRadioGroup(p);
