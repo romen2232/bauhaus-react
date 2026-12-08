@@ -5,8 +5,8 @@ import type { DarkenTone } from "../color/mix.ts";
 export type Underline = {
   thickness?: 1 | 2 | 4;
   offset: 2 | 4;
-  /** Decoration colour; alpha is a percent (web: `decoration-bh-charcoal/40`; native: `textDecorationColor`). */
-  color?: ColorToken;
+  /** Decoration colour, `"current"` being the text's own; alpha is a percent (web: `decoration-current/40`; native: `textDecorationColor`). */
+  color?: ColorToken | "current";
   alpha?: 40;
 };
 
@@ -103,7 +103,7 @@ export type HoverStyle =
       border?: ColorToken;
       underline?: Underline;
       /** Restyles an underline that is already drawn at rest. Native has no thickness: only `color` applies, while pressed. */
-      decoration?: { thickness?: 2; color?: ColorToken };
+      decoration?: { thickness?: 2; color?: ColorToken | "current" };
     }
   | { darken: DarkenTone };
 

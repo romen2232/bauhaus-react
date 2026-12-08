@@ -1,6 +1,9 @@
 import type { Recipe } from "../recipe/types.ts";
 
-/** Soft link: underlined at rest with a faint charcoal rule that firms up to ink on hover. */
+/**
+ * Soft link: underlined at rest with a faint rule that firms up on hover. It sets no colour: text and rule take the
+ * ground's, so the link stays readable on a charcoal surface (a CardSoft header, FooterSoft) as well as on light ones.
+ */
 export function textLinkSoftRecipe(): Recipe<"root" | "arrow"> {
   return {
     root: {
@@ -9,10 +12,9 @@ export function textLinkSoftRecipe(): Recipe<"root" | "arrow"> {
         gap: 2,
         font: "display",
         weight: "normal",
-        fg: "ink",
-        underline: { thickness: 1, offset: 4, color: "charcoal", alpha: 40 },
+        underline: { thickness: 1, offset: 4, color: "current", alpha: 40 },
       },
-      hover: { decoration: { thickness: 2, color: "ink" } },
+      hover: { decoration: { thickness: 2, color: "current" } },
       motion: "colors",
       focusRing: true,
     },

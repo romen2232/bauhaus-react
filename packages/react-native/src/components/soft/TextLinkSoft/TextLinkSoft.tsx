@@ -7,7 +7,10 @@ import { inlineText } from "../../../lib/inline-text";
 export type TextLinkSoftProps = TextLinkOwnProps &
   NativeTextExtras & NativeLinkExtras;
 
-/** Soft inline link: no underline, defaults to a `→` arrow. */
+/**
+ * Soft inline link: underlined at rest with a faint rule, defaults to a `→` arrow. Text and underline take the text
+ * colour of the surface it sits on, so it reads on light and charcoal surfaces alike.
+ */
 export function TextLinkSoft({ arrow = TEXT_LINK_DEFAULTS.soft.arrow, ...rest }: TextLinkSoftProps) {
   return <TextLinkBase {...rest} arrow={arrow} recipe={textLinkSoftRecipe()} />;
 }

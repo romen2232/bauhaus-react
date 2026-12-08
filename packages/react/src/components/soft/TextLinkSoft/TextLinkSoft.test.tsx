@@ -16,9 +16,16 @@ it("shows the chosen arrow", () => {
 it("is underlined at rest with a subtle decoration that firms up on hover", () => {
   render(<TextLinkSoft href="/x">See times</TextLinkSoft>);
   const link = screen.getByRole("link");
-  expect(link).toHaveClass("underline", "underline-offset-4", "decoration-bh-charcoal/40");
-  expect(link).toHaveClass("hover:decoration-bh-ink", "hover:decoration-2");
+  expect(link).toHaveClass("underline", "underline-offset-4", "decoration-current/40");
+  expect(link).toHaveClass("hover:decoration-current", "hover:decoration-2");
   expect(link.className).not.toMatch(/no-underline/);
+});
+
+it("takes the colour of its ground for text, underline and focus ring", () => {
+  render(<TextLinkSoft href="/x">See times</TextLinkSoft>);
+  const link = screen.getByRole("link");
+  expect(link).toHaveClass("focus-visible:outline-2", "focus-visible:outline-current");
+  expect(link.className).not.toMatch(/(text|decoration|outline)-bh-/);
 });
 
 it("still defaults to the right arrow", () => {
