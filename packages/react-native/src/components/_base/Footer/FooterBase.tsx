@@ -52,7 +52,7 @@ export function FooterBase({ recipe, columns, bottom, style, testID }: FooterBas
                   return [
                     c > 0 && separator(`sep-${index}`, wide),
                     <View key={`col-${index}`} testID={id(`column-${index}`)} style={[s.column.container, wide && { flexGrow: 1, flexShrink: 1, flexBasis: 0 }]}>
-                      {labelChildren(col, [inherit, s.column.label])}
+                      <Ground color={s.column.label.color}>{labelChildren(col, [inherit, s.column.label])}</Ground>
                     </View>,
                   ];
                 })}
@@ -64,7 +64,7 @@ export function FooterBase({ recipe, columns, bottom, style, testID }: FooterBas
         </View>
         {bottom !== undefined && (
           <View testID={id("bottom")} style={s.bottom.container}>
-            {labelChildren(bottom, [inherit, s.bottom.label])}
+            <Ground color={s.bottom.label.color}>{labelChildren(bottom, [inherit, s.bottom.label])}</Ground>
           </View>
         )}
       </Ground>

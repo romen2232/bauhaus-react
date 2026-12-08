@@ -273,10 +273,10 @@ export const HOVER_UNDERLINE = "hover:underline";
 export const GROUP_HOVER_UNDERLINE = "group-hover:underline";
 export const DECORATION_THICKNESS: Record<1 | 2 | 4, string> = { 1: "decoration-1", 2: "decoration-2", 4: "decoration-4" };
 /** Decoration colour at an alpha, for the rest underline. */
-export const DECORATION_ALPHA: Partial<Record<ColorToken, Partial<Record<40, string>>>> = { charcoal: { 40: "decoration-bh-charcoal/40" } };
+export const DECORATION_ALPHA: Partial<Record<ColorToken | "current", Partial<Record<40, string>>>> = { current: { 40: "decoration-current/40" } };
 /** `hover:` restyles of a rest underline. */
 export const HOVER_DECORATION_THICKNESS: Record<2, string> = { 2: "hover:decoration-2" };
-export const HOVER_DECORATION_COLOR: Partial<Record<ColorToken, string>> = { ink: "hover:decoration-bh-ink" };
+export const HOVER_DECORATION_COLOR: Partial<Record<ColorToken | "current", string>> = { current: "hover:decoration-current" };
 export const UNDERLINE_OFFSET: Record<2 | 4, string> = { 2: "underline-offset-2", 4: "underline-offset-4" };
 
 // Field states: `data-[state]:*` reads the attribute the base sets; `group-data-[state]:*` reads it on a `group` ancestor.

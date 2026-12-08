@@ -22,6 +22,8 @@ export type SlotState = PressState & FieldFlags & {
   /** The slot is an odd or last item of its list. Drives `at`. */
   odd?: boolean;
   last?: boolean;
+  /** The text colour the slot is drawn in, for a `"current"` decoration colour. */
+  textColor?: string;
 };
 
 type Styles = { container: ViewStyle; label: TextStyle; shadow?: ViewStyle };
@@ -114,10 +116,15 @@ export function toStyle(
   if (box.tracking) label.letterSpacing = tracking[box.tracking] * (label.fontSize ?? 14);
   if (box.leading) label.lineHeight = (label.fontSize ?? text.base.size) * LEADING[box.leading];
   if (box.uppercase !== undefined) label.textTransform = box.uppercase ? "uppercase" : "none";
+  // Unset, native draws the decoration in the text colour; only a hex one can be given an alpha here.
+  const decorate = (rule: ColorToken | "current", alpha?: number) => {
+    const hex = rule !== "current" ? hexOf(rule) : state.textColor?.startsWith("#") ? state.textColor : undefined;
+    if (hex) label.textDecorationColor = alpha !== undefined ? withAlpha(hex, alpha) : hex;
+  };
   if (box.underline) {
     label.textDecorationLine = "underline";
     const { color: rule, alpha } = box.underline;
-    if (rule) label.textDecorationColor = alpha !== undefined ? withAlpha(hexOf(rule), alpha) : hexOf(rule);
+    if (rule) decorate(rule, alpha);
   }
   if (box.noUnderline) label.textDecorationLine = "none";
 
@@ -141,7 +148,7 @@ export function toStyle(
       if (slot.hover.bg) container.backgroundColor = slot.hover.alpha !== undefined ? withAlpha(hexOf(slot.hover.bg), slot.hover.alpha) : hexOf(slot.hover.bg);
       if (slot.hover.fg) label.color = hexOf(slot.hover.fg);
       if (slot.hover.underline) label.textDecorationLine = "underline";
-      if (slot.hover.decoration?.color) label.textDecorationColor = hexOf(slot.hover.decoration.color);
+      if (slot.hover.decoration?.color) decorate(slot.hover.decoration.color);
     }
   }
 

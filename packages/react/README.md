@@ -172,7 +172,7 @@ Bauhaus projects must be accessible. Read the [accessibility guide](https://rome
 | `AudioPlayerPlayful` | Play/pause, seek slider and time |
 | `ButtonSoft` | Pill button: `solid` (charcoal), `outline` (sand fill), `color` (`tone`); renders `<a>` with `href` |
 | `IconButtonSoft` | Circular icon button (`aria-label` required); `size="lg"` is the FAB |
-| `TextLinkSoft` | Text link underlined at rest with a faint rule; always shows an arrow (default `→`) |
+| `TextLinkSoft` | Text link underlined at rest with a faint rule, in the surrounding text colour; always shows an arrow (default `→`) |
 | `TagSoft` | Pill label with a `tone` |
 | `ChipSoft` | Ink metadata pill |
 | `ProjectCardSoft` | Rounded card with a `tone` header block and black-and-white media; the whole card is a link |

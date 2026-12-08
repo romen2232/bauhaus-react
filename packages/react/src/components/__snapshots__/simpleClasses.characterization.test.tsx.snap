@@ -2040,7 +2040,7 @@ exports[`web TextLink class output (characterization) > TextLinkPlayful arrow=up
 exports[`web TextLink class output (characterization) > TextLinkSoft arrow=down 1`] = `
 [
   "div",
-  "a decoration-1 decoration-bh-charcoal/40 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-bh-ink inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline underline-offset-4",
+  "a decoration-1 decoration-current/40 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-current inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors underline underline-offset-4",
   "span",
 ]
 `;
@@ -2048,7 +2048,7 @@ exports[`web TextLink class output (characterization) > TextLinkSoft arrow=down 
 exports[`web TextLink class output (characterization) > TextLinkSoft arrow=right 1`] = `
 [
   "div",
-  "a decoration-1 decoration-bh-charcoal/40 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-bh-ink inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline underline-offset-4",
+  "a decoration-1 decoration-current/40 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-current inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors underline underline-offset-4",
   "span",
 ]
 `;
@@ -2056,7 +2056,7 @@ exports[`web TextLink class output (characterization) > TextLinkSoft arrow=right
 exports[`web TextLink class output (characterization) > TextLinkSoft arrow=undefined 1`] = `
 [
   "div",
-  "a decoration-1 decoration-bh-charcoal/40 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-bh-ink inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline underline-offset-4",
+  "a decoration-1 decoration-current/40 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-current inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors underline underline-offset-4",
   "span",
 ]
 `;
@@ -2064,7 +2064,7 @@ exports[`web TextLink class output (characterization) > TextLinkSoft arrow=undef
 exports[`web TextLink class output (characterization) > TextLinkSoft arrow=up-right 1`] = `
 [
   "div",
-  "a decoration-1 decoration-bh-charcoal/40 focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-bh-ink inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors text-bh-ink underline underline-offset-4",
+  "a decoration-1 decoration-current/40 focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 font-bh-display font-normal gap-2 hover:decoration-2 hover:decoration-current inline-flex items-baseline motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors underline underline-offset-4",
   "span",
 ]
 `;

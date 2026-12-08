@@ -108,6 +108,20 @@ describe("toStyle: multi-slot keys", () => {
     expect(container).not.toHaveProperty("borderTopWidth");
   });
 
+  it("draws a `current` decoration in the given text colour, faint at rest and solid while pressed", () => {
+    const slot: SlotRecipe = {
+      box: { underline: { offset: 4, color: "current", alpha: 40 } },
+      hover: { decoration: { color: "current" } },
+      focusRing: false,
+    };
+    expect(toStyle(slot, { ...rest, textColor: "#f4efe6" }).label.textDecorationColor).toBe("rgba(244,239,230,0.4)");
+    expect(toStyle(slot, { ...pressed, textColor: "#f4efe6" }).label.textDecorationColor).toBe("#f4efe6");
+    // Without a hex text colour the platform default (the text colour itself) applies.
+    for (const textColor of [undefined, "tomato"]) {
+      expect(toStyle(slot, { ...rest, textColor }).label).not.toHaveProperty("textDecorationColor");
+    }
+  });
+
   it("underlines the label", () => {
     const { label } = toStyle({ box: { underline: { thickness: 2, offset: 4 } }, focusRing: false }, rest);
     expect(label.textDecorationLine).toBe("underline");
