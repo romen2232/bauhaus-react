@@ -86,3 +86,14 @@ describe("a CardSoft inside FooterSoft", () => {
   it("keeps ink rings in its light footer", () => expect(colours(nested("footer"), "in")).toEqual(new Set(["ink"])));
   it("rings paper in its charcoal header", () => expect(colours(nested("header"), "in")).toEqual(new Set(["paper"])));
 });
+
+it("a linked CardSoft inside FooterSoft rings paper around itself, since its ring sits on the charcoal footer", () => {
+  render(<FooterSoft columns={[<CardSoft href="#card" header="Read">Body</CardSoft>]} />);
+  expect(ringColour(screen.getByRole("link", { name: /Read/ }))).toBe("paper");
+});
+
+it("a linked CardSoft on its own rings ink", () => {
+  render(<CardSoft href="#card" header="Read">Body</CardSoft>);
+  expect(ringColour(screen.getByRole("link"))).toBe("ink");
+});
+
