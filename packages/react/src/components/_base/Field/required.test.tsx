@@ -258,4 +258,29 @@ describe("app-driven changes (web)", () => {
     await userEvent.click(screen.getByRole("button", { name: "Enable" }));
     expect(screen.queryByText(REQUIRED)).toBeNull();
   });
+
+  it("keeps the error when a failed submit disables the fields and enables them again", async () => {
+    function App() {
+      const [pending, setPending] = useState(false);
+      return (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setPending(true);
+          }}
+        >
+          <TextFieldPlayful label="Name" isRequired isDisabled={pending} />
+          <button type="submit">Send</button>
+          <button type="button" onClick={() => setPending(false)}>
+            Fail
+          </button>
+        </form>
+      );
+    }
+    render(<App />);
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.queryByText(REQUIRED)).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Fail" }));
+    expect(screen.getByText(REQUIRED)).toBeInTheDocument();
+  });
 });

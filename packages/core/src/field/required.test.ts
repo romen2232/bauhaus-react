@@ -107,6 +107,25 @@ describe("useRequiredField", () => {
     }
   });
 
+  it("keeps the error through a disabled or read-only spell, as while a submit is pending", () => {
+    for (const lock of [{ isDisabled: true }, { isReadOnly: true }]) {
+      const { result, rerender } = setup({ isRequired: true, isEmpty: true });
+      act(() => result.current.reveal());
+      rerender({ isRequired: true, isEmpty: true, ...lock });
+      expect(result.current.isInvalid).toBeUndefined();
+      rerender({ isRequired: true, isEmpty: true });
+      expect(result.current.isInvalid).toBe(true);
+    }
+  });
+
+  it("drops the error when the field gets a value while disabled", () => {
+    const { result, rerender } = setup({ isRequired: true, isEmpty: true });
+    act(() => result.current.reveal());
+    rerender({ isRequired: true, isDisabled: true, isEmpty: false });
+    rerender({ isRequired: true, isEmpty: true });
+    expect(result.current.isInvalid).toBeUndefined();
+  });
+
   it("keeps reveal and reset stable across renders", () => {
     const { result, rerender } = setup({ isRequired: true, isEmpty: true });
     const { reveal, reset } = result.current;

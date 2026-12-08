@@ -17,8 +17,10 @@ export function isEmptyFieldValue(value: unknown): boolean {
  * the field (or submits its form), `reset` it when the form resets. `reveal` only counts while the field is empty and
  * editable at that moment, so an app that clears a value later (after a submit, a Clear button, a controlled toggle
  * set back to off) shows nothing. Once the field has a value the state clears, and a later empty value needs a new
- * `reveal`. Optional, disabled and read-only fields are never marked. Pass the result as the validation hook's
- * `isInvalid`: an explicit `isInvalid` (true or false) is returned as is and wins over the automatic state.
+ * `reveal`. Optional fields are never marked. A disabled or read-only field shows nothing, but a state revealed before
+ * it was locked returns when it is editable again (an app disabling its form during a submit that then fails). Pass the
+ * result as the validation hook's `isInvalid`: an explicit `isInvalid` (true or false) is returned as is and wins over
+ * the automatic state.
  */
 export function useRequiredField(o: { isRequired?: boolean; isDisabled?: boolean; isReadOnly?: boolean; isInvalid?: boolean; isEmpty: boolean }): {
   isInvalid: boolean | undefined;
@@ -30,7 +32,7 @@ export function useRequiredField(o: { isRequired?: boolean; isDisabled?: boolean
   // Read by `reveal`, which stays stable for event listeners: it judges the field as last rendered.
   const latest = useRef({ isEmpty: o.isEmpty, locked });
   latest.current = { isEmpty: o.isEmpty, locked };
-  if (revealed && (!o.isEmpty || locked)) setRevealed(false);
+  if (revealed && !o.isEmpty) setRevealed(false);
   const reveal = useCallback(() => {
     if (latest.current.isEmpty && !latest.current.locked) setRevealed(true);
   }, []);
