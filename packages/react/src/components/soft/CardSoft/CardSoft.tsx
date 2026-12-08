@@ -18,10 +18,11 @@ export function CardSoft(props: CardSoftProps) {
       {...props}
       classes={{
         // Rings: paper in the charcoal header, ink in the paper body and footer, even inside a dark surface.
-        root: cn(toClassName(r.root), LIGHT_SURFACE_RING),
+        // The root sets none: a linked card draws its ring outside itself, on whatever surface it sits on.
+        root: toClassName(r.root),
         header: cn(toClassName(r.header), DARK_SURFACE_RING),
-        body: toClassName(r.body),
-        footer: toClassName(r.footer),
+        body: cn(toClassName(r.body), LIGHT_SURFACE_RING),
+        footer: cn(toClassName(r.footer), LIGHT_SURFACE_RING),
         decor: toClassName(r.decor),
         cap: toClassName(r.cap),
       }}

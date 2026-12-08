@@ -199,84 +199,84 @@ exports[`web Card class output (characterization) > CardPlayful without header/w
 exports[`web Card class output (characterization) > CardSoft with header/with footer/article 1`] = `
 [
   "div",
-  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
+  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] [overflow-wrap:anywhere] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
-  "div font-bh-body p-6 text-sm",
-  "div border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft with header/with footer/link 1`] = `
 [
   "div",
-  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
+  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] [overflow-wrap:anywhere] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
-  "div font-bh-body p-6 text-sm",
-  "div border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft with header/without footer/article 1`] = `
 [
   "div",
-  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
+  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] [overflow-wrap:anywhere] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
-  "div font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft with header/without footer/link 1`] = `
 [
   "div",
-  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
-  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl wrap-anywhere",
+  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "div [&&_:focus-visible]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]]:outline-[color:var(--bh-ring)] [&&_[data-focus-visible]_*]:outline-[color:var(--bh-ring)] [--bh-ring:var(--color-bh-paper)] [overflow-wrap:anywhere] bg-bh-charcoal font-bh-display font-normal overflow-hidden p-6 pe-16 relative text-bh-paper text-xl",
   "span -end-8 -top-8 absolute bg-bh-red rounded-full size-20",
   "h3",
-  "div font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft without header/with footer/article 1`] = `
 [
   "div",
-  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
-  "div font-bh-body p-6 text-sm",
-  "div border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft without header/with footer/link 1`] = `
 [
   "div",
-  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
-  "div font-bh-body p-6 text-sm",
-  "div border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] border-bh-charcoal border-t font-bh-body px-6 py-4 text-bh-charcoal text-xs",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft without header/without footer/article 1`] = `
 [
   "div",
-  "article [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
+  "article bg-bh-paper border border-bh-charcoal flex flex-col overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
-  "div font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
 ]
 `;
 
 exports[`web Card class output (characterization) > CardSoft without header/without footer/link 1`] = `
 [
   "div",
-  "a [--bh-ring:var(--color-bh-ink)] bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
+  "a bg-bh-paper border border-bh-charcoal flex flex-col focus-visible:outline-2 focus-visible:outline-bh-ink focus-visible:outline-offset-2 hover:bg-bh-paper-white hover:border-bh-ink motion-safe:duration-200 motion-safe:ease-out motion-safe:transition-colors overflow-hidden rounded-bh-soft text-bh-ink",
   "div bg-bh-charcoal h-3",
-  "div font-bh-body p-6 text-sm",
+  "div [--bh-ring:var(--color-bh-ink)] font-bh-body p-6 text-sm",
 ]
 `;
 

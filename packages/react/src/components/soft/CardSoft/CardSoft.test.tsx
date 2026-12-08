@@ -32,7 +32,9 @@ it("caps a header-less card with a hidden charcoal band and no circle", () => {
 
 it("keeps the default ink focus ring for content in the body", () => {
   render(<CardSoft>Body</CardSoft>);
-  expect(screen.getByRole("article")).toHaveClass("[--bh-ring:var(--color-bh-ink)]");
+  const article = screen.getByRole("article");
+  expect(article).not.toHaveClass("[--bh-ring:var(--color-bh-ink)]");
+  expect(screen.getByText("Body")).toHaveClass("[--bh-ring:var(--color-bh-ink)]");
 });
 
 it("becomes one link with href that turns white with an ink outline on hover", () => {

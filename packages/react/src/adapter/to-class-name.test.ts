@@ -352,5 +352,6 @@ it("maps the card padding and cap height", () => {
 });
 
 it("maps wrapAnywhere to overflow-wrap: anywhere", () => {
-  expect(sorted(toClassName({ box: { wrapAnywhere: true }, focusRing: false }))).toEqual(["wrap-anywhere"]);
+  // `wrap-anywhere` only exists from Tailwind 4.1; the peer range starts at 4.0.
+  expect(sorted(toClassName({ box: { wrapAnywhere: true }, focusRing: false }))).toEqual(["[overflow-wrap:anywhere]"]);
 });
