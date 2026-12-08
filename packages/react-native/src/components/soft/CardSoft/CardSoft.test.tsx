@@ -32,6 +32,16 @@ describe("CardSoft", () => {
     expect(screen.queryByTestId("card-cap", { includeHiddenElements: true })).toBeNull();
   });
 
+  it("lays a long unbreakable header out inside the padded header, clear of the circle (RN Text breaks long words)", async () => {
+    const url = "https://example.com/a-very-long-unbreakable-path-without-any-spaces-at-all";
+    await render(<CardSoft testID="card" header={url}>Body</CardSoft>);
+    const header = screen.getByTestId("card-header");
+    expect(StyleSheet.flatten(header.props.style)).toMatchObject({ padding: 24, paddingEnd: 64, overflow: "hidden" });
+    const text = screen.getByText(url);
+    expect(text.props.numberOfLines).toBeUndefined();
+    expect(StyleSheet.flatten(screen.getByTestId("card-decor", { includeHiddenElements: true }).props.style)).toMatchObject({ width: 80, top: -32, end: -32 });
+  });
+
   it("has no role and no header or footer wrapper without them, only a hidden charcoal cap", async () => {
     await render(<CardSoft testID="card">Body</CardSoft>);
     expect(screen.getByTestId("card").props.accessibilityRole).toBeUndefined();
