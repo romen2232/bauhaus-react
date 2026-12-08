@@ -177,6 +177,34 @@ describe("npm downloads", () => {
     expect(dashed).toEqual([false, true]);
   });
 
+  test("the playful dashed line is yellow, so its gaps stand out against the ink casing", async () => {
+    published();
+    renderHero("?look=playful");
+    const keys = (await chart()).querySelectorAll("[data-chart-legend] line:last-of-type");
+    expect(keys[0]!.getAttribute("class")).toContain("stroke-bh-red");
+    expect(keys[1]!.getAttribute("class")).toContain("stroke-bh-yellow");
+  });
+
+  // jsdom applies no stylesheet, so these pin the utilities; the effect is checked in a browser.
+  test.each(["playful", "swiss", "soft"])("%s chart leaves the dashes unobstructed: no dots, flat line ends", async (look) => {
+    published();
+    renderHero(`?look=${look}`);
+    expect(await chart()).toHaveClass(
+      "[&_[data-chart-mark]]:hidden",
+      "[&_[data-chart-line]]:[stroke-linecap:butt]",
+      "[&_[data-chart-legend]_line]:[stroke-linecap:butt]",
+      // The last axis label may reach past the plot into the card's padding.
+      "[&_svg]:overflow-visible",
+    );
+  });
+
+  test("keeps the dots while there is a single point, which has no line", async () => {
+    vi.setSystemTime(new Date("2026-12-01T12:00:00Z"));
+    published();
+    renderHero();
+    expect(await chart()).not.toHaveClass("[&_[data-chart-mark]]:hidden");
+  });
+
   test("a published package with no downloads shows a real zero and its flat history", async () => {
     serve({ "bauhaus-react": { perDay: 0 }, "bauhaus-react-native": { perDay: 0 } });
     renderHero();
