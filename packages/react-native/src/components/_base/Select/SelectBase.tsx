@@ -18,6 +18,7 @@ const GAP = 8;
  * Internal: a select. The trigger is a `combobox` that opens a transparent `Modal` holding a list of `menuitem`
  * options anchored under it (flipped above when there is no room). RN has no `aria-describedby`, so the description
  * and error go into the trigger's `accessibilityHint`. `name` and `validationBehavior` are accepted and ignored.
+ * A required select turns invalid when its list closes without a choice.
  */
 export function SelectBase({ recipe, testID, style: extra, ...p }: SelectBaseProps) {
   const f = useSelectField(p);
