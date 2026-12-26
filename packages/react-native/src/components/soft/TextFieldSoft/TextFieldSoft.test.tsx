@@ -94,11 +94,12 @@ describe("TextFieldSoft", () => {
     expect(flat().fontSize).toBe(30);
     expect(flat().height).toBe(44);
     expect(flat().borderRadius).toBe(9999);
-    expect(flat().outlineWidth).toBeUndefined();
+    const outline = () => StyleSheet.flatten(screen.getByTestId("tf-control").props.style).outlineWidth;
+    expect(outline()).toBeUndefined();
     await fireEvent(input(), "focus");
-    expect(flat().outlineWidth).toBe(2);
+    expect(outline()).toBe(2);
     await fireEvent(input(), "blur");
-    expect(flat().outlineWidth).toBeUndefined();
+    expect(outline()).toBeUndefined();
     expect(text.base.size).toBeGreaterThan(0);
   });
 

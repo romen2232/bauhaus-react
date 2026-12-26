@@ -42,4 +42,15 @@ describe("text input events and keyboard", () => {
     await render(<TextFieldPlayful label="Task" testID="tf" />);
     expect(StyleSheet.flatten(input().props.style).paddingVertical).toBe(0);
   });
+
+  // Android drops a TextInput's padding when an outline is added to it, so the box around it draws it.
+  it("draws the focus outline around the input, not on it", async () => {
+    await render(<TextFieldPlayful label="Task" testID="tf" />);
+    const outline = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style).outlineWidth;
+    await fireEvent(input(), "focus");
+    expect(outline("tf-input")).toBeUndefined();
+    expect(outline("tf-control")).toBe(2);
+    await fireEvent(input(), "blur");
+    expect(outline("tf-control")).toBeUndefined();
+  });
 });
