@@ -8,3 +8,5 @@ Text fields gain `onSubmit` (Enter), `onBlur`, `inputMode="numeric"` and `autoCa
 Native single-line fields drop Android's default vertical padding, so a swipe that starts on one scrolls the page.
 
 The native focus outline is drawn around the input, so Android keeps the text's padding while focused.
+
+Long checkbox, switch and radio labels wrap, and a crowded bottom bar fits its labels instead of pushing items off screen.

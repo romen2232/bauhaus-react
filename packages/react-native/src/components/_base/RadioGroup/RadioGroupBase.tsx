@@ -47,7 +47,7 @@ export function RadioGroupBase({ recipe, testID, style: extra, ...p }: RadioGrou
           {/* Text colour does not inherit across Views, so the dot takes the colour the selected circle sets. */}
           {checked ? <View testID={id("dot", o.value)} style={[style(recipe.dot).container, { backgroundColor: circle.label.color }]} /> : null}
         </View>
-        <Text style={[ground, style(recipe.optionLabel).label]}>{o.label}</Text>
+        <Text style={[ground, style(recipe.optionLabel).label, { flexShrink: 1 }]}>{o.label}</Text>
       </Pressable>
     );
   };
