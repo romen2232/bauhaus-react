@@ -4,3 +4,5 @@
 ---
 
 Text fields gain `onSubmit` (Enter), `onBlur`, `inputMode="numeric"` and `autoCapitalize="none"`. Text areas gain `onBlur`, `inputMode` and `autoCapitalize`.
+
+Native single-line fields drop Android's default vertical padding, so a swipe that starts on one scrolls the page.

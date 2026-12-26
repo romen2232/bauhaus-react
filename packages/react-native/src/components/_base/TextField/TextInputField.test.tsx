@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { TextAreaPlayful } from "../../playful/TextAreaPlayful";
 import { TextFieldPlayful } from "../../playful/TextFieldPlayful";
+import { StyleSheet } from "react-native";
 
 const input = () => screen.getByTestId("tf-input");
 
@@ -33,5 +34,12 @@ describe("text input events and keyboard", () => {
     await render(<TextFieldPlayful label="Minutes" inputMode="numeric" autoCapitalize="none" testID="tf" />);
     expect(input().props.inputMode).toBe("numeric");
     expect(input().props.autoCapitalize).toBe("none");
+  });
+
+  // Android pads a TextInput by default. In a fixed-height box the text then overflows, the input
+  // scrolls inside itself, and a swipe that starts on it never reaches the page.
+  it("leaves a single line no vertical padding to overflow with", async () => {
+    await render(<TextFieldPlayful label="Task" testID="tf" />);
+    expect(StyleSheet.flatten(input().props.style).paddingVertical).toBe(0);
   });
 });

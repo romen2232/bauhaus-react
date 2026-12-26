@@ -78,7 +78,7 @@ export function TextInputField(p: TextInputFieldProps) {
             reveal();
             p.onBlur?.();
           }}
-          style={[input.container, input.label, rowsStyle, p.inputStyle]}
+          style={[input.container, input.label, rows === undefined ? { paddingVertical: 0 } : rowsStyle, p.inputStyle]}
         />
       </View>
       <FieldDescription styles={s(recipe.description)}>{p.description}</FieldDescription>
