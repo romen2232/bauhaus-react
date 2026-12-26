@@ -59,6 +59,9 @@ export function TextInputField(p: TextInputFieldProps) {
         {recipe.bar && isInvalid ? <View testID={p.testID && `${p.testID}-bar`} {...HIDDEN} style={s(recipe.bar).container} /> : null}
         <TextInput
           {...inputProps}
+          {...(p.inputMode && { inputMode: p.inputMode })}
+          {...(p.autoCapitalize && { autoCapitalize: p.autoCapitalize })}
+          {...(p.onSubmit && { returnKeyType: "done" as const, submitBehavior: "submit" as const, onSubmitEditing: () => p.onSubmit?.(value) })}
           testID={p.testID && `${p.testID}-input`}
           value={value}
           onChangeText={setValue}
@@ -73,6 +76,7 @@ export function TextInputField(p: TextInputFieldProps) {
           onBlur={() => {
             setFocused(false);
             reveal();
+            p.onBlur?.();
           }}
           style={[input.container, input.label, rowsStyle, p.inputStyle]}
         />

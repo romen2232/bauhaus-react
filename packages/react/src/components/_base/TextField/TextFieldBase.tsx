@@ -29,6 +29,8 @@ export function TextFieldBase({
   value: valueProp,
   defaultValue,
   onChange,
+  onBlur,
+  onSubmit,
   className,
   ref,
   classes,
@@ -39,7 +41,14 @@ export function TextFieldBase({
   const [value, setValue] = useTextValue({ value: valueProp, defaultValue, onChange });
   const required = useRequired({ ref: inputRef, value, isRequired: rest.isRequired, isDisabled: rest.isDisabled, isReadOnly: rest.isReadOnly, isInvalid: rest.isInvalid, validate: rest.validate });
   const field = useTextField(
-    { ...rest, value, onChange: setValue, isInvalid: required.isInvalid, onBlur: required.reveal, label, description, errorMessage, type, placeholder, validationBehavior },
+    { ...rest, value, onChange: setValue, isInvalid: required.isInvalid, onBlur: () => {
+        required.reveal();
+        onBlur?.();
+      },
+      onKeyDown: (event) => {
+        // Enter while composing (an IME candidate) picks the candidate; it does not submit.
+        if (event.key === "Enter" && !event.nativeEvent.isComposing) onSubmit?.(value);
+      }, label, description, errorMessage, type, placeholder, validationBehavior },
     inputRef,
   );
   const { isFocused, isFocusVisible, focusProps } = useFocusRing({ isTextInput: true });

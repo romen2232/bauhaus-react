@@ -29,6 +29,14 @@ export type TextFieldOwnProps = FieldCommonProps & {
   isReadOnly?: boolean;
   /** Custom check run on the text. Return an error message (or several) to mark the field invalid; `true` or nothing means valid. */
   validate?: (v: string) => ValidationError | true | null | undefined;
+  /** Called with the text when Enter (the keyboard's done key) is pressed. The field keeps focus. */
+  onSubmit?: (value: string) => void;
+  /** Called when the field loses focus. */
+  onBlur?: () => void;
+  /** Asks for a number keyboard without changing what the field accepts. */
+  inputMode?: "numeric";
+  /** Stops the keyboard from capitalising what is typed. */
+  autoCapitalize?: "none";
 };
 
 /** What a text field recipe returns. `bar` is Playful's invalid marker, drawn by native (web uses a pseudo-element). */
