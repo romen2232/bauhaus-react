@@ -35,3 +35,18 @@ it("passes the keyboard hints to the input", () => {
   expect(input).toHaveAttribute("inputmode", "numeric");
   expect(input).toHaveAttribute("autocapitalize", "none");
 });
+
+// react-aria stops a key from propagating unless its handler asks to continue.
+it.each([
+  ["without onSubmit", undefined],
+  ["with onSubmit", vi.fn()],
+])("lets a parent receive keys %s", async (_name, onSubmit) => {
+  const onKeyDown = vi.fn();
+  render(
+    <div onKeyDown={(event) => onKeyDown(event.key)}>
+      <TextFieldPlayful label="Task" onSubmit={onSubmit} />
+    </div>,
+  );
+  await userEvent.type(screen.getByRole("textbox", { name: "Task" }), "a{Enter}{Escape}");
+  expect(onKeyDown.mock.calls.flat()).toEqual(["a", "Enter", "Escape"]);
+});

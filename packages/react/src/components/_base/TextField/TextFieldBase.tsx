@@ -46,6 +46,8 @@ export function TextFieldBase({
         onBlur?.();
       },
       onKeyDown: (event) => {
+        // react-aria stops every key here unless told otherwise; parents still need Escape, Enter and shortcuts.
+        event.continuePropagation();
         // Enter while composing (an IME candidate) picks the candidate; it does not submit.
         if (event.key === "Enter" && !event.nativeEvent.isComposing) onSubmit?.(value);
       }, label, description, errorMessage, type, placeholder, validationBehavior },
