@@ -1,6 +1,6 @@
 ---
-"bauhaus-react": minor
-"bauhaus-react-native": minor
+"bauhaus-react": patch
+"bauhaus-react-native": patch
 ---
 
 Text fields gain `onSubmit` (Enter), `onBlur`, `inputMode="numeric"` and `autoCapitalize="none"`. Text areas gain `onBlur`, `inputMode` and `autoCapitalize`.
