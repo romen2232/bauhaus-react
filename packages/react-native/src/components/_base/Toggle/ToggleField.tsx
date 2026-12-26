@@ -47,7 +47,9 @@ export function ToggleField(p: ToggleFieldProps) {
         style={style(recipe.button).container}
       >
         {p.renderControl({ selected: t.isSelected, checked, style })}
-        <FieldLabel styles={{ label: style(recipe.optionLabel), required: style(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>
+        <FieldLabel
+          // Without this a long label keeps its full width and runs off the screen.
+          styles={{ label: { ...style(recipe.optionLabel), label: { ...style(recipe.optionLabel).label, flexShrink: 1 } }, required: style(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>
           {p.label}
         </FieldLabel>
       </Pressable>

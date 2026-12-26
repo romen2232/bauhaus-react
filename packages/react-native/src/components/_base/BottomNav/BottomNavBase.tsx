@@ -1,7 +1,7 @@
 import type { BottomNavItem, BottomNavOwnProps, Recipe } from "@bauhaus/core";
 import { space } from "@bauhaus/tokens";
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { GestureResponderEvent } from "react-native";
 import type { TextStyle } from "react-native";
 import { hexOf } from "../../../adapter/style-map";
@@ -43,7 +43,8 @@ function NavItem({ recipe, item, showLabels, inherit, testID, index }: NavItemPr
   const id = (name: string) => testID && `${testID}-${name}-${index}`;
   const dot = current ? recipe.link.current?.dot : undefined;
   return (
-    <View style={s.item.container}>
+    // Items keep their own width until the bar is too narrow, then share what there is.
+    <View testID={id("item")} style={[s.item.container, { flexShrink: 1, minWidth: 0 }]}>
       <Pressable
         testID={id("link")}
         accessibilityRole="link"
@@ -57,7 +58,13 @@ function NavItem({ recipe, item, showLabels, inherit, testID, index }: NavItemPr
         <View testID={id("icon")} style={s.icon.container} {...HIDDEN}>
           {labelChildren(item.icon, [text, s.icon.label])}
         </View>
-        {showLabels && <View style={s.label.container}>{labelChildren(item.label, [text, s.label.label])}</View>}
+        {showLabels && (
+          <View style={s.label.container}>
+            <Text numberOfLines={1} adjustsFontSizeToFit style={[text, s.label.label]}>
+              {item.label}
+            </Text>
+          </View>
+        )}
         {dot && (
           <View
             testID={id("dot")}

@@ -10,6 +10,7 @@ import { HIDDEN } from "../../../lib/a11y";
 import type { NativeTextInputExtras } from "../../../lib/native-extras";
 import { autoCompleteFor } from "../../../lib/text-input-props";
 import { FieldDescription, FieldError, FieldLabel } from "../Field";
+import { outlineRadius } from "./outline-radius";
 
 /** A text field or text area recipe, with the input slot under one name. */
 export type TextInputRecipe = FieldSlotRecipes & Recipe<"control" | "input"> & { bar?: SlotRecipe };
@@ -45,6 +46,10 @@ export function TextInputField(p: TextInputFieldProps) {
   const state = { pressed: false, reducedMotion: false, focused, invalid: isInvalid, disabled: isDisabled };
   const s = (slot: SlotRecipe, extra?: { placeholder: true }) => toStyle(slot, { ...state, ...extra });
   const input = s(recipe.input);
+  // The focus outline goes on the box around the input: added to a TextInput, Android drops its padding.
+  const { outlineWidth, outlineColor, ...box } = input.container;
+  const control = s(recipe.control).container;
+  const outline = { outlineWidth, outlineColor, ...outlineRadius(input.container, control) };
   const error = isInvalid ? errorText(p.errorMessage) : undefined;
   const name = typeof p.label === "string" || typeof p.label === "number" ? `${p.label}${p.isRequired ? " (required)" : ""}` : undefined;
   const lineHeight = input.label.lineHeight ?? text.base.line;
@@ -55,10 +60,13 @@ export function TextInputField(p: TextInputFieldProps) {
       <FieldLabel styles={{ label: s(recipe.label), required: s(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>
         {p.label}
       </FieldLabel>
-      <View style={s(recipe.control).container}>
+      <View testID={p.testID && `${p.testID}-control`} style={[control, outline]}>
         {recipe.bar && isInvalid ? <View testID={p.testID && `${p.testID}-bar`} {...HIDDEN} style={s(recipe.bar).container} /> : null}
         <TextInput
           {...inputProps}
+          {...(p.inputMode && { inputMode: p.inputMode })}
+          {...(p.autoCapitalize && { autoCapitalize: p.autoCapitalize })}
+          {...(p.onSubmit && { returnKeyType: "done" as const, submitBehavior: "submit" as const, onSubmitEditing: () => p.onSubmit?.(value) })}
           testID={p.testID && `${p.testID}-input`}
           value={value}
           onChangeText={setValue}
@@ -73,8 +81,9 @@ export function TextInputField(p: TextInputFieldProps) {
           onBlur={() => {
             setFocused(false);
             reveal();
+            p.onBlur?.();
           }}
-          style={[input.container, input.label, rowsStyle, p.inputStyle]}
+          style={[box, input.label, rows === undefined ? { paddingVertical: 0 } : rowsStyle, p.inputStyle]}
         />
       </View>
       <FieldDescription styles={s(recipe.description)}>{p.description}</FieldDescription>

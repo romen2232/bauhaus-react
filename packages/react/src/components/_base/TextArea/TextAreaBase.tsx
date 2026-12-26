@@ -29,6 +29,7 @@ export function TextAreaBase({
   value: valueProp,
   defaultValue,
   onChange,
+  onBlur,
   className,
   ref,
   classes,
@@ -44,7 +45,10 @@ export function TextAreaBase({
       value,
       onChange: setValue,
       isInvalid: required.isInvalid,
-      onBlur: required.reveal,
+      onBlur: () => {
+        required.reveal();
+        onBlur?.();
+      },
       label,
       description,
       errorMessage,
