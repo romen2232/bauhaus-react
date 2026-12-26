@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { TextAreaPlayful } from "../../playful/TextAreaPlayful";
 import { TextFieldPlayful } from "../../playful/TextFieldPlayful";
+import { TextAreaSoft } from "../../soft/TextAreaSoft";
+import { TextFieldSoft } from "../../soft/TextFieldSoft";
 import { StyleSheet } from "react-native";
 
 const input = () => screen.getByTestId("tf-input");
@@ -52,5 +54,17 @@ describe("text input events and keyboard", () => {
     expect(outline("tf-control")).toBe(2);
     await fireEvent(input(), "blur");
     expect(outline("tf-control")).toBeUndefined();
+  });
+
+  // The box draws the outline, so it needs the input's corners or a pill gets a square outline.
+  it.each([
+    ["text field", TextFieldSoft],
+    ["text area", TextAreaSoft],
+  ])("rounds the focus outline of a soft %s like its input", async (_name, Field) => {
+    await render(<Field label="Task" testID="tf" />);
+    await fireEvent(input(), "focus");
+    const style = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+    expect(style("tf-input").borderRadius).toBeGreaterThan(0);
+    expect(style("tf-control").borderRadius).toBe(style("tf-input").borderRadius);
   });
 });

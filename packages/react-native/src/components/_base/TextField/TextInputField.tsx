@@ -10,6 +10,7 @@ import { HIDDEN } from "../../../lib/a11y";
 import type { NativeTextInputExtras } from "../../../lib/native-extras";
 import { autoCompleteFor } from "../../../lib/text-input-props";
 import { FieldDescription, FieldError, FieldLabel } from "../Field";
+import { outlineRadius } from "./outline-radius";
 
 /** A text field or text area recipe, with the input slot under one name. */
 export type TextInputRecipe = FieldSlotRecipes & Recipe<"control" | "input"> & { bar?: SlotRecipe };
@@ -47,6 +48,8 @@ export function TextInputField(p: TextInputFieldProps) {
   const input = s(recipe.input);
   // The focus outline goes on the box around the input: added to a TextInput, Android drops its padding.
   const { outlineWidth, outlineColor, ...box } = input.container;
+  const control = s(recipe.control).container;
+  const outline = { outlineWidth, outlineColor, ...outlineRadius(input.container, control) };
   const error = isInvalid ? errorText(p.errorMessage) : undefined;
   const name = typeof p.label === "string" || typeof p.label === "number" ? `${p.label}${p.isRequired ? " (required)" : ""}` : undefined;
   const lineHeight = input.label.lineHeight ?? text.base.line;
@@ -57,7 +60,7 @@ export function TextInputField(p: TextInputFieldProps) {
       <FieldLabel styles={{ label: s(recipe.label), required: s(recipe.required) }} hideLabel={p.hideLabel} isRequired={p.isRequired}>
         {p.label}
       </FieldLabel>
-      <View testID={p.testID && `${p.testID}-control`} style={[s(recipe.control).container, { outlineWidth, outlineColor }]}>
+      <View testID={p.testID && `${p.testID}-control`} style={[control, outline]}>
         {recipe.bar && isInvalid ? <View testID={p.testID && `${p.testID}-bar`} {...HIDDEN} style={s(recipe.bar).container} /> : null}
         <TextInput
           {...inputProps}

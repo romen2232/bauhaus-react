@@ -12,3 +12,5 @@ The native focus outline is drawn around the input, so Android keeps the text's 
 Long checkbox, switch and radio labels wrap, and a crowded bottom bar fits its labels instead of pushing items off screen.
 
 Web text fields let keys reach parent elements, so Escape, Enter and shortcuts work around them.
+
+Native focus and invalid outlines follow the input's corners, so Soft pill fields and text areas are no longer outlined square.
